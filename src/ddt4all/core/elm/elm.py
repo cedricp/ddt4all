@@ -414,6 +414,7 @@ class ELM:
     screenRefreshTime = 0
 
     buff = ""
+    previous_protocol = ""
     currentprotocol = ""
     currentsubprotocol = ""
     currentaddress = ""
@@ -1778,6 +1779,7 @@ class ELM:
             return False
 
     def init_iso(self):
+        self.previous_protocol = self.currentprotocol
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
@@ -1851,7 +1853,7 @@ class ELM:
                 ecu['protocol'] + "\n" + '#' * 60 + "\n")
             self.lf.flush()
 
-        if self.currentprotocol == "iso":
+        if self.previous_protocol == "iso":
             self.cmd("82")                          # close previous session
 
         self.currentprotocol = ""
