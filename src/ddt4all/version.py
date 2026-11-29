@@ -24,8 +24,8 @@ __contributors__ = {
     "walkman2021": "Translator"
 }
 __license__ = "GPL"
-__version__ = "3.1.6"
+__version__ = "3.1.7"
 __maintainer__ = "Cedric PAILLE"
 __email__ = "cedricpaille@gmail.com"
-__codename__ = "Aetherion Nexus"
+__codename__ = "Aetherion Evolution"
 __status__ = "dev"
