@@ -3,9 +3,11 @@ import json
 import os
 from pathlib import Path
 import sys
+import signal
 
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
+import PyQt5.QtCore as core
 
 from ddt4all.cli.cli_args_parser import build_parser
 import ddt4all.core.ecu.ecu_database as ecu_db
@@ -99,6 +101,19 @@ def main(argv=None) -> int:
     options.socket_timeout = False
 
     app = widgets.QApplication(sys.argv)
+    def shutdown():
+        print("\n" + _("SIGINT received, quitting..."))
+        widgets.QApplication.closeAllWindows()
+    # catch SIGINT so we don't seg fault
+    def handle_sigint(signum, frame):
+        core.QTimer.singleShot(0, shutdown)
+
+    signal.signal(signal.SIGINT, handle_sigint)
+
+    # Wake up the Python interpreter periodically so SIGINT is processed
+    sigint_timer = core.QTimer()
+    sigint_timer.start(250)
+    sigint_timer.timeout.connect(lambda: None)
 
     try:
         with open(get_config_dir() / "config.json", "r", encoding="UTF-8") as f:
