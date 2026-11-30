@@ -64,7 +64,7 @@ OBDLink SX/EX and ELS27 adapters.
 > Most adapters appear as a standard serial port. Dedicated USB-CAN / USB-ELM327
 > devices are handled natively with an automatic fallback.
 
-### DoIP diagnostics
+### DoIP diagnostics (Experimental not work `//fixme`)
 
 DDT4All includes a native Python ISO 13400 DoIP driver. Select **DoIP** in the
 connection dialog to discover a vehicle, open TCP diagnostics, and activate
