@@ -268,7 +268,8 @@ class EcuFile:
                     ecu_conf['brp'] = "1"
                 elif self.baudrate == 10400:
                     # 10400 is a K-line rate, not a CAN one: the bus speed is unknown here.
-                    # Let set_can_addr() probe 250K and fall back to 500K on CAN ERROR.
+                    # Let set_can_addr() probe: 250K only if the ECU answers at 250K,
+                    # otherwise 500K (see ELM.detect_can_speed).
                     ecu_conf['brp'] = "01"
                 elif self.baudrate == 500000:
                     # R-Link 1 / Navigation-UCC-ITM and similar ECUs require 500 kbit/s.
