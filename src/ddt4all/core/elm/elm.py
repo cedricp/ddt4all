@@ -311,6 +311,16 @@ def reconnect_elm():
             options.last_error = str(exc)
         return False
 
+    if options.elm and getattr(options.elm, "is_j2534_device", False) is True:
+        from ddt4all.core.j2534.j2534_device import J2534Device  # lazy import: avoids a circular import
+
+        options.elm.__del__()  # release the device before reopening it
+        device = J2534Device(options.port, options.port_speed, "J2534")
+        if device.connectionStatus:
+            options.elm = device
+            return True
+        return False
+
     ports = get_available_ports()
     current_adapter = "STD"
     if options.elm:
@@ -439,7 +449,6 @@ class ELM:
         self.adapter_type = adapter_type
         options.port_speed = rate
         self.stpx_enabled = False  # Initialize STPX mode flag
-        self.can_speed_cache = {}  # CAN TX id -> confirmed brp ('1' = 250K, '0' = 500K)
         # Build speed list: user's chosen rate first, then common fallbacks.
         # dict.fromkeys preserves order and removes duplicates (e.g. when rate == 38400).
         _speed_candidates = list(dict.fromkeys([int(rate), 38400, 115200, 230400, 57600, 9600, 500000, 1000000, 2000000]))
@@ -1699,7 +1708,16 @@ class ELM:
 
         if canline == 0:
             if 'brp' in list(ecu.keys()) and '1' in ecu['brp'] and '0' in ecu['brp']:  # double brp
-                ecu['brp'] = self.detect_can_speed(TXa, RXa)
+                if self.lf != 0:
+                    self.lf.write('#' * 60 + "\n#    Double BRP, try CAN250 and then CAN500\n" + '#' * 60 + "\n")
+                    self.lf.flush()
+                self.set_can_250(TXa)
+                tmprsp = self.send_raw("0210C0")  # send any command
+                if 'CAN ERROR' in tmprsp:  # not 250!
+                    ecu['brp'] = '0'  # brp = 0
+                    self.set_can_500(TXa)
+                else:  # 250!
+                    ecu['brp'] = '1'  # brp = 1
             else:  # not double brp
                 if 'brp' in list(ecu.keys()) and '1' in ecu['brp']:
                     self.set_can_250(TXa)
@@ -1728,55 +1746,6 @@ class ELM:
             self.cmd("STCFCPA " + TXa + ", " + RXa)
 
         return TXa, RXa
-
-    @staticmethod
-    def is_can_probe_reply(response):
-        """True when the probe got a real diagnostic answer from the ECU.
-
-        Only a positive (50 C0) or negative (7F 10) reply to 10 C0 proves that the
-        bus speed is right. Error strings differ between adapters (CAN ERROR,
-        BUS ERROR, <RX ERROR, BUFFER FULL, NO DATA...), so they are not trusted.
-        """
-        if not response:
-            return False
-        data = response.upper().replace(' ', '')
-        return '50C0' in data or '7F10' in data
-
-    def probe_can_reply(self, RXa):
-        # The probe frame carries its own ISO-TP length byte (02), so the adapter
-        # must not add one, and it must listen to this ECU's reply ID.
-        self.cmd("AT CAF0")
-        self.cmd("AT CRA " + RXa)
-        return self.is_can_probe_reply(self.send_raw("0210C0"))
-
-    def detect_can_speed(self, TXa, RXa):
-        """Choose 250K or 500K for an ECU file whose bus speed is unknown.
-
-        Returns the brp value: '1' for 250 kbit/s, '0' for 500 kbit/s.
-        250K is used only when the ECU answers at 250K; otherwise 500K, the
-        default before v3.1.4. A speed is cached only once the ECU has answered.
-        """
-        if TXa in self.can_speed_cache:
-            brp = self.can_speed_cache[TXa]
-            if brp == '1':
-                self.set_can_250(TXa)
-            else:
-                self.set_can_500(TXa)
-            return brp
-
-        if self.lf != 0:
-            self.lf.write('#' * 60 + "\n#    Unknown CAN speed, try CAN250 and then CAN500\n" + '#' * 60 + "\n")
-            self.lf.flush()
-
-        self.set_can_250(TXa)
-        if self.probe_can_reply(RXa):
-            self.can_speed_cache[TXa] = '1'
-            return '1'
-
-        self.set_can_500(TXa)
-        if self.probe_can_reply(RXa):
-            self.can_speed_cache[TXa] = '0'
-        return '0'
 
     def set_can_250(self, addr='ABC'):
         if len(addr) == 3:
