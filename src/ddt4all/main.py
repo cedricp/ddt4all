@@ -11,6 +11,7 @@ from ddt4all.cli.cli_args_parser import build_parser
 import ddt4all.core.ecu.ecu_database as ecu_db
 import ddt4all.core.elm.elm as elm
 from ddt4all.core.doip.doip_devices import DoIPDevice
+from ddt4all.core.j2534.j2534_device import J2534Device
 from ddt4all.file_manager import (
     get_config_dir,
     get_json_dir,
@@ -158,18 +159,24 @@ def main(argv=None) -> int:
             except (ValueError, OSError) as exc:
                 options.elm_failed = True
                 options.last_error = str(exc)
+        elif pc.adapter.upper() == "J2534":
+            print(_("Opening J2534 device %s...") % options.port)
+            options.elm = J2534Device(options.port, port_speed, pc.adapter)
         else:
             print(_("Initializing ELM with speed %i...") % port_speed)
             options.elm = elm.ELM(options.port, port_speed, pc.adapter, pc.raise_port_speed)
 
         if options.elm_failed:
+            last_error = options.get_last_error()
             pc.show()
-            pc.logview.append(options.get_last_error())
+            pc.logview.append(last_error)
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
             if pc.adapter.upper() == "DOIP":
-                msgbox.setText(_("DoIP connection failed: ") + options.get_last_error())
+                msgbox.setText(_("DoIP connection failed: ") + last_error)
+            elif pc.adapter.upper() == "J2534":
+                msgbox.setText(_("J2534 connection failed: ") + last_error)
             else:
                 msgbox.setText(_("No ELM327 or OBDLINK-SX detected on COM port ") + options.port)
             msgbox.exec_()
