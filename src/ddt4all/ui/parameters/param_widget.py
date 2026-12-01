@@ -4,6 +4,7 @@ import os
 import time
 import xml.dom.minidom
 import zipfile
+from collections import defaultdict
 
 import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
@@ -73,6 +74,15 @@ class ParamWidget(widgets.QWidget):
         self.record_keys = {}
         self.record_time = time.time()
         self.infobox = None
+        self.devdtc_requests = None
+
+    class MessageBox(widgets.QMessageBox):
+        def __init__(self, txt, title=version.__appname__):
+            super().__init__()
+            appIcon = gui.QIcon(PATH_PNG_ODB)
+            self.setWindowIcon(appIcon)
+            self.setWindowTitle(_(title))
+            self.setText(_(txt))
 
     def set_soft_fc(self, b):
         if options.elm is not None:
@@ -956,12 +966,7 @@ class ParamWidget(widgets.QWidget):
         if txt in self.button_messages:
             messages = self.button_messages[txt]
             for message in messages:
-                msgbox = widgets.QMessageBox()
-                appIcon = gui.QIcon(PATH_PNG_ODB)
-                msgbox.setWindowIcon(appIcon)
-                msgbox.setWindowTitle(version.__appname__)
-                msgbox.setText(message)
-                msgbox.exec_()
+                self.MessageBox(message).exec_()
 
         request_list = self.button_requests[txt]
         for req in request_list:
@@ -1034,12 +1039,8 @@ class ParamWidget(widgets.QWidget):
             # Then show received values
             elm_response = self.sendElm(' '.join(elm_data_stream))
             if elm_response == "BLOCKED":
-                msgbox = widgets.QMessageBox()
-                appIcon = gui.QIcon(PATH_PNG_ODB)
-                msgbox.setWindowIcon(appIcon)
-                msgbox.setWindowTitle(_("For your safety"))
-                msgbox.setText(_("<center>BLOCKED COMMAND</center>\nActivate expert mode to unlock"))
-                msgbox.exec_()
+                self.MessageBox("<center>BLOCKED COMMAND</center>Activate expert mode to unlock",
+                    title="For your safety").exec_()
                 blocked = True
 
             if self.logfile is not None and len(logdict) > 0:
@@ -1274,19 +1275,16 @@ class ParamWidget(widgets.QWidget):
             self.logview.append(_("No ClearDTC request for that ECU, will send default 14FF00"))
             request = "14FF00"
 
-        msgbox = widgets.QMessageBox()
-        appIcon = gui.QIcon(PATH_PNG_ODB)
-        msgbox.setWindowIcon(appIcon)
-        msgbox.setWindowTitle(version.__appname__)
-        msgbox.setText(_("<center>You are about to clear diagnostic troubles codes</center>") +
-                       _("<center>Ae you sure this is what you want.</center>"))
-
-        msgbox.setStandardButtons(widgets.QMessageBox.Yes)
-        msgbox.addButton(widgets.QMessageBox.Abort)
-        msgbox.setDefaultButton(widgets.QMessageBox.Abort)
+        msgbox = self.MessageBox(
+                "<center>You are about to clear diagnostic trouble codes</center>"
+                "<center>Are you sure this is what you want?</center>"
+            )
+        msgbox.setStandardButtons(widgets.Qself.MessageBox.Yes)
+        msgbox.addButton(widgets.Qself.MessageBox.Abort)
+        msgbox.setDefaultButton(widgets.Qself.MessageBox.Abort)
         userreply = msgbox.exec_()
 
-        if userreply == widgets.QMessageBox.Abort:
+        if userreply == widgets.Qself.MessageBox.Abort:
             return
 
         self.startDiagnosticSession()
@@ -1304,15 +1302,203 @@ class ParamWidget(widgets.QWidget):
         self.dtcdialog.close()
 
         if 'WRONG' in response:
-            msgbox = widgets.QMessageBox()
-            appIcon = gui.QIcon(PATH_PNG_ODB)
-            msgbox.setWindowIcon(appIcon)
-            msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText("There was an error clearing DTC")
-            msgbox.exec_()
+            self.MessageBox("There was an error clearing DTC").exec_()
             options.main_window.logview.append("<font color=red>" + _("Clear DTC failed") + "</font>")
         else:
             options.main_window.logview.append("<font color=green>" + _("Clear DTC successfully done") + "</font>")
+
+
+    class DtcDialog(widgets.QDialog):
+        def __init__(self, outer):
+            super().__init__(outer)
+            self.setModal(True)
+            self.outer = outer
+            self.setWindowIcon(gui.QIcon(PATH_PNG_ODB))
+            self.setWindowTitle(_("Diagnostic Trouble Codes"))
+            self.dtc_view = widgets.QTextEdit(None)
+            self.dtc_view.setReadOnly(True)
+            self.button = widgets.QPushButton(_("Loading DTC.."))
+            self.button.setEnabled(False)
+            # XXX somebody messed with the stylesheets..
+            self.button.setStyleSheet("""
+                QPushButton {
+                    background-color: #0078d7;
+                    color: white;
+                }
+                QPushButton:disabled {
+                    background-color: #cccccc;
+                    color: #666666;
+                }
+            """)
+            layout = widgets.QVBoxLayout()
+            layout.addWidget(self.button)
+            layout.addWidget(self.dtc_view)
+            self.setLayout(layout)
+
+            self.dtcs = []
+            self.html = f'<h1 style="color:red">{_("ECU trouble codes")}</h1>'
+            self.dtc_index = 0
+
+        def set_dtcs(self, dtcs, clearing_enabled=True):
+            html = "".join(self.dtc_to_html(idx, dtc_lines) for idx, dtc_lines in enumerate(dtcs))
+            self.html += html
+            self.dtc_view.setHtml(self.html)
+            self.button.setText(_("Clear ALL DTC"))
+            if not clearing_enabled:
+                self.button.setToolTip(_("Not supported for this ECU"))
+            else:
+                self.button.setEnabled(True)
+                self.button.clicked.connect(self.outer.clearDTC)
+            widgets.QApplication.processEvents()
+
+        def dtc_to_html(self, index, lines):
+            html = '<table border="1" width="100%" cellspacing="0" cellpadding="4">'
+            html += '<tr><th colspan="2" bgcolor="#d0e0f0">' \
+                f'<font color="orange">DTC #{index}</font></th></tr>'
+            for l in lines:
+                html += "<tr>" \
+                    f"<td>{l['name']}</td>"
+                if 'message' in l:
+                    html += f"<td>[{l['value_hex']}] {l['message']}</td>"
+                else:
+                    html += f"<td>{str(l['value'])} [{hex(l['value'])}]"
+                html += "</tr>"
+            html += "</table>"
+            return html
+
+        def show(self):
+            super().show()
+            widgets.QApplication.processEvents()
+
+    def get_devdtc_requests(self):
+        data_to_request = {}
+        for req in self.ecurequestsparser.requests.values():
+            if not req.sentbytes:
+                continue
+            for item_name, dataitem in req.dataitems.items():
+                is_read = req.sentbytes.upper().startswith(("21", "22"))
+                if item_name not in data_to_request or is_read:
+                    data_to_request[item_name] = (req, dataitem)
+
+        devdtc_requests = defaultdict(lambda: {"request": None, "checks": []})
+        for dev_idx, (device_name, device) in enumerate(self.ecurequestsparser.devices.items()):
+            for data_key, raw_flag in device.devicedata.items():
+                if (
+                    not isinstance(data_key, str)
+                    or data_key not in data_to_request
+                    or data_key not in self.ecurequestsparser.data
+                ):
+                    continue
+                try:
+                    is_failure_flag = int(str(raw_flag), 0) == 1
+                except (ValueError, TypeError):
+                    continue
+
+                req, dataitem = data_to_request[data_key]
+                devdtc_requests[req.sentbytes]["request"] = req
+                devdtc_requests[req.sentbytes]["checks"].append({
+                    "dev_idx": dev_idx,
+                    "device": device,
+                    "data_key": data_key,
+                    "dataitem": dataitem,
+                    "ecu_data": self.ecurequestsparser.data[data_key],
+                    "is_failure_flag": is_failure_flag,
+                })
+        return devdtc_requests
+
+    def collect_devdtcs(self):
+        if not self.devdtc_requests:
+            self.devdtc_requests = self.get_devdtc_requests()
+
+        device_eval = {}
+        for sentbytes, group in self.devdtc_requests.items():
+            req = group["request"]
+            cmd = req.sentbytes.upper()
+            resp_hex = self.sendElm(cmd)
+            if not resp_hex or "ERROR" in resp_hex.upper() or "NO DATA" in resp_hex.upper():
+                continue
+
+            for check in group["checks"]:
+                ecu_data = check["ecu_data"]
+                dataitem = check["dataitem"]
+                value_hex = ecu_data.getHexValue(' '.join(resp_hex), dataitem, req.ecu_file.endianness)
+                if value_hex is None:
+                    continue
+                actual_val = int(f'0x{value_hex}', 16)
+                if actual_val is None:
+                    continue
+
+                label = ecu_data.getDisplayValue(
+                    resp_hex, dataitem, req.ecu_file.endianness
+                )
+                dev_idx = check["dev_idx"]
+                if dev_idx not in device_eval:
+                    device_eval[dev_idx] = {
+                        "device": check["device"],
+                        "triggered": False,
+                        "failures": {},
+                    }
+
+                if check["is_failure_flag"] and actual_val != 0:
+                    device_eval[dev_idx]["triggered"] = True
+                    device_eval[dev_idx]["failures"][check["data_key"]] = {
+                        "value": actual_val,
+                        "label": label,
+                    }
+                elif not check["is_failure_flag"]:
+                    device_eval[dev_idx]["failures"][check["data_key"]] = {
+                        "value": actual_val,
+                        "label": label,
+                    }
+        return [
+            {"device": info["device"], "failures": info["failures"]}
+            for info in device_eval.values()
+            if info["triggered"]
+        ]
+
+    def readDevDTC(self):
+        dtc_dialog = self.DtcDialog(self)
+        dtc_dialog.show()
+
+        def _populate():
+            dtc_faults = self.collect_devdtcs()
+            if not dtc_faults:
+                dtc_dialog.close()
+                self.MessageBox("No DTC").exec_()
+                return
+
+            dtc_type_labels = {
+                0: "Undefined / Generic",
+                1: "ECU / Internal",
+                2: "Multiplex / Network",
+                3: "Sensor / Input",
+                4: "Actuator / Output",
+            }
+
+            dtc_list = []
+            for idx, entry in enumerate(dtc_faults):
+                dev = entry["device"]
+                dtcinfo = {
+                        'DeviceName': {
+                            'label': dev.name,
+                            'value': dev.dtc,
+                        },
+                        'DTCType': {
+                            'label': dtc_type_labels.get(dev.dtctype, "Unknown"),
+                            'value': dev.dtctype
+                        },
+                }
+                dtc_lines = []
+                for data_key, info in (dtcinfo | entry['failures']).items():
+                    dtc_lines.append({
+                        'name': data_key,
+                        'value_hex': f"0x{info['value']:02x}",
+                        'message': info['label'],
+                    })
+                dtc_list.append(dtc_lines)
+            dtc_dialog.set_dtcs(dtc_list, clearing_enabled=False)
+
+        core.QTimer.singleShot(50, _populate)  # Updates HTML dynamically when ready
 
     def readDTC(self):
         if not options.simulation_mode:
@@ -1326,125 +1512,118 @@ class ParamWidget(widgets.QWidget):
         elif "ReadDTC" in self.ecurequestsparser.requests:
             request = self.ecurequestsparser.requests["ReadDTC"]
         else:
-            self.logview.append(_("No ReadDTC request for that ECU"))
-            return
-
-        shiftbytecount = request.shiftbytescount
-        bytestosend = list(map(''.join, zip(*[iter(request.sentbytes)] * 2)))
-
-        dtcread_command = ''.join(bytestosend)
-        can_response = self.sendElm(dtcread_command)
-
-        moredtcread_command = None
-        if 'MoreDTC' in request.sendbyte_dataitems:
-            moredtcfirstbyte = int(request.sendbyte_dataitems['MoreDTC'].firstbyte)
-            bytestosend[moredtcfirstbyte - 1] = "FF"
-            moredtcread_command = ''.join(str(bytestosend))
-
-        if "RESPONSE" in can_response:
-            msgbox = widgets.QMessageBox()
-            appIcon = gui.QIcon(PATH_PNG_ODB)
-            msgbox.setWindowIcon(appIcon)
-            msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText(_("Invalid response for ReadDTC command"))
-            msgbox.exec_()
-            return
-
-        can_response = can_response.split(' ')
-
-        # Handle error
-        if can_response[0].upper() == "7F":
-            msgbox = widgets.QMessageBox()
-            appIcon = gui.QIcon(PATH_PNG_ODB)
-            msgbox.setWindowIcon(appIcon)
-            msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText(_("Read DTC returned an error"))
-            msgbox.exec_()
-            return
-
-        # Handle no DTC
-        if len(can_response) == 2:
-            # No errors
-            msgbox = widgets.QMessageBox()
-            appIcon = gui.QIcon(PATH_PNG_ODB)
-            msgbox.setWindowIcon(appIcon)
-            msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText(_("No DTC"))
-            msgbox.exec_()
-            return
-
-        # Ask for more DTCs, allow only 50 iterations in case infinite loop
-        maxcount = 50
-        if moredtcread_command is not None:
-            while maxcount > 0:
-                more_can_response = self.sendElm(moredtcread_command)
-                more_can_response = more_can_response.split(' ')
-
-                if more_can_response[0].upper() == 'WRONG':
-                    break
-                # Append result to build one frame
-                can_response += more_can_response[2:]
-                maxcount -= 1
-
-        # Validate that can_response[1] is a valid hexadecimal value
-        try:
-            # Check if can_response[1] is a valid hex value
-            if len(can_response) < 2 or not all(c in '0123456789ABCDEFabcdef' for c in can_response[1]):
-                # Invalid hex response, treat as no DTC - return silently
-                response_data = can_response[1] if len(can_response) > 1 else 'insufficient data'
-                print(_("Invalid DTC response: ") + response_data)
-                return
-            if can_response[0].upper() == "59" and can_response[1] == "02":
-                # UDS ReadDTCInformation / reportDTCByStatusMask: 59 02 <mask> + records
-                numberofdtc = (len(can_response) - 3) // shiftbytecount
+            if self.ecurequestsparser.devices:
+                self.readDevDTC()
             else:
-                numberofdtc = int('0x' + can_response[1], 16)
-        except (ValueError, IndexError):
-            # Invalid hexadecimal response or malformed data, treat as no DTC - return silently
-            print(_("DTC parsing error - response: ") + str(can_response))
+                self.MessageBox("No ReadDTC request for this ECU").exec_()
+                self.logview.append("No ReadDTC request for this ECU")
             return
-        self.dtcdialog = widgets.QDialog(None)
-        # Set window icon and title
-        appIcon = gui.QIcon(PATH_PNG_ODB)
-        self.dtcdialog.setWindowIcon(appIcon)
-        self.dtcdialog.setWindowTitle(_("Diagnostic Trouble Codes"))
-        dtc_view = widgets.QTextEdit(None)
-        dtc_view.setReadOnly(True)
-        layout = widgets.QVBoxLayout()
-        self.dtcdialog.setLayout(layout)
-        clearbutton = widgets.QPushButton(_("Clear ALL DTC"))
-        layout.addWidget(clearbutton)
-        layout.addWidget(dtc_view)
 
-        clearbutton.clicked.connect(self.clearDTC)
 
-        html = '<h1 style="color:red">' + _('ECU trouble codes') + '</h1>'
+        dtc_dialog = self.DtcDialog(self)
+        dtc_dialog.show()
 
-        for dn in range(0, numberofdtc):
-            html += '<h2 style="color:orange">DTC #%i' % dn + "</h2>"
-            html += "<p>"
-            for k in request.dataitems.keys():
-                # Filter out NDTC, not needed
-                if k == "NDTC":
-                    continue
-                ecu_data = self.ecurequestsparser.data[k]
-                dataitem = request.dataitems[k]
-                value_hex = ecu_data.getHexValue(' '.join(can_response), dataitem, request.ecu_file.endianness)
+        def _populate():
+            shiftbytecount = request.shiftbytescount
+            bytestosend = list(map(''.join, zip(*[iter(request.sentbytes)] * 2)))
 
-                if value_hex is None:
-                    continue
+            dtcread_command = ''.join(bytestosend)
+            can_response = self.sendElm(dtcread_command)
 
-                value = int('0x' + value_hex, 16)
+            moredtcread_command = None
+            if 'MoreDTC' in request.sendbyte_dataitems:
+                moredtcfirstbyte = int(request.sendbyte_dataitems['MoreDTC'].firstbyte)
+                bytestosend[moredtcfirstbyte - 1] = "FF"
+                moredtcread_command = ''.join(str(bytestosend))
 
-                if len(ecu_data.items) > 0 and value in ecu_data.lists:
-                    html += "<u>" + dataitem.name + "</u> : [" + str(value_hex) + "] " + ecu_data.lists[value] + "<br>"
+            if "RESPONSE" in can_response:
+                dtc_dialog.close()
+                self.MessageBox("Invalid response for ReadDTC command").exec_()
+                return
+
+            can_response = can_response.split(' ')
+
+            # Handle error
+            if can_response[0].upper() == "7F":
+                dtc_dialog.close()
+                self.MessageBox("Read DTC returned an error").exec_()
+                return
+
+            # Handle no DTC
+            if len(can_response) == 2:
+                # No errors
+                dtc_dialog.close()
+                self.MessageBox("No DTC").exec_()
+                return
+
+            # Ask for more DTCs, allow only 50 iterations in case infinite loop
+            maxcount = 50
+            if moredtcread_command is not None:
+                while maxcount > 0:
+                    more_can_response = self.sendElm(moredtcread_command)
+                    more_can_response = more_can_response.split(' ')
+
+                    if more_can_response[0].upper() == 'WRONG':
+                        break
+                    # Append result to build one frame
+                    can_response += more_can_response[2:]
+                    maxcount -= 1
+
+            # Validate that can_response[1] is a valid hexadecimal value
+            try:
+                # Check if can_response[1] is a valid hex value
+                if len(can_response) < 2 or not all(c in '0123456789ABCDEFabcdef' for c in can_response[1]):
+                    # Invalid hex response, treat as no DTC - return silently
+                    response_data = can_response[1] if len(can_response) > 1 else 'insufficient data'
+                    dtc_dialog.close()
+                    print(_("Invalid DTC response: ") + response_data)
+                    self.MessageBox("Invalid DTC response").exec_()
+                    return
+                if can_response[0].upper() == "59" and can_response[1] == "02":
+                    # UDS ReadDTCInformation / reportDTCByStatusMask: 59 02 <mask> + records
+                    numberofdtc = (len(can_response) - 3) // shiftbytecount
                 else:
-                    html += "<u>" + dataitem.name + "</u> : " + str(value) + " [" + hex(value) + "]<br>"
-            html += "</p>"
-            can_response = can_response[shiftbytecount:]
+                    numberofdtc = int('0x' + can_response[1], 16)
+            except (ValueError, IndexError):
+                # Invalid hexadecimal response or malformed data, treat as no DTC - return silently
+                dtc_dialog.close()
+                print(_("DTC parsing error - response: ") + str(can_response))
+                self.MessageBox("DTC parsing error").exec_()
+                return
 
-        dtc_view.setHtml(html)
-        self.dtcdialog.exec_()
+            dtc_list = []
+            for dn in range(0, numberofdtc):
+                dtc_lines = []
+                for k in request.dataitems.keys():
+                    # Filter out NDTC, not needed
+                    if k == "NDTC":
+                        continue
+                    ecu_data = self.ecurequestsparser.data[k]
+                    dataitem = request.dataitems[k]
+                    value_hex = ecu_data.getHexValue(' '.join(can_response), dataitem, request.ecu_file.endianness)
+
+                    if value_hex is None:
+                        continue
+
+                    value = int('0x' + value_hex, 16)
+
+                    if len(ecu_data.items) > 0 and value in ecu_data.lists:
+                        dtc_lines.append({
+                            'name': dataitem.name,
+                            'value_hex': str(value_hex),
+                            'message': ecu_data.lists[value]
+                        })
+                    else:
+                        dtc_lines.append({
+                            'name': dataitem.name,
+                            'value': value
+                        })
+                dtc_list.append(dtc_lines)
+                can_response = can_response[shiftbytecount:]
+
+            dtc_dialog.set_dtcs(dtc_list)
+
+        core.QTimer.singleShot(50, _populate)  # Updates HTML dynamically when ready
 
     def requestNameChanged(self, oldname, newname):
         for screen_k, screen_data in self.layoutdict['screens'].items():
