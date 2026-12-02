@@ -1,3 +1,70 @@
+# DDT4ALL with support J2534
+
+## Summary
+
+Adds support for **J2534 (SAE J2534-1 v04.04 "PassThru") interfaces** as a new adapter type, selectable from the device selection dialog with a new **"J2534 PassThru"** tile. Instead of supporting one specific device, the dialog lists the installed J2534 drivers and shows which interface is plugged in right now, so any J2534-compliant device can be used.
+
+Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101** (device detection, CAN ECU scan, connecting to ECUs and reading data).
+
+## What was done
+
+**New backend – `core/j2534/j2534_device.py`**
+- `ctypes` wrapper around the vendor J2534 DLL and a `J2534Device` class that subclasses `ELM`, so the rest of the application keeps using the same interface (`request()`, `set_can_addr()`, `start_session_can()`, ...).
+- Uses the ISO15765 protocol: ISO-TP segmentation and flow control are done by the device (no manual framing, no AT/ST commands).
+- 11-bit and 29-bit CAN IDs, 500 / 250 kbps (from the ECU file or the "CAN line" selector), flow-control message filter, `7F xx 78` (response pending) handling, negative responses reported in the usual `NR:xx:...` format.
+- Honors the existing "Can timeout (ms)" setting (0 = auto, 1 s by default).
+- Thread-safe (one transaction at a time), safe journal writes (compatible with the macro plugin's `ElmLog`), loss of the device is detected so `reconnect_elm()` can reopen it.
+- CAN sniffer support through a raw CAN channel.
+- Driver discovery from the Windows registry (`PassThruSupport.04.04`) and a short `PassThruOpen`/`PassThruClose` probe in a worker thread, reporting each driver as *connected / not detected / in use / driver error*.
+
+**UI – `ui/main_window/j2534_tile.py` (mixin used by `MainWindowOptions`)**
+- New tile that replaces the contents of the existing device list with the detected J2534 devices (click the tile again to refresh).
+- The 2-second serial port rescan does not overwrite the J2534 list.
+- The "ELM benchmark" button uses a J2534 check (battery voltage + opening an ISO15765 channel at 500 kbps).
+- Tile is hidden on non-Windows systems.
+- New tile icon (`resources/icons/j2534.png`, registered in `resources.qrc` / `icons_paths.py`).
+- 
+**Existing files changed**
+- `main.py` – creates `J2534Device` for the new adapter; error message for J2534. Also fixes `options.get_last_error()` being called twice (it clears the error on the first call), which made the DoIP error text empty.
+- `core/elm/elm.py` – `reconnect_elm()` branch for J2534 devices.
+- `core/elm/device_manager.py` – `J2534` adapter type mapping.
+- `ui/main_window/main_window_options.py` – tile integration (mixin, rescan guards, checker selection).
+
+## Requirements
+
+- **Windows** and an installed J2534 driver of your interface (for GODIAG GD101 the device must be in J2534 mode).
+- **32-bit Python** – this is how it was tested and how it works properly. The OpenPort 2.0 driver is 32-bit, so a 32-bit interpreter is required for it. With 64-bit Python a 32-bit driver is listed with the message "32-bit driver: run DDT4All with 32-bit Python". 64-bit drivers with 64-bit Python were **not** tested.
+
+## Known limitations
+
+- **CAN only.** The scan finds only ECUs on the CAN bus. **K-line (KWP2000 / ISO8) is not supported** – KWP ECUs are not scanned and a warning is shown in the log if such an ECU is opened.
+- "Double BRP" auto-detection (250 kbps first, then 500 kbps) is not implemented; 500 kbps is used unless the ECU file or the "CAN line" selector says 250 kbps.
+- Raw ELM commands (`AT...`, `ST...`, and `_xxx` lines in DDT2000 macros) are ignored by this backend.
+- Scanning absent ECUs takes as long as the configured CAN timeout (1 s by default); lowering "Can timeout (ms)" speeds it up.
+- No automated tests are included (during development the backend was exercised with a mocked J2534 DLL only).
+
+## Testing
+
+**Test setup:** Windows 10 x64, Python 3.8.6 (32-bit), Dacia Sandero 2023 1.0 Eco-G.
+
+**Tactrix OpenPort 2.0 and GODIAG GD101 (J2534 mode):** device detection, CAN ECU scan and connecting to ECUs work on both.
+
+Scan result on the vehicle above (CAN):
+- Identified with ECU files: Airbag-SRS (`2C`), S-GW3 gateway (`D2`), FRRAD radar (`2B`), TDB instrument cluster (`51`), UCH / BCM (`26`), DCM Renault / TCU (`77`)
+- Found, but no matching ECU file in the database: Navigation-UCC-ITM, EPS
+
+**Not tested:**
+- [ ] **Writing to ECUs (expert mode, macros) – NOT tested**
+- [ ] CAN sniffer, automatic reconnect after unplugging the device, DDT2000 macro plugin – implemented, **not tested on hardware**
+- [ ] 64-bit Python with a 64-bit J2534 driver
+- [ ] Other J2534 interfaces – the implementation is generic and **should** work with any J2534 04.04 compliant driver, but only the two devices above were tested
+- K-line (KWP2000 / ISO8) – not supported
+
+
+## AI assistance
+
+This contribution was developed with the help of **Claude (Anthropic)**. The code was written with AI assistance and was manually tested by me on real hardware, as listed above. Please review it with that in mind, especially the parts marked as not tested.
+
 # DDT4ALL
 
 [![Build](https://github.com/cedricp/ddt4all/actions/workflows/python-app.yml/badge.svg)](https://github.com/cedricp/ddt4all/actions/workflows/python-app.yml)

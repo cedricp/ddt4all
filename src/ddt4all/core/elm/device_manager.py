@@ -57,7 +57,8 @@ class DeviceManager:
             'DERLEK': 'derlek_usb_diag2',  # DerleK USB-DIAG2 devices (default to DIAG2)
             'DERLEK_USB_DIAG2': 'derlek_usb_diag2',  # DerleK USB-DIAG2 devices
             'DERLEK_USB_DIAG3': 'derlek_usb_diag3',  # DerleK USB-DIAG3 devices
-            'USBCAN': 'usbcan'  # USB CAN adapters - use usbdevice.py
+            'USBCAN': 'usbcan',  # USB CAN adapters - use usbdevice.py
+            'J2534': 'j2534'  # J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)
         }
         return adapter_mapping.get(adapter_type.upper(), 'elm327')
 
