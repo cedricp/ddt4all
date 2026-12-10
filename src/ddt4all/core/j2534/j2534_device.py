@@ -2,6 +2,7 @@
 
 Suggested location: ddt4all/core/j2534/j2534_device.py
 
+Status: NOT tested on real hardware (OpenPort 2.0). Constants follow SAE J2534-1
 v04.04 -- verify them against j2534.h / the vendor SDK before trusting them.
 Windows only. A 32-bit driver (OpenPort 2.0) needs 32-bit Python; 64-bit drivers need 64-bit Python.
 
@@ -52,6 +53,8 @@ CLEAR_RX_BUFFER = 0x08
 # SET_CONFIG parameters
 ISO15765_BS = 0x1E
 ISO15765_STMIN = 0x1F
+BIT_SAMPLE_POINT = 0x17   # optional: percent of the bit time (driver dependent)
+SYNC_JUMP_WIDTH = 0x18    # optional: percent of the bit time (driver dependent)
 
 # RxStatus bits
 TX_MSG_TYPE = 0x01
@@ -66,7 +69,27 @@ ERR_BUFFER_EMPTY = 0x10
 ERR_DEVICE_IN_USE = 0x14
 
 DEFAULT_RESPONSE_TIMEOUT = 1.0  # seconds to wait for the first response frame (ELM: AT ST FF)
-USE_PADDING = True  # TODO: check whether Renault ECUs care (ELM path sends unpadded frames)
+
+
+def _env_flag(name, default):
+    value = os.environ.get(name)
+    if value is None or value.strip() == "":
+        return default
+    return value.strip().lower() not in ("0", "false", "no", "off")
+
+
+def _env_int(name):
+    try:
+        return int(os.environ.get(name, "").strip())
+    except ValueError:
+        return None
+
+
+# Experiment switches (environment variables, read at start-up):
+#   DDT4ALL_J2534_PADDING=0       send unpadded ISO-TP frames, like the ELM path does (default: padded)
+#   DDT4ALL_J2534_SAMPLE_POINT=86 best-effort BIT_SAMPLE_POINT in percent (ignored if the driver refuses it)
+#   DDT4ALL_J2534_SJW=7           best-effort SYNC_JUMP_WIDTH in percent (ignored if the driver refuses it)
+USE_PADDING = _env_flag("DDT4ALL_J2534_PADDING", True)
 
 ULONG = ctypes.c_uint32
 
@@ -294,8 +317,8 @@ class J2534Lib:
     def stop_filter(self, channel, filter_id):
         self.dll.PassThruStopMsgFilter(channel, filter_id)
 
-    def write(self, channel, can_id, payload, flags, timeout_ms=1000):
-        msg = self._msg(can_id, payload, flags)
+    def write(self, channel, can_id, payload, flags, timeout_ms=1000, protocol=ISO15765):
+        msg = self._msg(can_id, payload, flags, protocol)
         count = ULONG(1)
         self._chk(self.dll.PassThruWriteMsgs(channel, byref(msg), byref(count), timeout_ms),
                   "PassThruWriteMsgs")
@@ -444,6 +467,17 @@ class J2534Device(elm_mod.ELM):
             return "WRONG RESPONSE"  # K-line not implemented in this draft
         return self.send_can(command)
 
+    def start_session_can(self, start_session):
+        """Same as ELM.start_session_can(), but without ELM.cmd()'s keep-alive duplicate.
+
+        ELM.cmd() re-sends startSession when lastCMDtime is old (it is 0 right after init_can()),
+        so every first session request used to go out twice - harmless on a live ECU, but it
+        doubled the waiting time on every silent address during a scan.
+        """
+        self.startSession = start_session
+        self.lastCMDtime = options.dtt4all_time()
+        return self.cmd(self.startSession).startswith('50')
+
     def set_can_timeout(self, value):
         # ELM: "AT ST nn" (0 = automatic). Here: how long to wait for the first response frame.
         self.response_timeout = value / 1000.0 if value and value > 0 else DEFAULT_RESPONSE_TIMEOUT
@@ -488,6 +522,19 @@ class J2534Device(elm_mod.ELM):
         self._chan_cfg = cfg
         # equivalent of ELM "AT FC SD 30 00 00": BS=0, STmin=0
         self.lib.set_config(self.channel, {ISO15765_BS: 0, ISO15765_STMIN: 0})
+        # optional bit timing, one parameter per call so that a refusal cannot affect the rest
+        applied = []
+        for name, param in (("SAMPLE_POINT", BIT_SAMPLE_POINT), ("SJW", SYNC_JUMP_WIDTH)):
+            value = _env_int("DDT4ALL_J2534_" + name)
+            if value is None:
+                continue
+            try:
+                self.lib.set_config(self.channel, {param: value})
+                applied.append("%s=%d%%" % (name, value))
+            except J2534Error as exc:
+                print(_("J2534: driver refused %(name)s: %(error)s") % {"name": name, "error": exc})
+        print(_("J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s")
+              % {"baud": baud, "ext": ext29, "pad": USE_PADDING, "timing": " ".join(applied)})
 
     def _ensure_filter(self, TXa, RXa, ext29):
         if self.filter_id is not None and self._ids == (TXa, RXa):
@@ -524,6 +571,7 @@ class J2534Device(elm_mod.ELM):
 
         TXa, RXa = self._resolve_ids(addr, ecu)
         ext29 = len(RXa) == 8
+        self._write_lf("# CAN ids: %s / %s\n" % (TXa, RXa))
 
         brp = str(ecu.get('brp', '0')) if hasattr(ecu, 'get') else '0'
         if canline == 2:
