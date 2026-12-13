@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-28 19:27+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Czech\n"
@@ -98,10 +98,10 @@ msgid "Found: "
 msgstr "Nalezeno: "
 
 msgid "Identified ECU"
-msgstr "Identifikováno ECU"
+msgstr "Identifikovaná ECU"
 
 msgid "Found ECU"
-msgstr "Nalezeno ECU"
+msgstr "Nalezená ECU"
 
 msgid "(not perfect match)"
 msgstr "(není dokonalá shoda)"
@@ -327,7 +327,7 @@ msgid "Warning: No ELS27 response detected"
 msgstr "Varování: Nebyla detekována žádná odpověď ELS27"
 
 msgid "Will attempt connection anyway..."
-msgstr "Pokus o připojení..."
+msgstr "Přesto bude proveden pokus o připojení..."
 
 msgid "Connection failed: "
 msgstr "Připojení se nezdařilo: "
@@ -469,10 +469,10 @@ msgstr "Nelze dekódovat bajty %s"
 
 #, python-format
 msgid "Error in read(): %s"
-msgstr "Chyba při čtení(): %s"
+msgstr "Chyba v read(): %s"
 
 msgid "WiFi connection - baudrate change not applicable"
-msgstr "Připojení WiFi - změna rychlosti přenosu dat neaplikovatelná"
+msgstr "Připojení WiFi - změna přenosové rychlosti není použitelná"
 
 msgid "Attempting WiFi reconnection..."
 msgstr "Pokus o opětovné připojení k WiFi..."
@@ -495,16 +495,34 @@ msgid "Checking port speed:"
 msgstr "Kontrola rychlosti portu:"
 
 msgid "WiFi connection - skipping baudrate check"
-msgstr "Připojení WiFi - přeskakuje kontrolu rychlosti přenosu dat"
+msgstr "Připojení WiFi - kontrola přenosové rychlosti se přeskakuje"
 
 msgid "Bluetooth connection - skipping baudrate check"
-msgstr "Připojení Bluetooth - přeskakuje kontrolu rychlosti přenosu dat"
+msgstr "Připojení Bluetooth - kontrola přenosové rychlosti se přeskakuje"
 
 msgid "Start COM speed: "
 msgstr "Počáteční rychlost COM: "
 
 msgid "ELM not responding"
 msgstr "ELM neodpovídá"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: ovladač odmítl %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr "Kanál J2534: %(baud)d bps, 29bitový=%(ext)s, výplň=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Nastavení kanálu J2534 selhalo: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"ECU na lince K (KWP2000 / ISO8) zatím nejsou rozhraním J2534 podporovány"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Nastavení odposlechu J2534 selhalo: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Nelze zazipovat databázi, neexistuje adresář 'ecus'"
@@ -558,7 +576,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD zařízení"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Varování: Požadavek dodavatele selhal:"
+msgstr "Varování: Požadavek výrobce selhal:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -578,11 +596,18 @@ msgid "No COM port selected"
 msgstr "Nevybrán žádný COM port"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "Otevírání zařízení J2534 %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "Inicializace ELM rychlostí %i..."
 
 msgid "DoIP connection failed: "
 msgstr "Připojení DoIP selhalo: "
+
+msgid "J2534 connection failed: "
+msgstr "Připojení J2534 selhalo: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "Na COM portu nebylo detekováno žádné ELM327 nebo OBDLINK-SX "
@@ -603,7 +628,7 @@ msgstr ""
 "ODEJDĚTE</font>"
 
 msgid "Check ACU Virgin"
-msgstr "Zkontrolovat ACU Virgin"
+msgstr "Zkontrolovat čistý stav ACU"
 
 msgid "Waiting"
 msgstr "Čekání"
@@ -628,10 +653,10 @@ msgid "SDS stream: %s"
 msgstr "Datový proud SDS: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR PROVEDEN</font>"
+msgstr "<font color='green'>VYMAZÁNÍ PROVEDENO</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR SELHAL</font>"
+msgstr "<font color='red'>VYMAZÁNÍ SELHALO</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Programování karty Megane/Scenic II"
@@ -640,7 +665,7 @@ msgid "Keys"
 msgstr "Klíče"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "VSTUP DO POPRODEJNÍHO REŽIMU"
+msgstr "VSTOUPIT DO POPRODEJNÍHO REŽIMU"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -746,13 +771,13 @@ msgstr ""
 "EPS<br>POKUD NEMÁTE TUŠENÍ, CO TO ZNAMENÁ, ODEJDĚTE</font>"
 
 msgid "Check EPS Virgin"
-msgstr "Zkontrolovat EPS Virgin"
+msgstr "Zkontrolovat čistý stav EPS"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS není funkční</font>"
 
 msgid "<font color='red'>UNEXPECTED RESPONSE</font>"
-msgstr "<font color='red'>NEOČEKÁVANÁ REAKCE</font>"
+msgstr "<font color='red'>NEOČEKÁVANÁ ODPOVĚĎ</font>"
 
 #, python-format
 msgid "SdSFA stream: %s"
@@ -807,7 +832,7 @@ msgid ""
 "    <hex mask> and <hex value> should have equal length\n"
 msgstr ""
 "CHYBA: příkaz musí mít 6 parametrů: \n"
-"    <příkaz> <lid> <rsp_len> <posun> <hex maska> <hex hodnota> <popisek>\n"
+"    <příkaz> <lid> <rsp_len> <posun> <hex maska> <hex hodnota> <návěstí>\n"
 "        <lid> - místní identifikátor ECU. Délka by měla být 2 znaky pro KWP "
 "nebo 4 pro CAN\n"
 "        <rsp_len> - délka odpovědi na příkaz včetně bajtů kladné odpovědi, "
@@ -817,7 +842,7 @@ msgstr ""
 "        <hex maska> - bitová maska pro změněné bity, 1 - měnitelný, 0 - "
 "nedotknutelný\n"
 "        <hex hodnota> - hodnota bitu\n"
-"        <popisek> - cílové návěstí\n"
+"        <návěstí> - cílové návěstí\n"
 "    <hex maska> a <hex hodnota> musí mít stejnou délku\n"
 
 msgid ""
@@ -837,7 +862,7 @@ msgid ""
 "\n"
 msgstr ""
 "CHYBA: příkaz musí mít 4 nebo 7 parametrů: \n"
-"    <příkaz> <lid> <rsp_len> <posun> <hex maska> <hex hodnota> <popisek>\n"
+"    <příkaz> <lid> <rsp_len> <posun> <hex maska> <hex hodnota> <návěstí>\n"
 "        <lid> - místní identifikátor ECU. Délka by měla být 2 znaky pro KWP "
 "nebo 4 pro CAN\n"
 "        <rsp_len> - délka odpovědi na příkaz včetně bajtů kladné odpovědi, "
@@ -911,7 +936,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - čekat x sekund"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <soubor>         - spustit jiný .cmd zde"
+msgstr "include <soubor>       - spustit jiný .cmd zde"
 
 msgid "Variables:"
 msgstr "Proměnné:"
@@ -1267,7 +1292,7 @@ msgstr ""
 "UCH<br>POKUD NEMÁTE TUŠENÍ, CO TO ZNAMENÁ, ODEJDĚTE</font>"
 
 msgid "Check UCH Virgin"
-msgstr "Zkontrolovat UCH Virgin"
+msgstr "Zkontrolovat čistý stav UCH"
 
 msgid "Virginize UCH"
 msgstr "Uvést UCH do čistého stavu"
@@ -1364,7 +1389,7 @@ msgid "CRC CALCULATOR"
 msgstr "KALKULAČKA CRC"
 
 msgid "Zoe water pump Reset"
-msgstr "Reset vodní pumpy Zoe"
+msgstr "Resetování vodní pumpy Zoe"
 
 msgid "EVC Tools"
 msgstr "Nástroje EVC"
@@ -1400,7 +1425,7 @@ msgid ""
 "Zoe water pump counters<br><font color='red'>THIS PLUGIN WILL ERASE WATER "
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Zoe počítadla vodní pumpy<br><font color='red'>TENTO PLUGIN VYMAŽE POČÍTADLA "
+"Počítadla vodní pumpy Zoe<br><font color='red'>TENTO PLUGIN VYMAŽE POČÍTADLA "
 "VODNÍ PUMPY<br>POKUD NEMÁTE TUŠENÍ, CO TO ZNAMENÁ, ODEJDĚTE</font>"
 
 msgid "Check values"
@@ -1410,16 +1435,16 @@ msgid "Waiting action"
 msgstr "Čekání na akci"
 
 msgid "Reset all counters"
-msgstr "Resetovat všechny počítadla"
+msgstr "Resetovat všechna počítadla"
 
 msgid ""
 "<h1>TIPS</h1><ul><li>Insert key CARD</li><li>Put D position</li><li>Press/"
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>TIPY</h1><ul><li>Vložte klíčovou KARTU</li><li>Postavte na pozici D</"
-"li><li>Stiskněte/Držte START dokud se Neobjeví zpráva <b>Odeberte kartu</b></"
-"li><li>Postavte na pozici P</li><li>Ponechte klíčovou kartu vloženou</li></"
+"<h1>TIPY</h1><ul><li>Vložte klíčovou KARTU</li><li>Zařaďte polohu D</"
+"li><li>Stiskněte a držte START, dokud se neobjeví zpráva <b>Vyjměte kartu</"
+"b></li><li>Zařaďte polohu P</li><li>Ponechte klíčovou kartu vloženou</li></"
 "ul>"
 
 msgid "<font color='green'>Values read</font>"
@@ -1438,7 +1463,7 @@ msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
 msgstr "<font color='green'>VYMAZÁNÍ V_Timer_DrivWEP_ON PROVEDENO</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>VYMAZÁNÍ V_Timer_DrivWEP_ON SE NEPODAŘILO</font>"
+msgstr "<font color='red'>VYMAZÁNÍ V_Timer_DrivWEP_ON SELHALO</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
 msgstr "<font color='green'>VYMAZÁNÍ NÍZKÉ RYCHLOSTI PROVEDENO</font>"
@@ -1543,7 +1568,7 @@ msgid "New data"
 msgstr "Nová data"
 
 msgid "Replace me with request description"
-msgstr "Nahradit mě popisem požadavku"
+msgstr "Nahraďte mě popisem požadavku"
 
 msgid "Data name;Description"
 msgstr "Název dat;Popis"
@@ -1615,10 +1640,10 @@ msgid "Number of bytes"
 msgstr "Počet bajtů"
 
 msgid "Send request bytes (HEX)"
-msgstr "Odeslat požadavek bajtů (HEX)"
+msgstr "Odeslat bajty požadavku (HEX)"
 
 msgid "Receive bytes (HEX)"
-msgstr "Přijaté bajty (HEX)"
+msgstr "Přijmout bajty (HEX)"
 
 msgid "Data length"
 msgstr "Délka dat"
@@ -1645,7 +1670,7 @@ msgid "Plant"
 msgstr "Závod"
 
 msgid "After Sale"
-msgstr "Po prodeji"
+msgstr "Poprodejní"
 
 msgid "Engineering"
 msgstr "Inženýrství"
@@ -1663,13 +1688,13 @@ msgid "Send bytes"
 msgstr "Odeslat bajty"
 
 msgid "Receive bytes"
-msgstr "Příjem bajtů"
+msgstr "Přijmout bajty"
 
 msgid "Request name;Bytes;Manual"
 msgstr "Název požadavku;Bajty;Manuální"
 
 msgid "No request named"
-msgstr "Není uveden žádný požadavek"
+msgstr "Žádný požadavek s názvem"
 
 msgid "Found similar"
 msgstr "Bylo nalezeno podobné"
@@ -1691,16 +1716,16 @@ msgid ""
 "this application more reliable</center>"
 msgstr ""
 "<center>Tento software je zdarma, ale potřebuji peníze na nákup kabelů/ECU a "
-"zajištění spolehlivosti této aplikace</center>"
+"na zvýšení spolehlivosti této aplikace</center>"
 
 msgid "Yes I contribute"
 msgstr "Ano, přispívám"
 
 msgid "No, I don't"
-msgstr "Ne, nemám"
+msgstr "Ne, nepřispěji"
 
 msgid "Thank you for you contribution, if nothing happens, please go to"
-msgstr "Děkujeme za váš příspěvek. Pokud se nic neděje, přejděte prosím na"
+msgstr "Děkujeme za váš příspěvek. Pokud se nic nestane, přejděte prosím na"
 
 msgid "ECU Finder"
 msgstr "Hledač ECU"
@@ -1709,13 +1734,56 @@ msgid "Address :"
 msgstr "Adresa:"
 
 msgid "ID frame :"
-msgstr "ID rám:"
+msgstr "ID rámec:"
 
 msgid "Search vehicle"
 msgstr "Hledat vozidlo"
 
 msgid "No vehicles available"
 msgstr "Nejsou k dispozici žádná vozidla"
+
+msgid "connected"
+msgstr "připojeno"
+
+msgid "in use by another program"
+msgstr "používáno jiným programem"
+
+msgid "not detected"
+msgstr "nezjištěno"
+
+msgid "driver error"
+msgstr "chyba ovladače"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "Vyhledávání J2534 selhalo: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "Otevírání ovladače J2534: "
+
+msgid "Battery voltage: "
+msgstr "Napětí baterie: "
+
+msgid "Battery voltage not available: "
+msgstr "Napětí baterie není k dispozici: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "Kanál ISO15765 s rychlostí 500 kbps byl úspěšně otevřen"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Nelze otevřít kanál ISO15765: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "Nedostupné"
+
+msgid "Scanning for J2534 devices..."
+msgstr "Vyhledávání zařízení J2534..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "Nenalezeny žádné ovladače J2534. Nainstalujte ovladač svého rozhraní."
 
 #, python-format
 msgid "%d loaded ECUs in database."
@@ -1755,7 +1823,7 @@ msgstr ""
 "k dispozici."
 
 msgid "Refresh rate (ms):"
-msgstr "Rychlost obnovení (ms):"
+msgstr "Obnovovací frekvence (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
 msgstr "Časový limit CAN (ms) [0:AUTO]:"
@@ -1806,16 +1874,16 @@ msgid "Full log"
 msgstr "Celý protokol"
 
 msgid "Expert mode (enable writing)"
-msgstr "Expertní režim (povolit psaní)"
+msgstr "Expertní režim (povolit zápis)"
 
 msgid "Auto refresh"
 msgstr "Automatické obnovení"
 
 msgid "Refresh (one shot)"
-msgstr "Obnovení (jednorázové)"
+msgstr "Obnovit (jednorázově)"
 
 msgid "Manual command"
-msgstr "Manuální příkaz"
+msgstr "Ruční příkaz"
 
 msgid "Manual request"
 msgstr "Ruční požadavek"
@@ -1872,7 +1940,7 @@ msgid "View"
 msgstr "Zobrazit"
 
 msgid "CarList Order"
-msgstr "Řazení CarList"
+msgstr "Řazení seznamu vozidel"
 
 msgid "By Project Code"
 msgstr "Podle kódu projektu"
@@ -1948,7 +2016,7 @@ msgstr "Možnosti"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Chyba aktualizace menu lišty: %s"
+msgstr "Chyba při aktualizaci panelu nabídek: %s"
 
 msgid "CAN Line 1 Auto"
 msgstr "CAN linka 1 Auto"
@@ -1975,19 +2043,19 @@ msgid "ISO8"
 msgstr "Protokol ISO8"
 
 msgid "Save database (keep '.zip' extension)"
-msgstr "Uložit databázi (s příponou '.zip')"
+msgstr "Uložit databázi (zachovejte příponu '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
-msgstr "Zabalování XML databáze... (může to trvat několik minut)"
+msgstr "Komprimace XML databáze... (může to trvat několik minut)"
 
 msgid "Zip job finished"
-msgstr "Úloha zipu dokončena"
+msgstr "Komprimace dokončena"
 
 msgid "No database found"
 msgstr "Databáze nenalezena"
 
 msgid "Check documentation"
-msgstr "Zkontrolovat dokumentaci"
+msgstr "Nahlédněte do dokumentace"
 
 msgid "Enter new name"
 msgstr "Zadejte nový název"
@@ -2023,19 +2091,19 @@ msgid "DISCONNECTED"
 msgstr "ODPOJENO"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Uložit vozidlo (ponechat příponu '.ecu')"
+msgstr "Uložit vozidlo (zachovejte příponu '.ecu')"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "Uložit ECU (ponechat příponu '.json')"
+msgstr "Uložit ECU (zachovejte příponu '.json')"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Uložit záznam (ponechat příponu '.txt')"
+msgstr "Uložit záznam (zachovejte příponu '.txt')"
 
 msgid "Recorded "
 msgstr "Zaznamenáno "
 
 msgid " entries"
-msgstr " položky"
+msgstr " položek"
 
 #, python-format
 msgid "Invalid DoIP ECU address: %s"
@@ -2069,7 +2137,7 @@ msgid "DERLEK USB-DIAG2/3"
 msgstr "Adaptér DERLEK USB-DIAG2/3"
 
 msgid "VGate (High-Speed)"
-msgstr "VGate (Vysoká rychlost)"
+msgstr "VGate (vysokorychlostní)"
 
 msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Diagnostika přes IP)"
@@ -2084,16 +2152,16 @@ msgid "Connected mode"
 msgstr "Režim připojení"
 
 msgid "Edition mode"
-msgstr "REŽIM ÚPRAV"
+msgstr "Režim úprav"
 
 msgid "ELM benchmark"
-msgstr "ELM benchmark"
+msgstr "Test výkonu ELM"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Jsem si vědom/a toho, že při špatném používání můžu své auto poškodit."
+msgstr "Beru na vědomí, že nesprávné použití může poškodit mé vozidlo."
 
 msgid "Enable CAN2"
 msgstr "Povolit CAN2"
@@ -2138,16 +2206,16 @@ msgid "DoIP Port : "
 msgstr "Port DoIP: "
 
 msgid "DoIP Timeout (seconds) : "
-msgstr "Timeout DoIP (sekundy): "
+msgstr "Časový limit DoIP (sekundy): "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Povolit objevování oznámení vozidla"
+msgstr "Povolit zjišťování oznámení vozidel"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Automatické znovupřipojení při ztrátě spojení"
 
 msgid "Change UART speed"
-msgstr "Změňte rychlost UART"
+msgstr "Změnit rychlost UART"
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2174,7 +2242,7 @@ msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
 msgstr "Neplatný formát WiFi. Použijte IP:PORT (např. 192.168.0.10:35000)"
 
 msgid "Please select a serial port"
-msgstr "Vyberte prosím komunikační port"
+msgstr "Vyberte prosím sériový port"
 
 msgid "Selected port is no longer available"
 msgstr "Vybraný port již není k dispozici"
@@ -2204,7 +2272,7 @@ msgid "3. Ensure device drivers are installed"
 msgstr "3. Ujistěte se, že jsou nainstalovány ovladače zařízení"
 
 msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Zkontrolujte oprávnění portů (Linux/macOS)"
+msgstr "4. Zkontrolujte oprávnění portu (Linux/macOS)"
 
 msgid "Connection test successful!"
 msgstr "Test připojení byl úspěšný!"
@@ -2217,21 +2285,22 @@ msgstr "Resetovat a znovu zkontrolovat"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Chyba aktualizace seznamu portů: %s"
+msgstr "Chyba při aktualizaci seznamu portů: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr "Vybráno VGate iCar Pro – povolena rozšířená podpora STN/STPX"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Podpora dlouhých příkazů a vysokorychlostní komunikace k dispozici"
+msgstr ""
+"Podpora dlouhých příkazů a vysokorychlostní komunikace jsou k dispozici"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
-msgstr "Přednastavení DoIP aplikováno: %(name)s -> %(ip)s"
+msgstr "Předvolba DoIP použita: %(name)s -> %(ip)s"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s (IP unchanged)"
-msgstr "Přednastavení DoIP aplikováno: %(name)s (IP nezměněno)"
+msgstr "Předvolba DoIP použita: %(name)s (IP nezměněna)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
@@ -2239,7 +2308,7 @@ msgstr "Chyba při přípravě aktualizace DoIP: %s"
 
 #, python-format
 msgid "Applied %s preset:"
-msgstr "Aplikováno %s přednastavení:"
+msgstr "Použita předvolba %s:"
 
 #, python-format
 msgid "  IP: %s"
@@ -2247,7 +2316,7 @@ msgstr "  IP adresa: %s"
 
 #, python-format
 msgid "  Port: %s"
-msgstr "  Port rozhraní: %s"
+msgstr "  Komunikační port: %s"
 
 #, python-format
 msgid "  Timeout: %ss"
@@ -2262,7 +2331,7 @@ msgstr "Chyba při vynucené aktualizaci DoIP: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Chyba v odložené aktualizaci DoIP: %s"
+msgstr "Chyba při odložené aktualizaci DoIP: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
@@ -2273,10 +2342,7 @@ msgstr "Zařízení DoIP odstraněno ze seznamu (skenování zakázáno)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Chyba v cílené aktualizaci DoIP: %s"
-
-msgid "N/A"
-msgstr "Nedostupné"
+msgstr "Chyba při cílené aktualizaci DoIP: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnostika přes IP) vybráno"
@@ -2288,7 +2354,7 @@ msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Vyberte entitu DoIP ISO 13400 podle její IP adresy"
 
 msgid "You must check the recommandations"
-msgstr "Musíte si ověřit doporučení"
+msgstr "Musíte zaškrtnout doporučení"
 
 msgid "Please select a communication port"
 msgstr "Vyberte prosím komunikační port"
@@ -2312,7 +2378,7 @@ msgid "Compute frame"
 msgstr "Vypočítat rámec"
 
 msgid "Data received"
-msgstr "Data přijata"
+msgstr "Přijatá data"
 
 msgid "Execute"
 msgstr "Spustit"
@@ -2324,7 +2390,7 @@ msgid ""
 msgstr ""
 "<center>Tato funkce je experimentální</center>\n"
 "<center>Používejte ji na vlastní nebezpečí</center>\n"
-"<center>a pokud přesně víte, co děláte</center>\n"
+"<center>a pouze pokud přesně víte, co děláte</center>\n"
 
 msgid "Err, cannot rename "
 msgstr "Chyba, nelze přejmenovat "
@@ -2394,7 +2460,7 @@ msgid "Sending simulated ELM request :"
 msgstr "Odesílání simulovaného požadavku ELM:"
 
 msgid "Bad ELM response :"
-msgstr "Špatná odpověď ELM:"
+msgstr "Chybná odpověď ELM:"
 
 msgid "ELM response : "
 msgstr "Odpověď ELM: "
@@ -2409,10 +2475,10 @@ msgid "Unknown request "
 msgstr "Neznámý požadavek "
 
 msgid "Command aborted "
-msgstr "Příkaz zrušen "
+msgstr "Příkaz přerušen "
 
 msgid "Value error of this stuff need a bypass gateway maybe."
-msgstr "Chyba hodnoty u této funkce: možná je potřeba bypassová brána."
+msgstr "Chyba hodnoty, možná je potřeba bypass brána."
 
 msgid "Request aborted (look at red paramters entries): "
 msgstr "Požadavek přerušen (podívejte se na červené položky parametrů): "
@@ -2434,7 +2500,7 @@ msgid "Writing parameter"
 msgstr "Zápis parametru"
 
 msgid "Blocked writing parameter"
-msgstr "Blokovaný zápis parametru"
+msgstr "Zápis parametru zablokován"
 
 msgid "Invalid"
 msgstr "Neplatný"
@@ -2449,18 +2515,16 @@ msgid "Update time"
 msgstr "Čas aktualizace"
 
 msgid "Clearing DTC information"
-msgstr "Vymazání informací o DTC"
+msgstr "Mazání informací DTC"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
-msgstr ""
-"Pro danou řídicí jednotku (ECU) neexistuje požadavek ClearDTC, odešle se "
-"výchozí 14FF00"
+msgstr "Pro tuto ECU neexistuje požadavek ClearDTC, odešle se výchozí 14FF00"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
 msgstr "<center>Chystáte se vymazat diagnostické chybové kódy</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Jsi si jistý/á, že tohle je to, co chceš.</center>"
+msgstr "<center>Opravdu to chcete udělat?</center>"
 
 msgid "Clear DTC failed"
 msgstr "Vymazání DTC se nezdařilo"
@@ -2469,10 +2533,10 @@ msgid "Clear DTC successfully done"
 msgstr "Vymazání DTC úspěšně dokončeno"
 
 msgid "No ReadDTC request for that ECU"
-msgstr "Žádný požadavek ReadDTC pro danou řídicí jednotku (ECU)"
+msgstr "Pro tuto ECU neexistuje požadavek ReadDTC"
 
 msgid "Invalid response for ReadDTC command"
-msgstr "Neplatná odpověď pro příkaz ReadDTC"
+msgstr "Neplatná odpověď na příkaz ReadDTC"
 
 msgid "Read DTC returned an error"
 msgstr "Čtení DTC vrátilo chybu"
@@ -2487,7 +2551,7 @@ msgid "DTC parsing error - response: "
 msgstr "Chyba analýzy DTC - odpověď: "
 
 msgid "Diagnostic Trouble Codes"
-msgstr "Chybové kódy diagnostiky"
+msgstr "Diagnostické chybové kódy"
 
 msgid "Clear ALL DTC"
 msgstr "Vymazat VŠECHNY DTC"
@@ -2499,13 +2563,13 @@ msgid "Parsing screen "
 msgstr "Analýza obrazovky "
 
 msgid "found request in input "
-msgstr "nalezený požadavek ve vstupu "
+msgstr "požadavek nalezen ve vstupu "
 
 msgid "found in display "
-msgstr "nalezeno v displeji "
+msgstr "nalezeno v zobrazení "
 
 msgid "found in button "
-msgstr "nalezen v tlačítku "
+msgstr "nalezeno v tlačítku "
 
 msgid "found in presend "
 msgstr "nalezeno v presend "
@@ -2514,7 +2578,7 @@ msgid "found data in input "
 msgstr "data nalezena ve vstupu "
 
 msgid "found data in display "
-msgstr "data nalezena v displeji "
+msgstr "data nalezena v zobrazení "
 
 msgid "Waiting..."
 msgstr "Čekání..."
@@ -2523,4 +2587,4 @@ msgid "Frame length error: "
 msgstr "Chyba délky rámce: "
 
 msgid "Frame hex error: "
-msgstr "Chyba hex rámce: "
+msgstr "Chyba hex v rámci: "

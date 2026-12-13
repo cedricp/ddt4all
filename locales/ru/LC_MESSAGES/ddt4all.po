@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -45,7 +45,7 @@ msgid "Not connected to DoIP device"
 msgstr "Не подключено к устройству DoIP"
 
 msgid "No DoIP ECU logical address is selected"
-msgstr "Логический адрес ECU DoIP не выбран"
+msgstr "Логический адрес ЭБУ DoIP не выбран"
 
 #, python-format
 msgid "Invalid hex request format: %s"
@@ -61,7 +61,7 @@ msgid "K-line addressing is not supported over DoIP"
 msgstr "Адресация K-line не поддерживается через DoIP"
 
 msgid "Warning, cannot get signed value for"
-msgstr "Предупреждение, не может получить значение со знаком для"
+msgstr "Предупреждение, невозможно получить значение со знаком для"
 
 msgid "Division by zero, please check data item: "
 msgstr "Деление на ноль, пожалуйста проверьте элемент данных: "
@@ -103,13 +103,13 @@ msgid "Found: "
 msgstr "Найдено: "
 
 msgid "Identified ECU"
-msgstr "ECU идентифицирован"
+msgstr "ЭБУ идентифицирован"
 
 msgid "Found ECU"
-msgstr "ECU найден"
+msgstr "ЭБУ найден"
 
 msgid "(not perfect match)"
-msgstr "(не идеальное совпадение)"
+msgstr "(неполное совпадение)"
 
 msgid "(no relevant ECU file found)"
 msgstr "(соответствующий файл ЭБУ не найден)"
@@ -118,7 +118,7 @@ msgid "Warning, address"
 msgstr "Предупреждение, адрес"
 
 msgid "is not mapped"
-msgstr "не отображен"
+msgstr "не сопоставлен"
 
 msgid "Scanning address: "
 msgstr "Сканирование адреса: "
@@ -163,11 +163,11 @@ msgid "DoIP reconnection failed: %s"
 msgstr "Повторное подключение DoIP не удалось: %s"
 
 msgid "unmapped ECU"
-msgstr "ECU без сопоставления"
+msgstr "ЭБУ без сопоставления"
 
 #, python-format
 msgid "Scanning DoIP address %(addr)s ECU: %(name)s"
-msgstr "Сканирование адреса DoIP %(addr)s ECU: %(name)s"
+msgstr "Сканирование адреса DoIP %(addr)s ЭБУ: %(name)s"
 
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
@@ -229,7 +229,7 @@ msgstr ""
 "функциональность обходного кабеля."
 
 msgid "Trying to open port "
-msgstr "Пытаемся открыть порт "
+msgstr "Попытка открыть порт "
 
 msgid "Port initialization failed"
 msgstr "Инициализация порта не удалась"
@@ -248,7 +248,7 @@ msgid "STPX/STN configuration warning: %s"
 msgstr "Предупреждение конфигурации STPX/STN: %s"
 
 msgid "No ELM interface on port"
-msgstr "ELM не обнаружен"
+msgstr "Нет интерфейса ELM на порту"
 
 msgid "OBDLink Connection OK, attempting full speed UART switch"
 msgstr "Подключение OBDLink OK, попытка переключения UART на полную скорость"
@@ -277,11 +277,11 @@ msgstr "Порт равен None - нельзя переключить скор�
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s переключил baudrate OK, изменение скорости UART сейчас..."
+msgstr "%s: скорость передачи успешно переключена, изменяется скорость UART..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate переключен OK, меняю скорость UART сейчас..."
+msgstr "%s: скорость передачи успешно переключена, изменяется скорость UART..."
 
 #, python-format
 msgid "Not supported baudrate %s"
@@ -298,7 +298,7 @@ msgid ""
 "or FC failed"
 msgstr ""
 "send_can: получен только первый кадр — AT CAF0 мог быть сброшен командой AT "
-"SP или FC не удалось"
+"SP, либо произошёл сбой FC"
 
 #, python-format
 msgid "send_can: unexpected response byte %s — check AT CAF0 is active"
@@ -314,7 +314,7 @@ msgid "Connecting to device at port: "
 msgstr "Подключение к устройству через порт: "
 
 msgid "Using baudrate: "
-msgstr "Использование скорости передачи в бодах: "
+msgstr "Используемая скорость передачи: "
 
 msgid "Testing for ELS27 device..."
 msgstr "Тестирование устройства ELS27..."
@@ -329,13 +329,13 @@ msgid "Warning: No ELS27 response detected"
 msgstr "Предупреждение: Ответ ELS27 не обнаружен"
 
 msgid "Will attempt connection anyway..."
-msgstr "Все равно попытается установить соединение..."
+msgstr "Попытка соединения всё равно будет выполнена..."
 
 msgid "Connection failed: "
 msgstr "Соединение не удалось: "
 
 msgid "Testing basic connectivity..."
-msgstr "Тестирование базовой связности..."
+msgstr "Тестирование базовой связи..."
 
 msgid "Warning: Device may not be ELM327 compatible"
 msgstr "Предупреждение: Устройство может быть не совместимо с ELM327"
@@ -356,7 +356,7 @@ msgid "OK/TIMEOUT"
 msgstr "ОК/ТАЙМАУТ"
 
 msgid "OK"
-msgstr "Подтвердить"
+msgstr "ОК"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "Несовместимый адаптер на ARM ядре"
@@ -469,7 +469,7 @@ msgstr "Невозможно декодировать байты %s"
 
 #, python-format
 msgid "Error in read(): %s"
-msgstr "Ошибка при чтении: %s"
+msgstr "Ошибка в read(): %s"
 
 msgid "WiFi connection - baudrate change not applicable"
 msgstr "Подключение WiFi - изменение скорости передачи не применимо"
@@ -501,10 +501,28 @@ msgid "Bluetooth connection - skipping baudrate check"
 msgstr "Подключение Bluetooth - пропуск проверки скорости передачи"
 
 msgid "Start COM speed: "
-msgstr "Скорость COM порта : "
+msgstr "Начальная скорость COM-порта : "
 
 msgid "ELM not responding"
 msgstr "ELM не отвечает"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: драйвер отклонил %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+"Канал J2534: %(baud)d бит/с, 29 бит=%(ext)s, заполнение=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Не удалось настроить канал J2534: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr "ЭБУ на K-линии (KWP2000 / ISO8) пока не поддерживаются модулем J2534"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Не удалось настроить сниффер J2534: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Невозможно заархивировать базу данных, нет каталога 'ecus'"
@@ -537,7 +555,7 @@ msgid "parts as: "
 msgstr "части как: "
 
 msgid " please review dumpVehicles def."
-msgstr " пожалуйста, проверьте dumpVehicles def."
+msgstr " пожалуйста, проверьте определение dumpVehicles."
 
 msgid "ELS27 V5 CAN pin configuration complete"
 msgstr "Конфигурация контактов CAN ELS27 V5 завершена"
@@ -558,7 +576,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD устройство"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Предупреждение: Запрос поставщика не выполнен:"
+msgstr "Предупреждение: Запрос производителя не выполнен:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -566,17 +584,21 @@ msgstr ""
 "ограничены."
 
 msgid "resources/projects.json not found or invalid."
-msgstr "resources/projects.json не найден или не в порядке."
+msgstr "resources/projects.json не найден или недействителен."
 
 #, python-format
 msgid "Warning: Could not write version.h: %s"
 msgstr "Предупреждение: Не удалось записать version.h: %s"
 
 msgid "Using custom DDT database"
-msgstr "Используем альтернативную базу DDT"
+msgstr "Используется пользовательская база данных DDT"
 
 msgid "No COM port selected"
 msgstr "Не выбран COM порт"
+
+#, python-format
+msgid "Opening J2534 device %s..."
+msgstr "Открытие устройства J2534 %s..."
 
 #, python-format
 msgid "Initializing ELM with speed %i..."
@@ -584,6 +606,9 @@ msgstr "Инициализация ELM на скорости %i..."
 
 msgid "DoIP connection failed: "
 msgstr "Подключение DoIP не удалось: "
+
+msgid "J2534 connection failed: "
+msgstr "Подключение J2534 не удалось: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "ELM327 или OBDLINK-SX не обнаружены на COM порту "
@@ -600,11 +625,11 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН "
-"РАЗБЛОКИРУЕТ ДАННЫЕ О СРАЖЕНИИ ПОДУШКИ БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ У ВАС "
-"НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"РАЗБЛОКИРУЕТ ДАННЫЕ О СРАБАТЫВАНИИ ПОДУШЕК БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ НЕ "
+"ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "Check ACU Virgin"
-msgstr "Проверить ACU Virgin"
+msgstr "Проверить, чистый ли ACU"
 
 msgid "Waiting"
 msgstr "Ожидание"
@@ -616,23 +641,23 @@ msgid "Cannot connect to ECU"
 msgstr "Невозможно подключиться к ЭБУ"
 
 msgid "<font color='orange'>UNEXPECTED RESPONSE</font>"
-msgstr "<font color='orange'>НЕОЖИДАЕМЫЙ ОТВЕТ</font>"
+msgstr "<font color='orange'>НЕОЖИДАННЫЙ ОТВЕТ</font>"
 
 msgid "<font color='red'>CRASH DETECTED</font>"
-msgstr "<font color='red'>СБООБНАРУЖЕН</font>"
+msgstr "<font color='red'>ОБНАРУЖЕНО СТОЛКНОВЕНИЕ</font>"
 
 msgid "<font color='green'>NO CRASH DETECTED</font>"
-msgstr "<font color='green'>СБОЙ НЕ ОБНАРУЖЕН</font>"
+msgstr "<font color='green'>СТОЛКНОВЕНИЙ НЕ ОБНАРУЖЕНО</font>"
 
 #, python-format
 msgid "SDS stream: %s"
 msgstr "Поток SDS: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR ВЫПОЛНЕН</font>"
+msgstr "<font color='green'>ОЧИСТКА ВЫПОЛНЕНА</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR НЕ УДАЛОСЬ</font>"
+msgstr "<font color='red'>ОЧИСТКА НЕ УДАЛАСЬ</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Программирование карты Megane/Scenic II"
@@ -641,7 +666,7 @@ msgid "Keys"
 msgstr "Ключи"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "ВВОД В РЕЖИМ ПОСЛЕ ПРОДАЖИ"
+msgstr "ВОЙТИ В ПОСЛЕПРОДАЖНЫЙ РЕЖИМ"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -687,7 +712,7 @@ msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
 msgstr "<font color='green'>PIN-КОД OK / ОБУЧЕНИЕ UCH</font>"
 
 msgid "Modus/Clio III EPS Reset"
-msgstr "Сброс ЭУР Modus/Clio III"
+msgstr "Сброс EPS Modus/Clio III"
 
 msgid "EPS Tools"
 msgstr "Инструменты EPS"
@@ -697,7 +722,7 @@ msgid ""
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СБРОСИТ "
-"ДАННЫЕ IMMO EPS<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"ДАННЫЕ IMMO EPS<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "BLANK STATUS & VIN READ"
 msgstr "ПУСТОЙ СТАТУС И ЧТЕНИЕ VIN"
@@ -737,23 +762,23 @@ msgid "SdSC0 stream: %s"
 msgstr "Поток SdSC0: %s"
 
 msgid "Clio IV EPS Reset"
-msgstr "Сброс ЭУР Clio IV"
+msgstr "Сброс EPS Clio IV"
 
 msgid ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO "
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СБРОСИТ ДАННЫЕ IMMO "
-"EPS<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"EPS<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "Check EPS Virgin"
-msgstr "Проверить EPS Virgin"
+msgstr "Проверить, чистый ли EPS"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS не работает</font>"
 
 msgid "<font color='red'>UNEXPECTED RESPONSE</font>"
-msgstr "<font color='red'>НЕОЖИДАЕМЫЙ ОТВЕТ</font>"
+msgstr "<font color='red'>НЕОЖИДАННЫЙ ОТВЕТ</font>"
 
 #, python-format
 msgid "SdSFA stream: %s"
@@ -1026,7 +1051,7 @@ msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "установленная копия (cmd_macros_lib/macros)"
 
 msgid "manually chosen folder"
-msgstr "папка выбрана вручную"
+msgstr "папка, выбранная вручную"
 
 #, python-format
 msgid "ddt4all tables (%(count)d addresses)"
@@ -1258,49 +1283,49 @@ msgstr ""
 "pyren3 использует %(pltx)s/%(plrx)s"
 
 msgid "Laguna II UCH Reset"
-msgstr "Сброс ЦКБЭ Laguna II"
+msgstr "Сброс UCH Laguna II"
 
 msgid "UCH Tools"
-msgstr "Инструменты ЦКБЭ (UCH)"
+msgstr "Инструменты UCH"
 
 msgid ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA II UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СТИРАЕТ ВАШ "
-"UCH<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"LAGUNA II UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СОТРЁТ ВАШ "
+"UCH<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "Check UCH Virgin"
-msgstr "Проверить UCH Virgin"
+msgstr "Проверить, чистый ли UCH"
 
 msgid "Virginize UCH"
-msgstr "Очистить ЦКБЭ (новое состояние)"
+msgstr "Очистить UCH (новое состояние)"
 
 msgid "<font color='green'>UCH virgin</font>"
-msgstr "<font color='green'>ЦКБЭ чистый (новый)</font>"
+msgstr "<font color='green'>UCH чистый (новый)</font>"
 
 msgid "<font color='red'>UCH coded</font>"
 msgstr "<font color='red'>UCH закодирован</font>"
 
 msgid "Laguna III UCH Reset"
-msgstr "Сброс ЦКБЭ Laguna III"
+msgstr "Сброс UCH Laguna III"
 
 msgid ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA III UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СТИРАЕТ ВАШ "
-"UCH<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"LAGUNA III UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СОТРЁТ ВАШ "
+"UCH<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "Megane/Scenic II UCH Reset"
-msgstr "Сброс ЦКБЭ Megane/Scenic II"
+msgstr "Сброс UCH Megane/Scenic II"
 
 msgid ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE II UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СТИРАЕТ ВАШ "
-"UCH<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"MEGANE II UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СОТРЁТ ВАШ "
+"UCH<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "Megane3 AIRBAG Reset"
 msgstr "Сброс подушек безопасности Megane3"
@@ -1310,15 +1335,15 @@ msgid ""
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН "
-"РАЗБЛОКИРУЕТ ДАННЫЕ ОБ АВАРИИ ПОДУШКИ БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ У ВАС "
-"НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"РАЗБЛОКИРУЕТ ДАННЫЕ О СРАБАТЫВАНИИ ПОДУШЕК БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ НЕ "
+"ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 #, python-format
 msgid "SDS FA stream: %s"
 msgstr "Поток SDS FA: %s"
 
 msgid "ZOE/FLENCE/Megane III/Scenic III EPS Reset"
-msgstr "Сброс ЭУР ZOE/FLENCE/Megane III/Scenic III"
+msgstr "Сброс EPS ZOE/FLENCE/Megane III/Scenic III"
 
 msgid ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>THIS "
@@ -1326,18 +1351,18 @@ msgid ""
 "MEANS</font>"
 msgstr ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>ЭТОТ "
-"ПЛАГИН СБРОСИТ ДАННЫЕ IMMO EPS<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО "
+"ПЛАГИН СБРОСИТ ДАННЫЕ IMMO EPS<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО "
 "ОЗНАЧАЕТ</font>"
 
 msgid "Megane/Scenic III UCH Reset"
-msgstr "Сброс ЦКБЭ Megane/Scenic III"
+msgstr "Сброс UCH Megane/Scenic III"
 
 msgid ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE III UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СТИРАЕТ ВАШ "
-"UCH<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
+"MEGANE III UCH VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН СОТРЁТ ВАШ "
+"UCH<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</font>"
 
 msgid "RSAT4 AIRBAG Reset"
 msgstr "Сброс подушек безопасности RSAT4"
@@ -1348,9 +1373,9 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
-"VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН РАЗБЛОКИРУЕТ ДАННЫЕ ОБ АВАРИИ "
-"ПОДУШКИ БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО ОЗНАЧАЕТ</"
-"font>"
+"VIRGINIZER<br><font color='red'>ЭТОТ ПЛАГИН РАЗБЛОКИРУЕТ ДАННЫЕ О "
+"СРАБАТЫВАНИИ ПОДУШЕК БЕЗОПАСНОСТИ<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО "
+"ОЗНАЧАЕТ</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1369,13 +1394,13 @@ msgid "CRC CALCULATOR"
 msgstr "КАЛЬКУЛЯТОР CRC"
 
 msgid "Zoe water pump Reset"
-msgstr "Сброс водяной помпы Zoe"
+msgstr "Сброс водяного насоса Zoe"
 
 msgid "EVC Tools"
 msgstr "Инструменты EVC"
 
 msgid "Water pump counters"
-msgstr "Счетчики водяной помпы"
+msgstr "Счетчики водяного насоса"
 
 msgid "Name"
 msgstr "Имя"
@@ -1405,9 +1430,9 @@ msgid ""
 "Zoe water pump counters<br><font color='red'>THIS PLUGIN WILL ERASE WATER "
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Счетчики водяного насоса Zoe<br><font color='red'>ЭТОТ ПЛАГИН СТИРАЕТ "
-"СЧЕТЧИКИ ВОДЯНОГО НАСОСА<br>УХОДИТЕ, ЕСЛИ У ВАС НЕТ ПОНИМАНИЯ, ЧТО ЭТО "
-"ОЗНАЧАЕТ</font>"
+"Счетчики водяного насоса Zoe<br><font color='red'>ЭТОТ ПЛАГИН СОТРЁТ "
+"СЧЕТЧИКИ ВОДЯНОГО НАСОСА<br>УХОДИТЕ, ЕСЛИ НЕ ПОНИМАЕТЕ, ЧТО ЭТО ОЗНАЧАЕТ</"
+"font>"
 
 msgid "Check values"
 msgstr "Проверить значения"
@@ -1423,9 +1448,9 @@ msgid ""
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>СОВЕТЫ</h1><ul><li>Вставьте ключевую КАРТУ</li><li>Установите позицию D</"
-"li><li>Нажмите/Удерживайте START пока не появится сообщение <b>Удалите "
-"карту</b></li><li>Установите позицию P</li><li>Держите ключевую карту "
+"<h1>СОВЕТЫ</h1><ul><li>Вставьте КАРТУ-ключ</li><li>Установите положение D</"
+"li><li>Нажмите и удерживайте START, пока не появится сообщение <b>Извлеките "
+"карту</b></li><li>Установите положение P</li><li>Оставьте карту-ключ "
 "вставленной</li></ul>"
 
 msgid "<font color='green'>Values read</font>"
@@ -1441,28 +1466,28 @@ msgid "Reading High speed"
 msgstr "Чтение высокой скорости"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON ВЫПОЛНЕН</font>"
+msgstr "<font color='green'>ОЧИСТКА V_Timer_DrivWEP_ON ВЫПОЛНЕНА</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>CLEAR V_Timer_DrivWEP_ON НЕ УДАЛОСЬ</font>"
+msgstr "<font color='red'>ОЧИСТКА V_Timer_DrivWEP_ON НЕ УДАЛАСЬ</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Low ВЫПОЛНЕН</font>"
+msgstr "<font color='green'>ОЧИСТКА НИЗКОЙ СКОРОСТИ ВЫПОЛНЕНА</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR Low НЕ УДАЛОСЬ</font>"
+msgstr "<font color='red'>ОЧИСТКА НИЗКОЙ СКОРОСТИ НЕ УДАЛАСЬ</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Medium ВЫПОЛНЕН</font>"
+msgstr "<font color='green'>ОЧИСТКА СРЕДНЕЙ СКОРОСТИ ВЫПОЛНЕНА</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR Medium НЕ УДАЛОСЬ</font>"
+msgstr "<font color='red'>ОЧИСТКА СРЕДНЕЙ СКОРОСТИ НЕ УДАЛАСЬ</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR HIGH ВЫПОЛНЕН</font>"
+msgstr "<font color='green'>ОЧИСТКА ВЫСОКОЙ СКОРОСТИ ВЫПОЛНЕНА</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR HIGH НЕ УДАЛОСЬ</font>"
+msgstr "<font color='red'>ОЧИСТКА ВЫСОКОЙ СКОРОСТИ НЕ УДАЛАСЬ</font>"
 
 msgid "Add"
 msgstr "Добавить"
@@ -1471,7 +1496,7 @@ msgid "Del"
 msgstr "Удалить"
 
 msgid "Move up"
-msgstr "Переместиться вверх"
+msgstr "Переместить вверх"
 
 msgid "Check"
 msgstr "Проверить"
@@ -1486,14 +1511,14 @@ msgid ""
 "input values"
 msgstr ""
 "<font color=green>Запрос</font><font color=blue>'%s'</font> не имеет "
-"отсутствующих входных значений"
+"недостающих входных значений"
 
 #, python-format
 msgid ""
 "<font color=red>Request</font><font color=blue>'%s'</font> has missing inputs"
 msgstr ""
-"<font color=red>Запрос</font><font color=blue>'%s'</font> имеет "
-"отсутствующие входы"
+"<font color=red>Запрос</font><font color=blue>'%s'</font> имеет недостающие "
+"входные данные"
 
 #, python-format
 msgid "<font color=orange> - '%s'</font>"
@@ -1585,7 +1610,7 @@ msgid "Add new"
 msgstr "Добавить новый"
 
 msgid "Delete selected"
-msgstr "Удалить выбранный"
+msgstr "Удалить выбранное"
 
 msgid "Number of bits"
 msgstr "Количество битов"
@@ -1600,13 +1625,13 @@ msgid "Del item"
 msgstr "Удалить элемент"
 
 msgid "New item"
-msgstr "Новый предмет"
+msgstr "Новый элемент"
 
 msgid "Value;Text"
 msgstr "Значение;Текст"
 
 msgid "Number of bit"
-msgstr "Количество байт"
+msgstr "Количество битов"
 
 msgid "Unit"
 msgstr "Единица измерения"
@@ -1630,7 +1655,7 @@ msgid "Data length"
 msgstr "Длина данных"
 
 msgid "Shift byte count"
-msgstr "Смещение байтов"
+msgstr "Количество байтов смещения"
 
 msgid "Data name;Start byte;Bit offset;Bit count;Endianess"
 msgstr ""
@@ -1652,7 +1677,7 @@ msgid "Plant"
 msgstr "Завод"
 
 msgid "After Sale"
-msgstr "После продажи"
+msgstr "Послепродажный"
 
 msgid "Engineering"
 msgstr "Инженерия"
@@ -1661,7 +1686,7 @@ msgid "Supplier"
 msgstr "Поставщик"
 
 msgid "Reload requests"
-msgstr "Переотправить запрос"
+msgstr "Перезагрузить запросы"
 
 msgid "Add request"
 msgstr "Добавить запрос"
@@ -1676,7 +1701,7 @@ msgid "Request name;Bytes;Manual"
 msgstr "Имя запроса;Байты;Вручную"
 
 msgid "No request named"
-msgstr "Запрос не назван"
+msgstr "Нет запроса с именем"
 
 msgid "Found similar"
 msgstr "Найдено похожее"
@@ -1698,7 +1723,7 @@ msgid ""
 "this application more reliable</center>"
 msgstr ""
 "<center>Это программное обеспечение бесплатное, но мне нужны деньги на "
-"покупку кабелей/ECU и сделать это приложение более надежным</center>"
+"покупку кабелей/ЭБУ и на повышение надёжности этого приложения</center>"
 
 msgid "Yes I contribute"
 msgstr "Да, я внесу вклад"
@@ -1724,12 +1749,55 @@ msgstr "Поиск автомобиля"
 msgid "No vehicles available"
 msgstr "Нет доступных транспортных средств"
 
+msgid "connected"
+msgstr "подключено"
+
+msgid "in use by another program"
+msgstr "используется другой программой"
+
+msgid "not detected"
+msgstr "не обнаружено"
+
+msgid "driver error"
+msgstr "ошибка драйвера"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "Поиск J2534 не удался: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "Открытие драйвера J2534: "
+
+msgid "Battery voltage: "
+msgstr "Напряжение аккумулятора: "
+
+msgid "Battery voltage not available: "
+msgstr "Напряжение аккумулятора недоступно: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "Канал ISO15765 на скорости 500 кбит/с успешно открыт"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Не удаётся открыть канал ISO15765: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "Н/Д"
+
+msgid "Scanning for J2534 devices..."
+msgstr "Поиск устройств J2534..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "Драйверы J2534 не найдены. Установите драйвер вашего интерфейса."
+
 #, python-format
 msgid "%d loaded ECUs in database."
 msgstr "%d ЭБУ загружено в базу данных."
 
 msgid "No ECU database is installed"
-msgstr "База данных ECU не установлена"
+msgstr "База данных ЭБУ не установлена"
 
 msgid "Restart DDT4ALL after installing or updating the database."
 msgstr "Перезапустите DDT4ALL после установки или обновления базы данных."
@@ -1738,7 +1806,7 @@ msgid ""
 "Download the ECU database separately and copy the file (`ecu.zip` or the "
 "original DDT2000 XML database (`DDT2000DATA`)) to:\n"
 msgstr ""
-"Загрузите базу данных ECU отдельно и скопируйте файл (`ecu.zip` или исходную "
+"Загрузите базу данных ЭБУ отдельно и скопируйте файл (`ecu.zip` или исходную "
 "базу данных XML DDT2000 (`DDT2000DATA`)) в:\n"
 
 msgid "DDT4All Documentation"
@@ -1750,18 +1818,19 @@ msgstr "WebEngine недоступен."
 msgid ""
 "For full documentation with web browsing capability, install PyQtWebEngine:"
 msgstr ""
-"Для полной документации с возможностью веб-просмотра, установите "
+"Для полной документации с возможностью просмотра веб-страниц установите "
 "PyQtWebEngine:"
 
 msgid "Visit the online documentation at:"
-msgstr "Посетите онлайн документацию по адресу:"
+msgstr "Посетите онлайн-документацию по адресу:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
-"Этот базовый вид все равно будет показывать документацию ЭБУ, когда доступно."
+"Этот базовый вид всё равно будет показывать документацию ЭБУ, если она "
+"доступна."
 
 msgid "Refresh rate (ms):"
-msgstr "Частота обновления (ms):"
+msgstr "Частота обновления (мс):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
 msgstr "Таймаут CAN (мс) [0:AUTO] :"
@@ -1794,34 +1863,34 @@ msgid "Screens"
 msgstr "Экраны"
 
 msgid "Logs Window"
-msgstr "Логирование"
+msgstr "Окно журналов"
 
 msgid "Ecu Window"
 msgstr "Окно ЭБУ"
 
 msgid "Ecu List Window"
-msgstr "Список блоков ЭБУ"
+msgstr "Окно списка ЭБУ"
 
 msgid "ToolBar"
 msgstr "Панель инструментов"
 
 msgid "Read DTC"
-msgstr "Чтение ошибок DTC"
+msgstr "Читать DTC"
 
 msgid "Full log"
-msgstr "Полный лог"
+msgstr "Полный журнал"
 
 msgid "Expert mode (enable writing)"
-msgstr "Экспертный режим (включает запись)"
+msgstr "Экспертный режим (разрешить запись)"
 
 msgid "Auto refresh"
-msgstr "Авто-обновление"
+msgstr "Автообновление"
 
 msgid "Refresh (one shot)"
 msgstr "Обновить (один раз)"
 
 msgid "Manual command"
-msgstr "Ручной ввод команды"
+msgstr "Ручная команда"
 
 msgid "Manual request"
 msgstr "Ручной запрос"
@@ -1836,7 +1905,7 @@ msgid "Zoom Out"
 msgstr "Отдалить"
 
 msgid "UI Edit"
-msgstr "Редактировать пользовательский интерфейс"
+msgstr "Редактировать UI"
 
 msgid "File"
 msgstr "Файл"
@@ -1845,7 +1914,7 @@ msgid "Open XML"
 msgstr "Открыть XML"
 
 msgid "Save current ECU"
-msgstr "Сохранить ЭБУ"
+msgstr "Сохранить текущий ЭБУ"
 
 msgid "Save last record"
 msgstr "Сохранить последнюю запись"
@@ -1866,7 +1935,7 @@ msgid "Create New ECU"
 msgstr "Создать новый ЭБУ"
 
 msgid "Zip database"
-msgstr "Сжатие базы данных"
+msgstr "Сжать базу данных"
 
 msgid "Clear DDT4ALL History"
 msgstr "Очистить историю DDT4ALL"
@@ -1923,7 +1992,7 @@ msgid "About Developers"
 msgstr "О разработчиках"
 
 msgid "Get Git update"
-msgstr "Проверить обновление на Github"
+msgstr "Получить обновление Git"
 
 msgid "About"
 msgstr "О программе"
@@ -1941,38 +2010,38 @@ msgid "History cleared"
 msgstr "История очищена"
 
 msgid "Last selected vehicle and ECU history has been cleared."
-msgstr "История последнего выбранного автомобиля и ECU была очищена."
+msgstr "История последнего выбранного автомобиля и ЭБУ была очищена."
 
 msgid "Configuration Reset"
-msgstr "Конфигурация очищена"
+msgstr "Сброс конфигурации"
 
 msgid "The configuration has been reset."
-msgstr "Конфигурация была очищена."
+msgstr "Конфигурация была сброшена."
 
 msgid "Options"
 msgstr "Параметры"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Ошибка обновления меню: %s"
+msgstr "Ошибка обновления строки меню: %s"
 
 msgid "CAN Line 1 Auto"
-msgstr "CAN линия 1 Авто"
+msgstr "Линия CAN 1 Авто"
 
 msgid "CAN Line 1@500K"
-msgstr "CAN линия 1@500K"
+msgstr "Линия CAN 1@500K"
 
 msgid "CAN Line 1@250K"
-msgstr "CAN линия 1@250K"
+msgstr "Линия CAN 1@250K"
 
 msgid "CAN Line 2@500K"
-msgstr "CAN линия 2@500K"
+msgstr "Линия CAN 2@500K"
 
 msgid "CAN Line 2@250K"
-msgstr "CAN линия 2@250K"
+msgstr "Линия CAN 2@250K"
 
 msgid "CAN Line 2@125K"
-msgstr "CAN линия 2@125K"
+msgstr "Линия CAN 2@125K"
 
 msgid "KWP2000"
 msgstr "Протокол KWP2000"
@@ -1981,19 +2050,19 @@ msgid "ISO8"
 msgstr "Протокол ISO8"
 
 msgid "Save database (keep '.zip' extension)"
-msgstr "Сохранить базу данных (сохранить расширение '.zip')"
+msgstr "Сохранить базу данных (оставьте расширение '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
-msgstr "Архивирование XML базы данных... (это может занять несколько минут)"
+msgstr "Сжатие базы данных XML... (это может занять несколько минут)"
 
 msgid "Zip job finished"
-msgstr "Архивирование завершено"
+msgstr "Сжатие завершено"
 
 msgid "No database found"
 msgstr "База данных не найдена"
 
 msgid "Check documentation"
-msgstr "Проверьте документацию"
+msgstr "Обратитесь к документации"
 
 msgid "Enter new name"
 msgstr "Введите новое название"
@@ -2017,41 +2086,41 @@ msgid "Scanning DoIP"
 msgstr "Сканирование DoIP"
 
 msgid "Scan options"
-msgstr "Опции сканирования"
+msgstr "Параметры сканирования"
 
 msgid "EDITION MODE"
 msgstr "РЕЖИМ РЕДАКТИРОВАНИЯ"
 
 msgid "CONNECTED"
-msgstr "ПОДКЛЮЧЕН"
+msgstr "ПОДКЛЮЧЕНО"
 
 msgid "DISCONNECTED"
-msgstr "ОТКЛЮЧЕН"
+msgstr "ОТКЛЮЧЕНО"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Сохранить автомобиль (сохранить расширение '.ecu')"
+msgstr "Сохранить автомобиль (оставьте расширение '.ecu')"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "Сохранить ЭБУ (сохранить расширение '.json')"
+msgstr "Сохранить ЭБУ (оставьте расширение '.json')"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Сохранить запись (сохранить расширение '.txt')"
+msgstr "Сохранить запись (оставьте расширение '.txt')"
 
 msgid "Recorded "
 msgstr "Записано "
 
 msgid " entries"
-msgstr " записи"
+msgstr " записей"
 
 #, python-format
 msgid "Invalid DoIP ECU address: %s"
-msgstr "Недопустимый адрес ECU DoIP: %s"
+msgstr "Недопустимый адрес ЭБУ DoIP: %s"
 
 msgid "No"
 msgstr "Нет"
 
 msgid "ELM port selection"
-msgstr "Выберите порт ELM"
+msgstr "Выбор порта ELM"
 
 msgid "USB"
 msgstr "Подключение по USB"
@@ -2066,7 +2135,7 @@ msgid "OBDLINK SX/EX"
 msgstr "Адаптер OBDLINK SX/EX"
 
 msgid "ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"
-msgstr "ELS27/ELS27 V5 - Может появиться как устройство FTDI/CH340/CP210x"
+msgstr "ELS27/ELS27 V5 - Может отображаться как устройство FTDI/CH340/CP210x"
 
 msgid "Vlinker FS/MC"
 msgstr "Адаптер Vlinker FS/MC"
@@ -2093,13 +2162,14 @@ msgid "Edition mode"
 msgstr "Режим редактирования"
 
 msgid "ELM benchmark"
-msgstr "Проверка ELM"
+msgstr "Тест производительности ELM"
 
 msgid "WiFi port : "
-msgstr "WiFi порт : "
+msgstr "Порт WiFi : "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Я понимаю, что могу навредить моему автомобилю"
+msgstr ""
+"Я понимаю, что неправильное использование может повредить мой автомобиль."
 
 msgid "Enable CAN2"
 msgstr "Включить CAN2"
@@ -2135,7 +2205,7 @@ msgid "JLR DoIP VCI"
 msgstr "Интерфейс JLR DoIP VCI"
 
 msgid "Generic DoIP"
-msgstr "Обычный DoIP"
+msgstr "Универсальный DoIP"
 
 msgid "DoIP Target IP : "
 msgstr "Целевой IP DoIP : "
@@ -2147,7 +2217,7 @@ msgid "DoIP Timeout (seconds) : "
 msgstr "Таймаут DoIP (секунды) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Включить обнаружение объявлений транспортных средств"
+msgstr "Включить обнаружение объявлений автомобилей"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Автоматическое переподключение при потере соединения"
@@ -2174,7 +2244,7 @@ msgid "Checking..."
 msgstr "Проверка..."
 
 msgid "Please enter WiFi adapter IP address"
-msgstr "Введите IP-адрес WiFi адаптера"
+msgstr "Введите IP-адрес WiFi-адаптера"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
 msgstr ""
@@ -2196,10 +2266,10 @@ msgid "Speed: "
 msgstr "Скорость: "
 
 msgid "Connection test failed"
-msgstr "Не удалось выполнить проверку подключения"
+msgstr "Проверка подключения не удалась"
 
 msgid "Troubleshooting suggestions:"
-msgstr "Предложения по устранению неполадок:"
+msgstr "Рекомендации по устранению неполадок:"
 
 msgid "1. Check device is properly connected"
 msgstr "1. Проверьте, правильно ли подключено устройство"
@@ -2227,7 +2297,7 @@ msgid "Error updating port list: %s"
 msgstr "Ошибка обновления списка портов: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
-msgstr "VGate iCar Pro выбрана - улучшенная поддержка STN/STPX включена"
+msgstr "Выбран VGate iCar Pro - включена улучшенная поддержка STN/STPX"
 
 msgid "Long command support and high-speed communication available"
 msgstr "Поддержка длинных команд и высокоскоростная связь доступны"
@@ -2261,15 +2331,15 @@ msgid "  Timeout: %ss"
 msgstr "  Таймаут: %s с"
 
 msgid "  Configuration saved and device list reloaded"
-msgstr "  Конфигурация сохранена и список устройств перезагружен"
+msgstr "  Конфигурация сохранена, список устройств перезагружен"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Ошибка в принудительном обновлении DoIP: %s"
+msgstr "Ошибка принудительного обновления DoIP: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Ошибка в отложенном обновлении DoIP: %s"
+msgstr "Ошибка отложенного обновления DoIP: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
@@ -2280,25 +2350,22 @@ msgstr "Устройство DoIP удалено из списка (сканир
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Ошибка в целевом обновлении DoIP: %s"
-
-msgid "N/A"
-msgstr "Н/Д"
+msgstr "Ошибка целевого обновления DoIP: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
-msgstr "DoIP (Диагностика через IP) выбран"
+msgstr "Выбран DoIP (Диагностика через IP)"
 
 msgid "Ethernet-based diagnostic communication"
-msgstr "Диагностическая связь на основе Ethernet"
+msgstr "Диагностическая связь через Ethernet"
 
 msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Выберите сущность DoIP ISO 13400 по её IP-адресу"
 
 msgid "You must check the recommandations"
-msgstr "Вы должны проверить рекомендации"
+msgstr "Вы должны отметить рекомендации"
 
 msgid "Please select a communication port"
-msgstr "Выберите нужный порт"
+msgstr "Выберите коммуникационный порт"
 
 msgid "ECU Command"
 msgstr "Команда ЭБУ"
@@ -2319,7 +2386,7 @@ msgid "Compute frame"
 msgstr "Вычислить кадр"
 
 msgid "Data received"
-msgstr "Данные получены"
+msgstr "Полученные данные"
 
 msgid "Execute"
 msgstr "Выполнить"
@@ -2330,17 +2397,17 @@ msgid ""
 "<center>and if you know exactely what you do</center>\n"
 msgstr ""
 "<center>Эта функция экспериментальная</center>\n"
-"<center>Используйте на свой страх и риск</center>\n"
-"<center>и если точно знаете, что делаете</center>\n"
+"<center>Используйте её на свой страх и риск</center>\n"
+"<center>и только если точно знаете, что делаете</center>\n"
 
 msgid "Err, cannot rename "
-msgstr "Ошибка, не могу переименовать "
+msgstr "Ошибка, не удаётся переименовать "
 
 msgid "To be able to edit your screen, first export it in JSON format"
-msgstr "Для редактирования экрана сначала сохраните его в JSON"
+msgstr "Чтобы редактировать экран, сначала экспортируйте его в формат JSON"
 
 msgid "Enter label name"
-msgstr "Введите имя надписи"
+msgstr "Введите название надписи"
 
 msgid "Add button"
 msgstr "Добавить кнопку"
@@ -2355,16 +2422,16 @@ msgid "Change color"
 msgstr "Изменить цвет"
 
 msgid "Remove element"
-msgstr "Удалить надпись"
+msgstr "Удалить элемент"
 
 msgid "Diagnotic session"
 msgstr "Диагностическая сессия"
 
 msgid "Input"
-msgstr "Поле ввода"
+msgstr "Ввод"
 
 msgid "Output"
-msgstr "Поле вывода"
+msgstr "Вывод"
 
 msgid "Protocol not supported"
 msgstr "Протокол не поддерживается"
@@ -2373,43 +2440,43 @@ msgid "Protocol not supported: "
 msgstr "Протокол не поддерживается: "
 
 msgid "XML file not found : "
-msgstr "XML файл не найден : "
+msgstr "XML-файл не найден: "
 
 msgid "Invalid DDT file"
-msgstr "Неверный DDT файл"
+msgstr "Недопустимый файл DDT"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "Соединение с ELM потеряно, пытаюсь восстановить..."
+msgstr "Соединение с ELM потеряно, попытка переподключения..."
 
 msgid "Cannot reconnect..."
-msgstr "Переподключение невозможно..."
+msgstr "Не удаётся переподключиться..."
 
 msgid "Switching to session mode"
 msgstr "Переключение в режим сессии"
 
 msgid "Sending ELM request :"
-msgstr "Отправляем ELM запрос :"
+msgstr "Отправка запроса ELM:"
 
 msgid "Blocked ELM request :"
-msgstr "Блокированный ELM запрос :"
+msgstr "Заблокированный запрос ELM:"
 
 msgid "Sending ELM request:"
-msgstr "Отправляем ELM запрос :"
+msgstr "Отправка запроса ELM:"
 
 msgid "Sending simulated ELM request :"
-msgstr "Отправляем симуляционный ELM запрос :"
+msgstr "Отправка симулированного запроса ELM:"
 
 msgid "Bad ELM response :"
-msgstr "Плохой ответ ELM :"
+msgstr "Неверный ответ ELM:"
 
 msgid "ELM response : "
-msgstr "Ответ ELM : "
+msgstr "Ответ ELM: "
 
 msgid "Button request not found : "
-msgstr "Запрос кнопки не найден : "
+msgstr "Запрос кнопки не найден: "
 
 msgid "Sending request :"
-msgstr "Отправка запроса :"
+msgstr "Отправка запроса:"
 
 msgid "Unknown request "
 msgstr "Неизвестный запрос "
@@ -2421,7 +2488,7 @@ msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Ошибка значения: возможно, требуется обходной шлюз."
 
 msgid "Request aborted (look at red paramters entries): "
-msgstr "Запрос прерван (проверьте красные записи): "
+msgstr "Запрос прерван (проверьте поля параметров, выделенные красным): "
 
 msgid "Delay"
 msgstr "Задержка"
@@ -2433,20 +2500,20 @@ msgid ""
 "<center>BLOCKED COMMAND</center>\n"
 "Activate expert mode to unlock"
 msgstr ""
-"<center>БЛОКИРОВАННАЯ КОМАНДА</center>\n"
-"Активируйте режим эксперта для разблокировки"
+"<center>КОМАНДА ЗАБЛОКИРОВАНА</center>\n"
+"Активируйте экспертный режим для разблокировки"
 
 msgid "Writing parameter"
 msgstr "Запись параметра"
 
 msgid "Blocked writing parameter"
-msgstr "Заблокирована запись параметра"
+msgstr "Запись параметра заблокирована"
 
 msgid "Invalid"
-msgstr "Недействительный"
+msgstr "Недопустимо"
 
 msgid "ECU uses SDS "
-msgstr "ЭБУ использующих SDS "
+msgstr "ЭБУ использует SDS "
 
 msgid "Cannot call request "
 msgstr "Не удаётся вызвать запрос "
@@ -2455,22 +2522,23 @@ msgid "Update time"
 msgstr "Время обновления"
 
 msgid "Clearing DTC information"
-msgstr "Очистка информации DTC"
+msgstr "Очистка информации о DTC"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
-msgstr "У ЭБУ нет запроса ClearDTC, буду посылать стандартный 14FF00"
+msgstr "Для этого ЭБУ нет запроса ClearDTC, будет отправлен стандартный 14FF00"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
-msgstr "<center>Ошибки DTC сейчас будут стерты</center>"
+msgstr ""
+"<center>Вы собираетесь стереть диагностические коды неисправностей</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Вы уверены?</center>"
+msgstr "<center>Вы уверены, что хотите именно этого?</center>"
 
 msgid "Clear DTC failed"
-msgstr "Сброс DTC не удался"
+msgstr "Не удалось стереть DTC"
 
 msgid "Clear DTC successfully done"
-msgstr "Очистка DTC выполнена успешно"
+msgstr "DTC успешно стёрты"
 
 msgid "No ReadDTC request for that ECU"
 msgstr "Нет запроса ReadDTC для этого ЭБУ"
@@ -2479,10 +2547,10 @@ msgid "Invalid response for ReadDTC command"
 msgstr "Неверный ответ на команду ReadDTC"
 
 msgid "Read DTC returned an error"
-msgstr "Чтение ошибок DTC вернулось с ошибкой"
+msgstr "Чтение DTC вернуло ошибку"
 
 msgid "No DTC"
-msgstr "Нет ошибок DTC"
+msgstr "Нет DTC"
 
 msgid "Invalid DTC response: "
 msgstr "Неверный ответ DTC: "
@@ -2491,22 +2559,22 @@ msgid "DTC parsing error - response: "
 msgstr "Ошибка разбора DTC - ответ: "
 
 msgid "Diagnostic Trouble Codes"
-msgstr "Коды неисправностей"
+msgstr "Диагностические коды неисправностей"
 
 msgid "Clear ALL DTC"
-msgstr "Сбросить ВСЕ DTC"
+msgstr "Стереть ВСЕ DTC"
 
 msgid "ECU trouble codes"
-msgstr "Коды ошибок ЭБУ"
+msgstr "Коды неисправностей ЭБУ"
 
 msgid "Parsing screen "
 msgstr "Анализ экрана "
 
 msgid "found request in input "
-msgstr "запрос найден во входных данных "
+msgstr "запрос найден в поле ввода "
 
 msgid "found in display "
-msgstr "найдено на дисплее "
+msgstr "найдено в поле отображения "
 
 msgid "found in button "
 msgstr "найдено в кнопке "
@@ -2515,16 +2583,16 @@ msgid "found in presend "
 msgstr "найдено в presend "
 
 msgid "found data in input "
-msgstr "данные найдены во вводе "
+msgstr "данные найдены в поле ввода "
 
 msgid "found data in display "
-msgstr "данные найдены в отображении "
+msgstr "данные найдены в поле отображения "
 
 msgid "Waiting..."
-msgstr "Ожидайте..."
+msgstr "Ожидание..."
 
 msgid "Frame length error: "
 msgstr "Ошибка длины кадра: "
 
 msgid "Frame hex error: "
-msgstr "Ошибка кадра hex: "
+msgstr "Ошибка hex кадра: "

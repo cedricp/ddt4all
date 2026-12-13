@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:18+0100\n"
+"POT-Creation-Date: 2026-12-13 17:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -483,6 +483,23 @@ msgstr ""
 msgid "ELM not responding"
 msgstr ""
 
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr ""
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+
+msgid "J2534 channel setup failed: "
+msgstr ""
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+
+msgid "J2534 sniffer setup failed: "
+msgstr ""
+
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr ""
 
@@ -554,10 +571,17 @@ msgid "No COM port selected"
 msgstr ""
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr ""
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr ""
 
 msgid "DoIP connection failed: "
+msgstr ""
+
+msgid "J2534 connection failed: "
 msgstr ""
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
@@ -1542,6 +1566,49 @@ msgstr ""
 msgid "No vehicles available"
 msgstr ""
 
+msgid "connected"
+msgstr ""
+
+msgid "in use by another program"
+msgstr ""
+
+msgid "not detected"
+msgstr ""
+
+msgid "driver error"
+msgstr ""
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr ""
+
+msgid "Opening J2534 driver: "
+msgstr ""
+
+msgid "Battery voltage: "
+msgstr ""
+
+msgid "Battery voltage not available: "
+msgstr ""
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr ""
+
+msgid "Cannot open ISO15765 channel: "
+msgstr ""
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "Scanning for J2534 devices..."
+msgstr ""
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr ""
+
 #, python-format
 msgid "%d loaded ECUs in database."
 msgstr ""
@@ -2089,9 +2156,6 @@ msgstr ""
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr ""
-
-msgid "N/A"
 msgstr ""
 
 msgid "DoIP (Diagnostics over IP) selected"

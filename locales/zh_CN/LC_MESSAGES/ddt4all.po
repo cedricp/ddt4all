@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-09-07 00:00+0000\n"
 "Last-Translator: DDT4ALL Chinese Translation Team\n"
 "Language-Team: Simplified Chinese\n"
@@ -57,7 +57,7 @@ msgid "Warning, cannot get signed value for"
 msgstr "警告，无法获取有符号值："
 
 msgid "Division by zero, please check data item: "
-msgstr "除以零错误，请检查数据项："
+msgstr "除以零错误，请检查数据项： "
 
 msgid "Adding group "
 msgstr "正在添加组 "
@@ -93,7 +93,7 @@ msgid "Decoded values"
 msgstr "解码后的值"
 
 msgid "Found: "
-msgstr "已找到："
+msgstr "已找到： "
 
 msgid "Identified ECU"
 msgstr "已识别的 ECU"
@@ -114,7 +114,7 @@ msgid "is not mapped"
 msgstr "未进行映射"
 
 msgid "Scanning address: "
-msgstr "正在扫描地址："
+msgstr "正在扫描地址： "
 
 #, python-format
 msgid "# check_ecu: empty response for addr %(addr)s protocol %(protocol)s"
@@ -228,7 +228,7 @@ msgid "STN connection established"
 msgstr "STN 连接已建立"
 
 msgid "Version: "
-msgstr "版本："
+msgstr "版本： "
 
 #, python-format
 msgid "STPX/STN configuration warning: %s"
@@ -278,7 +278,7 @@ msgid "ELM reset..."
 msgstr "ELM 复位中..."
 
 msgid "Unknown address: "
-msgstr "未知地址："
+msgstr "未知地址： "
 
 msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
@@ -297,19 +297,19 @@ msgid "Using optimal device settings"
 msgstr "正在使用最佳设备设置"
 
 msgid "Connecting to device at port: "
-msgstr "正在连接位于端口的设备："
+msgstr "正在连接位于端口的设备： "
 
 msgid "Using baudrate: "
-msgstr "正在使用的波特率："
+msgstr "正在使用的波特率： "
 
 msgid "Testing for ELS27 device..."
 msgstr "正在测试是否存在 ELS27 设备..."
 
 msgid "ELS27 device detected: "
-msgstr "检测到 ELS27 设备："
+msgstr "检测到 ELS27 设备： "
 
 msgid "Using detected baud rate: "
-msgstr "正在使用检测到的波特率："
+msgstr "正在使用检测到的波特率： "
 
 msgid "Warning: No ELS27 response detected"
 msgstr "警告：未检测到 ELS27 的响应"
@@ -318,7 +318,7 @@ msgid "Will attempt connection anyway..."
 msgstr "仍将尝试连接..."
 
 msgid "Connection failed: "
-msgstr "连接失败："
+msgstr "连接失败： "
 
 msgid "Testing basic connectivity..."
 msgstr "正在测试基础连通性..."
@@ -330,25 +330,25 @@ msgid "ELM327 device detected successfully"
 msgstr "成功检测到 ELM327 设备"
 
 msgid "Device version: "
-msgstr "设备版本："
+msgstr "设备版本： "
 
 msgid "Connection error: "
-msgstr "连接错误："
+msgstr "连接错误： "
 
 msgid "FAIL"
 msgstr "失败"
 
 msgid "OK/TIMEOUT"
-msgstr "确定/超时"
+msgstr "正常/超时"
 
 msgid "OK"
-msgstr "确定"
+msgstr "正常"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "ARM 核心上的适配器不兼容"
 
 msgid "Result: "
-msgstr "结果："
+msgstr "结果： "
 
 msgid " succeeded from "
 msgstr " 成功 / "
@@ -487,10 +487,27 @@ msgid "Bluetooth connection - skipping baudrate check"
 msgstr "蓝牙连接 - 跳过波特率检查"
 
 msgid "Start COM speed: "
-msgstr "起始 COM 波特率："
+msgstr "起始 COM 波特率： "
 
 msgid "ELM not responding"
 msgstr "ELM 未响应"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534：驱动程序拒绝了 %(name)s：%(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr "J2534 通道：%(baud)d bps，29 位=%(ext)s，填充=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "J2534 通道设置失败： "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr "J2534 模块暂不支持 K 线（KWP2000 / ISO8）ECU"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "J2534 嗅探器设置失败： "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "无法压缩数据库，不存在 'ecus' 目录"
@@ -520,7 +537,7 @@ msgid "DataItem not found"
 msgstr "未找到数据项 (DataItem)"
 
 msgid "parts as: "
-msgstr "部件为："
+msgstr "部件为： "
 
 msgid " please review dumpVehicles def."
 msgstr " 请检查 dumpVehicles 定义。"
@@ -563,11 +580,18 @@ msgid "No COM port selected"
 msgstr "未选择 COM 端口"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "正在打开 J2534 设备 %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "正在以波特率 %i 初始化 ELM..."
 
 msgid "DoIP connection failed: "
 msgstr "DoIP 连接失败： "
+
+msgid "J2534 connection failed: "
+msgstr "J2534 连接失败： "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "在 COM 端口上未检测到 ELM327 或 OBDLINK-SX "
@@ -618,7 +642,7 @@ msgid "<font color='red'>CLEAR FAILED</font>"
 msgstr "<font color='red'>清除操作失败</font>"
 
 msgid "Megane/Scenic II card programming"
-msgstr "梅甘娜/风景 II 卡片钥匙编程"
+msgstr "Megane/Scenic II 卡片钥匙编程"
 
 msgid "Keys"
 msgstr "钥匙"
@@ -630,7 +654,7 @@ msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
 "YET</font>"
 msgstr ""
-"<font color='red'>梅甘娜 II 卡片钥匙编程<br>实验性功能：尚未测试</font>"
+"<font color='red'>Megane II 卡片钥匙编程<br>实验性功能：尚未测试</font>"
 
 msgid "LEARN"
 msgstr "学习/匹配"
@@ -678,7 +702,7 @@ msgid ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET "
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Modus/克丽欧 III EPS 刷空工具<br><font color='red'>本插件将重置 EPS 防盗数据"
+"Modus/Clio III EPS 刷空工具<br><font color='red'>本插件将重置 EPS 防盗数据"
 "<br>如果您不明白这是什么意思，请立即离开</font>"
 
 msgid "BLANK STATUS & VIN READ"
@@ -725,8 +749,8 @@ msgid ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO "
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"克丽欧 IV EPS 刷空工具<br><font color='red'>本插件将重置 EPS 防盗数据<br>如果"
-"您不明白这是什么意思，请立即离开</font>"
+"Clio IV EPS 刷空工具<br><font color='red'>本插件将重置 EPS 防盗数据<br>如果您"
+"不明白这是什么意思，请立即离开</font>"
 
 msgid "Check EPS Virgin"
 msgstr "检查 EPS 是否为全新状态"
@@ -885,7 +909,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - 等待 x 秒"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <文件>         - 在此执行另一个 .cmd"
+msgstr "include <文件>           - 在此执行另一个 .cmd"
 
 msgid "Variables:"
 msgstr "变量："
@@ -945,7 +969,7 @@ msgid "ERROR: Unknown function"
 msgstr "错误：未知函数"
 
 msgid "read  value: "
-msgstr "读取的值："
+msgstr "读取的值： "
 
 msgid "ERROR: Length is unexpected"
 msgstr "错误：长度异常"
@@ -969,10 +993,10 @@ msgid "Match. Continue"
 msgstr "匹配成功。继续"
 
 msgid "Match. goto: "
-msgstr "匹配成功。跳转至："
+msgstr "匹配成功。跳转至： "
 
 msgid "Not match. goto: "
-msgstr "不匹配。跳转至："
+msgstr "不匹配。跳转至： "
 
 #, python-format
 msgid ""
@@ -987,7 +1011,7 @@ msgid "ERROR: unexpected positive response: %(rsp)s"
 msgstr "错误：意外的肯定响应：%(rsp)s"
 
 msgid "write value: "
-msgstr "写入的值："
+msgstr "写入的值： "
 
 msgid "ELM connected"
 msgstr "ELM 已连接"
@@ -1235,7 +1259,7 @@ msgid ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"拉古娜 II UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如果"
+"Laguna II UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如果"
 "您不明白这是什么意思，请立即离开</font>"
 
 msgid "Check UCH Virgin"
@@ -1257,7 +1281,7 @@ msgid ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"拉古娜 III UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如"
+"Laguna III UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如"
 "果您不明白这是什么意思，请立即离开</font>"
 
 msgid "Megane/Scenic II UCH Reset"
@@ -1267,7 +1291,7 @@ msgid ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"梅甘娜 II UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如果"
+"Megane II UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如果"
 "您不明白这是什么意思，请立即离开</font>"
 
 msgid "Megane3 AIRBAG Reset"
@@ -1277,7 +1301,7 @@ msgid ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>THIS PLUGIN WILL UNLOCK "
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"梅甘娜 III<br>安全气囊刷空工具<br><font color='red'>本插件将解锁气囊碰撞数据"
+"Megane III<br>安全气囊刷空工具<br><font color='red'>本插件将解锁气囊碰撞数据"
 "<br>如果您不明白这是什么意思，请立即离开</font>"
 
 #, python-format
@@ -1292,7 +1316,7 @@ msgid ""
 "PLUGIN WILL RESET EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT "
 "MEANS</font>"
 msgstr ""
-"ZOE/风朗/梅甘娜 III/风景 III EPS 刷空工具<br><font color='red'>本插件将重置 "
+"ZOE/风朗/Megane III/风景 III EPS 刷空工具<br><font color='red'>本插件将重置 "
 "EPS 防盗数据<br>如果您不明白这是什么意思，请立即离开</font>"
 
 msgid "Megane/Scenic III UCH Reset"
@@ -1302,7 +1326,7 @@ msgid ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"梅甘娜 III UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如"
+"Megane III UCH 刷空工具<br><font color='red'>本插件将抹除您的 UCH 数据<br>如"
 "果您不明白这是什么意思，请立即离开</font>"
 
 msgid "RSAT4 AIRBAG Reset"
@@ -1313,9 +1337,9 @@ msgid ""
 "VIRGINIZER<br><font color='red'>THIS PLUGIN WILL UNLOCK AIRBAG CRASH "
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/卡缤/LODGY ph1/2<br>安全气囊刷空"
-"工具<br><font color='red'>本插件将解锁气囊碰撞数据<br>如果您不明白这是什么意"
-"思，请立即离开</font>"
+"TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>安全气囊刷"
+"空工具<br><font color='red'>本插件将解锁气囊碰撞数据<br>如果您不明白这是什么"
+"意思，请立即离开</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1684,6 +1708,49 @@ msgstr "搜索车辆"
 msgid "No vehicles available"
 msgstr "无可用车型"
 
+msgid "connected"
+msgstr "已连接"
+
+msgid "in use by another program"
+msgstr "正被其他程序使用"
+
+msgid "not detected"
+msgstr "未检测到"
+
+msgid "driver error"
+msgstr "驱动程序错误"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "J2534 扫描失败：%s"
+
+msgid "Opening J2534 driver: "
+msgstr "正在打开 J2534 驱动程序： "
+
+msgid "Battery voltage: "
+msgstr "蓄电池电压： "
+
+msgid "Battery voltage not available: "
+msgstr "蓄电池电压不可用： "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "500 kbps 的 ISO15765 通道已成功打开"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "无法打开 ISO15765 通道： "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "不适用"
+
+msgid "Scanning for J2534 devices..."
+msgstr "正在扫描 J2534 设备..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "未找到 J2534 驱动程序。请安装您的接口的驱动程序。"
+
 #, python-format
 msgid "%d loaded ECUs in database."
 msgstr "数据库已加载 %d 个 ECU。"
@@ -1727,7 +1794,7 @@ msgid "Documentation"
 msgstr "文档"
 
 msgid "Screen"
-msgstr "界面/屏幕"
+msgstr "屏幕"
 
 msgid "CAN Sniffer"
 msgstr "CAN 嗅探器"
@@ -1914,7 +1981,7 @@ msgid "Error updating menu bar: %s"
 msgstr "更新菜单栏时出错：%s"
 
 msgid "CAN Line 1 Auto"
-msgstr "CAN 1 线（自动波特率）"
+msgstr "CAN 1 线 自动"
 
 msgid "CAN Line 1@500K"
 msgstr "CAN 1 线@500K"
@@ -1983,7 +2050,7 @@ msgid "CONNECTED"
 msgstr "已连接"
 
 msgid "DISCONNECTED"
-msgstr "未连接"
+msgstr "已断开连接"
 
 msgid "Save vehicule (keep '.ecu' extension)"
 msgstr "保存车型文件（保持 '.ecu' 扩展名）"
@@ -2014,13 +2081,13 @@ msgid "USB"
 msgstr "USB 连接"
 
 msgid "WiFi"
-msgstr "Wi-Fi 无线连接"
+msgstr "Wi-Fi 连接"
 
 msgid "Bluetooth"
 msgstr "蓝牙连接"
 
 msgid "OBDLINK SX/EX"
-msgstr "OBDLINK SX/EX 诊断仪"
+msgstr "OBDLINK SX/EX 适配器"
 
 msgid "ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"
 msgstr "ELS27/ELS27 V5 - 可能显示为 FTDI/CH340/CP210x 设备"
@@ -2035,13 +2102,13 @@ msgid "VGate (High-Speed)"
 msgstr "VGate (高速)"
 
 msgid "DoIP (Diagnostics over IP)"
-msgstr "DoIP (车载以太网诊断)"
+msgstr "DoIP (基于 IP 的诊断)"
 
 msgid "Interface language"
 msgstr "界面语言"
 
 msgid "Port speed"
-msgstr "端口波特率"
+msgstr "端口速度"
 
 msgid "Connected mode"
 msgstr "连接模式"
@@ -2053,10 +2120,10 @@ msgid "ELM benchmark"
 msgstr "ELM 基准性能测试"
 
 msgid "WiFi port : "
-msgstr "WiFi 端口："
+msgstr "WiFi 端口： "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "我清楚如果不当使用可能会对车辆造成损坏"
+msgstr "我了解使用不当可能会损坏我的车辆。"
 
 msgid "Enable CAN2"
 msgstr "启用 CAN2 总线"
@@ -2071,40 +2138,40 @@ msgid "Enable DoIP Scan"
 msgstr "启用 DoIP 扫描"
 
 msgid "DoIP (Diagnostics over IP) Configuration (Experimental)"
-msgstr "DoIP (车载以太网诊断) 配置（实验性）"
+msgstr "DoIP (基于 IP 的诊断) 配置（实验性）"
 
 msgid "Device Preset : "
-msgstr "设备预设："
+msgstr "设备预设： "
 
 msgid "Custom"
 msgstr "自定义"
 
 msgid "Bosch MTS"
-msgstr "博世 Bosch MTS 设备"
+msgstr "Bosch MTS 设备"
 
 msgid "VXDIAG VCX Nano"
-msgstr "VXDIAG VCX Nano 诊断仪"
+msgstr "VXDIAG VCX Nano 设备"
 
 msgid "VAG ODIS"
-msgstr "大众 VAG ODIS 接口"
+msgstr "VAG ODIS 接口"
 
 msgid "JLR DoIP VCI"
-msgstr "捷豹路虎 JLR DoIP VCI 接口"
+msgstr "JLR DoIP VCI 接口"
 
 msgid "Generic DoIP"
 msgstr "通用 DoIP"
 
 msgid "DoIP Target IP : "
-msgstr "DoIP 目标 IP："
+msgstr "DoIP 目标 IP： "
 
 msgid "DoIP Port : "
-msgstr "DoIP 端口："
+msgstr "DoIP 端口： "
 
 msgid "DoIP Timeout (seconds) : "
-msgstr "DoIP 超时 (秒)："
+msgstr "DoIP 超时 (秒)： "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "启用车辆宣告（Vehicle Announcement）自动发现"
+msgstr "启用车辆公告发现"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "连接断开时自动重连"
@@ -2134,7 +2201,7 @@ msgid "Please enter WiFi adapter IP address"
 msgstr "请输入 WiFi 适配器的 IP 地址"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
-msgstr "WiFi 格式无效。请使用 IP:端口 格式 (例如 192.168.0.10:35000)"
+msgstr "WiFi 格式无效。请使用 IP:端口 格式（例如 192.168.0.10:35000）"
 
 msgid "Please select a serial port"
 msgstr "请选择串口"
@@ -2146,10 +2213,10 @@ msgid "Attempting connection..."
 msgstr "正在尝试连接..."
 
 msgid "Port: "
-msgstr "端口："
+msgstr "端口： "
 
 msgid "Speed: "
-msgstr "波特率："
+msgstr "速度： "
 
 msgid "Connection test failed"
 msgstr "连接测试失败"
@@ -2173,7 +2240,7 @@ msgid "Connection test successful!"
 msgstr "连接测试成功！"
 
 msgid "Error during connection test: "
-msgstr "连接测试期间发生错误："
+msgstr "连接测试期间发生错误： "
 
 msgid "Reset and Recheck"
 msgstr "重置并重新检查"
@@ -2186,7 +2253,7 @@ msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr "已选择 VGate iCar Pro - 已启用增强型 STN/STPX 支持"
 
 msgid "Long command support and high-speed communication available"
-msgstr "可支持长指令和高速通信"
+msgstr "支持长指令和高速通信"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
@@ -2238,11 +2305,8 @@ msgstr "DoIP 设备已从列表中移除（扫描已禁用）"
 msgid "Error in targeted DoIP update: %s"
 msgstr "定向 DoIP 更新出错：%s"
 
-msgid "N/A"
-msgstr "不适用"
-
 msgid "DoIP (Diagnostics over IP) selected"
-msgstr "已选择 DoIP (车载以太网诊断)"
+msgstr "已选择 DoIP (基于 IP 的诊断)"
 
 msgid "Ethernet-based diagnostic communication"
 msgstr "基于以太网的诊断通信"
@@ -2251,7 +2315,7 @@ msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "按 IP 地址选择 ISO 13400 DoIP 实体"
 
 msgid "You must check the recommandations"
-msgstr "您必须查看这些建议"
+msgstr "您必须勾选这些建议"
 
 msgid "Please select a communication port"
 msgstr "请选择通信端口"
@@ -2285,9 +2349,9 @@ msgid ""
 "<center>Use it at your own risk</center>\n"
 "<center>and if you know exactely what you do</center>\n"
 msgstr ""
-"<center>此功能属于实验性质</center>\n"
-"<center>使用风险需自行承担</center>\n"
-"<center>请确保您完全清楚自己在做什么</center>\n"
+"<center>此功能为实验性功能</center>\n"
+"<center>使用风险自负</center>\n"
+"<center>并请确保您完全清楚自己在做什么</center>\n"
 
 msgid "Err, cannot rename "
 msgstr "错误，无法重命名 "
@@ -2326,10 +2390,10 @@ msgid "Protocol not supported"
 msgstr "不支持的协议"
 
 msgid "Protocol not supported: "
-msgstr "不支持的协议："
+msgstr "不支持的协议： "
 
 msgid "XML file not found : "
-msgstr "未找到 XML 文件："
+msgstr "未找到 XML 文件： "
 
 msgid "Invalid DDT file"
 msgstr "无效的 DDT 文件"
@@ -2359,10 +2423,10 @@ msgid "Bad ELM response :"
 msgstr "错误的 ELM 响应："
 
 msgid "ELM response : "
-msgstr "ELM 响应："
+msgstr "ELM 响应： "
 
 msgid "Button request not found : "
-msgstr "未找到按钮对应的请求："
+msgstr "未找到按钮对应的请求： "
 
 msgid "Sending request :"
 msgstr "正在发送请求："
@@ -2374,10 +2438,10 @@ msgid "Command aborted "
 msgstr "命令已中止 "
 
 msgid "Value error of this stuff need a bypass gateway maybe."
-msgstr "此项数值错误，可能需要网关旁路（Bypass Gateway）。"
+msgstr "数值错误：可能需要旁路网关。"
 
 msgid "Request aborted (look at red paramters entries): "
-msgstr "请求已中止（请查看红色参数输入项）："
+msgstr "请求已中止（请查看红色参数输入项）： "
 
 msgid "Delay"
 msgstr "延迟"
@@ -2441,10 +2505,10 @@ msgid "No DTC"
 msgstr "无故障码 (DTC)"
 
 msgid "Invalid DTC response: "
-msgstr "无效的 DTC 响应："
+msgstr "无效的 DTC 响应： "
 
 msgid "DTC parsing error - response: "
-msgstr "DTC 解析错误 - 响应："
+msgstr "DTC 解析错误 - 响应： "
 
 msgid "Diagnostic Trouble Codes"
 msgstr "诊断故障码 (DTC)"
@@ -2480,7 +2544,7 @@ msgid "Waiting..."
 msgstr "等待中..."
 
 msgid "Frame length error: "
-msgstr "数据帧长度错误："
+msgstr "数据帧长度错误： "
 
 msgid "Frame hex error: "
-msgstr "数据帧十六进制格式错误："
+msgstr "数据帧十六进制格式错误： "

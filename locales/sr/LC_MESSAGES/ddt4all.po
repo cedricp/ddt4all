@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ddt4all\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-10 06:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Serbian\n"
@@ -273,11 +273,11 @@ msgstr "Port je None - ne može se promeniti brzina"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s je promenio baudrate uspešno, menjanje UART brzine sada..."
+msgstr "%s: baudrate uspešno promenjen, menja se UART brzina..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate prebačen OK, menjam UART brzinu sada..."
+msgstr "%s: baudrate uspešno promenjen, menja se UART brzina..."
 
 #, python-format
 msgid "Not supported baudrate %s"
@@ -311,7 +311,7 @@ msgid "Connecting to device at port: "
 msgstr "Povezivanje sa uređajem na portu: "
 
 msgid "Using baudrate: "
-msgstr "Korišćenje baudrate: "
+msgstr "Korišćenje baudrate-a: "
 
 msgid "Testing for ELS27 device..."
 msgstr "Testiranje za ELS27 uređaj..."
@@ -320,7 +320,7 @@ msgid "ELS27 device detected: "
 msgstr "ELS27 uređaj detektovan: "
 
 msgid "Using detected baud rate: "
-msgstr "Korišćenje detektovanog baud rate: "
+msgstr "Korišćenje detektovanog baudrate-a: "
 
 msgid "Warning: No ELS27 response detected"
 msgstr "Upozorenje: Nema detektovanog odgovora ELS27"
@@ -350,10 +350,10 @@ msgid "FAIL"
 msgstr "NEUSPEH"
 
 msgid "OK/TIMEOUT"
-msgstr "POTVRDI/ISTEK VREMENA"
+msgstr "OK/ISTEK VREMENA"
 
 msgid "OK"
-msgstr "Potvrdi"
+msgstr "OK"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "Nekompatibilan adapter na ARM jezgri"
@@ -447,7 +447,8 @@ msgstr "WiFi prijem: %s"
 
 #, python-format
 msgid "WiFi socket timed out %s times in a row; reconnect scheduled"
-msgstr "WiFi utičnica je istekla %s puta zaredom; zakazano ponovno povezivanje"
+msgstr ""
+"WiFi soketu je isteklo vreme %s puta zaredom; zakazano ponovno povezivanje"
 
 #, python-format
 msgid "Serial error in read_byte: %s"
@@ -469,7 +470,7 @@ msgid "Error in read(): %s"
 msgstr "Greška u read(): %s"
 
 msgid "WiFi connection - baudrate change not applicable"
-msgstr "WiFi veza - promena baudrate nije primenjiva"
+msgstr "WiFi veza - promena baudrate-a nije primenjiva"
 
 msgid "Attempting WiFi reconnection..."
 msgstr "Pokušaj WiFi ponovnog povezivanja..."
@@ -492,16 +493,34 @@ msgid "Checking port speed:"
 msgstr "Provera brzine porta:"
 
 msgid "WiFi connection - skipping baudrate check"
-msgstr "WiFi veza - preskakanje provere baudrate"
+msgstr "WiFi veza - preskakanje provere baudrate-a"
 
 msgid "Bluetooth connection - skipping baudrate check"
-msgstr "Bluetooth veza - preskakanje provere baudrate"
+msgstr "Bluetooth veza - preskakanje provere baudrate-a"
 
 msgid "Start COM speed: "
 msgstr "Početna COM brzina: "
 
 msgid "ELM not responding"
-msgstr "ELM se ne odaziva"
+msgstr "ELM ne odgovara"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: drajver je odbio %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr "J2534 kanal: %(baud)d bps, 29-bitni=%(ext)s, dopuna=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Podešavanje J2534 kanala nije uspelo: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"ECU jedinice na K-liniji (KWP2000 / ISO8) još nisu podržane u J2534 modulu"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Podešavanje J2534 sniffera nije uspelo: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Ne može se zipovati baza podataka, nema 'ecus' direktorijuma"
@@ -534,7 +553,7 @@ msgid "parts as: "
 msgstr "delovi kao: "
 
 msgid " please review dumpVehicles def."
-msgstr " molimo pregledajte dumpVehicles def."
+msgstr " molimo proverite definiciju dumpVehicles."
 
 msgid "ELS27 V5 CAN pin configuration complete"
 msgstr "ELS27 V5 CAN konfiguracija pinova završena"
@@ -555,7 +574,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD uređaj"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Upozorenje: Zahtev prodavca nije uspeo:"
+msgstr "Upozorenje: Zahtev proizvođača nije uspeo:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -575,11 +594,18 @@ msgid "No COM port selected"
 msgstr "Nije izabran COM port"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "Otvaranje J2534 uređaja %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "Inicijalizacija ELM sa brzinom %i..."
 
 msgid "DoIP connection failed: "
 msgstr "DoIP povezivanje nije uspelo: "
+
+msgid "J2534 connection failed: "
+msgstr "J2534 povezivanje nije uspelo: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "Nema ELM327 ili OBDLINK-SX uređaja na COM portu "
@@ -596,11 +622,11 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE "
-"OTKLJUČATI PODATKE O UDARU AIRBAGA<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</"
-"font>"
+"OTKLJUČATI PODATKE O UDARU AIRBAGA<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO "
+"ZNAČI</font>"
 
 msgid "Check ACU Virgin"
-msgstr "Provera ACU Virgin"
+msgstr "Proveri da li je ACU čist"
 
 msgid "Waiting"
 msgstr "Čekanje"
@@ -625,10 +651,10 @@ msgid "SDS stream: %s"
 msgstr "SDS tok: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR IZVRŠEN</font>"
+msgstr "<font color='green'>BRISANJE IZVRŠENO</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR NIJE USPEO</font>"
+msgstr "<font color='red'>BRISANJE NIJE USPELO</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Programiranje kartice Megane/Scenic II"
@@ -637,7 +663,7 @@ msgid "Keys"
 msgstr "Ključevi"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "UNESITE NAKON PRODAJNOG REŽIMA"
+msgstr "UĐI U POSTPRODAJNI REŽIM"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -693,7 +719,7 @@ msgid ""
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE RESETOVATI "
-"EPS IMMO PODATKE<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"EPS IMMO PODATKE<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "BLANK STATUS & VIN READ"
 msgstr "PRAZAN STATUS I ČITANJE VIN"
@@ -708,7 +734,7 @@ msgid "VIN - WRITE"
 msgstr "VIN - PISANJE"
 
 msgid "Write VIN"
-msgstr "Piši VIN"
+msgstr "Upiši VIN"
 
 msgid "<font color='red'>VIN - INVALID</font>"
 msgstr "<font color='red'>VIN - NEVAŽEĆI</font>"
@@ -740,10 +766,10 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE RESETOVATI EPS "
-"IMMO PODATKE<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"IMMO PODATKE<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "Check EPS Virgin"
-msgstr "Provera EPS Virgin"
+msgstr "Proveri da li je EPS čist"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS nije operativan</font>"
@@ -908,7 +934,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - sačekajte x sekundi"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <datoteka>         - izvrši drugu .cmd datoteku ovde"
+msgstr "include <datoteka>     - izvrši drugu .cmd datoteku ovde"
 
 msgid "Variables:"
 msgstr "Promenljive:"
@@ -1073,7 +1099,7 @@ msgid "Browse"
 msgstr "Pregledaj"
 
 msgid "Refresh"
-msgstr "Osvezi"
+msgstr "Osveži"
 
 msgid "Macro folder:"
 msgstr "Fascikla makroa:"
@@ -1216,7 +1242,7 @@ msgid "A macro is already running."
 msgstr "Makro se već izvršava."
 
 msgid "ddt4all is not available: this plugin must be started from ddt4all."
-msgstr "ddt4all nije dostupan: ovaj priključak se mora pokrenuti iz ddt4all."
+msgstr "ddt4all nije dostupan: ovaj dodatak se mora pokrenuti iz ddt4all."
 
 msgid "No ELM connection: connect ddt4all to the ELM before running a macro."
 msgstr "Nema ELM veze: povežite ddt4all sa ELM-om pre pokretanja makroa."
@@ -1261,10 +1287,10 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE OBRIŠATI VAŠ "
-"UCH<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"UCH<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "Check UCH Virgin"
-msgstr "Provera UCH Virgin"
+msgstr "Proveri da li je UCH čist"
 
 msgid "Virginize UCH"
 msgstr "Očisti UCH (novo stanje)"
@@ -1283,7 +1309,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE OBRIŠATI VAŠ "
-"UCH<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"UCH<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "Megane/Scenic II UCH Reset"
 msgstr "Resetovanje UCH-a Megane/Scenic II"
@@ -1293,7 +1319,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE OBRIŠATI VAŠ "
-"UCH<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"UCH<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "Megane3 AIRBAG Reset"
 msgstr "Resetovanje vazdušnog jastuka Megane3"
@@ -1303,8 +1329,8 @@ msgid ""
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE "
-"OTKLJUČATI PODATKE O UDARU AIRBAGA<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</"
-"font>"
+"OTKLJUČATI PODATKE O UDARU AIRBAGA<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO "
+"ZNAČI</font>"
 
 #, python-format
 msgid "SDS FA stream: %s"
@@ -1319,7 +1345,7 @@ msgid ""
 "MEANS</font>"
 msgstr ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>OVAJ "
-"PLUGIN ĆE RESETOVATI EPS IMMO PODATKE<br>IDITE AKO NEMATE POJMA ŠTA OVO "
+"PLUGIN ĆE RESETOVATI EPS IMMO PODATKE<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO "
 "ZNAČI</font>"
 
 msgid "Megane/Scenic III UCH Reset"
@@ -1330,7 +1356,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE OBRIŠATI VAŠ "
-"UCH<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"UCH<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "RSAT4 AIRBAG Reset"
 msgstr "Resetovanje vazdušnog jastuka RSAT4"
@@ -1342,7 +1368,7 @@ msgid ""
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
 "VIRGINIZER<br><font color='red'>OVAJ PLUGIN ĆE OTKLJUČATI PODATKE O UDARU "
-"AIRBAGA<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"AIRBAGA<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1361,7 +1387,7 @@ msgid "CRC CALCULATOR"
 msgstr "CRC KALKULATOR"
 
 msgid "Zoe water pump Reset"
-msgstr "Reset vodene pumpe Zoe"
+msgstr "Resetovanje vodene pumpe Zoe"
 
 msgid "EVC Tools"
 msgstr "Alatke za EVC"
@@ -1397,8 +1423,8 @@ msgid ""
 "Zoe water pump counters<br><font color='red'>THIS PLUGIN WILL ERASE WATER "
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Brojači pumpe Zoe<br><font color='red'>OVAJ PLUGIN ĆE OBRIŠATI BROJAČE PUMPE "
-"VODE<br>IDITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
+"Brojači vodene pumpe Zoe<br><font color='red'>OVAJ PLUGIN ĆE OBRISATI "
+"BROJAČE VODENE PUMPE<br>ODUSTANITE AKO NEMATE POJMA ŠTA OVO ZNAČI</font>"
 
 msgid "Check values"
 msgstr "Proveri vrednosti"
@@ -1414,9 +1440,9 @@ msgid ""
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>SAVETI</h1><ul><li>Ubacite karticu ključ</li><li>Postavite u D poziciji</"
-"li><li>Pritisnite/Držite START dok se ne pojavi poruka <b>Uklonite karticu</"
-"b></li><li>Postavite u P poziciji</li><li>Držite ključ karticu ubačenom</"
+"<h1>SAVETI</h1><ul><li>Ubacite KARTICU ključ</li><li>Postavite u položaj D</"
+"li><li>Držite pritisnut START dok se ne pojavi poruka <b>Izvadite karticu</"
+"b></li><li>Postavite u položaj P</li><li>Ostavite karticu ključ ubačenu</"
 "li></ul>"
 
 msgid "<font color='green'>Values read</font>"
@@ -1432,34 +1458,34 @@ msgid "Reading High speed"
 msgstr "Čitanje visoke brzine"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON IZVRŠEN</font>"
+msgstr "<font color='green'>BRISANJE V_Timer_DrivWEP_ON IZVRŠENO</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>CLEAR V_Timer_DrivWEP_ON NIJE USPEO</font>"
+msgstr "<font color='red'>BRISANJE V_Timer_DrivWEP_ON NIJE USPELO</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Low IZVRŠEN</font>"
+msgstr "<font color='green'>BRISANJE NISKE BRZINE IZVRŠENO</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR NISKO NIJE USPEO</font>"
+msgstr "<font color='red'>BRISANJE NISKE BRZINE NIJE USPELO</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Medium IZVRŠEN</font>"
+msgstr "<font color='green'>BRISANJE SREDNJE BRZINE IZVRŠENO</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR SREDNJE NIJE USPEO</font>"
+msgstr "<font color='red'>BRISANJE SREDNJE BRZINE NIJE USPELO</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR HIGH IZVRŠEN</font>"
+msgstr "<font color='green'>BRISANJE VISOKE BRZINE IZVRŠENO</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR VISOKO NIJE USPEO</font>"
+msgstr "<font color='red'>BRISANJE VISOKE BRZINE NIJE USPELO</font>"
 
 msgid "Add"
 msgstr "Dodaj"
 
 msgid "Del"
-msgstr "Brisanje"
+msgstr "Obriši"
 
 msgid "Move up"
 msgstr "Pomeri gore"
@@ -1469,7 +1495,7 @@ msgstr "Proveri"
 
 #, python-format
 msgid "Request %s not found"
-msgstr "Zahtev %s nije pronadjen"
+msgstr "Zahtev %s nije pronađen"
 
 #, python-format
 msgid ""
@@ -1491,7 +1517,7 @@ msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
 msgid "Delay;Request"
-msgstr "Kasnjenje;Zahtev"
+msgstr "Kašnjenje;Zahtev"
 
 msgid "Screen initialization"
 msgstr "Inicijalizacija prikaza"
@@ -1512,7 +1538,7 @@ msgid "Remove selected"
 msgstr "Ukloni izabrano"
 
 msgid "Reload"
-msgstr "Ponovo ucitaj"
+msgstr "Ponovo učitaj"
 
 msgid "Validate changes"
 msgstr "Proveri promene"
@@ -1527,14 +1553,14 @@ msgid "Numeric"
 msgstr "Numerički"
 
 msgid "Numeric items"
-msgstr "Brojcane stavke"
+msgstr "Brojčane stavke"
 
 msgid "Hex"
 msgstr "Heksadecimalno"
 
 #, python-format
 msgid "Data is used by request %s"
-msgstr "Podaci se koriste u zahtevu %s"
+msgstr "Podatke koristi zahtev %s"
 
 msgid "New data"
 msgstr "Novi podaci"
@@ -1555,7 +1581,7 @@ msgid "Add to screen"
 msgstr "Dodaj na prikaz"
 
 msgid "ECU Function address"
-msgstr "Adresa funkcije ECU"
+msgstr "Adresa funkcije ECU-a"
 
 msgid "ECU Protocol"
 msgstr "Protokol ECU-a"
@@ -1612,13 +1638,13 @@ msgid "Number of bytes"
 msgstr "Broj bajtova"
 
 msgid "Send request bytes (HEX)"
-msgstr "Posalji zahtev u bajtima (HEX)"
+msgstr "Pošalji bajtove zahteva (HEX)"
 
 msgid "Receive bytes (HEX)"
-msgstr "Primljeni bajtovi (HEX)"
+msgstr "Primi bajtove (HEX)"
 
 msgid "Data length"
-msgstr "Duzina podataka"
+msgstr "Dužina podataka"
 
 msgid "Shift byte count"
 msgstr "Broj bajtova pomeraja"
@@ -1642,22 +1668,22 @@ msgid "Plant"
 msgstr "Fabrika"
 
 msgid "After Sale"
-msgstr "Posle prodaje"
+msgstr "Postprodaja"
 
 msgid "Engineering"
 msgstr "Inženjering"
 
 msgid "Supplier"
-msgstr "Proizvodjac"
+msgstr "Dobavljač"
 
 msgid "Reload requests"
-msgstr "Zahtev za ponovno ucitavanje"
+msgstr "Ponovo učitaj zahteve"
 
 msgid "Add request"
 msgstr "Dodaj zahtev"
 
 msgid "Send bytes"
-msgstr "Posalji bajtove"
+msgstr "Pošalji bajtove"
 
 msgid "Receive bytes"
 msgstr "Primi bajtove"
@@ -1666,7 +1692,7 @@ msgid "Request name;Bytes;Manual"
 msgstr "Naziv zahteva;Bajtovi;Ručno"
 
 msgid "No request named"
-msgstr "Nema naziva zahteva"
+msgstr "Nema zahteva sa nazivom"
 
 msgid "Found similar"
 msgstr "Pronađeno slično"
@@ -1687,8 +1713,8 @@ msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
 "this application more reliable</center>"
 msgstr ""
-"<center>Ovaj softver je besplatan, ali trebam mi novac za kupovinu kablova/"
-"ECU-ova i da učinim ovu aplikaciju pouzdanijom</center>"
+"<center>Ovaj softver je besplatan, ali mi je potreban novac za kupovinu "
+"kablova/ECU-ova i da učinim ovu aplikaciju pouzdanijom</center>"
 
 msgid "Yes I contribute"
 msgstr "Da, doprineću"
@@ -1714,6 +1740,49 @@ msgstr "Pretraga vozila"
 msgid "No vehicles available"
 msgstr "Nema dostupnih vozila"
 
+msgid "connected"
+msgstr "povezano"
+
+msgid "in use by another program"
+msgstr "koristi ga drugi program"
+
+msgid "not detected"
+msgstr "nije otkriveno"
+
+msgid "driver error"
+msgstr "greška drajvera"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "J2534 pretraga nije uspela: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "Otvaranje J2534 drajvera: "
+
+msgid "Battery voltage: "
+msgstr "Napon akumulatora: "
+
+msgid "Battery voltage not available: "
+msgstr "Napon akumulatora nije dostupan: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "ISO15765 kanal na 500 kbps je uspešno otvoren"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Nije moguće otvoriti ISO15765 kanal: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Scanning for J2534 devices..."
+msgstr "Traženje J2534 uređaja..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "Nisu pronađeni J2534 drajveri. Instalirajte drajver svog interfejsa."
+
 #, python-format
 msgid "%d loaded ECUs in database."
 msgstr "%d učitanih ECU jedinica u bazi podataka."
@@ -1729,7 +1798,7 @@ msgid ""
 "Download the ECU database separately and copy the file (`ecu.zip` or the "
 "original DDT2000 XML database (`DDT2000DATA`)) to:\n"
 msgstr ""
-"Preuzmite bazu podataka ECU odvojeno i kopirajte fajl (`ecu.zip` ili "
+"Preuzmite bazu podataka ECU odvojeno i kopirajte datoteku (`ecu.zip` ili "
 "originalnu bazu podataka XML DDT2000 (`DDT2000DATA`)) u:\n"
 
 msgid "DDT4All Documentation"
@@ -1741,7 +1810,7 @@ msgstr "WebEngine nije dostupan."
 msgid ""
 "For full documentation with web browsing capability, install PyQtWebEngine:"
 msgstr ""
-"Za potpunu dokumentaciju sa mogućnošću web pretraživanja, instalirajte "
+"Za potpunu dokumentaciju sa mogućnošću pregledanja veba, instalirajte "
 "PyQtWebEngine:"
 
 msgid "Visit the online documentation at:"
@@ -1753,7 +1822,7 @@ msgstr ""
 "dostupna."
 
 msgid "Refresh rate (ms):"
-msgstr "Vreme osvezavanja (ms):"
+msgstr "Brzina osvežavanja (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
 msgstr "CAN timeout (ms) [0:AUTO] :"
@@ -1780,7 +1849,7 @@ msgid "Ecu parameters"
 msgstr "ECU parametri"
 
 msgid "Screen Window"
-msgstr "Prozor ekrana"
+msgstr "Prozor prikaza"
 
 msgid "Screens"
 msgstr "Prikazi"
@@ -1792,25 +1861,25 @@ msgid "Ecu Window"
 msgstr "ECU prozor"
 
 msgid "Ecu List Window"
-msgstr "Prozor sa listom ECU"
+msgstr "Prozor sa listom ECU-a"
 
 msgid "ToolBar"
 msgstr "Traka sa alatkama"
 
 msgid "Read DTC"
-msgstr "Citaj DTC"
+msgstr "Čitaj DTC"
 
 msgid "Full log"
-msgstr "Pun izvestaj"
+msgstr "Potpun dnevnik"
 
 msgid "Expert mode (enable writing)"
-msgstr "Ekspertski mod (omogućeno upisivanje)"
+msgstr "Ekspertski režim (omogući upisivanje)"
 
 msgid "Auto refresh"
 msgstr "Automatsko osvežavanje"
 
 msgid "Refresh (one shot)"
-msgstr "Osvezavanje (jednom)"
+msgstr "Osveži (jednom)"
 
 msgid "Manual command"
 msgstr "Ručna komanda"
@@ -1828,7 +1897,7 @@ msgid "Zoom Out"
 msgstr "Umanji"
 
 msgid "UI Edit"
-msgstr "UI uređivanje"
+msgstr "Uredi UI"
 
 msgid "File"
 msgstr "Datoteka"
@@ -1837,13 +1906,13 @@ msgid "Open XML"
 msgstr "Otvori XML"
 
 msgid "Save current ECU"
-msgstr "Sacuvaj trenutni ECU"
+msgstr "Sačuvaj trenutni ECU"
 
 msgid "Save last record"
 msgstr "Sačuvaj poslednji zapis"
 
 msgid "Save ECU list"
-msgstr "Sacuvaj listu ECU"
+msgstr "Sačuvaj listu ECU-a"
 
 msgid "Exit"
 msgstr "Izlaz"
@@ -1897,13 +1966,13 @@ msgid "New Screen"
 msgstr "Novi prikaz"
 
 msgid "Rename"
-msgstr "Promeni naziv"
+msgstr "Preimenuj"
 
 msgid "Plugins"
-msgstr "Priključci (dodaci)"
+msgstr "Dodaci"
 
 msgid "Cannot load plugin "
-msgstr "Nije moguće učitati plugin "
+msgstr "Nije moguće učitati dodatak "
 
 msgid "Help"
 msgstr "Pomoć"
@@ -1915,7 +1984,7 @@ msgid "About Developers"
 msgstr "O programerima"
 
 msgid "Get Git update"
-msgstr "Nabavi Git ažuriranje"
+msgstr "Preuzmi Git ažuriranje"
 
 msgid "About"
 msgstr "O programu"
@@ -1936,17 +2005,17 @@ msgid "Last selected vehicle and ECU history has been cleared."
 msgstr "Istorija poslednjeg izabranog vozila i ECU je obrisana."
 
 msgid "Configuration Reset"
-msgstr "Konfiguracija obrisana"
+msgstr "Konfiguracija resetovana"
 
 msgid "The configuration has been reset."
-msgstr "Konfiguracija je obrisana."
+msgstr "Konfiguracija je resetovana."
 
 msgid "Options"
 msgstr "Opcije"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Greška ažuriranja meni trake: %s"
+msgstr "Greška pri ažuriranju trake menija: %s"
 
 msgid "CAN Line 1 Auto"
 msgstr "CAN linija 1 Auto"
@@ -1973,28 +2042,28 @@ msgid "ISO8"
 msgstr "Protokol ISO8"
 
 msgid "Save database (keep '.zip' extension)"
-msgstr "Sačuvaj bazu podataka (zadrži '.zip' ekstenziju)"
+msgstr "Sačuvaj bazu podataka (zadržite ekstenziju '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
 msgstr "Zipovanje XML baze podataka... (ovo može potrajati nekoliko minuta)"
 
 msgid "Zip job finished"
-msgstr "Završeno zipovanje baze podataka"
+msgstr "Zipovanje završeno"
 
 msgid "No database found"
 msgstr "Baza podataka nije pronađena"
 
 msgid "Check documentation"
-msgstr "Proverite dokumentaciju"
+msgstr "Pogledajte dokumentaciju"
 
 msgid "Enter new name"
-msgstr "Unesi novo ime za kategoriju ili ekran"
+msgstr "Unesite novo ime"
 
 msgid "Enter category name"
-msgstr "Unesi ime nove kategorije"
+msgstr "Unesite ime kategorije"
 
 msgid "Please select a category before creating new screen"
-msgstr "Molimo odaberite kategoriju pre nego što napravite novi ekran"
+msgstr "Izaberite kategoriju pre pravljenja novog prikaza"
 
 msgid "Enter screen name"
 msgstr "Unesite ime prikaza"
@@ -2012,22 +2081,22 @@ msgid "Scan options"
 msgstr "Opcije skeniranja"
 
 msgid "EDITION MODE"
-msgstr "MOD IZMENA"
+msgstr "REŽIM UREĐIVANJA"
 
 msgid "CONNECTED"
-msgstr "POVEZAN"
+msgstr "POVEZANO"
 
 msgid "DISCONNECTED"
-msgstr "PREKINUTA VEZA"
+msgstr "VEZA PREKINUTA"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Sačuvaj vozilo (zadrži '.ecu' ekstenziju)"
+msgstr "Sačuvaj vozilo (zadržite ekstenziju '.ecu')"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "Sačuvaj ECU (zadrži '.json' ekstenziju)"
+msgstr "Sačuvaj ECU (zadržite ekstenziju '.json')"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Sačuvaj zapis (zadrži '.txt' ekstenziju)"
+msgstr "Sačuvaj zapis (zadržite ekstenziju '.txt')"
 
 msgid "Recorded "
 msgstr "Snimljeno "
@@ -2082,16 +2151,16 @@ msgid "Connected mode"
 msgstr "Povezani režim"
 
 msgid "Edition mode"
-msgstr "Mod izmena"
+msgstr "Režim uređivanja"
 
 msgid "ELM benchmark"
-msgstr "ELM rezultati testa"
+msgstr "Test performansi ELM"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Upozoren sam da mogu oštetiti moje vozilo ako pogrešno koristim"
+msgstr "Prihvatam da nepravilna upotreba može oštetiti moje vozilo."
 
 msgid "Enable CAN2"
 msgstr "Omogući CAN2"
@@ -2106,10 +2175,10 @@ msgid "Enable DoIP Scan"
 msgstr "Omogući DoIP skeniranje"
 
 msgid "DoIP (Diagnostics over IP) Configuration (Experimental)"
-msgstr "DoIP (Dijagnostika preko IP) Konfiguracija (Eksperimentalno)"
+msgstr "Konfiguracija DoIP (Dijagnostika preko IP) (eksperimentalno)"
 
 msgid "Device Preset : "
-msgstr "Podešavanje uređaja : "
+msgstr "Predefinisano podešavanje uređaja : "
 
 msgid "Custom"
 msgstr "Prilagođeno"
@@ -2130,7 +2199,7 @@ msgid "Generic DoIP"
 msgstr "Generički DoIP"
 
 msgid "DoIP Target IP : "
-msgstr "DoIP ciljna IP : "
+msgstr "DoIP ciljni IP : "
 
 msgid "DoIP Port : "
 msgstr "DoIP port: "
@@ -2139,13 +2208,13 @@ msgid "DoIP Timeout (seconds) : "
 msgstr "DoIP timeout (sekunde) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Omogući otkrivanje najave vozila"
+msgstr "Omogući otkrivanje objava vozila"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Automatsko ponovno povezivanje pri gubitku veze"
 
 msgid "Change UART speed"
-msgstr "Promena UART brzine"
+msgstr "Promeni UART brzinu"
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2166,13 +2235,13 @@ msgid "Checking..."
 msgstr "Proveravanje..."
 
 msgid "Please enter WiFi adapter IP address"
-msgstr "Molim unesite IP adresu WiFi adaptera"
+msgstr "Unesite IP adresu WiFi adaptera"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
 msgstr "Neispravan WiFi format. Koristite IP:PORT (npr. 192.168.0.10:35000)"
 
 msgid "Please select a serial port"
-msgstr "Molim izaberite serijski port"
+msgstr "Izaberite serijski port"
 
 msgid "Selected port is no longer available"
 msgstr "Izabrani port više nije dostupan"
@@ -2196,10 +2265,10 @@ msgid "1. Check device is properly connected"
 msgstr "1. Proverite da je uređaj pravilno povezan"
 
 msgid "2. Try different baud rates"
-msgstr "2. Pokušajte različite baud brzine"
+msgstr "2. Pokušajte sa različitim baudrate-ovima"
 
 msgid "3. Ensure device drivers are installed"
-msgstr "3. Osigurajte da su drajveri uređaja instalirani"
+msgstr "3. Uverite se da su drajveri uređaja instalirani"
 
 msgid "4. Check port permissions (Linux/macOS)"
 msgstr "4. Proverite dozvole za port (Linux/macOS)"
@@ -2215,21 +2284,21 @@ msgstr "Resetuj i proveri ponovo"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Greška ažuriranja liste portova: %s"
+msgstr "Greška pri ažuriranju liste portova: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr "VGate iCar Pro izabran - Poboljšana STN/STPX podrška omogućena"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Podrška za duge komande i komunikacija visoke brzine dostupna"
+msgstr "Dostupna podrška za duge komande i komunikacija velike brzine"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
-msgstr "Primenjena DoIP postavka: %(name)s -> %(ip)s"
+msgstr "Primenjeno predefinisano DoIP podešavanje: %(name)s -> %(ip)s"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s (IP unchanged)"
-msgstr "Primenjena DoIP postavka: %(name)s (IP nepromenjen)"
+msgstr "Primenjeno predefinisano DoIP podešavanje: %(name)s (IP nepromenjen)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
@@ -2237,7 +2306,7 @@ msgstr "Greška pri pripremi DoIP ažuriranja: %s"
 
 #, python-format
 msgid "Applied %s preset:"
-msgstr "Primenjena %s postavka:"
+msgstr "Primenjeno predefinisano podešavanje %s:"
 
 #, python-format
 msgid "  IP: %s"
@@ -2249,14 +2318,14 @@ msgstr "  Komunikacioni port: %s"
 
 #, python-format
 msgid "  Timeout: %ss"
-msgstr "  Istek vremena: %ss"
+msgstr "  Vremensko ograničenje: %ss"
 
 msgid "  Configuration saved and device list reloaded"
 msgstr "  Konfiguracija sačuvana i lista uređaja ponovo učitana"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Greška u forsiranom DoIP ažuriranju: %s"
+msgstr "Greška u prinudnom DoIP ažuriranju: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
@@ -2273,23 +2342,20 @@ msgstr "DoIP uređaj uklonjen sa liste (skeniranje onemogućeno)"
 msgid "Error in targeted DoIP update: %s"
 msgstr "Greška u ciljanom DoIP ažuriranju: %s"
 
-msgid "N/A"
-msgstr "N/D"
-
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Dijagnostika preko IP) izabran"
 
 msgid "Ethernet-based diagnostic communication"
-msgstr "Dijagnostična komunikacija bazirana na Ethernetu"
+msgstr "Dijagnostička komunikacija zasnovana na Ethernetu"
 
 msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Izaberite ISO 13400 DoIP entitet po njegovoj IP adresi"
 
 msgid "You must check the recommandations"
-msgstr "Morate proveriti preporuke"
+msgstr "Morate označiti preporuke"
 
 msgid "Please select a communication port"
-msgstr "Molim izaberite port za komunikaciju"
+msgstr "Izaberite komunikacioni port"
 
 msgid "ECU Command"
 msgstr "ECU komanda"
@@ -2310,7 +2376,7 @@ msgid "Compute frame"
 msgstr "Izračunaj okvir"
 
 msgid "Data received"
-msgstr "Podaci primljeni"
+msgstr "Primljeni podaci"
 
 msgid "Execute"
 msgstr "Izvrši"
@@ -2321,14 +2387,14 @@ msgid ""
 "<center>and if you know exactely what you do</center>\n"
 msgstr ""
 "<center>Ova funkcija je eksperimentalna</center>\n"
-"<center>Koristite na sopstveni rizik</center>\n"
-"<center>i ako tačno znate šta radite</center>\n"
+"<center>Koristite je na sopstveni rizik</center>\n"
+"<center>i samo ako tačno znate šta radite</center>\n"
 
 msgid "Err, cannot rename "
-msgstr "Greška, ne može se preimenovati "
+msgstr "Greška, nije moguće preimenovati "
 
 msgid "To be able to edit your screen, first export it in JSON format"
-msgstr "Da bi mogli da izmenite svoj prikaz, isti prvo izvezite u JSON formatu"
+msgstr "Da biste mogli da uredite svoj prikaz, prvo ga izvezite u JSON formatu"
 
 msgid "Enter label name"
 msgstr "Unesite ime oznake"
@@ -2352,10 +2418,10 @@ msgid "Diagnotic session"
 msgstr "Dijagnostička sesija"
 
 msgid "Input"
-msgstr "Ulazni"
+msgstr "Ulaz"
 
 msgid "Output"
-msgstr "Izlazni"
+msgstr "Izlaz"
 
 msgid "Protocol not supported"
 msgstr "Protokol nije podržan"
@@ -2364,19 +2430,19 @@ msgid "Protocol not supported: "
 msgstr "Protokol nije podržan: "
 
 msgid "XML file not found : "
-msgstr "XML fajl nije pronađen: "
+msgstr "XML datoteka nije pronađena: "
 
 msgid "Invalid DDT file"
-msgstr "Pogresan DDT fajl"
+msgstr "Nevažeća DDT datoteka"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "Veza sa ELM izgubljena, pokušaj ponovnog povezivanja..."
+msgstr "Veza sa ELM je izgubljena, pokušaj ponovnog povezivanja..."
 
 msgid "Cannot reconnect..."
-msgstr "Ne može se ponovo povezati..."
+msgstr "Nije moguće ponovo se povezati..."
 
 msgid "Switching to session mode"
-msgstr "Prebacivanje u mod sesije"
+msgstr "Prebacivanje u režim sesije"
 
 msgid "Sending ELM request :"
 msgstr "Slanje ELM zahteva:"
@@ -2391,7 +2457,7 @@ msgid "Sending simulated ELM request :"
 msgstr "Slanje simuliranog ELM zahteva:"
 
 msgid "Bad ELM response :"
-msgstr "Loš ELM odgovor :"
+msgstr "Neispravan ELM odgovor:"
 
 msgid "ELM response : "
 msgstr "ELM odgovor: "
@@ -2424,14 +2490,14 @@ msgid ""
 "<center>BLOCKED COMMAND</center>\n"
 "Activate expert mode to unlock"
 msgstr ""
-"<center>BLOKIRANA NAREDBA</center>\n"
-"Aktivirajte ekspertni režim za otključavanje"
+"<center>BLOKIRANA KOMANDA</center>\n"
+"Aktivirajte ekspertski režim za otključavanje"
 
 msgid "Writing parameter"
-msgstr "ECU parametri"
+msgstr "Upisivanje parametra"
 
 msgid "Blocked writing parameter"
-msgstr "Blokiran parametar pisanja"
+msgstr "Upisivanje parametra blokirano"
 
 msgid "Invalid"
 msgstr "Nevažeći"
@@ -2449,34 +2515,34 @@ msgid "Clearing DTC information"
 msgstr "Brisanje DTC informacija"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
-msgstr "Nema zahteva ClearDTC za taj ECU, poslaće uobičajeni 14FF00"
+msgstr "Nema zahteva ClearDTC za taj ECU, biće poslat podrazumevani 14FF00"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
-msgstr "<center>Ovim brišete dijagnostičke kodove grešaka</center>"
+msgstr "<center>Upravo ćete obrisati dijagnostičke kodove grešaka</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Da li ste sigurni da to želite.</center>"
+msgstr "<center>Da li ste sigurni da to želite?</center>"
 
 msgid "Clear DTC failed"
-msgstr "Brisanje DTC neuspelo"
+msgstr "Brisanje DTC nije uspelo"
 
 msgid "Clear DTC successfully done"
-msgstr "Brisanje DTC uspešno završeno"
+msgstr "Brisanje DTC je uspešno završeno"
 
 msgid "No ReadDTC request for that ECU"
 msgstr "Nema zahteva ReadDTC za taj ECU"
 
 msgid "Invalid response for ReadDTC command"
-msgstr "Pogrešan odgovor na komandu ReadDTC"
+msgstr "Nevažeći odgovor na komandu ReadDTC"
 
 msgid "Read DTC returned an error"
-msgstr "Čitanje DTC vratilo grešku"
+msgstr "Čitanje DTC je vratilo grešku"
 
 msgid "No DTC"
 msgstr "Nema DTC"
 
 msgid "Invalid DTC response: "
-msgstr "Neispravan DTC odgovor: "
+msgstr "Nevažeći DTC odgovor: "
 
 msgid "DTC parsing error - response: "
 msgstr "Greška analize DTC - odgovor: "
@@ -2485,16 +2551,16 @@ msgid "Diagnostic Trouble Codes"
 msgstr "Dijagnostički kodovi grešaka"
 
 msgid "Clear ALL DTC"
-msgstr "Obrisi SVE DTC"
+msgstr "Obriši SVE DTC"
 
 msgid "ECU trouble codes"
-msgstr "ECU kodovi grešaka"
+msgstr "Kodovi grešaka ECU-a"
 
 msgid "Parsing screen "
-msgstr "Analiza ekrana "
+msgstr "Analiza prikaza "
 
 msgid "found request in input "
-msgstr "zahtev pronađen na ulazu "
+msgstr "zahtev pronađen u ulazu "
 
 msgid "found in display "
 msgstr "pronađeno u prikazu "
