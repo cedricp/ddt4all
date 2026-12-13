@@ -1,9 +1,9 @@
-"""J2534 (PassThru) backend for DDT4All -- first draft, CAN / ISO15765 only.
+"""J2534 (PassThru) backend for DDT4All -- CAN / ISO15765 only.
 
-Suggested location: ddt4all/core/j2534/j2534_device.py
-
-Status: NOT tested on real hardware (OpenPort 2.0). Constants follow SAE J2534-1
-v04.04 -- verify them against j2534.h / the vendor SDK before trusting them.
+Status: device detection, CAN ECU scan and connecting to ECUs tested on real hardware
+with Tactrix OpenPort 2.0 and GODIAG GD101. Writing to ECUs, the CAN sniffer and
+automatic reconnection are NOT tested on hardware yet.
+Constants follow SAE J2534-1 v04.04.
 Windows only. A 32-bit driver (OpenPort 2.0) needs 32-bit Python; 64-bit drivers need 64-bit Python.
 
 Generic by design: nothing here is OpenPort-specific. Any driver registered under
@@ -37,7 +37,7 @@ from ddt4all.file_manager import get_logs_dir
 
 _ = options.translator('ddt4all')
 
-# ---- J2534-1 v04.04 constants (verify against j2534.h) ----------------------
+# ---- J2534-1 v04.04 constants -----------------------------------------------
 CAN = 5
 ISO15765 = 6
 PASS_FILTER = 1
@@ -464,7 +464,7 @@ class J2534Device(elm_mod.ELM):
         if command[:2] in ("AT", "ST"):
             return "OK"  # ELM/STN configuration -- meaningless for J2534
         if self.currentprotocol != "can":
-            return "WRONG RESPONSE"  # K-line not implemented in this draft
+            return "WRONG RESPONSE"  # K-line not implemented
         return self.send_can(command)
 
     def start_session_can(self, start_session):
@@ -702,7 +702,7 @@ class J2534Device(elm_mod.ELM):
             return "WRONG RESPONSE"
         return hexstr
 
-    # ---- K-line: not implemented in this draft ----------------------------------
+    # ---- K-line: not implemented --------------------------------------------------
     def _warn_kline(self):
         if self._kline_warned:
             return

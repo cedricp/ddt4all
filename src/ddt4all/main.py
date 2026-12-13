@@ -168,14 +168,15 @@ def main(argv=None) -> int:
 
         if options.elm_failed:
             pc.show()
-            pc.logview.append(options.get_last_error())
+            last_error = options.get_last_error()  # reading it clears it: call only once
+            pc.logview.append(last_error)
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
             if pc.adapter.upper() == "DOIP":
-                msgbox.setText(_("DoIP connection failed: ") + options.get_last_error())
+                msgbox.setText(_("DoIP connection failed: ") + last_error)
             elif pc.adapter.upper() == "J2534":
-                msgbox.setText(_("J2534 connection failed: ") + options.get_last_error())
+                msgbox.setText(_("J2534 connection failed: ") + last_error)
             else:
                 msgbox.setText(_("No ELM327 or OBDLINK-SX detected on COM port ") + options.port)
             msgbox.exec_()

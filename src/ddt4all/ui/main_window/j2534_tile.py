@@ -1,15 +1,12 @@
 """J2534 PassThru tile for the device-selection ("Options") dialog.
 
-Suggested location: ddt4all/ui/main_window/j2534_tile.py
-
 Clicking the tile replaces the contents of the dialog's existing device list with the
 installed J2534 drivers (OpenPort 2.0, GODIAG GD101, ...), marking which of them has a
 device plugged in right now. "Connected mode" then works as for any other entry:
 self.ports[...] holds (dll_path, description, "J2534", status), so
 self.port = dll_path and options.port_name = description.
 
-Status: NOT run against real PyQt5 -- only byte-compiled and exercised with a small fake
-Qt layer (tile exclusivity, list filling, guards against the 2 s serial rescan timer).
+Status: device detection tested on real hardware with OpenPort 2.0 and GODIAG GD101.
 """
 
 import os
