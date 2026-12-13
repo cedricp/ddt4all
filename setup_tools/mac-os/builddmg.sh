@@ -312,8 +312,15 @@ if find "$STAGING_DIR" -iname ecu.zip -print -quit | grep -q .; then
 fi
 
 log "Creating the DMG..."
-hdiutil create -quiet -volname "DDT4ALL" -srcfolder "$STAGING_DIR" \
-    -ov -format UDZO "$DMG_TEMP"
+# hdiutil can fail intermittently on CI runners (e.g. "Resource busy").
+attempt=1
+until hdiutil create -volname "DDT4ALL" -srcfolder "$STAGING_DIR" \
+    -ov -format UDZO "$DMG_TEMP"; do
+    (( attempt < 5 )) || fail "hdiutil create failed after $attempt attempts."
+    warn "hdiutil create failed (attempt $attempt); retrying..."
+    sleep $(( attempt * 5 ))
+    attempt=$(( attempt + 1 ))
+done
 [[ -s "$DMG_TEMP" ]] || fail "hdiutil did not create the DMG."
 mv "$DMG_TEMP" "$DMG"
 
