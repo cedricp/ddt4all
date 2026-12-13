@@ -7,8 +7,8 @@ the DMG.
 
 ## Install the app and ECU database
 
-1. Download `DDT4ALL-macOS-x86_64.dmg` for an Intel Mac or
-   `DDT4ALL-macOS-arm64.dmg` for Apple Silicon from the GitHub Release.
+1. Download `DDT4ALL-macOS-vX.Y.Z-x86_64.dmg` for an Intel Mac or
+   `DDT4ALL-macOS-vX.Y.Z-arm64.dmg` for Apple Silicon from the GitHub Release.
 2. Open the DMG and drag `DDT4ALL.app` to `Applications`.
 3. Obtain the separately distributed, authorized `ecu.zip` database archive.
    The app and its GitHub Release do not contain or download this archive.
@@ -43,8 +43,8 @@ is also packaged; source releases do not include this ignored dataset.
 
 | DMG | Supported Mac | Build runner |
 |---|---|---|
-| `DDT4ALL-macOS-x86_64.dmg` | Intel Macs; Apple Silicon with Rosetta 2 | Intel `macos-15-intel` |
-| `DDT4ALL-macOS-arm64.dmg` | Apple Silicon Macs | Apple Silicon `macos-15` |
+| `DDT4ALL-macOS-vX.Y.Z-x86_64.dmg` | Intel Macs; Apple Silicon with Rosetta 2 | Intel `macos-15-intel` |
+| `DDT4ALL-macOS-vX.Y.Z-arm64.dmg` | Apple Silicon Macs | Apple Silicon `macos-15` |
 
 These are separate native builds. Python, PyQt5, Qt, libusb, and all bundled
 native extensions must match the requested architecture; the build verifies
@@ -95,8 +95,8 @@ on an Intel Mac is also supported. Do not mix arm64 and x86_64 dependencies.
 Outputs are isolated by architecture so one build cannot overwrite the other:
 
 ```text
-setup_tools/mac-os/dist/x86_64/DDT4ALL-macOS-x86_64.dmg
-setup_tools/mac-os/dist/arm64/DDT4ALL-macOS-arm64.dmg
+setup_tools/mac-os/dist/x86_64/DDT4ALL-macOS-vX.Y.Z-x86_64.dmg
+setup_tools/mac-os/dist/arm64/DDT4ALL-macOS-vX.Y.Z-arm64.dmg
 ```
 
 The build requires the tracked application sources and icon, but does not
@@ -132,8 +132,8 @@ checks, then uploads its named installer as an Actions artifact. The release
 job runs only after both matrix builds and both artifact checks succeed, then
 creates or updates the tag's GitHub Release with:
 
-- `DDT4ALL-macOS-x86_64.dmg`
-- `DDT4ALL-macOS-arm64.dmg`
+- `DDT4ALL-macOS-vX.Y.Z-x86_64.dmg`
+- `DDT4ALL-macOS-vX.Y.Z-arm64.dmg`
 
 Build artifacts can also be downloaded from the workflow run's **Artifacts**
 section. The release notes explain architecture selection and separate ECU

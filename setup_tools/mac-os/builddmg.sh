@@ -298,7 +298,7 @@ SMOKE_DIR=""
 
 warn "This app and DMG are unsigned and not notarized. macOS Gatekeeper may require a user-approved override on first launch."
 
-DMG_NAME="DDT4ALL-macOS-${TARGET_ARCH}.dmg"
+DMG_NAME="DDT4ALL-macOS-v${VERSION}-${TARGET_ARCH}.dmg"
 DMG="$DIST_DIR/$DMG_NAME"
 DMG_TEMP="$DIST_DIR/.${DMG_NAME}.tmp.dmg"
 STAGING_DIR="$BUILD_DIR/dmg-staging"
