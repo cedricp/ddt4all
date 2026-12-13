@@ -10,6 +10,7 @@ import PyQt5.QtWidgets as widgets
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
+from ddt4all.ui.main_window.j2534_tile import J2534TileMixin, j2534_checker
 from ddt4all.ui.main_window.icons_paths import (
     ICON_BT,
     ICON_DERELEK,
@@ -48,7 +49,7 @@ class PortScanWorker(core.QThread):
         self.portsFound.emit(ports or [])
 
 
-class MainWindowOptions(widgets.QDialog):
+class MainWindowOptions(J2534TileMixin, widgets.QDialog):
     def __init__(self, app):
         portSpeeds = [38400, 57600, 115200, 230400, 500000, 1000000]
         self.port = None
@@ -159,6 +160,8 @@ class MainWindowOptions(widgets.QDialog):
         self.doipbutton.setCheckable(True)
         self.doipbutton.setToolTip(_("DoIP (Diagnostics over IP)"))
         medialayout.addWidget(self.doipbutton)
+
+        self._init_j2534_tile(medialayout)
 
         layout.addLayout(medialayout)
 
@@ -542,7 +545,8 @@ class MainWindowOptions(widgets.QDialog):
             # Process events to update UI
             core.QCoreApplication.processEvents()
             
-            res = elm.elm_checker(port, speed, self.adapter, self.logview, core.QCoreApplication) 
+            checker = j2534_checker if self._j2534_active() else elm.elm_checker
+            res = checker(port, speed, self.adapter, self.logview, core.QCoreApplication)
             if not res:
                 error_msg = options.get_last_error()
                 if error_msg:
@@ -571,6 +575,8 @@ class MainWindowOptions(widgets.QDialog):
             
     def rescan_ports(self):
         """Enhanced port rescanning with device identification"""
+        if self._j2534_active():
+            return
         if self._scan_worker is not None and self._scan_worker.isRunning():
             return
         self._scan_worker = PortScanWorker()
@@ -578,6 +584,8 @@ class MainWindowOptions(widgets.QDialog):
         self._scan_worker.start()
 
     def _on_ports_found(self, ports):
+        if self._j2534_active():
+            return
         try:
             if not ports:
                 self.listview.clear()

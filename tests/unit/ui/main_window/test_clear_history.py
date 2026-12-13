@@ -4,11 +4,17 @@ The action must reset the live widgets (ECU / Screen windows) and not only the
 saved configuration, otherwise the windows stay filled until DDT4ALL restarts.
 """
 
+import pytest
+
 import ddt4all.options as options
 import ddt4all.ui.main_window.main_widget as main_widget
 from ddt4all.ui.main_window.main_widget import MainWidget
 
 _ = options.translator('ddt4all')
+
+# clearHistory() creates a QIcon: Qt aborts the whole test run if there is no
+# QApplication when the icon resources are loaded (i.e. once ddt4all.main is imported)
+pytestmark = pytest.mark.usefixtures("qapp")
 
 
 def _fake_main_window(mocker, paramview_opened=True, vehicle_count=2):

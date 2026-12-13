@@ -311,6 +311,16 @@ def reconnect_elm():
             options.last_error = str(exc)
         return False
 
+    if options.elm and getattr(options.elm, "is_j2534_device", False) is True:
+        from ddt4all.core.j2534.j2534_device import J2534Device  # lazy import: avoids a circular import
+
+        options.elm.__del__()  # release the device before reopening it
+        device = J2534Device(options.port, options.port_speed, "J2534")
+        if device.connectionStatus:
+            options.elm = device
+            return True
+        return False
+
     ports = get_available_ports()
     current_adapter = "STD"
     if options.elm:

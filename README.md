@@ -9,8 +9,9 @@
 
 DDT4ALL is a cross-platform diagnostic application for CAN bus vehicle networks.
 It lets you **create your own ECU parameter screens** and **communicate with ECUs**
-through various OBD-II interfaces, including ELM327, Vlinker FS, VGate iCar Pro,
-OBDLink SX/EX and ELS27 adapters.
+through various OBD-II interfaces, including ELM327, Vlinker FS/MC, VGate iCar Pro,
+OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
+(Tactrix OpenPort 2.0, GODIAG GD101, ...) on Windows.
 
 - **Current version:** `v3.1.7` (Aetherion Evolution)
 - **License:** [GPL-3.0-or-later](https://opensource.org/licenses/GPL-3.0)
@@ -30,7 +31,7 @@ OBDLink SX/EX and ELS27 adapters.
 
 - **Diagnostics**: Read / Clear DTC, manual ECU requests, auto-scan ECUs, live parameter monitoring.
 - **Screens**: Custom ECU parameter screens designer, screen recorder, data editor.
-- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000.
+- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000, J2534 PassThru (CAN only).
 - **Database**: XML + ZIP (auto `ecu.zip`), JSON internal conversion, graphics extraction.
 - **Automation**: Plugin system (vehicle-specific procedures) and extensible Python CLI.
 - **Internationalization**: gettext/polib catalogs in 15 languages, real-time switch, HTML-aware strings.
@@ -41,7 +42,7 @@ OBDLink SX/EX and ELS27 adapters.
 
 | Device | Available speeds | Default baud | Timeout | Flow control | Category | Notes |
 |--------|------------------|--------------|---------|--------------|----------|-------|
-| VLinker FS | 57600, 115200 | 38400 | 3 s | None | Enhanced | Most stable, best compatibility |
+| VLinker FS / MC | 57600, 115200 | 38400 | 3 s | None | Enhanced | Most stable, best compatibility |
 | VGate iCar Pro | 115200, 230400, 500000, 1000000 | 115200 | 2 s | None | Enhanced | High-speed (up to 1 000 000 bps) |
 | ELM327 (original) | standard | 38400 | 5 s | None | General | Usually marked `PIC18F25K80` |
 | ELM327 (clone) | standard | 9600–38400 | 5 s | None | Budget | Try different baud settings |
@@ -52,17 +53,66 @@ OBDLink SX/EX and ELS27 adapters.
 | ELS27 V5 | standard | 38400 | 4 s | None | Enhanced | CAN pins 12-13, PyRen / Renolink compatible |
 | DERLEK USB-DIAG2/3 | standard | 38400 | 4 s | None | Professional | Auto pin swap, STN/STPX support * |
 | USB CAN | varies | 38400 | 5 s | None | Special | Automatic detection / fallback |
+| Tactrix OpenPort 2.0 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, 32-bit driver, tested |
+| GODIAG GD101 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, must be in J2534 mode, tested |
+| Other J2534 04.04 interfaces | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, should work, not tested |
 
 > \* DERLEK USB-DIAG2/3 status: not checked on real hardware yet.
+>
+> \*\* J2534 interfaces have no serial baud rate: the CAN speed comes from the ECU file
+> or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows-can-only).
 
 ### Connection methods
 
 - **USB** — recommended for diagnostics (serial-over-USB on a COM/LPT port).
 - **Bluetooth** — convenient, occasional dropouts possible.
 - **WiFi** — TCP/IP, `IP:PORT` format (e.g. `192.168.0.10:35000`).
+- **J2534 PassThru** — through the vendor's J2534 driver (Windows only).
+- **DoIP** — Ethernet, ISO 13400 (experimental).
 
 > Most adapters appear as a standard serial port. Dedicated USB-CAN / USB-ELM327
 > devices are handled natively with an automatic fallback.
+
+### J2534 PassThru (Windows, CAN only)
+
+DDT4All can use any interface that provides a **SAE J2534-1 v04.04** ("PassThru")
+driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101**
+(device detection, CAN ECU scan, connecting to ECUs).
+
+**Requirements**
+
+- Windows, with the J2534 driver of the interface installed.
+- DDT4All and the driver must have the same bitness. The OpenPort 2.0 driver is
+  32-bit, so it needs **32-bit Python** (or the x86 installer). 64-bit drivers with
+  64-bit Python are not tested yet.
+
+**Usage**
+
+1. Click the **J2534 PassThru** tile in the connection dialog. The list shows the
+   installed drivers as *connected*, *in use by another program*, *not detected* or
+   *driver error*. Click the tile again to refresh.
+2. Optionally run **ELM benchmark**: it reads the battery voltage and opens an
+   ISO15765 channel at 500 kbps.
+3. Select the interface and click **Connected mode**.
+
+**Limitations**
+
+- **CAN (ISO15765) only**, 11-bit and 29-bit IDs. K-line ECUs (KWP2000 / ISO8) are
+  not supported.
+- 500 kbps is used unless the ECU file or the "CAN line" selector asks for 250 kbps;
+  there is no automatic speed detection.
+- CAN line 2 is not supported: the "CAN Line 2" entries still use CAN line 1.
+- Raw ELM commands (`AT...`, `ST...`, and `_xxx` lines in DDT2000 macros) are ignored.
+- **Not tested on hardware yet**: writing to ECUs (expert mode, macros), the CAN
+  sniffer and automatic reconnection.
+
+**Advanced settings** (environment variables, read at start-up)
+
+| Variable | Default | Effect |
+|----------|---------|--------|
+| `DDT4ALL_J2534_PADDING` | `1` | `0` sends unpadded ISO-TP frames |
+| `DDT4ALL_J2534_SAMPLE_POINT` | driver default | CAN sample point, in percent (ignored if the driver refuses it) |
+| `DDT4ALL_J2534_SJW` | driver default | Synchronization jump width, in percent (ignored if the driver refuses it) |
 
 ### DoIP diagnostics (Experimental not work `//fixme`)
 
@@ -74,7 +124,8 @@ individual ECU logical addresses come from the project data.
 
 ECU matching uses identifiers returned by the ECU (UDS DIDs, with the legacy
 `0x2180` identification request as a fallback) and the existing DDT database.
-DoIP is distinct from J2534 and does not provide Bosch MTS J2534 support. Real
+DoIP is distinct from [J2534](#j2534-passthru-windows-can-only) and does not
+provide Bosch MTS J2534 support. Real
 VCI and vehicle validation is still required; the automated tests use mocked
 network peers.
 
@@ -173,6 +224,8 @@ pip install "PyQt5>=5.15,<5.16" "PyQtWebEngine>=5.15,<5.16" pyserial==3.5 pyusb=
   ```
 - **Windows** — ensure the serial/USB drivers are installed and that a COM port is
   assigned to the adapter. Run with administrator rights if port access fails.
+  J2534 interfaces do not use a COM port; they need their vendor driver, and 32-bit
+  drivers need 32-bit Python.
 - **macOS** — if an editable-install error is raised by `pip install -e .`, update the
   packaging tools first:
   ```bash
@@ -236,21 +289,39 @@ The plugin architecture allows custom procedures for other ECUs and brands.
 - `src/ddt4all/options.py` — configuration & device settings persistence
 - `src/ddt4all/file_manager.py` — file and directory utilities
 - `src/ddt4all/cli/` — command-line interface handlers (DoIP, parameters, USB device)
+- `src/ddt4all/plugins/` — vehicle-specific procedures (see [Plugin system](#plugin-system))
+
+The paths below are relative to `src/ddt4all/` unless noted otherwise.
 
 ### Communication
 
+The adapter selected in the connection dialog decides which backend `main.py` creates.
+The active backend is stored in `options.elm`, and the UI and ECU layers use it through
+a common interface (`request()`, `set_can_addr()`, `start_session_can()`, ...):
+
+| Adapter | Backend class | Transport |
+|---------|---------------|-----------|
+| ELM327, VLinker, VGate, OBDLink, ELS27, DERLEK | `ELM` (`core/elm/elm.py`) | Serial / Bluetooth / WiFi, AT / ST commands |
+| J2534 PassThru | `J2534Device` (`core/j2534/j2534_device.py`), subclass of `ELM` | Vendor DLL through `ctypes`, ISO15765 |
+| DoIP | `DoIPDevice` (`core/doip/doip_devices.py`) | TCP/IP, ISO 13400 |
+
 - `core/elm/` — ELM327 / adapter communication (`elm.py`, `device_manager.py`,
   `port.py`, `constants.py`)
+- `core/j2534/` — J2534 PassThru backend (`j2534_device.py`): driver discovery in the
+  Windows registry, device probing, DLL wrapper, CAN requests and raw CAN sniffing
 - `core/ecu/` — ECU database, files and scanning (`ecu_database.py`,
   `ecu_scanner.py`, `ecu_device.py`, `ecu_file.py`, `ecu_request.py`,
-  `ecu_ident.py`, `data_item.py`, `utils.py`)
-- `core/doip/` — DoIP (Diagnostics over IP) protocol support
+  `ecu_ident.py`, `ecu_data.py`, `data_item.py`, `utils.py`)
+- `core/doip/` — DoIP (Diagnostics over IP) protocol support (`doip_connection.py`,
+  `doip_devices.py`, `doip_message_type.py`, `doip_protocol_error.py`)
 - `core/parameters/helpers.py` — parameter parsing / helpers
 - `core/usbdevice/` — USB CAN devices (`obd_device.py`, `usb_can.py`, `constants.py`)
 
 ### Modern UI
 
-- `ui/` — main window, widgets, dialogs
+- `ui/main_window/` — main window, ECU list / finder and connection dialog
+  (`main_window_options.py`, with the J2534 tile in `j2534_tile.py`)
+- `ui/parameters/` — ECU parameter screens and manual commands
 - `ui/displaymod/` — display widgets / graphical elements
 - `ui/data_editor/` — ECU qualitative data editing
 - `ui/sniffer/` — CAN sniffing with a QThread-based thread
@@ -258,15 +329,21 @@ The plugin architecture allows custom procedures for other ECUs and brands.
 ### Data & resources
 
 - `generated/` — compiled resources and `.mo` translation catalogs
-- `resources.qrc` — Qt resource descriptor
-- `vehicles/` — vehicle-specific files
-- `json/` — JSON database folder
-- `logs/` — runtime logs (see also the platform user-log directory)
+- `resources/projects.json` — vehicle projects and ECU addressing
+- `resources/icons/`, `resources/styles/` (repository root) — icons and Qt style sheets
+- `scripts/resources.qrc` (repository root) — Qt resource descriptor, generated by
+  `scripts/gen_qrc.py`
+- `vehicles/` (repository root) — vehicle-specific files
+- `json/` (repository root) — JSON database folder
+- `logs/` (repository root) — runtime logs (see also the platform user-log directory)
 
 ### Threading
 
-- QThread for the network sniffer (non-blocking capture)
+- QThread for the network sniffer (non-blocking capture), the serial port scan and the
+  J2534 device scan
 - `threading.Lock()` in the ELM layer for safe serial operations
+- `threading.RLock()` in the J2534 backend (one transaction at a time); drivers are
+  probed in a worker thread with a timeout, so a faulty DLL cannot freeze the UI
 - `QTimer` for periodic refresh and connection monitoring
 
 ---
@@ -304,6 +381,13 @@ Prebuilt installers are published on the [Releases page](https://github.com/cedr
 - **ELS27 V5 special case** — check the driver (PyRen / Reolink), then select the
   proper serial port manually (device may appear as `FTDI`, `CH340` or `CP210x`).
 - **WiFi** — format `IP:PORT`, same local network, firewall open.
+- **J2534: no driver listed** — install the J2534 driver of the interface.
+- **J2534: "32-bit driver: run DDT4All with 32-bit Python"** — use 32-bit Python or the
+  x86 installer.
+- **J2534: not detected / in use** — check the cable (GODIAG GD101 must be in J2534
+  mode) and close other software using the interface, then click the tile again.
+- **J2534: slow ECU scan** — each absent ECU waits for the full CAN timeout (1 s by
+  default); lower "Can timeout (ms)" to speed it up.
 
 ### Installation
 
