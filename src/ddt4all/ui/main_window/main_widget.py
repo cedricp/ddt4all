@@ -856,17 +856,6 @@ class MainWidget(widgets.QMainWindow):
                     self.changeECU(index)
                     break
 
-    def addUnidentifiedEcus(self):
-        """ECUs that answered the scan but have no ECU file: listed in red, nothing to open."""
-        for label, info in getattr(self.ecu_scan, "unidentified_ecus", {}).items():
-            ids = "%s/%s" % info["ids"] if info.get("ids") else "-"
-            item = widgets.QListWidgetItem(label)
-            item.setForeground(core.Qt.red)
-            item.setToolTip(_("No ECU file in the database") + "\nCAN ids: " + ids +
-                            "\nDIAGVERSION " + str(info.get("diag")) + "  SUPPLIER " + str(info.get("supplier")).strip() +
-                            "\nSOFT " + str(info.get("soft")).strip() + "  VERSION " + str(info.get("version")).strip())
-            self.treeview_ecu.addItem(item)
-
     def scan_project(self, project):
         if project == "ALL":
             self.scan()
@@ -894,8 +883,6 @@ class MainWidget(widgets.QMainWindow):
             item = widgets.QListWidgetItem(ecu)
             item.setForeground(core.Qt.blue)
             self.treeview_ecu.addItem(item)
-
-        self.addUnidentifiedEcus()
 
         self.progressstatus.setValue(0)
         
@@ -975,8 +962,6 @@ class MainWidget(widgets.QMainWindow):
             item.setForeground(core.Qt.blue)
             self.treeview_ecu.addItem(item)
 
-        self.addUnidentifiedEcus()
-
         self.progressstatus.setValue(0)
         
         # Try to restore last opened ECU after scan is complete
@@ -1008,8 +993,6 @@ class MainWidget(widgets.QMainWindow):
         for i in range(numecus):
             item = self.treeview_ecu.item(i)
             itemname = item.text()
-            if itemname in getattr(self.ecu_scan, "unidentified_ecus", {}):
-                continue
             if itemname in self.ecunamemap:
                 eculist.append((itemname, self.ecunamemap[itemname]))
             else:
@@ -1184,11 +1167,6 @@ class MainWidget(widgets.QMainWindow):
         item = self.treeview_ecu.model().itemData(index)
 
         ecu_name = item[0]
-
-        if ecu_name in getattr(self.ecu_scan, "unidentified_ecus", {}):
-            self.logview.append("<font color='red'>" + _("This ECU answered the scan but there is no ECU file "
-                                                        "for it in the database, so it cannot be opened.") + "</font>")
-            return
 
         isxml = True
 
