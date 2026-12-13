@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Portuguese\n"
@@ -36,10 +36,10 @@ msgstr "Veículo VIN=%(vin)s endereço lógico=0x%(address)04X EID=%(eid)s"
 
 #, python-format
 msgid "DoIP connection failed: %s"
-msgstr "Conexão DoIP falhou: %s"
+msgstr "Falha na ligação DoIP: %s"
 
 msgid "Not connected to DoIP device"
-msgstr "Não conectado ao dispositivo DoIP"
+msgstr "Não ligado ao dispositivo DoIP"
 
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nenhum endereço lógico de ECU DoIP está selecionado"
@@ -58,43 +58,43 @@ msgid "K-line addressing is not supported over DoIP"
 msgstr "O endereçamento K-line não é suportado através de DoIP"
 
 msgid "Warning, cannot get signed value for"
-msgstr "Aviso, não é possível obter valor com sinal para"
+msgstr "Aviso, não é possível obter o valor com sinal para"
 
 msgid "Division by zero, please check data item: "
-msgstr "Divisão por zero, por favor verifique o item de dados: "
+msgstr "Divisão por zero, verifique o item de dados: "
 
 msgid "Adding group "
-msgstr "Adicionando grupo "
+msgstr "A adicionar o grupo "
 
 msgid "Unable to find eculist"
-msgstr "Não é possível encontrar eculist"
+msgstr "Não é possível encontrar a eculist"
 
 msgid "Cannot find file "
-msgstr "Não é possível encontrar o arquivo "
+msgstr "Não é possível encontrar o ficheiro "
 
 msgid "Cannot load ECU file"
-msgstr "Não é possível carregar o arquivo ECU"
+msgstr "Não é possível carregar o ficheiro da ECU"
 
 msgid "XML not found"
 msgstr "XML não encontrado"
 
 msgid "Cannot retrieve functionnal address of ECU"
-msgstr "Não é possível recuperar o endereço funcional da ECU"
+msgstr "Não é possível obter o endereço funcional da ECU"
 
 msgid "Generated stream "
 msgstr "Fluxo gerado "
 
 msgid "Send request stream "
-msgstr "Enviar fluxo de solicitação "
+msgstr "Enviar fluxo do pedido "
 
 msgid "Received stream "
 msgstr "Fluxo recebido "
 
 msgid "Request ECU Error"
-msgstr "Erro de solicitação ECU"
+msgstr "Erro no pedido à ECU"
 
 msgid "Decoded values"
-msgstr "Valores decodificados"
+msgstr "Valores descodificados"
 
 msgid "Found: "
 msgstr "Encontrado: "
@@ -106,10 +106,10 @@ msgid "Found ECU"
 msgstr "ECU encontrada"
 
 msgid "(not perfect match)"
-msgstr "(não combinação perfeita)"
+msgstr "(correspondência não perfeita)"
 
 msgid "(no relevant ECU file found)"
-msgstr "(nenhum arquivo ECU relevante encontrado)"
+msgstr "(nenhum ficheiro de ECU relevante encontrado)"
 
 msgid "Warning, address"
 msgstr "Aviso, endereço"
@@ -118,7 +118,7 @@ msgid "is not mapped"
 msgstr "não está mapeado"
 
 msgid "Scanning address: "
-msgstr "Analisando endereço: "
+msgstr "A analisar o endereço: "
 
 #, python-format
 msgid "# check_ecu: empty response for addr %(addr)s protocol %(protocol)s"
@@ -145,11 +145,11 @@ msgstr "Nenhum endereço DoIP disponível para análise"
 
 #, python-format
 msgid "Initializing DoIP connection to %(ip)s:%(port)s"
-msgstr "Inicializando conexão DoIP para %(ip)s:%(port)s"
+msgstr "A inicializar a ligação DoIP a %(ip)s:%(port)s"
 
 #, python-format
 msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "Conexão DoIP estabelecida: %(ip)s:%(port)s"
+msgstr "Ligação DoIP estabelecida: %(ip)s:%(port)s"
 
 #, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
@@ -157,7 +157,7 @@ msgstr "Veículo DoIP detetado: VIN=%(vin)s endereço=%(addr)04X"
 
 #, python-format
 msgid "DoIP reconnection failed: %s"
-msgstr "Falha na reconexão DoIP: %s"
+msgstr "Falha ao restabelecer a ligação DoIP: %s"
 
 msgid "unmapped ECU"
 msgstr "ECU não mapeada"
@@ -205,7 +205,7 @@ msgstr "Não foi possível fechar a sessão legada DoIP em %(addr)s: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
-msgstr "Erro de detecção do dispositivo: %s"
+msgstr "Erro na deteção do dispositivo: %s"
 
 #, python-format
 msgid "Device initialization error: %s"
@@ -215,26 +215,26 @@ msgid "Found USB device:"
 msgstr "Dispositivo USB encontrado:"
 
 msgid "USB device detection error:"
-msgstr "Erro na detecção do dispositivo USB:"
+msgstr "Erro na deteção do dispositivo USB:"
 
 msgid ""
 "Note: This error does not affect serial communication or bypass cable "
 "functionality."
 msgstr ""
-"Nota: este erro não afeta a comunicação serial nem a funcionalidade do cabo "
+"Nota: este erro não afeta a comunicação série nem a funcionalidade do cabo "
 "de bypass."
 
 msgid "Trying to open port "
-msgstr "Tentando abrir porta "
+msgstr "A tentar abrir a porta "
 
 msgid "Port initialization failed"
 msgstr "Falha na inicialização da porta"
 
 msgid "Port connection failed - port object is invalid"
-msgstr "Falha na conexão com a porta – objeto de porta inválido"
+msgstr "Falha na ligação à porta - objeto de porta inválido"
 
 msgid "STN connection established"
-msgstr "Conexão STN estabelecida"
+msgstr "Ligação STN estabelecida"
 
 msgid "Version: "
 msgstr "Versão: "
@@ -244,47 +244,51 @@ msgid "STPX/STN configuration warning: %s"
 msgstr "Aviso de configuração STPX/STN: %s"
 
 msgid "No ELM interface on port"
-msgstr "Não há interface ELM nesta porta"
+msgstr "Nenhuma interface ELM na porta"
 
 msgid "OBDLink Connection OK, attempting full speed UART switch"
-msgstr "Conexão OBDLink OK, tentando mudar o UART para velocidade total"
+msgstr "Ligação OBDLink OK, a tentar mudar a UART para a velocidade máxima"
 
 msgid "Failed to switch OBDLink to "
-msgstr "Falha ao mudar OBDLink para "
+msgstr "Falha ao mudar o OBDLink para "
 
 msgid "OBDLink Connection OK, using optimal settings"
-msgstr "Conexão OBDLink OK, usando configurações ótimas"
+msgstr "Ligação OBDLink OK, a usar as definições ideais"
 
 msgid "Connection established successfully"
-msgstr "Conexão estabelecida com êxito"
+msgstr "Ligação estabelecida com êxito"
 
 msgid "Configuring ELS27 V5 CAN pins (12-13)"
-msgstr "Configurando pinos ELS27 V5 CAN (12-13)"
+msgstr "A configurar os pinos CAN do ELS27 V5 (12-13)"
 
 msgid "ELS27 V5 CAN configuration complete"
-msgstr "Configuração ELS27 V5 CAN concluída"
+msgstr "Configuração CAN do ELS27 V5 concluída"
 
 #, python-format
 msgid "ELS27 V5 configuration warning: %s"
 msgstr "Aviso de configuração ELS27 V5: %s"
 
 msgid "Port is None - cannot switch speed"
-msgstr "Porta é None – não é possível alterar a velocidade"
+msgstr "A porta é None - não é possível alterar a velocidade"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s baudrate alterado com sucesso, mudando velocidade do UART agora..."
+msgstr ""
+"%s: taxa de transmissão alterada com êxito, a mudar agora a velocidade da "
+"UART..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate comutado OK, mudando velocidade UART agora..."
+msgstr ""
+"%s: taxa de transmissão alterada com êxito, a mudar agora a velocidade da "
+"UART..."
 
 #, python-format
 msgid "Not supported baudrate %s"
-msgstr "Baudrate não suportada %s"
+msgstr "Taxa de transmissão não suportada %s"
 
 msgid "ELM reset..."
-msgstr "Reinicialização do ELM..."
+msgstr "A reiniciar o ELM..."
 
 msgid "Unknown address: "
 msgstr "Endereço desconhecido: "
@@ -293,8 +297,8 @@ msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
 "or FC failed"
 msgstr ""
-"send_can: recebido apenas o primeiro quadro — AT CAF0 pode ter sido "
-"redefinido por AT SP ou FC falhou"
+"send_can: recebida apenas a primeira trama — AT CAF0 pode ter sido reposto "
+"por AT SP ou o FC falhou"
 
 #, python-format
 msgid "send_can: unexpected response byte %s — check AT CAF0 is active"
@@ -302,49 +306,49 @@ msgstr ""
 "send_can: byte de resposta inesperado %s — verifique se AT CAF0 está ativo"
 
 msgid "Using saved device settings"
-msgstr "Usando configurações salvas do dispositivo"
+msgstr "A usar as definições guardadas do dispositivo"
 
 msgid "Using optimal device settings"
-msgstr "Usando configurações ótimas do dispositivo"
+msgstr "A usar as definições ideais do dispositivo"
 
 msgid "Connecting to device at port: "
-msgstr "Conectando ao dispositivo na porta: "
+msgstr "A ligar ao dispositivo na porta: "
 
 msgid "Using baudrate: "
-msgstr "Usando baudrate: "
+msgstr "A usar a taxa de transmissão: "
 
 msgid "Testing for ELS27 device..."
-msgstr "Testando dispositivo ELS27..."
+msgstr "A procurar o dispositivo ELS27..."
 
 msgid "ELS27 device detected: "
-msgstr "Dispositivo ELS27 detectado: "
+msgstr "Dispositivo ELS27 detetado: "
 
 msgid "Using detected baud rate: "
-msgstr "Usando baud rate detectado: "
+msgstr "A usar a taxa de transmissão detetada: "
 
 msgid "Warning: No ELS27 response detected"
-msgstr "Aviso: Nenhuma resposta ELS27 detectada"
+msgstr "Aviso: nenhuma resposta do ELS27 detetada"
 
 msgid "Will attempt connection anyway..."
-msgstr "Tentará conexão mesmo assim..."
+msgstr "Será tentada a ligação mesmo assim..."
 
 msgid "Connection failed: "
-msgstr "Conexão falhou: "
+msgstr "Falha na ligação: "
 
 msgid "Testing basic connectivity..."
-msgstr "Testando conectividade básica..."
+msgstr "A testar a conectividade básica..."
 
 msgid "Warning: Device may not be ELM327 compatible"
-msgstr "Aviso: Dispositivo pode não ser compatível com ELM327"
+msgstr "Aviso: o dispositivo pode não ser compatível com ELM327"
 
 msgid "ELM327 device detected successfully"
-msgstr "Dispositivo ELM327 detectado com sucesso"
+msgstr "Dispositivo ELM327 detetado com êxito"
 
 msgid "Device version: "
 msgstr "Versão do dispositivo: "
 
 msgid "Connection error: "
-msgstr "Erro de conexão: "
+msgstr "Erro de ligação: "
 
 msgid "FAIL"
 msgstr "FALHA"
@@ -353,7 +357,7 @@ msgid "OK/TIMEOUT"
 msgstr "OK/TEMPO ESGOTADO"
 
 msgid "OK"
-msgstr "Confirmar"
+msgstr "OK"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "Adaptador incompatível no núcleo ARM"
@@ -368,26 +372,26 @@ msgid "ELM Max version:"
 msgstr "Versão máxima ELM:"
 
 msgid "Using saved settings for"
-msgstr "Usando configurações salvas para"
+msgstr "A usar as definições guardadas para"
 
 msgid "Using optimal settings for"
-msgstr "Usando configurações ótimas para"
+msgstr "A usar as definições ideais para"
 
 msgid "Using settings for"
-msgstr "Usando configurações para"
+msgstr "A usar as definições para"
 
 msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 não suporta DoIP, voltando ao modo serial"
+msgstr "O ELM327 não suporta DoIP, a voltar ao modo série"
 
 msgid "Serial port opened"
-msgstr "Porta serial aberta"
+msgstr "Porta série aberta"
 
 #, python-format
 msgid "Serial connection error: %s"
-msgstr "Erro de conexão serial: %s"
+msgstr "Erro de ligação série: %s"
 
 msgid "ELM not connected or wrong COM port"
-msgstr "ELM não conectado ou porta COM incorreta"
+msgstr "ELM não ligado ou porta COM incorreta"
 
 #, python-format
 msgid "Unexpected error: %s"
@@ -395,23 +399,23 @@ msgstr "Erro inesperado: %s"
 
 #, python-format
 msgid "Bluetooth connection attempted: %s"
-msgstr "Conexão Bluetooth tentada: %s"
+msgstr "Tentativa de ligação Bluetooth: %s"
 
 #, python-format
 msgid "Serial connection established: %(port)s @ %(baud)s baud"
-msgstr "Conexão serial estabelecida: %(port)s @ %(baud)s baud"
+msgstr "Ligação série estabelecida: %(port)s @ %(baud)s baud"
 
 #, python-format
 msgid "Bluetooth connection failed: %s"
-msgstr "Falha na conexão Bluetooth: %s"
+msgstr "Falha na ligação Bluetooth: %s"
 
 #, python-format
 msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "Falha na conexão DoIP: %(ip)s:%(port)s"
+msgstr "Falha na ligação DoIP: %(ip)s:%(port)s"
 
 #, python-format
 msgid "DoIP initialization failed: %s"
-msgstr "Falha na inicialização DoIP: %s"
+msgstr "Falha na inicialização do DoIP: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -419,23 +423,23 @@ msgstr "Porta fechada: %s"
 
 #, python-format
 msgid "Error closing port: %s"
-msgstr "Erro ao fechar porta: %s"
+msgstr "Erro ao fechar a porta: %s"
 
 #, python-format
 msgid "Connecting to WiFi adapter at %(ip)s:%(port)s"
-msgstr "Conectando ao adaptador WiFi em %(ip)s:%(port)s"
+msgstr "A ligar ao adaptador WiFi em %(ip)s:%(port)s"
 
 #, python-format
 msgid "WiFi connection established: %(ip)s:%(port)s"
-msgstr "Conexão WiFi estabelecida: %(ip)s:%(port)s"
+msgstr "Ligação WiFi estabelecida: %(ip)s:%(port)s"
 
 #, python-format
 msgid "WiFi connection timeout to %(ip)s:%(port)s"
-msgstr "Timeout de conexão WiFi para %(ip)s:%(port)s"
+msgstr "Tempo limite da ligação WiFi a %(ip)s:%(port)s excedido"
 
 #, python-format
 msgid "WiFi connection error: %s"
-msgstr "Erro de conexão WiFi: %s"
+msgstr "Erro de ligação WiFi: %s"
 
 #, python-format
 msgid "Unexpected WiFi error: %s"
@@ -448,14 +452,15 @@ msgstr "Receção WiFi: %s"
 #, python-format
 msgid "WiFi socket timed out %s times in a row; reconnect scheduled"
 msgstr ""
-"Socket WiFi excedeu o tempo limite %s vezes consecutivas; reconexão agendada"
+"O socket WiFi excedeu o tempo limite %s vezes consecutivas; nova ligação "
+"agendada"
 
 #, python-format
 msgid "Serial error in read_byte: %s"
-msgstr "Erro serial em read_byte: %s"
+msgstr "Erro da porta série em read_byte: %s"
 
 msgid "Connection to ELM was lost"
-msgstr "A conexão com o ELM foi perdida"
+msgstr "A ligação ao ELM foi perdida"
 
 #, python-format
 msgid "*       Error: %s"
@@ -463,24 +468,24 @@ msgstr "*       Erro: %s"
 
 #, python-format
 msgid "Cannot decode bytes %s"
-msgstr "Não é possível decodificar bytes %s"
+msgstr "Não é possível descodificar os bytes %s"
 
 #, python-format
 msgid "Error in read(): %s"
 msgstr "Erro em read(): %s"
 
 msgid "WiFi connection - baudrate change not applicable"
-msgstr "Conexão WiFi - alteração de baudrate não aplicável"
+msgstr "Ligação WiFi - alteração da taxa de transmissão não aplicável"
 
 msgid "Attempting WiFi reconnection..."
-msgstr "Tentando reconexão WiFi..."
+msgstr "A tentar restabelecer a ligação WiFi..."
 
 msgid "Port handler is None, cannot write"
-msgstr "Manipulador de porta é None, não é possível escrever"
+msgstr "O gestor da porta é None, não é possível escrever"
 
 #, python-format
 msgid "Serial write error: %s"
-msgstr "Erro de escrita serial: %s"
+msgstr "Erro de escrita na porta série: %s"
 
 #, python-format
 msgid "*       Write error: %s"
@@ -490,44 +495,63 @@ msgid "TIMEOUT"
 msgstr "TEMPO ESGOTADO"
 
 msgid "Checking port speed:"
-msgstr "Verificando velocidade da porta:"
+msgstr "A verificar a velocidade da porta:"
 
 msgid "WiFi connection - skipping baudrate check"
-msgstr "Conexão WiFi - ignorando verificação de baudrate"
+msgstr "Ligação WiFi - verificação da taxa de transmissão ignorada"
 
 msgid "Bluetooth connection - skipping baudrate check"
-msgstr "Conexão Bluetooth - ignorando verificação de baudrate"
+msgstr "Ligação Bluetooth - verificação da taxa de transmissão ignorada"
 
 msgid "Start COM speed: "
 msgstr "Velocidade COM inicial: "
 
 msgid "ELM not responding"
-msgstr "ELM não respondendo"
+msgstr "ELM não responde"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: o driver recusou %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+"Canal J2534: %(baud)d bps, 29 bits=%(ext)s, preenchimento=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Falha na configuração do canal J2534: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"As ECUs K-line (KWP2000 / ISO8) ainda não são suportadas pelo módulo J2534"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Falha na configuração do sniffer J2534: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr ""
-"Não é possível compactar base de dados, diretório 'ecus' não encontrado"
+"Não é possível comprimir a base de dados, diretório 'ecus' não encontrado"
 
 msgid "Starting conversion"
-msgstr "Iniciando conversão"
+msgstr "A iniciar a conversão"
 
 msgid "Starting processing "
-msgstr "Iniciando processamento "
+msgstr "A iniciar o processamento "
 
 msgid " to "
 msgstr " para "
 
 msgid "Skipping current file (cannot parse it)"
-msgstr "Ignorando arquivo atual (não é possível analisar)"
+msgstr "A ignorar o ficheiro atual (não é possível analisá-lo)"
 
 msgid "Writing database"
-msgstr "Escrevendo base de dados"
+msgstr "A escrever a base de dados"
 
 msgid "Writing archive"
-msgstr "Escrevendo arquivo"
+msgstr "A escrever o arquivo"
 
 msgid "Opening ECU Database..."
-msgstr "Abrindo base de dados ECU..."
+msgstr "A abrir a base de dados de ECU..."
 
 msgid "DataItem not found"
 msgstr "DataItem não encontrado"
@@ -536,10 +560,10 @@ msgid "parts as: "
 msgstr "partes como: "
 
 msgid " please review dumpVehicles def."
-msgstr " por favor, revise a definição de dumpVehicles."
+msgstr " por favor, reveja a definição de dumpVehicles."
 
 msgid "ELS27 V5 CAN pin configuration complete"
-msgstr "Configuração de pinos ELS27 V5 CAN concluída"
+msgstr "Configuração dos pinos CAN do ELS27 V5 concluída"
 
 msgid "Found USB adapter:"
 msgstr "Adaptador USB encontrado:"
@@ -551,13 +575,13 @@ msgid "USB Device"
 msgstr "Dispositivo USB"
 
 msgid "Warning: Could not read string descriptor:"
-msgstr "Aviso: Não foi possível ler descritor de string:"
+msgstr "Aviso: não foi possível ler o descritor de string:"
 
 msgid "USB OBD Device"
 msgstr "Dispositivo USB OBD"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Aviso: Falha na solicitação do fornecedor:"
+msgstr "Aviso: falha no pedido específico do fabricante:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -569,23 +593,30 @@ msgstr "resources/projects.json não encontrado ou inválido."
 
 #, python-format
 msgid "Warning: Could not write version.h: %s"
-msgstr "Aviso: Não foi possível escrever version.h: %s"
+msgstr "Aviso: não foi possível escrever version.h: %s"
 
 msgid "Using custom DDT database"
-msgstr "Usando base de dados DDT personalizado"
+msgstr "A usar a base de dados DDT personalizada"
 
 msgid "No COM port selected"
 msgstr "Nenhuma porta COM selecionada"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "A abrir o dispositivo J2534 %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
-msgstr "Inicializando ELM com velocidade %i..."
+msgstr "A inicializar o ELM com a velocidade %i..."
 
 msgid "DoIP connection failed: "
-msgstr "Falha na conexão DoIP: "
+msgstr "Falha na ligação DoIP: "
+
+msgid "J2534 connection failed: "
+msgstr "Falha na ligação J2534: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
-msgstr "Nenhum ELM327 ou OBDLINK-SX detectado na porta COM "
+msgstr "Nenhum ELM327 ou OBDLINK-SX detetado na porta COM "
 
 msgid "AB90 AIRBAG Reset"
 msgstr "Reset AIRBAG AB90"
@@ -599,20 +630,20 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ "
-"DESBLOQUEAR DADOS DE COLISÃO DO AIRBAG<br>AFASTA-SE SE NÃO TIVER IDEIA DO "
+"DESBLOQUEAR DADOS DE COLISÃO DO AIRBAG<br>AFASTE-SE SE NÃO TIVER IDEIA DO "
 "QUE ISSO SIGNIFICA</font>"
 
 msgid "Check ACU Virgin"
 msgstr "Verificar ACU virgem"
 
 msgid "Waiting"
-msgstr "Aguardando"
+msgstr "A aguardar"
 
 msgid "Virginize ACU"
 msgstr "Virginizar ACU"
 
 msgid "Cannot connect to ECU"
-msgstr "Não é possível conectar à ECU"
+msgstr "Não é possível ligar à ECU"
 
 msgid "<font color='orange'>UNEXPECTED RESPONSE</font>"
 msgstr "<font color='orange'>RESPOSTA INESPERADA</font>"
@@ -628,10 +659,10 @@ msgid "SDS stream: %s"
 msgstr "Fluxo SDS: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR EXECUTADO</font>"
+msgstr "<font color='green'>LIMPEZA EXECUTADA</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR FALHOU</font>"
+msgstr "<font color='red'>LIMPEZA FALHOU</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Programação de cartão Megane/Scenic II"
@@ -671,10 +702,11 @@ msgid "Num key learnt"
 msgstr "Número de chaves aprendidas"
 
 msgid "CARD IDE"
-msgstr "IDE DO CARTÃO"
+msgstr "Identificador do cartão (IDE)"
 
 msgid "Cannot get ISK, check connections and UCH compatibility"
-msgstr "Não é possível obter ISK, verifique conexões e compatibilidade UCH"
+msgstr ""
+"Não é possível obter o ISK, verifique as ligações e a compatibilidade da UCH"
 
 msgid "<font color='red'>PIN CODE NOT RECOGNIZED</font>"
 msgstr "<font color='red'>CÓDIGO PIN NÃO RECONHECIDO</font>"
@@ -695,12 +727,12 @@ msgid ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET "
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Modus/Clio III EPS VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ REINICIAR "
-"DADOS IMMO DO EPS<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</"
+"Modus/Clio III EPS VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ REPOR OS "
+"DADOS IMMO DA EPS<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</"
 "font>"
 
 msgid "BLANK STATUS & VIN READ"
-msgstr "STATUS EM BRANCO E LEITURA DE VIN"
+msgstr "ESTADO VIRGEM E LEITURA DO VIN"
 
 msgid "Virginize EPS"
 msgstr "Virginizar EPS"
@@ -730,7 +762,7 @@ msgid "<font color='green'>EPS virgin</font>"
 msgstr "<font color='green'>EPS virgem</font>"
 
 msgid "<font color='red'>EPS coded</font>"
-msgstr "<font color='red'>EPS codificado</font>"
+msgstr "<font color='red'>EPS codificada</font>"
 
 #, python-format
 msgid "SdSC0 stream: %s"
@@ -743,8 +775,8 @@ msgid ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO "
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Clio IV EPS VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ REINICIAR DADOS "
-"IMMO DO EPS<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"Clio IV EPS VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ REPOR OS DADOS "
+"IMMO DA EPS<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 msgid "Check EPS Virgin"
 msgstr "Verificar EPS virgem"
@@ -855,14 +887,14 @@ msgstr ""
 "\n"
 
 msgid "No ELM connection (plugin need_hw=True ?)"
-msgstr "Sem conexão ao ELM (plugin need_hw=True ?)"
+msgstr "Sem ligação ao ELM (plugin need_hw=True ?)"
 
 #, python-format
 msgid "guard: %(limit)d steps exceeded (infinite loop?)"
 msgstr "proteção: %(limit)d passos excedidos (ciclo infinito?)"
 
 msgid "# abort requested"
-msgstr "# cancelamento solicitado"
+msgstr "# cancelamento pedido"
 
 #, python-format
 msgid "openning file: %(file)s"
@@ -914,7 +946,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - aguardar x segundos"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <arquivo>         - executar outro .cmd aqui"
+msgstr "include <ficheiro>     - executar outro .cmd aqui"
 
 msgid "Variables:"
 msgstr "Variáveis:"
@@ -1019,10 +1051,10 @@ msgid "write value: "
 msgstr "valor escrito: "
 
 msgid "ELM connected"
-msgstr "ELM conectado"
+msgstr "ELM ligado"
 
 msgid "ELM not connected"
-msgstr "ELM não conectado"
+msgstr "ELM não ligado"
 
 msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "cópia instalada (cmd_macros_lib/macros)"
@@ -1076,7 +1108,7 @@ msgid "Macro folder (.cmd and *.txt)"
 msgstr "Pasta de macros (.cmd e *.txt)"
 
 msgid "Browse"
-msgstr "Explorar"
+msgstr "Procurar"
 
 msgid "Refresh"
 msgstr "Atualizar"
@@ -1174,7 +1206,7 @@ msgid "Journal files: %(elm)s and %(ecu)s"
 msgstr "Ficheiros de diário: %(elm)s e %(ecu)s"
 
 msgid "No ELM connection: the journal is not written."
-msgstr "Sem conexão ao ELM: o diário não é gravado."
+msgstr "Sem ligação ao ELM: o diário não é gravado."
 
 #, python-format
 msgid "Cannot write the journal (%(error)s)"
@@ -1229,7 +1261,7 @@ msgstr ""
 
 msgid "No ELM connection: connect ddt4all to the ELM before running a macro."
 msgstr ""
-"Sem conexão ao ELM: conecte o ddt4all ao ELM antes de executar uma macro."
+"Sem ligação ao ELM: ligue o ddt4all ao ELM antes de executar uma macro."
 
 #, python-format
 msgid "--- START %(kind)s: %(macro)s ---"
@@ -1246,7 +1278,7 @@ msgid "# key '%(key)s' sent"
 msgstr "# tecla '%(key)s' enviada"
 
 msgid "# stop requested..."
-msgstr "# paragem solicitada..."
+msgstr "# paragem pedida..."
 
 #, python-format
 msgid "--- END: %(status)s ---"
@@ -1270,8 +1302,8 @@ msgid ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA II UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR O SEU "
-"UCH<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"LAGUNA II UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR A SUA "
+"UCH<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 msgid "Check UCH Virgin"
 msgstr "Verificar UCH virgem"
@@ -1283,7 +1315,7 @@ msgid "<font color='green'>UCH virgin</font>"
 msgstr "<font color='green'>UCH virgem</font>"
 
 msgid "<font color='red'>UCH coded</font>"
-msgstr "<font color='red'>UCH codificado</font>"
+msgstr "<font color='red'>UCH codificada</font>"
 
 msgid "Laguna III UCH Reset"
 msgstr "Reset UCH Laguna III"
@@ -1292,8 +1324,8 @@ msgid ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA III UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR O SEU "
-"UCH<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"LAGUNA III UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR A SUA "
+"UCH<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 msgid "Megane/Scenic II UCH Reset"
 msgstr "Reset UCH Megane/Scenic II"
@@ -1302,8 +1334,8 @@ msgid ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE II UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR O SEU "
-"UCH<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"MEGANE II UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR A SUA "
+"UCH<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 msgid "Megane3 AIRBAG Reset"
 msgstr "Reset AIRBAG Megane3"
@@ -1313,7 +1345,7 @@ msgid ""
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ "
-"DESBLOQUEAR DADOS DE COLISÃO DO AIRBAG<br>AFASTA-SE SE NÃO TIVER IDEIA DO "
+"DESBLOQUEAR DADOS DE COLISÃO DO AIRBAG<br>AFASTE-SE SE NÃO TIVER IDEIA DO "
 "QUE ISSO SIGNIFICA</font>"
 
 #, python-format
@@ -1329,8 +1361,8 @@ msgid ""
 "MEANS</font>"
 msgstr ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>ESTE "
-"PLUGIN IRÁ REINICIAR DADOS IMMO DO EPS<br>AFASTA-SE SE NÃO TIVER IDEIA DO "
-"QUE ISSO SIGNIFICA</font>"
+"PLUGIN IRÁ REPOR OS DADOS IMMO DA EPS<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE "
+"ISSO SIGNIFICA</font>"
 
 msgid "Megane/Scenic III UCH Reset"
 msgstr "Reset UCH Megane/Scenic III"
@@ -1339,8 +1371,8 @@ msgid ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE III UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR O SEU "
-"UCH<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"MEGANE III UCH VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ APAGAR A SUA "
+"UCH<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 msgid "RSAT4 AIRBAG Reset"
 msgstr "Reset AIRBAG RSAT4"
@@ -1352,7 +1384,7 @@ msgid ""
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
 "VIRGINIZER<br><font color='red'>ESTE PLUGIN IRÁ DESBLOQUEAR DADOS DE COLISÃO "
-"DO AIRBAG<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
+"DO AIRBAG<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE ISSO SIGNIFICA</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1371,13 +1403,13 @@ msgid "CRC CALCULATOR"
 msgstr "CALCULADORA CRC"
 
 msgid "Zoe water pump Reset"
-msgstr "Reset bomba de água Zoe"
+msgstr "Reset da bomba de água do Zoe"
 
 msgid "EVC Tools"
 msgstr "Ferramentas EVC"
 
 msgid "Water pump counters"
-msgstr "Contadores de bombas de água"
+msgstr "Contadores da bomba de água"
 
 msgid "Name"
 msgstr "Nome"
@@ -1389,13 +1421,13 @@ msgid "Action"
 msgstr "Ação"
 
 msgid "Low Speed"
-msgstr "Baixa velocidade"
+msgstr "Velocidade baixa"
 
 msgid "Middle Speed"
 msgstr "Velocidade média"
 
 msgid "High Speed"
-msgstr "Alta velocidade"
+msgstr "Velocidade alta"
 
 msgid "V_Timer_DrivWEP_ON"
 msgstr "V_Timer_DrivWEP_ON"
@@ -1407,70 +1439,70 @@ msgid ""
 "Zoe water pump counters<br><font color='red'>THIS PLUGIN WILL ERASE WATER "
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Contadores de bombas de água Zoe<br><font color='red'>ESTE PLUGIN IRÁ APAGAR "
-"OS CONTADORES DE BOMBAS DE ÁGUA<br>AFASTA-SE SE NÃO TIVER IDEIA DO QUE ISSO "
-"SIGNIFICA</font>"
+"Contadores da bomba de água do Zoe<br><font color='red'>ESTE PLUGIN IRÁ "
+"APAGAR OS CONTADORES DA BOMBA DE ÁGUA<br>AFASTE-SE SE NÃO TIVER IDEIA DO QUE "
+"ISSO SIGNIFICA</font>"
 
 msgid "Check values"
 msgstr "Verificar valores"
 
 msgid "Waiting action"
-msgstr "Aguardando ação"
+msgstr "A aguardar ação"
 
 msgid "Reset all counters"
-msgstr "Redefinir todos os contadores"
+msgstr "Repor todos os contadores"
 
 msgid ""
 "<h1>TIPS</h1><ul><li>Insert key CARD</li><li>Put D position</li><li>Press/"
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>DICAS</h1><ul><li>Insira o CARTÃO de chave</li><li>Coloque na posição D</"
-"li><li>Pressione/Mantenha START até a mensagem <b>Remover cartão</b></"
-"li><li>Coloque na posição P</li><li>Mantenha o cartão de chave inserido</"
-"li></ul>"
+"<h1>DICAS</h1><ul><li>Insira o CARTÃO-chave</li><li>Coloque na posição D</"
+"li><li>Prima e mantenha premido START até à mensagem <b>Remover cartão</b></"
+"li><li>Coloque na posição P</li><li>Mantenha o cartão-chave inserido</li></"
+"ul>"
 
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Valores lidos</font>"
 
 msgid "Reading Low speed"
-msgstr "Lendo em baixa velocidade"
+msgstr "A ler velocidade baixa"
 
 msgid "Reading Middle speed"
-msgstr "Lendo em velocidade média"
+msgstr "A ler velocidade média"
 
 msgid "Reading High speed"
-msgstr "Lendo em alta velocidade"
+msgstr "A ler velocidade alta"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTADO</font>"
+msgstr "<font color='green'>LIMPEZA DE V_Timer_DrivWEP_ON EXECUTADA</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>FALHA NO CLEAR V_Timer_DrivWEP_ON</font>"
+msgstr "<font color='red'>LIMPEZA DE V_Timer_DrivWEP_ON FALHOU</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Low EXECUTADO</font>"
+msgstr "<font color='green'>LIMPEZA DA VELOCIDADE BAIXA EXECUTADA</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR Low FALHOU</font>"
+msgstr "<font color='red'>LIMPEZA DA VELOCIDADE BAIXA FALHOU</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Medium EXECUTADO</font>"
+msgstr "<font color='green'>LIMPEZA DA VELOCIDADE MÉDIA EXECUTADA</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR Medium FALHOU</font>"
+msgstr "<font color='red'>LIMPEZA DA VELOCIDADE MÉDIA FALHOU</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR HIGH EXECUTADO</font>"
+msgstr "<font color='green'>LIMPEZA DA VELOCIDADE ALTA EXECUTADA</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR HIGH FALHOU</font>"
+msgstr "<font color='red'>LIMPEZA DA VELOCIDADE ALTA FALHOU</font>"
 
 msgid "Add"
 msgstr "Adicionar"
 
 msgid "Del"
-msgstr "Remover"
+msgstr "Eliminar"
 
 msgid "Move up"
 msgstr "Mover para cima"
@@ -1480,38 +1512,38 @@ msgstr "Verificar"
 
 #, python-format
 msgid "Request %s not found"
-msgstr "Solicitação %s não encontrada"
+msgstr "Pedido %s não encontrado"
 
 #, python-format
 msgid ""
 "<font color=green>Request</font><font color=blue>'%s'</font> has no missing "
 "input values"
 msgstr ""
-"<font color=green>Solicitação</font><font color=blue>'%s'</font> não possui "
-"valores de entrada ausentes"
+"<font color=green>Pedido</font><font color=blue>'%s'</font> não tem valores "
+"de entrada em falta"
 
 #, python-format
 msgid ""
 "<font color=red>Request</font><font color=blue>'%s'</font> has missing inputs"
 msgstr ""
-"<font color=red>Solicitação</font><font color=blue>'%s'</font> tem entradas "
-"faltando"
+"<font color=red>Pedido</font><font color=blue>'%s'</font> tem entradas em "
+"falta"
 
 #, python-format
 msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
 msgid "Delay;Request"
-msgstr "Atraso;Solicitação"
+msgstr "Atraso;Pedido"
 
 msgid "Screen initialization"
-msgstr "Inicialização da tela"
+msgstr "Inicialização do ecrã"
 
 msgid "Requests to send before screen drawing"
-msgstr "Solicitações para enviar antes do desenho da tela"
+msgstr "Pedidos a enviar antes do desenho do ecrã"
 
 msgid "Button name;Unique name"
-msgstr "Nome do botão;Nome exclusivo"
+msgstr "Nome do botão;Nome único"
 
 msgid "New"
 msgstr "Novo"
@@ -1545,25 +1577,25 @@ msgstr "Hexadecimal"
 
 #, python-format
 msgid "Data is used by request %s"
-msgstr "Os dados são utilizados pela solicitação %s"
+msgstr "Os dados são utilizados pelo pedido %s"
 
 msgid "New data"
 msgstr "Novos dados"
 
 msgid "Replace me with request description"
-msgstr "Substitua-me pela descrição da solicitação"
+msgstr "Substitua-me pela descrição do pedido"
 
 msgid "Data name;Description"
-msgstr "Nome dos dados; Descrição"
+msgstr "Nome dos dados;Descrição"
 
 msgid "Goto data"
-msgstr "Ir para dados"
+msgstr "Ir para os dados"
 
 msgid "Remove"
 msgstr "Remover"
 
 msgid "Add to screen"
-msgstr "Adicionar à tela"
+msgstr "Adicionar ao ecrã"
 
 msgid "ECU Function address"
 msgstr "Endereço da função ECU"
@@ -1572,10 +1604,10 @@ msgid "ECU Protocol"
 msgstr "Protocolo ECU"
 
 msgid "Tool > Ecu ID (Hex)"
-msgstr "Ferramenta > Ecu ID (Hex)"
+msgstr "Ferramenta > ID da ECU (Hex)"
 
 msgid "Ecu > Tool ID (Hex)"
-msgstr "Ecu > ID da ferramenta (Hex)"
+msgstr "ECU > ID da ferramenta (Hex)"
 
 msgid "Coding"
 msgstr "Codificação"
@@ -1587,7 +1619,7 @@ msgid "Add new"
 msgstr "Adicionar novo"
 
 msgid "Delete selected"
-msgstr "Excluir selecionado"
+msgstr "Eliminar selecionado"
 
 msgid "Number of bits"
 msgstr "Número de bits"
@@ -1623,7 +1655,7 @@ msgid "Number of bytes"
 msgstr "Número de bytes"
 
 msgid "Send request bytes (HEX)"
-msgstr "Enviar bytes de solicitação (HEX)"
+msgstr "Enviar bytes do pedido (HEX)"
 
 msgid "Receive bytes (HEX)"
 msgstr "Receber bytes (HEX)"
@@ -1632,11 +1664,11 @@ msgid "Data length"
 msgstr "Comprimento dos dados"
 
 msgid "Shift byte count"
-msgstr "Contagem de bytes de deslocamento"
+msgstr "Número de bytes de deslocamento"
 
 msgid "Data name;Start byte;Bit offset;Bit count;Endianess"
 msgstr ""
-"Nome dos dados;Byte inicial;Deslocamento de bits;Contagem de bits;Endianess"
+"Nome dos dados;Byte inicial;Deslocamento de bits;Número de bits;Endianness"
 
 msgid "Little"
 msgstr "Little-endian"
@@ -1645,7 +1677,7 @@ msgid "Big"
 msgstr "Big-endian"
 
 msgid "Inherits globals"
-msgstr "Herda globais"
+msgstr "Herda variáveis globais"
 
 msgid "No SDS"
 msgstr "Sem SDS"
@@ -1663,10 +1695,10 @@ msgid "Supplier"
 msgstr "Fornecedor"
 
 msgid "Reload requests"
-msgstr "Recarregar solicitações"
+msgstr "Recarregar pedidos"
 
 msgid "Add request"
-msgstr "Adicionar solicitação"
+msgstr "Adicionar pedido"
 
 msgid "Send bytes"
 msgstr "Enviar bytes"
@@ -1675,16 +1707,16 @@ msgid "Receive bytes"
 msgstr "Receber bytes"
 
 msgid "Request name;Bytes;Manual"
-msgstr "Nome da solicitação;Bytes;Manual"
+msgstr "Nome do pedido;Bytes;Manual"
 
 msgid "No request named"
-msgstr "Nenhuma solicitação nomeada"
+msgstr "Nenhum pedido com o nome"
 
 msgid "Found similar"
 msgstr "Encontrado semelhante"
 
 msgid "Cannot find data "
-msgstr "Não é possível encontrar dados "
+msgstr "Não é possível encontrar os dados "
 
 msgid " vs "
 msgstr " contra "
@@ -1700,16 +1732,16 @@ msgid ""
 "this application more reliable</center>"
 msgstr ""
 "<center>Este software é gratuito, mas preciso de dinheiro para comprar cabos/"
-"ECUs e tornar esta aplicação mais confiável</center>"
+"ECUs e tornar esta aplicação mais fiável</center>"
 
 msgid "Yes I contribute"
 msgstr "Sim, eu contribuo"
 
 msgid "No, I don't"
-msgstr "Não, eu não"
+msgstr "Não, não contribuo"
 
 msgid "Thank you for you contribution, if nothing happens, please go to"
-msgstr "Obrigado pela sua contribuição, se nada acontecer, por favor vá para"
+msgstr "Obrigado pela sua contribuição; se nada acontecer, aceda a"
 
 msgid "ECU Finder"
 msgstr "Localizador de ECU"
@@ -1718,13 +1750,56 @@ msgid "Address :"
 msgstr "Endereço:"
 
 msgid "ID frame :"
-msgstr "Quadro de identificação:"
+msgstr "Trama de identificação:"
 
 msgid "Search vehicle"
 msgstr "Procurar veículo"
 
 msgid "No vehicles available"
-msgstr "Não há veículos disponíveis"
+msgstr "Nenhum veículo disponível"
+
+msgid "connected"
+msgstr "ligado"
+
+msgid "in use by another program"
+msgstr "em uso por outro programa"
+
+msgid "not detected"
+msgstr "não detetado"
+
+msgid "driver error"
+msgstr "erro do driver"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "Falha na procura J2534: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "A abrir o driver J2534: "
+
+msgid "Battery voltage: "
+msgstr "Tensão da bateria: "
+
+msgid "Battery voltage not available: "
+msgstr "Tensão da bateria não disponível: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "Canal ISO15765 a 500 kbps aberto com sucesso"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Não é possível abrir o canal ISO15765: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Scanning for J2534 devices..."
+msgstr "A procurar dispositivos J2534..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "Nenhum driver J2534 encontrado. Instale o driver da sua interface."
 
 #, python-format
 msgid "%d loaded ECUs in database."
@@ -1753,34 +1828,33 @@ msgstr "WebEngine não disponível."
 msgid ""
 "For full documentation with web browsing capability, install PyQtWebEngine:"
 msgstr ""
-"Para documentação completa com capacidade de navegação na web, instale "
-"PyQtWebEngine:"
+"Para a documentação completa com navegação na Web, instale o PyQtWebEngine:"
 
 msgid "Visit the online documentation at:"
-msgstr "Visite a documentação on-line em:"
+msgstr "Visite a documentação online em:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
-"Esta visualização básica ainda mostrará a documentação da ECU quando "
+"Esta vista básica continuará a mostrar a documentação da ECU quando "
 "disponível."
 
 msgid "Refresh rate (ms):"
 msgstr "Taxa de atualização (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
-msgstr "Pode atingir o tempo limite (ms) [0:AUTO]:"
+msgstr "Tempo limite CAN (ms) [0:AUTO] :"
 
 msgid "Documentation"
 msgstr "Documentação"
 
 msgid "Screen"
-msgstr "Tela"
+msgstr "Ecrã"
 
 msgid "CAN Sniffer"
 msgstr "Analisador CAN"
 
 msgid "Requests"
-msgstr "Solicitações"
+msgstr "Pedidos"
 
 msgid "Data"
 msgstr "Dados"
@@ -1792,19 +1866,19 @@ msgid "Ecu parameters"
 msgstr "Parâmetros da ECU"
 
 msgid "Screen Window"
-msgstr "Janela Ecrã"
+msgstr "Janela do ecrã"
 
 msgid "Screens"
-msgstr "Telas"
+msgstr "Ecrãs"
 
 msgid "Logs Window"
-msgstr "Janela de registros"
+msgstr "Janela de registos"
 
 msgid "Ecu Window"
-msgstr "Janela Ecu"
+msgstr "Janela da ECU"
 
 msgid "Ecu List Window"
-msgstr "Janela da Lista de ECU"
+msgstr "Janela da lista de ECU"
 
 msgid "ToolBar"
 msgstr "Barra de ferramentas"
@@ -1813,10 +1887,10 @@ msgid "Read DTC"
 msgstr "Ler DTC"
 
 msgid "Full log"
-msgstr "Registro completo"
+msgstr "Registo completo"
 
 msgid "Expert mode (enable writing)"
-msgstr "Modo especialista (habilitar escrita)"
+msgstr "Modo especialista (ativar escrita)"
 
 msgid "Auto refresh"
 msgstr "Atualização automática"
@@ -1828,37 +1902,37 @@ msgid "Manual command"
 msgstr "Comando manual"
 
 msgid "Manual request"
-msgstr "Solicitação manual"
+msgstr "Pedido manual"
 
 msgid "Software flow control"
-msgstr "Controle de fluxo de software"
+msgstr "Controlo de fluxo por software"
 
 msgid "Zoom In"
 msgstr "Ampliar"
 
 msgid "Zoom Out"
-msgstr "Diminuir zoom"
+msgstr "Reduzir"
 
 msgid "UI Edit"
 msgstr "Edição da IU"
 
 msgid "File"
-msgstr "Arquivo"
+msgstr "Ficheiro"
 
 msgid "Open XML"
 msgstr "Abrir XML"
 
 msgid "Save current ECU"
-msgstr "Salvar ECU atual"
+msgstr "Guardar ECU atual"
 
 msgid "Save last record"
-msgstr "Salvar último registro"
+msgstr "Guardar último registo"
 
 msgid "Save ECU list"
-msgstr "Salvar lista de ECU"
+msgstr "Guardar lista de ECU"
 
 msgid "Exit"
-msgstr "Saída"
+msgstr "Sair"
 
 msgid "Tools"
 msgstr "Ferramentas"
@@ -1870,7 +1944,7 @@ msgid "Create New ECU"
 msgstr "Criar nova ECU"
 
 msgid "Zip database"
-msgstr "Compactar base de dados"
+msgstr "Comprimir base de dados"
 
 msgid "Clear DDT4ALL History"
 msgstr "Limpar o histórico do DDT4ALL"
@@ -1879,7 +1953,7 @@ msgid "Reset DDT4ALL Settings"
 msgstr "Repor definições do DDT4ALL"
 
 msgid "View"
-msgstr "Visualizar"
+msgstr "Ver"
 
 msgid "CarList Order"
 msgstr "Ordem CarList"
@@ -1906,7 +1980,7 @@ msgid "New Category"
 msgstr "Nova categoria"
 
 msgid "New Screen"
-msgstr "Nova tela"
+msgstr "Novo ecrã"
 
 msgid "Rename"
 msgstr "Renomear"
@@ -1921,10 +1995,10 @@ msgid "Help"
 msgstr "Ajuda"
 
 msgid "Web Wiki"
-msgstr "WebWiki"
+msgstr "Wiki na Web"
 
 msgid "About Developers"
-msgstr "Sobre desenvolvedores"
+msgstr "Sobre os programadores"
 
 msgid "Get Git update"
 msgstr "Obter atualização do Git"
@@ -1933,7 +2007,7 @@ msgid "About"
 msgstr "Sobre"
 
 msgid "About DDT4ALL"
-msgstr "Sobre DDT4ALL"
+msgstr "Sobre o DDT4ALL"
 
 msgid " version:"
 msgstr " versão:"
@@ -1945,7 +2019,7 @@ msgid "History cleared"
 msgstr "Histórico limpo"
 
 msgid "Last selected vehicle and ECU history has been cleared."
-msgstr "O histórico do veículo e ECU selecionados por último foi limpo."
+msgstr "O histórico do último veículo e da última ECU selecionados foi limpo."
 
 msgid "Configuration Reset"
 msgstr "Reposição da configuração"
@@ -1958,7 +2032,7 @@ msgstr "Opções"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Erro ao atualizar barra de menu: %s"
+msgstr "Erro ao atualizar a barra de menus: %s"
 
 msgid "CAN Line 1 Auto"
 msgstr "Linha CAN 1 Auto"
@@ -1985,40 +2059,40 @@ msgid "ISO8"
 msgstr "Protocolo ISO8"
 
 msgid "Save database (keep '.zip' extension)"
-msgstr "Salvar base de dados (manter a extensão '.zip')"
+msgstr "Guardar base de dados (manter a extensão '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
-msgstr "Compactando o base de dados XML... (isso pode levar alguns minutos)"
+msgstr "A comprimir a base de dados XML... (pode demorar alguns minutos)"
 
 msgid "Zip job finished"
-msgstr "Compactação zip concluída"
+msgstr "Compressão ZIP concluída"
 
 msgid "No database found"
-msgstr "Nenhum base de dados encontrado"
+msgstr "Nenhuma base de dados encontrada"
 
 msgid "Check documentation"
-msgstr "Verifique a documentação"
+msgstr "Consulte a documentação"
 
 msgid "Enter new name"
-msgstr "Digite o novo nome"
+msgstr "Introduza o novo nome"
 
 msgid "Enter category name"
-msgstr "Digite o nome da categoria"
+msgstr "Introduza o nome da categoria"
 
 msgid "Please select a category before creating new screen"
-msgstr "Selecione uma categoria antes de criar uma nova tela"
+msgstr "Selecione uma categoria antes de criar um novo ecrã"
 
 msgid "Enter screen name"
-msgstr "Digite o nome da tela"
+msgstr "Introduza o nome do ecrã"
 
 msgid "Scanning CAN"
-msgstr "Analisando CAN"
+msgstr "A analisar CAN"
 
 msgid "Scanning KWP"
-msgstr "Analisando KWP"
+msgstr "A analisar KWP"
 
 msgid "Scanning DoIP"
-msgstr "Analisando DoIP"
+msgstr "A analisar DoIP"
 
 msgid "Scan options"
 msgstr "Opções de análise"
@@ -2027,19 +2101,19 @@ msgid "EDITION MODE"
 msgstr "MODO DE EDIÇÃO"
 
 msgid "CONNECTED"
-msgstr "CONECTADO"
+msgstr "LIGADO"
 
 msgid "DISCONNECTED"
-msgstr "DESCONECTADO"
+msgstr "DESLIGADO"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Salvar veículo (manter a extensão '.ecu')"
+msgstr "Guardar veículo (manter a extensão '.ecu')"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "Salvar ECU (manter a extensão '.json')"
+msgstr "Guardar ECU (manter a extensão '.json')"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Salvar registro (manter a extensão '.txt')"
+msgstr "Guardar registo (manter a extensão '.txt')"
 
 msgid "Recorded "
 msgstr "Gravado "
@@ -2058,13 +2132,13 @@ msgid "ELM port selection"
 msgstr "Seleção de porta ELM"
 
 msgid "USB"
-msgstr "Conexão USB"
+msgstr "Ligação USB"
 
 msgid "WiFi"
-msgstr "Wi-fi"
+msgstr "Wi-Fi"
 
 msgid "Bluetooth"
-msgstr "Conexão Bluetooth"
+msgstr "Ligação Bluetooth"
 
 msgid "OBDLINK SX/EX"
 msgstr "OBDLINK SX/EX"
@@ -2091,22 +2165,22 @@ msgid "Port speed"
 msgstr "Velocidade da porta"
 
 msgid "Connected mode"
-msgstr "Modo conectado"
+msgstr "Modo ligado"
 
 msgid "Edition mode"
 msgstr "Modo de edição"
 
 msgid "ELM benchmark"
-msgstr "Benchmark ELM"
+msgstr "Teste de desempenho do ELM"
 
 msgid "WiFi port : "
 msgstr "Porta Wi-Fi: "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Estou ciente de que posso prejudicar meu carro se usado indevidamente."
+msgstr "Reconheço que o uso indevido pode causar danos ao meu veículo."
 
 msgid "Enable CAN2"
-msgstr "Habilitar CAN2"
+msgstr "Ativar CAN2"
 
 msgid "Dark style"
 msgstr "Estilo escuro"
@@ -2151,10 +2225,10 @@ msgid "DoIP Timeout (seconds) : "
 msgstr "Tempo limite DoIP (segundos): "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Ativar descoberta de anúncio de veículo"
+msgstr "Ativar deteção de anúncios de veículos"
 
 msgid "Auto-reconnect on connection loss"
-msgstr "Reconectar automaticamente em caso de perda de conexão"
+msgstr "Restabelecer automaticamente a ligação em caso de perda"
 
 msgid "Change UART speed"
 msgstr "Alterar a velocidade UART"
@@ -2175,22 +2249,22 @@ msgid "Error removing DoIP device from list: %s"
 msgstr "Erro ao remover dispositivo DoIP da lista: %s"
 
 msgid "Checking..."
-msgstr "Verificando..."
+msgstr "A verificar..."
 
 msgid "Please enter WiFi adapter IP address"
-msgstr "Insira o endereço IP do adaptador WiFi"
+msgstr "Introduza o endereço IP do adaptador WiFi"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
 msgstr "Formato WiFi inválido. Use IP:PORT (por exemplo, 192.168.0.10:35000)"
 
 msgid "Please select a serial port"
-msgstr "Selecione uma porta serial"
+msgstr "Selecione uma porta série"
 
 msgid "Selected port is no longer available"
-msgstr "A porta selecionada não está mais disponível"
+msgstr "A porta selecionada já não está disponível"
 
 msgid "Attempting connection..."
-msgstr "Tentando conexão..."
+msgstr "A tentar ligar..."
 
 msgid "Port: "
 msgstr "Porta: "
@@ -2199,41 +2273,42 @@ msgid "Speed: "
 msgstr "Velocidade: "
 
 msgid "Connection test failed"
-msgstr "Falha no teste de conexão"
+msgstr "Falha no teste de ligação"
 
 msgid "Troubleshooting suggestions:"
-msgstr "Sugestões de solução de problemas:"
+msgstr "Sugestões de resolução de problemas:"
 
 msgid "1. Check device is properly connected"
-msgstr "1. Verifique se o dispositivo está conectado corretamente"
+msgstr "1. Verifique se o dispositivo está ligado corretamente"
 
 msgid "2. Try different baud rates"
 msgstr "2. Experimente diferentes taxas de transmissão"
 
 msgid "3. Ensure device drivers are installed"
-msgstr "3. Certifique-se de que os drivers do dispositivo estejam instalados"
+msgstr "3. Certifique-se de que os drivers do dispositivo estão instalados"
 
 msgid "4. Check port permissions (Linux/macOS)"
 msgstr "4. Verifique as permissões da porta (Linux/macOS)"
 
 msgid "Connection test successful!"
-msgstr "Teste de conexão bem-sucedido!"
+msgstr "Teste de ligação bem-sucedido!"
 
 msgid "Error during connection test: "
-msgstr "Erro durante o teste de conexão: "
+msgstr "Erro durante o teste de ligação: "
 
 msgid "Reset and Recheck"
-msgstr "Redefinir e verificar novamente"
+msgstr "Repor e verificar novamente"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Erro ao atualizar lista de portas: %s"
+msgstr "Erro ao atualizar a lista de portas: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
-msgstr "VGate iCar Pro selecionado - Suporte aprimorado STN/STPX ativado"
+msgstr "VGate iCar Pro selecionado - suporte STN/STPX melhorado ativado"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Suporte de comando longo e comunicação de alta velocidade disponíveis"
+msgstr ""
+"Suporte de comandos longos e comunicação de alta velocidade disponíveis"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
@@ -2245,7 +2320,7 @@ msgstr "Predefinição DoIP aplicada: %(name)s (IP inalterado)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
-msgstr "Erro ao preparar atualização DoIP: %s"
+msgstr "Erro ao preparar a atualização DoIP: %s"
 
 #, python-format
 msgid "Applied %s preset:"
@@ -2264,15 +2339,15 @@ msgid "  Timeout: %ss"
 msgstr "  Tempo limite: %ss"
 
 msgid "  Configuration saved and device list reloaded"
-msgstr "  Configuração salva e lista de dispositivos recarregada"
+msgstr "  Configuração guardada e lista de dispositivos recarregada"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Erro na atualização forçada DoIP: %s"
+msgstr "Erro na atualização DoIP forçada: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Erro na atualização retardada DoIP: %s"
+msgstr "Erro na atualização DoIP diferida: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
@@ -2283,10 +2358,7 @@ msgstr "Dispositivo DoIP removido da lista (análise desativada)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Erro na atualização direcionada DoIP: %s"
-
-msgid "N/A"
-msgstr "N/D"
+msgstr "Erro na atualização DoIP direcionada: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnóstico sobre IP) selecionado"
@@ -2298,7 +2370,7 @@ msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Selecione uma entidade DoIP ISO 13400 pelo respetivo endereço IP"
 
 msgid "You must check the recommandations"
-msgstr "Você deve verificar as recomendações"
+msgstr "Tem de assinalar as recomendações"
 
 msgid "Please select a communication port"
 msgstr "Selecione uma porta de comunicação"
@@ -2310,16 +2382,16 @@ msgid "Start diagnostic session"
 msgstr "Iniciar sessão de diagnóstico"
 
 msgid "Request"
-msgstr "Solicitação"
+msgstr "Pedido"
 
 msgid "Data to send"
 msgstr "Dados a enviar"
 
 msgid "Computed ISOTP Frame"
-msgstr "Quadro ISOTP calculado"
+msgstr "Trama ISOTP calculada"
 
 msgid "Compute frame"
-msgstr "Calcular quadro"
+msgstr "Calcular trama"
 
 msgid "Data received"
 msgstr "Dados recebidos"
@@ -2332,18 +2404,18 @@ msgid ""
 "<center>Use it at your own risk</center>\n"
 "<center>and if you know exactely what you do</center>\n"
 msgstr ""
-"<center>Este recurso é experimental</center>\n"
-"<center>Use por sua conta e risco</center>\n"
-"<center>e se souber exatamente o que está fazendo</center>\n"
+"<center>Esta funcionalidade é experimental</center>\n"
+"<center>Utilize-a por sua conta e risco</center>\n"
+"<center>e apenas se souber exatamente o que está a fazer</center>\n"
 
 msgid "Err, cannot rename "
 msgstr "Erro, não é possível renomear "
 
 msgid "To be able to edit your screen, first export it in JSON format"
-msgstr "Para poder editar sua tela, primeiro exporte-a no formato JSON"
+msgstr "Para poder editar o ecrã, exporte-o primeiro para o formato JSON"
 
 msgid "Enter label name"
-msgstr "Insira o nome do rótulo"
+msgstr "Introduza o nome do rótulo"
 
 msgid "Add button"
 msgstr "Adicionar botão"
@@ -2355,7 +2427,7 @@ msgid "Rename label"
 msgstr "Renomear rótulo"
 
 msgid "Change color"
-msgstr "Mudar cor"
+msgstr "Alterar cor"
 
 msgid "Remove element"
 msgstr "Remover elemento"
@@ -2376,56 +2448,55 @@ msgid "Protocol not supported: "
 msgstr "Protocolo não suportado: "
 
 msgid "XML file not found : "
-msgstr "Arquivo XML não encontrado: "
+msgstr "Ficheiro XML não encontrado: "
 
 msgid "Invalid DDT file"
-msgstr "Arquivo DDT inválido"
+msgstr "Ficheiro DDT inválido"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "Conexão com ELM perdida, tentando reconectar..."
+msgstr "Ligação ao ELM perdida, a tentar restabelecer..."
 
 msgid "Cannot reconnect..."
-msgstr "Não é possível reconectar..."
+msgstr "Não é possível restabelecer a ligação..."
 
 msgid "Switching to session mode"
-msgstr "Mudando para o modo de sessão"
+msgstr "A mudar para o modo de sessão"
 
 msgid "Sending ELM request :"
-msgstr "Enviando solicitação ELM:"
+msgstr "A enviar pedido ELM:"
 
 msgid "Blocked ELM request :"
-msgstr "Solicitação ELM bloqueada:"
+msgstr "Pedido ELM bloqueado:"
 
 msgid "Sending ELM request:"
-msgstr "Enviando solicitação ELM:"
+msgstr "A enviar pedido ELM:"
 
 msgid "Sending simulated ELM request :"
-msgstr "Enviando solicitação ELM simulada:"
+msgstr "A enviar pedido ELM simulado:"
 
 msgid "Bad ELM response :"
-msgstr "Resposta ruim do ELM:"
+msgstr "Resposta ELM incorreta:"
 
 msgid "ELM response : "
 msgstr "Resposta do ELM: "
 
 msgid "Button request not found : "
-msgstr "Solicitação de botão não encontrada: "
+msgstr "Pedido do botão não encontrado: "
 
 msgid "Sending request :"
-msgstr "Envio de solicitação:"
+msgstr "A enviar pedido:"
 
 msgid "Unknown request "
-msgstr "Solicitação desconhecida "
+msgstr "Pedido desconhecido "
 
 msgid "Command aborted "
-msgstr "Comando abortado "
+msgstr "Comando cancelado "
 
 msgid "Value error of this stuff need a bypass gateway maybe."
-msgstr ""
-"Erro de valor nesta funcionalidade: talvez seja necessário um gateway bypass."
+msgstr "Erro de valor: este elemento pode necessitar de um gateway de bypass."
 
 msgid "Request aborted (look at red paramters entries): "
-msgstr "Solicitação abortada (veja as entradas de parâmetros em vermelho): "
+msgstr "Pedido cancelado (veja os parâmetros a vermelho): "
 
 msgid "Delay"
 msgstr "Atraso"
@@ -2441,7 +2512,7 @@ msgstr ""
 "Ative o modo especialista para desbloquear"
 
 msgid "Writing parameter"
-msgstr "Escrevendo parâmetro"
+msgstr "A escrever parâmetro"
 
 msgid "Blocked writing parameter"
 msgstr "Escrita de parâmetro bloqueada"
@@ -2450,43 +2521,43 @@ msgid "Invalid"
 msgstr "Inválido"
 
 msgid "ECU uses SDS "
-msgstr "ECU usa SDS "
+msgstr "A ECU usa SDS "
 
 msgid "Cannot call request "
-msgstr "Não é possível chamar a solicitação "
+msgstr "Não é possível invocar o pedido "
 
 msgid "Update time"
-msgstr "Hora de atualização"
+msgstr "Tempo de atualização"
 
 msgid "Clearing DTC information"
-msgstr "Limpando informações DTC"
+msgstr "A limpar informações de DTC"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
 msgstr ""
-"Nenhuma solicitação ClearDTC para essa ECU; será enviado o padrão 14FF00"
+"Não existe pedido ClearDTC para essa ECU; será enviado o valor predefinido "
+"14FF00"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
 msgstr ""
-"<center>Você está prestes a limpar códigos de problemas de diagnóstico</"
-"center>"
+"<center>Está prestes a limpar os códigos de diagnóstico de avarias</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Tem certeza que é isso que você quer.</center>"
+msgstr "<center>Tem a certeza de que é isto que pretende?</center>"
 
 msgid "Clear DTC failed"
-msgstr "Falha ao limpar DTC"
+msgstr "Falha ao limpar os DTC"
 
 msgid "Clear DTC successfully done"
-msgstr "DTC limpo com sucesso"
+msgstr "DTC limpos com êxito"
 
 msgid "No ReadDTC request for that ECU"
-msgstr "Nenhuma solicitação ReadDTC para essa ECU"
+msgstr "Não existe pedido ReadDTC para essa ECU"
 
 msgid "Invalid response for ReadDTC command"
-msgstr "Resposta inválida para comando ReadDTC"
+msgstr "Resposta inválida ao comando ReadDTC"
 
 msgid "Read DTC returned an error"
-msgstr "Ler DTC retornou um erro"
+msgstr "A leitura dos DTC devolveu um erro"
 
 msgid "No DTC"
 msgstr "Sem DTC"
@@ -2498,22 +2569,22 @@ msgid "DTC parsing error - response: "
 msgstr "Erro de análise DTC - resposta: "
 
 msgid "Diagnostic Trouble Codes"
-msgstr "Códigos de problemas de diagnóstico"
+msgstr "Códigos de diagnóstico de avarias"
 
 msgid "Clear ALL DTC"
 msgstr "Limpar TODOS os DTC"
 
 msgid "ECU trouble codes"
-msgstr "Códigos de problemas da ECU"
+msgstr "Códigos de avaria da ECU"
 
 msgid "Parsing screen "
-msgstr "Tela de análise "
+msgstr "A analisar o ecrã "
 
 msgid "found request in input "
-msgstr "solicitação encontrada na entrada "
+msgstr "pedido encontrado na entrada "
 
 msgid "found in display "
-msgstr "encontrado em exibição "
+msgstr "encontrado na visualização "
 
 msgid "found in button "
 msgstr "encontrado no botão "
@@ -2525,13 +2596,13 @@ msgid "found data in input "
 msgstr "dados encontrados na entrada "
 
 msgid "found data in display "
-msgstr "dados encontrados no display "
+msgstr "dados encontrados na visualização "
 
 msgid "Waiting..."
-msgstr "Aguardando..."
+msgstr "A aguardar..."
 
 msgid "Frame length error: "
-msgstr "Erro de comprimento de quadro: "
+msgstr "Erro no comprimento da trama: "
 
 msgid "Frame hex error: "
-msgstr "Erro hex do quadro: "
+msgstr "Erro hexadecimal na trama: "

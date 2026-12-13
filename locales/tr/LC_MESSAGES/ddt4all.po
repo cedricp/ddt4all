@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-07 13:13+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: TURKISH\n"
@@ -57,7 +57,7 @@ msgid "K-line addressing is not supported over DoIP"
 msgstr "K-line adresleme DoIP üzerinden desteklenmiyor"
 
 msgid "Warning, cannot get signed value for"
-msgstr "Uyarı, işaretli değer alınamıyor"
+msgstr "Uyarı, işaretli değer alınamıyor:"
 
 msgid "Division by zero, please check data item: "
 msgstr "Sıfıra bölme, lütfen veri öğesini kontrol edin: "
@@ -241,7 +241,7 @@ msgid "STPX/STN configuration warning: %s"
 msgstr "STPX/STN yapılandırma uyarısı: %s"
 
 msgid "No ELM interface on port"
-msgstr "Bağlantısı noktasında ELM arayüzü yok"
+msgstr "ELM arayüzü bulunamayan bağlantı noktası:"
 
 msgid "OBDLink Connection OK, attempting full speed UART switch"
 msgstr "OBDLink Bağlantısı TAMAM, tam hız UART geçişi deneniyor"
@@ -266,22 +266,22 @@ msgid "ELS27 V5 configuration warning: %s"
 msgstr "ELS27 V5 yapılandırma uyarısı: %s"
 
 msgid "Port is None - cannot switch speed"
-msgstr "Port yok - hız değiştirilemiyor"
+msgstr "Bağlantı noktası None - hız değiştirilemiyor"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s baud hızı değişimi tamam, UART hızı şimdi değiştiriliyor..."
+msgstr "%s baud hızı başarıyla değiştirildi, UART hızı şimdi değiştiriliyor..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate değiştirildi OK, UART hızı şimdi değiştiriliyor..."
+msgstr "%s baud hızı başarıyla değiştirildi, UART hızı şimdi değiştiriliyor..."
 
 #, python-format
 msgid "Not supported baudrate %s"
 msgstr "Desteklenmeyen baud hızı %s"
 
 msgid "ELM reset..."
-msgstr "ELM sıfırlandı..."
+msgstr "ELM sıfırlanıyor..."
 
 msgid "Unknown address: "
 msgstr "Bilinmeyen adres: "
@@ -327,7 +327,7 @@ msgid "Will attempt connection anyway..."
 msgstr "Bağlantı yine de denenecek..."
 
 msgid "Connection failed: "
-msgstr "Bağlantısı başarısız: "
+msgstr "Bağlantı başarısız: "
 
 msgid "Testing basic connectivity..."
 msgstr "Temel bağlantı test ediliyor..."
@@ -366,13 +366,13 @@ msgid "ELM Max version:"
 msgstr "ELM Max sürümü:"
 
 msgid "Using saved settings for"
-msgstr "Kayıtlı ayarlar kullanılıyor"
+msgstr "Kayıtlı ayarlar kullanılıyor:"
 
 msgid "Using optimal settings for"
-msgstr "Optimal ayarlar kullanılıyor"
+msgstr "Optimal ayarlar kullanılıyor:"
 
 msgid "Using settings for"
-msgstr "Ayarlar kullanılıyor"
+msgstr "Ayarlar kullanılıyor:"
 
 msgid "ELM327 doesn't support DoIP, falling back to serial mode"
 msgstr "ELM327 DoIP desteklemiyor, seri moda geçiliyor"
@@ -397,7 +397,7 @@ msgstr "Bluetooth bağlantısı denendi: %s"
 
 #, python-format
 msgid "Serial connection established: %(port)s @ %(baud)s baud"
-msgstr "Seri bağlantısı kuruldu: %(port)s @ %(baud)s baud"
+msgstr "Seri bağlantı kuruldu: %(port)s @ %(baud)s baud"
 
 #, python-format
 msgid "Bluetooth connection failed: %s"
@@ -413,7 +413,7 @@ msgstr "DoIP başlatma başarısız: %s"
 
 #, python-format
 msgid "Port closed: %s"
-msgstr "Port kapalı: %s"
+msgstr "Port kapatıldı: %s"
 
 #, python-format
 msgid "Error closing port: %s"
@@ -451,10 +451,10 @@ msgstr ""
 
 #, python-format
 msgid "Serial error in read_byte: %s"
-msgstr "Read_byte'ta seri iletişim hatası: %s"
+msgstr "read_byte içinde seri iletişim hatası: %s"
 
 msgid "Connection to ELM was lost"
-msgstr "ELM ile bağlantısı kesildi"
+msgstr "ELM ile bağlantı kesildi"
 
 #, python-format
 msgid "*       Error: %s"
@@ -466,16 +466,16 @@ msgstr "%s baytları çözülemiyor"
 
 #, python-format
 msgid "Error in read(): %s"
-msgstr "Read() içinde hata: %s"
+msgstr "read() içinde hata: %s"
 
 msgid "WiFi connection - baudrate change not applicable"
-msgstr "WiFi bağlantısı - baudrate değişikliği uygulanamaz"
+msgstr "WiFi bağlantısı - baud hızı değişikliği uygulanamaz"
 
 msgid "Attempting WiFi reconnection..."
 msgstr "WiFi yeniden bağlantısı deneniyor..."
 
 msgid "Port handler is None, cannot write"
-msgstr "Port işleyicisi Yok, yazılamıyor"
+msgstr "Port işleyicisi None, yazılamıyor"
 
 #, python-format
 msgid "Serial write error: %s"
@@ -492,16 +492,35 @@ msgid "Checking port speed:"
 msgstr "Port hızı kontrol ediliyor:"
 
 msgid "WiFi connection - skipping baudrate check"
-msgstr "WiFi bağlantısı - baudrate kontrolü atlanıyor"
+msgstr "WiFi bağlantısı - baud hızı kontrolü atlanıyor"
 
 msgid "Bluetooth connection - skipping baudrate check"
-msgstr "Bluetooth bağlantısı - baudrate kontrolü atlanıyor"
+msgstr "Bluetooth bağlantısı - baud hızı kontrolü atlanıyor"
 
 msgid "Start COM speed: "
 msgstr "Başlangıç COM hızı: "
 
 msgid "ELM not responding"
 msgstr "ELM yanıt vermiyor"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: sürücü %(name)s ayarını reddetti: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr "J2534 kanalı: %(baud)d bps, 29 bit=%(ext)s, dolgu=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "J2534 kanalı kurulumu başarısız: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"K hattı (KWP2000 / ISO8) ECU'ları J2534 modülü tarafından henüz "
+"desteklenmiyor"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "J2534 sniffer kurulumu başarısız: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Veritabanı sıkıştırılamıyor, 'ecus' dizini yok"
@@ -513,7 +532,7 @@ msgid "Starting processing "
 msgstr "İşleme başlanıyor "
 
 msgid " to "
-msgstr " dan "
+msgstr " hedef: "
 
 msgid "Skipping current file (cannot parse it)"
 msgstr "Mevcut dosya atlanıyor (ayrıştırılamıyor)"
@@ -555,7 +574,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD Cihazı"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Uyarı: Satıcı isteği başarısız:"
+msgstr "Uyarı: Üretici isteği başarısız:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr "Uyarı: PyQtWebEngine mevcut değil. Bazı özellikler sınırlı olabilir."
@@ -574,11 +593,18 @@ msgid "No COM port selected"
 msgstr "COM port seçilmedi"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "J2534 cihazı %s açılıyor..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "ELM %i hızıyla başlatılıyor..."
 
 msgid "DoIP connection failed: "
 msgstr "DoIP bağlantısı başarısız: "
+
+msgid "J2534 connection failed: "
+msgstr "J2534 bağlantısı başarısız: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "COM portta ELM327 veya OBDLINK-SX algılanmadı "
@@ -594,12 +620,12 @@ msgid ""
 "UNLOCK AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</"
 "font>"
 msgstr ""
-"AB90 (Clio III)/2<br>AIRBAG VİRGİNİZER<br><font color='red'>BU EKLENTİ "
-"AIRBAG ÇARPMASI VERİLERİNİ KİLİDİNİ AÇACAK<br>NE ANLAMA GELDİĞİNİ "
+"AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>BU EKLENTİ "
+"AIRBAG ÇARPIŞMA VERİLERİNİN KİLİDİNİ AÇACAK<br>NE ANLAMA GELDİĞİNİ "
 "BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "Check ACU Virgin"
-msgstr "ACU Virgin Kontrolü"
+msgstr "ACU ham durumunu kontrol et"
 
 msgid "Waiting"
 msgstr "Bekleniyor"
@@ -624,10 +650,10 @@ msgid "SDS stream: %s"
 msgstr "SDS akışı: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR UYGULANDI</font>"
+msgstr "<font color='green'>SİLME UYGULANDI</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR BAŞARISIZ</font>"
+msgstr "<font color='red'>SİLME BAŞARISIZ</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Megane/Scenic II kart programlama"
@@ -642,7 +668,7 @@ msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
 "YET</font>"
 msgstr ""
-"<font color='red'>MEGANE II KART PROGRAMLAMA<br>EXPERİMENTAL: HENÜZ TEST "
+"<font color='red'>MEGANE II KART PROGRAMLAMA<br>DENEYSEL: HENÜZ TEST "
 "EDİLMEDİ</font>"
 
 msgid "LEARN"
@@ -691,7 +717,7 @@ msgid ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET "
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Modus/Clio III EPS VİRGİNİZER<br><font color='red'>BU EKLENTİ EPS IMMO "
+"Modus/Clio III EPS VIRGINIZER<br><font color='red'>BU EKLENTİ EPS IMMO "
 "VERİLERİNİ SIFIRLAYACAK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</"
 "font>"
 
@@ -714,7 +740,7 @@ msgid "<font color='red'>VIN - INVALID</font>"
 msgstr "<font color='red'>VIN - GEÇERSİZ</font>"
 
 msgid "<font color='red'>VIN - BAD LENGTH</font>"
-msgstr "<font color='red'>VIN - KÖTÜ UZUNLUK</font>"
+msgstr "<font color='red'>VIN - HATALI UZUNLUK</font>"
 
 msgid "<font color='orange'>VIN WRITE FAILED</font>"
 msgstr "<font color='orange'>VIN YAZMA BAŞARISIZ</font>"
@@ -739,11 +765,11 @@ msgid ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO "
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Clio IV EPS VİRGİNİZER<br><font color='red'>BU EKLENTİ EPS IMMO VERİLERİNİ "
+"Clio IV EPS VIRGINIZER<br><font color='red'>BU EKLENTİ EPS IMMO VERİLERİNİ "
 "SIFIRLAYACAK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "Check EPS Virgin"
-msgstr "EPS Virgin Kontrolü"
+msgstr "EPS ham durumunu kontrol et"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS çalışmıyor</font>"
@@ -908,7 +934,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - x saniye bekle"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <dosya>         - burada başka bir .cmd çalıştır"
+msgstr "include <dosya>        - burada başka bir .cmd çalıştır"
 
 msgid "Variables:"
 msgstr "Değişkenler:"
@@ -1167,7 +1193,7 @@ msgid "Journal files: %(elm)s and %(ecu)s"
 msgstr "Günlük dosyaları: %(elm)s ve %(ecu)s"
 
 msgid "No ELM connection: the journal is not written."
-msgstr "ELM bağlantısı yok: günlük yazılmadı."
+msgstr "ELM bağlantısı yok: günlük yazılmıyor."
 
 #, python-format
 msgid "Cannot write the journal (%(error)s)"
@@ -1261,11 +1287,11 @@ msgid ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA II UCH VİRGİNİZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
+"LAGUNA II UCH VIRGINIZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
 "SİLECEK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "Check UCH Virgin"
-msgstr "UCH Virgin Kontrolü"
+msgstr "UCH ham durumunu kontrol et"
 
 msgid "Virginize UCH"
 msgstr "UCH'yi ham yap (sıfır durum)"
@@ -1283,7 +1309,7 @@ msgid ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"LAGUNA III UCH VİRGİNİZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
+"LAGUNA III UCH VIRGINIZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
 "SİLECEK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "Megane/Scenic II UCH Reset"
@@ -1293,7 +1319,7 @@ msgid ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE II UCH VİRGİNİZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
+"MEGANE II UCH VIRGINIZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
 "SİLECEK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "Megane3 AIRBAG Reset"
@@ -1303,8 +1329,8 @@ msgid ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>THIS PLUGIN WILL UNLOCK "
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Megane III<br>AIRBAG VİRGİNİZER<br><font color='red'>BU EKLENTİ AIRBAG "
-"ÇARPMASI VERİLERİNİ KİLİDİNİ AÇACAK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ "
+"Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>BU EKLENTİ AIRBAG "
+"ÇARPIŞMA VERİLERİNİN KİLİDİNİ AÇACAK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ "
 "UZAK DURUN</font>"
 
 #, python-format
@@ -1319,7 +1345,7 @@ msgid ""
 "PLUGIN WILL RESET EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT "
 "MEANS</font>"
 msgstr ""
-"ZOE/FLENCE/Megane III/Scenic III EPS VİRGİNİZER<br><font color='red'>BU "
+"ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>BU "
 "EKLENTİ EPS IMMO VERİLERİNİ SIFIRLAYACAK<br>NE ANLAMA GELDİĞİNİ "
 "BİLMİYORSANIZ UZAK DURUN</font>"
 
@@ -1330,7 +1356,7 @@ msgid ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR "
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"MEGANE III UCH VİRGİNİZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
+"MEGANE III UCH VIRGINIZER<br><font color='red'>BU EKLENTİ UCH'NİZİ "
 "SİLECEK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 msgid "RSAT4 AIRBAG Reset"
@@ -1342,7 +1368,7 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
-"VİRGİNİZER<br><font color='red'>BU EKLENTİ AIRBAG ÇARPMASI VERİLERİNİ "
+"VIRGINIZER<br><font color='red'>BU EKLENTİ AIRBAG ÇARPIŞMA VERİLERİNİN "
 "KİLİDİNİ AÇACAK<br>NE ANLAMA GELDİĞİNİ BİLMİYORSANIZ UZAK DURUN</font>"
 
 #, python-format
@@ -1415,9 +1441,9 @@ msgid ""
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>İPUÇLARI</h1><ul><li>Anahtar KART'ı Takın</li><li>D konumuna Alın</"
-"li><li><b>Kartı çıkarın</b> mesajı görünene kadar START'a Basılı Tutun</"
-"li><li>P konumuna Alın</li><li>Anahtar kartı Takılı Tutun</li></ul>"
+"<h1>İPUÇLARI</h1><ul><li>Anahtar KARTI takın</li><li>D konumuna alın</"
+"li><li><b>Kartı çıkarın</b> mesajı görünene kadar START'a basılı tutun</"
+"li><li>P konumuna alın</li><li>Anahtar kartı takılı tutun</li></ul>"
 
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Değerler okundu</font>"
@@ -1432,28 +1458,28 @@ msgid "Reading High speed"
 msgstr "Yüksek hız okunuyor"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>V_Timer_DrivWEP_ON TEMİZLEME UYGULANDI</font>"
+msgstr "<font color='green'>V_Timer_DrivWEP_ON SİLME UYGULANDI</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>V_Timer_DrivWEP_ON TEMİZLEME BAŞARISIZ</font>"
+msgstr "<font color='red'>V_Timer_DrivWEP_ON SİLME BAŞARISIZ</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>Düşük Hız TEMİZLEME UYGULANDI</font>"
+msgstr "<font color='green'>DÜŞÜK HIZ SİLME UYGULANDI</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>Düşük Hız TEMİZLEME BAŞARISIZ</font>"
+msgstr "<font color='red'>DÜŞÜK HIZ SİLME BAŞARISIZ</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>Orta Hız TEMİZLEME UYGULANDI</font>"
+msgstr "<font color='green'>ORTA HIZ SİLME UYGULANDI</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>Orta Hız TEMİZLEME BAŞARISIZ</font>"
+msgstr "<font color='red'>ORTA HIZ SİLME BAŞARISIZ</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>Yüksek Hız TEMİZLEME UYGULANDI</font>"
+msgstr "<font color='green'>YÜKSEK HIZ SİLME UYGULANDI</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>Yüksek Hız TEMİZLEME BAŞARISIZ</font>"
+msgstr "<font color='red'>YÜKSEK HIZ SİLME BAŞARISIZ</font>"
 
 msgid "Add"
 msgstr "Ekle"
@@ -1465,7 +1491,7 @@ msgid "Move up"
 msgstr "Yukarı Taşı"
 
 msgid "Check"
-msgstr "Kontrol"
+msgstr "Kontrol et"
 
 #, python-format
 msgid "Request %s not found"
@@ -1477,7 +1503,7 @@ msgid ""
 "input values"
 msgstr ""
 "<font color=green>İstek</font><font color=blue>'%s'</font> için eksik giriş "
-"değeri içermiyor"
+"değeri yok"
 
 #, python-format
 msgid ""
@@ -1491,7 +1517,7 @@ msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
 msgid "Delay;Request"
-msgstr "Gecikme; İstek"
+msgstr "Gecikme;İstek"
 
 msgid "Screen initialization"
 msgstr "Ekran başlatma"
@@ -1527,7 +1553,7 @@ msgid "Numeric"
 msgstr "Sayısal"
 
 msgid "Numeric items"
-msgstr "Sayısal Parçalar"
+msgstr "Sayısal öğeler"
 
 msgid "Hex"
 msgstr "Onaltılık"
@@ -1585,13 +1611,13 @@ msgid "Signed"
 msgstr "İşaretli"
 
 msgid "Add item"
-msgstr "Parça Ekle"
+msgstr "Öğe ekle"
 
 msgid "Del item"
 msgstr "Öğeyi sil"
 
 msgid "New item"
-msgstr "Yeni parça"
+msgstr "Yeni öğe"
 
 msgid "Value;Text"
 msgstr "Değer;Metin"
@@ -1612,10 +1638,10 @@ msgid "Number of bytes"
 msgstr "Bayt sayısı"
 
 msgid "Send request bytes (HEX)"
-msgstr "Gönderilecek istek baytları (HEX)"
+msgstr "İstek baytlarını gönder (HEX)"
 
 msgid "Receive bytes (HEX)"
-msgstr "Alınan bayt (HEX)"
+msgstr "Bayt al (HEX)"
 
 msgid "Data length"
 msgstr "Veri uzunluğu"
@@ -1633,7 +1659,7 @@ msgid "Big"
 msgstr "Big-endian"
 
 msgid "Inherits globals"
-msgstr "Genelleri devralır"
+msgstr "Genel değişkenleri devralır"
 
 msgid "No SDS"
 msgstr "SDS yok"
@@ -1657,16 +1683,16 @@ msgid "Add request"
 msgstr "İstek Ekle"
 
 msgid "Send bytes"
-msgstr "Gönderilen bayt"
+msgstr "Bayt gönder"
 
 msgid "Receive bytes"
-msgstr "Alınan bayt"
+msgstr "Bayt al"
 
 msgid "Request name;Bytes;Manual"
 msgstr "İstek adı;Bayt;Manuel"
 
 msgid "No request named"
-msgstr "Adlandırılmış istek yok"
+msgstr "Bu adda istek yok:"
 
 msgid "Found similar"
 msgstr "Benzer bulundu"
@@ -1687,18 +1713,17 @@ msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
 "this application more reliable</center>"
 msgstr ""
-"<center>Bu Yazılım ücretsizdir, ancak kablolar/ECU'lar Satın Almak ve Bu "
-"Uygulamayı daha Güvenilir Hale Getirmek için paraya ihtiyacım Var</center>"
+"<center>Bu yazılım ücretsizdir, ancak kablo/ECU satın almak ve bu uygulamayı "
+"daha güvenilir hale getirmek için paraya ihtiyacım var</center>"
 
 msgid "Yes I contribute"
 msgstr "Evet katkıda bulunurum"
 
 msgid "No, I don't"
-msgstr "Hayır, yapmam"
+msgstr "Hayır, bulunmam"
 
 msgid "Thank you for you contribution, if nothing happens, please go to"
-msgstr ""
-"Katkılarınız için teşekkürler, eğer hiçbir şey olmazsa lütfen şuraya gidin"
+msgstr "Katkınız için teşekkürler, hiçbir şey olmazsa lütfen şuraya gidin:"
 
 msgid "ECU Finder"
 msgstr "ECU Bulucu"
@@ -1713,7 +1738,50 @@ msgid "Search vehicle"
 msgstr "Araç ara"
 
 msgid "No vehicles available"
-msgstr "Araç bulunamadı"
+msgstr "Kullanılabilir araç yok"
+
+msgid "connected"
+msgstr "bağlı"
+
+msgid "in use by another program"
+msgstr "başka bir program tarafından kullanılıyor"
+
+msgid "not detected"
+msgstr "algılanmadı"
+
+msgid "driver error"
+msgstr "sürücü hatası"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "J2534 taraması başarısız: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "J2534 sürücüsü açılıyor: "
+
+msgid "Battery voltage: "
+msgstr "Akü voltajı: "
+
+msgid "Battery voltage not available: "
+msgstr "Akü voltajı mevcut değil: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "500 kbps hızındaki ISO15765 kanalı başarıyla açıldı"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "ISO15765 kanalı açılamıyor: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "Yok"
+
+msgid "Scanning for J2534 devices..."
+msgstr "J2534 cihazları aranıyor..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "J2534 sürücüsü bulunamadı. Arayüzünüzün sürücüsünü yükleyin."
 
 #, python-format
 msgid "%d loaded ECUs in database."
@@ -1742,10 +1810,10 @@ msgstr "WebEngine kullanılamıyor."
 
 msgid ""
 "For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr "Web tarama özellikli tam belgeleme için PyQtWebEngine kurun:"
+msgstr "Web'de gezinme özellikli tam belgeler için PyQtWebEngine kurun:"
 
 msgid "Visit the online documentation at:"
-msgstr "Çevrimiçi belgeleri ziyaret edin:"
+msgstr "Çevrimiçi belgeleri şu adreste ziyaret edin:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
@@ -1755,7 +1823,7 @@ msgid "Refresh rate (ms):"
 msgstr "Yenileme hızı (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
-msgstr "Zaman aşımı (ms) [0:AUTO] :"
+msgstr "CAN zaman aşımı (ms) [0:AUTO] :"
 
 msgid "Documentation"
 msgstr "Belgeler"
@@ -1785,13 +1853,13 @@ msgid "Screens"
 msgstr "Ekranlar"
 
 msgid "Logs Window"
-msgstr "Kayıt Penceresi"
+msgstr "Günlük Penceresi"
 
 msgid "Ecu Window"
-msgstr "Ecu Penceresi"
+msgstr "ECU Penceresi"
 
 msgid "Ecu List Window"
-msgstr "Ecu Liste Penceresi"
+msgstr "ECU Listesi Penceresi"
 
 msgid "ToolBar"
 msgstr "Araç Çubuğu"
@@ -1914,7 +1982,7 @@ msgid "About Developers"
 msgstr "Geliştiriciler Hakkında"
 
 msgid "Get Git update"
-msgstr "Git güncellemesini alın"
+msgstr "Git güncellemesini al"
 
 msgid "About"
 msgstr "Hakkında"
@@ -1935,35 +2003,35 @@ msgid "Last selected vehicle and ECU history has been cleared."
 msgstr "En son seçilen araç ve ECU geçmişi temizlendi."
 
 msgid "Configuration Reset"
-msgstr "Yapılandırma temizlendi"
+msgstr "Yapılandırma sıfırlandı"
 
 msgid "The configuration has been reset."
-msgstr "Yapılandırma temizlendi."
+msgstr "Yapılandırma sıfırlandı."
 
 msgid "Options"
 msgstr "Seçenekler"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Menü çubuğu güncelleme hatası: %s"
+msgstr "Menü çubuğu güncellenirken hata: %s"
 
 msgid "CAN Line 1 Auto"
-msgstr "CAN Hat 1 Otomatik"
+msgstr "CAN Hattı 1 Otomatik"
 
 msgid "CAN Line 1@500K"
-msgstr "CAN Hat 1@500K"
+msgstr "CAN Hattı 1@500K"
 
 msgid "CAN Line 1@250K"
-msgstr "CAN Hat 1@250K"
+msgstr "CAN Hattı 1@250K"
 
 msgid "CAN Line 2@500K"
-msgstr "CAN Hat 2@500K"
+msgstr "CAN Hattı 2@500K"
 
 msgid "CAN Line 2@250K"
-msgstr "CAN Hat 2@250K"
+msgstr "CAN Hattı 2@250K"
 
 msgid "CAN Line 2@125K"
-msgstr "CAN Hat 2@125K"
+msgstr "CAN Hattı 2@125K"
 
 msgid "KWP2000"
 msgstr "KWP2000 Protokolü"
@@ -1984,7 +2052,7 @@ msgid "No database found"
 msgstr "Veritabanı bulunamadı"
 
 msgid "Check documentation"
-msgstr "Belgeleri kontrol edin"
+msgstr "Belgelere bakın"
 
 msgid "Enter new name"
 msgstr "Yeni ad girin"
@@ -2032,7 +2100,7 @@ msgid "Recorded "
 msgstr "Kaydedildi "
 
 msgid " entries"
-msgstr " girişler"
+msgstr " kayıt"
 
 #, python-format
 msgid "Invalid DoIP ECU address: %s"
@@ -2042,7 +2110,7 @@ msgid "No"
 msgstr "Hayır"
 
 msgid "ELM port selection"
-msgstr "ELM bağlantı noktası (port) seçimi"
+msgstr "ELM bağlantı noktası seçimi"
 
 msgid "USB"
 msgstr "USB Bağlantısı"
@@ -2075,7 +2143,7 @@ msgid "Interface language"
 msgstr "Arayüz dili"
 
 msgid "Port speed"
-msgstr "Bağlantı noktası (port) hızı"
+msgstr "Bağlantı noktası hızı"
 
 msgid "Connected mode"
 msgstr "Bağlantı modu"
@@ -2084,22 +2152,22 @@ msgid "Edition mode"
 msgstr "Düzenleme modu"
 
 msgid "ELM benchmark"
-msgstr "ELM değerlendirme testi"
+msgstr "ELM performans testi"
 
 msgid "WiFi port : "
 msgstr "WiFi bağlantı noktası : "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Hatalı kullanırsam arabama zarar verebileceğimin farkındayım"
+msgstr "Hatalı kullanımın aracıma zarar verebileceğini kabul ediyorum."
 
 msgid "Enable CAN2"
 msgstr "CAN2'yi etkinleştir"
 
 msgid "Dark style"
-msgstr "Karanlık mod"
+msgstr "Karanlık stil"
 
 msgid "WiFi Socket-TimeOut"
-msgstr "WiFi socket zaman aşımı"
+msgstr "WiFi soketi zaman aşımı"
 
 msgid "Enable DoIP Scan"
 msgstr "DoIP taramasını etkinleştir"
@@ -2129,7 +2197,7 @@ msgid "Generic DoIP"
 msgstr "Genel DoIP"
 
 msgid "DoIP Target IP : "
-msgstr "DoIP Hedef IP : "
+msgstr "DoIP Hedef IP'si : "
 
 msgid "DoIP Port : "
 msgstr "DoIP Bağlantı Noktası: "
@@ -2138,7 +2206,7 @@ msgid "DoIP Timeout (seconds) : "
 msgstr "DoIP Zaman Aşımı (saniye) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Araç Duyurusu Keşfini Etkinleştir"
+msgstr "Araç Duyurularını Algılamayı Etkinleştir"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Bağlantı kesildiğinde otomatik yeniden bağlan"
@@ -2214,7 +2282,7 @@ msgstr "Sıfırla ve Yeniden Kontrol Et"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Port listesi güncelleme hatası: %s"
+msgstr "Port listesi güncellenirken hata: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr "VGate iCar Pro seçildi - Gelişmiş STN/STPX desteği etkin"
@@ -2232,7 +2300,7 @@ msgstr "DoIP ön ayarı uygulandı: %(name)s (IP değişmedi)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
-msgstr "DoIP güncellemesi hazırlama hatası: %s"
+msgstr "DoIP güncellemesi hazırlanırken hata: %s"
 
 #, python-format
 msgid "Applied %s preset:"
@@ -2270,10 +2338,7 @@ msgstr "DoIP cihazı listeden kaldırıldı (tarama devre dışı)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Hedeflenmiş DoIP güncelleme hatası: %s"
-
-msgid "N/A"
-msgstr "Yok"
+msgstr "Hedefli DoIP güncelleme hatası: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (IP Üzerinden Tanılama) seçildi"
@@ -2285,10 +2350,10 @@ msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "ISO 13400 DoIP varlığını IP adresiyle seçin"
 
 msgid "You must check the recommandations"
-msgstr "Önerileri kontrol etmelisiniz"
+msgstr "Önerileri işaretlemelisiniz"
 
 msgid "Please select a communication port"
-msgstr "Lütfen bir bağlantı noktası (port) seçin"
+msgstr "Lütfen bir iletişim portu seçin"
 
 msgid "ECU Command"
 msgstr "ECU Komutu"
@@ -2309,7 +2374,7 @@ msgid "Compute frame"
 msgstr "Çerçeve hesapla"
 
 msgid "Data received"
-msgstr "Veri alındı"
+msgstr "Alınan veri"
 
 msgid "Execute"
 msgstr "Yürüt"
@@ -2320,11 +2385,12 @@ msgid ""
 "<center>and if you know exactely what you do</center>\n"
 msgstr ""
 "<center>Bu özellik deneyseldir</center>\n"
-"<center>Kendi sorumluluğunuzda kullanın</center>\n"
-"<center>ve tam olarak ne yaptığınızı biliyorsanız</center>\n"
+"<center>Riski size ait olmak üzere</center>\n"
+"<center>ve yalnızca ne yaptığınızı tam olarak biliyorsanız kullanın</"
+"center>\n"
 
 msgid "Err, cannot rename "
-msgstr "Hata, yeniden adlandıramıyorum "
+msgstr "Hata, yeniden adlandırılamıyor "
 
 msgid "To be able to edit your screen, first export it in JSON format"
 msgstr "Ekranınızı düzenleyebilmek için önce JSON formatında dışa aktarın"
@@ -2375,7 +2441,7 @@ msgid "Cannot reconnect..."
 msgstr "Yeniden bağlanılamıyor..."
 
 msgid "Switching to session mode"
-msgstr "Oturum moduna geçiş"
+msgstr "Oturum moduna geçiliyor"
 
 msgid "Sending ELM request :"
 msgstr "ELM isteği gönderiliyor:"
@@ -2384,13 +2450,13 @@ msgid "Blocked ELM request :"
 msgstr "Engellenen ELM isteği:"
 
 msgid "Sending ELM request:"
-msgstr "Gönderilen ELM isteği:"
+msgstr "ELM isteği gönderiliyor:"
 
 msgid "Sending simulated ELM request :"
 msgstr "Simüle ELM isteği gönderiliyor:"
 
 msgid "Bad ELM response :"
-msgstr "Kötü ELM yanıtı:"
+msgstr "Hatalı ELM yanıtı:"
 
 msgid "ELM response : "
 msgstr "ELM yanıtı: "
@@ -2399,7 +2465,7 @@ msgid "Button request not found : "
 msgstr "Buton isteği bulunamadı: "
 
 msgid "Sending request :"
-msgstr "Gönderilen istek :"
+msgstr "İstek gönderiliyor:"
 
 msgid "Unknown request "
 msgstr "Bilinmeyen istek "
@@ -2408,7 +2474,7 @@ msgid "Command aborted "
 msgstr "Komut iptal edildi "
 
 msgid "Value error of this stuff need a bypass gateway maybe."
-msgstr "Bu değerin işlenmesi için bypass ağ geçidi gerekli olabilir."
+msgstr "Değer hatası: bypass ağ geçidi gerekebilir."
 
 msgid "Request aborted (look at red paramters entries): "
 msgstr "İstek iptal edildi (kırmızı parametre girişlerine bakın): "
@@ -2427,22 +2493,22 @@ msgstr ""
 "Kilidi açmak için uzman modunu etkinleştirin"
 
 msgid "Writing parameter"
-msgstr "Parametre yazma"
+msgstr "Parametre yazılıyor"
 
 msgid "Blocked writing parameter"
-msgstr "Engellenen yazma parametresi"
+msgstr "Parametre yazma engellendi"
 
 msgid "Invalid"
 msgstr "Geçersiz"
 
 msgid "ECU uses SDS "
-msgstr "ECU, SDS kullanır "
+msgstr "ECU SDS kullanıyor "
 
 msgid "Cannot call request "
 msgstr "İstek çağrılamıyor "
 
 msgid "Update time"
-msgstr "Güncelleme zamanı"
+msgstr "Güncelleme süresi"
 
 msgid "Clearing DTC information"
 msgstr "DTC bilgileri temizleniyor"
@@ -2460,7 +2526,7 @@ msgid "Clear DTC failed"
 msgstr "DTC temizleme başarısız oldu"
 
 msgid "Clear DTC successfully done"
-msgstr "DTC temizliği başarıyla tamamlandı"
+msgstr "DTC başarıyla temizlendi"
 
 msgid "No ReadDTC request for that ECU"
 msgstr "Bu ECU için ReadDTC isteği yok"
@@ -2469,7 +2535,7 @@ msgid "Invalid response for ReadDTC command"
 msgstr "ReadDTC komutu için geçersiz yanıt"
 
 msgid "Read DTC returned an error"
-msgstr "DTC'yi oku bir hata ile karşılaştı"
+msgstr "DTC okuma bir hata döndürdü"
 
 msgid "No DTC"
 msgstr "DTC yok"
@@ -2496,10 +2562,10 @@ msgid "found request in input "
 msgstr "girişte istek bulundu "
 
 msgid "found in display "
-msgstr "ekranda bulundu "
+msgstr "göstergede bulundu "
 
 msgid "found in button "
-msgstr "düğmede bulunan "
+msgstr "butonda bulundu "
 
 msgid "found in presend "
 msgstr "presend içinde bulundu "
@@ -2508,13 +2574,13 @@ msgid "found data in input "
 msgstr "girişte veri bulundu "
 
 msgid "found data in display "
-msgstr "ekranda veri bulundu "
+msgstr "göstergede veri bulundu "
 
 msgid "Waiting..."
 msgstr "Bekleniyor..."
 
 msgid "Frame length error: "
-msgstr "Çerçeve uzunluk hatası: "
+msgstr "Çerçeve uzunluğu hatası: "
 
 msgid "Frame hex error: "
 msgstr "Çerçeve hex hatası: "

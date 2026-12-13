@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-28 19:28+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -82,7 +82,7 @@ msgid "Cannot retrieve functionnal address of ECU"
 msgstr "ECU funkcionális címe nem kérhető le"
 
 msgid "Generated stream "
-msgstr "Generált stream "
+msgstr "Generált folyam "
 
 msgid "Send request stream "
 msgstr "Kérésfolyam küldése "
@@ -276,11 +276,11 @@ msgstr "Port értéke None - nem lehet váltani a sebességet"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s baudrate váltás OK, UART sebesség váltása most..."
+msgstr "%s baudrate váltás sikeres, UART sebesség váltása most..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate átváltva OK, UART sebesség változtatása most..."
+msgstr "%s baudrate váltás sikeres, UART sebesség váltása most..."
 
 #, python-format
 msgid "Not supported baudrate %s"
@@ -508,6 +508,24 @@ msgstr "Kezdeti COM sebesség: "
 msgid "ELM not responding"
 msgstr "ELM nem válaszol"
 
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: az illesztőprogram elutasította: %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+"J2534 csatorna: %(baud)d bps, 29 bites=%(ext)s, kitöltés=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "A J2534 csatorna beállítása sikertelen: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr "A K-vonalas (KWP2000 / ISO8) ECU-kat a J2534 modul még nem támogatja"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "A J2534 sniffer beállítása sikertelen: "
+
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Nem lehet zipelni az adatbázist, nincs 'ecus' könyvtár"
 
@@ -539,7 +557,7 @@ msgid "parts as: "
 msgstr "részek mint: "
 
 msgid " please review dumpVehicles def."
-msgstr " kérem, ellenőrizze a dumpVehicles def.-t."
+msgstr " kérem, ellenőrizze a dumpVehicles definícióját."
 
 msgid "ELS27 V5 CAN pin configuration complete"
 msgstr "ELS27 V5 CAN pin konfiguráció kész"
@@ -560,7 +578,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD eszköz"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Figyelmeztetés: Vendor kérés sikertelen:"
+msgstr "Figyelmeztetés: Gyártói kérés sikertelen:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -580,11 +598,18 @@ msgid "No COM port selected"
 msgstr "Nincs COM port kiválasztva"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "J2534 eszköz megnyitása: %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "ELM inicializálása %i sebességgel..."
 
 msgid "DoIP connection failed: "
 msgstr "DoIP kapcsolat sikertelen: "
+
+msgid "J2534 connection failed: "
+msgstr "J2534 kapcsolat sikertelen: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "Nem található ELM327 vagy OBDLINK-SX a COM porton: "
@@ -601,17 +626,17 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>EZ A PLUGIN "
-"FELOLDJA AZ AIRBAG ÜTKÖZÉSI ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT "
+"FELOLDJA AZ AIRBAG ÜTKÖZÉSI ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT "
 "JELENT EZ</font>"
 
 msgid "Check ACU Virgin"
-msgstr "ACU Virgin ellenőrzése"
+msgstr "ACU gyári állapotának ellenőrzése"
 
 msgid "Waiting"
 msgstr "Várakozás"
 
 msgid "Virginize ACU"
-msgstr "ACU szűzzé tétele"
+msgstr "ACU gyári állapotba állítása"
 
 msgid "Cannot connect to ECU"
 msgstr "Nem lehet csatlakozni az ECU-hoz"
@@ -620,20 +645,20 @@ msgid "<font color='orange'>UNEXPECTED RESPONSE</font>"
 msgstr "<font color='orange'>VÁRATLAN VÁLASZ</font>"
 
 msgid "<font color='red'>CRASH DETECTED</font>"
-msgstr "<font color='red'>KAZA ÉSZLELVE</font>"
+msgstr "<font color='red'>ÜTKÖZÉS ÉSZLELVE</font>"
 
 msgid "<font color='green'>NO CRASH DETECTED</font>"
-msgstr "<font color='green'>NINCS KAZA ÉSZLELVE</font>"
+msgstr "<font color='green'>NINCS ÉSZLELT ÜTKÖZÉS</font>"
 
 #, python-format
 msgid "SDS stream: %s"
 msgstr "SDS adatfolyam: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR VÉGREHAJTVA</font>"
+msgstr "<font color='green'>TÖRLÉS VÉGREHAJTVA</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR SIKERTELEN</font>"
+msgstr "<font color='red'>TÖRLÉS SIKERTELEN</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Megane/Scenic II kártya programozás"
@@ -642,7 +667,7 @@ msgid "Keys"
 msgstr "Kulcsok"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "BELÉPÉS ELADÁS UTÁNI MÓDBA"
+msgstr "BELÉPÉS ÉRTÉKESÍTÉS UTÁNI MÓDBA"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -700,13 +725,13 @@ msgid ""
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>EZ A PLUGIN VISSZAÁLLÍTJA "
-"AZ EPS IMMO ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"AZ EPS IMMO ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "BLANK STATUS & VIN READ"
 msgstr "ÜRES ÁLLAPOT & VIN OLVASÁS"
 
 msgid "Virginize EPS"
-msgstr "EPS szűzzé tétele"
+msgstr "EPS gyári állapotba állítása"
 
 msgid "VIN - READ"
 msgstr "VIN - OLVASÁS"
@@ -730,7 +755,7 @@ msgid "<font color='green'>VIN WRITE OK</font>"
 msgstr "<font color='green'>VIN ÍRÁS OK</font>"
 
 msgid "<font color='green'>EPS virgin</font>"
-msgstr "<font color='green'>Szűz EPS</font>"
+msgstr "<font color='green'>EPS gyári állapotban</font>"
 
 msgid "<font color='red'>EPS coded</font>"
 msgstr "<font color='red'>EPS kódolt</font>"
@@ -747,10 +772,10 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>EZ A PLUGIN VISSZAÁLLÍTJA AZ EPS "
-"IMMO ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"IMMO ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "Check EPS Virgin"
-msgstr "EPS Virgin ellenőrzése"
+msgstr "EPS gyári állapotának ellenőrzése"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS nem működőképes</font>"
@@ -812,7 +837,7 @@ msgid ""
 "    <hex mask> and <hex value> should have equal length\n"
 msgstr ""
 "HIBA: a parancsnak 6 paraméterrel kell rendelkeznie: \n"
-"    <parancs> <lid> <rsp_len> <eltolás> <hex maszk> <hex érték> <felirat>\n"
+"    <parancs> <lid> <rsp_len> <eltolás> <hex maszk> <hex érték> <címke>\n"
 "        <lid> - ECU helyi azonosítója. A hossz KWP esetén 2, CAN esetén 4 "
 "karakter legyen\n"
 "        <rsp_len> - parancsválasz hossza a pozitív válaszbájtokkal együtt, "
@@ -822,7 +847,7 @@ msgstr ""
 "        <hex maszk> - bitmaszk a módosított bitekhez, 1 - módosítható, 0 - "
 "érinthetetlen\n"
 "        <hex érték> - bitérték\n"
-"        <felirat> - célcímke\n"
+"        <címke> - célcímke\n"
 "    A <hex maszk> és <hex érték> értékeknek azonos hosszúságúaknak kell "
 "lenniük\n"
 
@@ -843,7 +868,7 @@ msgid ""
 "\n"
 msgstr ""
 "HIBA: a parancsnak 4 vagy 7 paraméterrel kell rendelkeznie: \n"
-"    <parancs> <lid> <rsp_len> <eltolás> <hex maszk> <hex érték> <felirat>\n"
+"    <parancs> <lid> <rsp_len> <eltolás> <hex maszk> <hex érték> <címke>\n"
 "        <lid> - ECU helyi azonosítója. A hossz KWP esetén 2, CAN esetén 4 "
 "karakter legyen\n"
 "        <rsp_len> - parancsválasz hossza a pozitív válaszbájtokkal együtt, "
@@ -1272,16 +1297,16 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>EZ A PLUGIN TÖRLI AZ ÖN UCH-"
-"JÁT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"JÁT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "Check UCH Virgin"
-msgstr "UCH Virgin ellenőrzése"
+msgstr "UCH gyári állapotának ellenőrzése"
 
 msgid "Virginize UCH"
-msgstr "UCH szűzzé tétele"
+msgstr "UCH gyári állapotba állítása"
 
 msgid "<font color='green'>UCH virgin</font>"
-msgstr "<font color='green'>Szűz UCH</font>"
+msgstr "<font color='green'>UCH gyári állapotban</font>"
 
 msgid "<font color='red'>UCH coded</font>"
 msgstr "<font color='red'>UCH kódolt</font>"
@@ -1294,7 +1319,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>EZ A PLUGIN TÖRLI AZ ÖN UCH-"
-"JÁT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"JÁT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "Megane/Scenic II UCH Reset"
 msgstr "Megane/Scenic II UCH visszaállítása"
@@ -1304,7 +1329,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>EZ A PLUGIN TÖRLI AZ ÖN UCH-"
-"JÁT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"JÁT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "Megane3 AIRBAG Reset"
 msgstr "Megane3 légzsák visszaállítása"
@@ -1314,7 +1339,8 @@ msgid ""
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>EZ A PLUGIN FELOLDJA AZ "
-"AIRBAG ÜTKÖZÉSI ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"AIRBAG ÜTKÖZÉSI ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</"
+"font>"
 
 #, python-format
 msgid "SDS FA stream: %s"
@@ -1329,8 +1355,8 @@ msgid ""
 "MEANS</font>"
 msgstr ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>EZ A "
-"PLUGIN VISSZAÁLLÍTJA AZ EPS IMMO ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT "
-"JELENT EZ</font>"
+"PLUGIN VISSZAÁLLÍTJA AZ EPS IMMO ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, "
+"MIT JELENT EZ</font>"
 
 msgid "Megane/Scenic III UCH Reset"
 msgstr "Megane/Scenic III UCH visszaállítása"
@@ -1340,7 +1366,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>EZ A PLUGIN TÖRLI AZ ÖN UCH-"
-"JÁT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"JÁT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "RSAT4 AIRBAG Reset"
 msgstr "RSAT4 légzsák visszaállítása"
@@ -1352,7 +1378,7 @@ msgid ""
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
 "VIRGINIZER<br><font color='red'>EZ A PLUGIN FELOLDJA AZ AIRBAG ÜTKÖZÉSI "
-"ADATOKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"ADATOKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1407,8 +1433,8 @@ msgid ""
 "Zoe water pump counters<br><font color='red'>THIS PLUGIN WILL ERASE WATER "
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
-"Zoe vízszivattyú számlálók<br><font color='red'>EZ A PLUGIN TÖRLI A "
-"VÍZSZIVATTYÚ SZÁMLÁLÓKAT<br>MENJ EL, HA NINCS ÖTLETED, MIT JELENT EZ</font>"
+"Zoe vízpumpa számlálók<br><font color='red'>EZ A PLUGIN TÖRLI A VÍZPUMPA "
+"SZÁMLÁLÓKAT<br>HAGYJA ABBA, HA FOGALMA SINCS, MIT JELENT EZ</font>"
 
 msgid "Check values"
 msgstr "Értékek ellenőrzése"
@@ -1424,10 +1450,10 @@ msgid ""
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>TIPPEK</h1><ul><li>Helyezze be a kulcs KÁRTYÁT</li><li>Helyezze D "
-"pozícióba</li><li>Nyomja meg/Tartsa nyomva a START gombot, amíg meg nem "
-"jelenik a <b>Kártya eltávolítása</b> üzenet</li><li>Helyezze P pozícióba</"
-"li><li>Tartsa behelyezve a kulcs kártyát</li></ul>"
+"<h1>TIPPEK</h1><ul><li>Helyezze be a kulcsKÁRTYÁT</li><li>Kapcsoljon D "
+"állásba</li><li>Tartsa nyomva a START gombot, amíg meg nem jelenik a "
+"<b>Vegye ki a kártyát</b> üzenet</li><li>Kapcsoljon P állásba</li><li>Hagyja "
+"behelyezve a kulcskártyát</li></ul>"
 
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Értékek beolvasva</font>"
@@ -1442,28 +1468,28 @@ msgid "Reading High speed"
 msgstr "Magas sebesség olvasása"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON VÉGREHAJTVA</font>"
+msgstr "<font color='green'>TÖRLÉS: V_Timer_DrivWEP_ON VÉGREHAJTVA</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>CLEAR V_Timer_DrivWEP_ON SIKERTELEN</font>"
+msgstr "<font color='red'>TÖRLÉS: V_Timer_DrivWEP_ON SIKERTELEN</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Low VÉGREHAJTVA</font>"
+msgstr "<font color='green'>TÖRLÉS: ALACSONY SEBESSÉG VÉGREHAJTVA</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR Low SIKERTELEN</font>"
+msgstr "<font color='red'>TÖRLÉS: ALACSONY SEBESSÉG SIKERTELEN</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Medium VÉGREHAJTVA</font>"
+msgstr "<font color='green'>TÖRLÉS: KÖZEPES SEBESSÉG VÉGREHAJTVA</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR Medium SIKERTELEN</font>"
+msgstr "<font color='red'>TÖRLÉS: KÖZEPES SEBESSÉG SIKERTELEN</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR HIGH VÉGREHAJTVA</font>"
+msgstr "<font color='green'>TÖRLÉS: MAGAS SEBESSÉG VÉGREHAJTVA</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR HIGH SIKERTELEN</font>"
+msgstr "<font color='red'>TÖRLÉS: MAGAS SEBESSÉG SIKERTELEN</font>"
 
 msgid "Add"
 msgstr "Hozzáadás"
@@ -1486,15 +1512,14 @@ msgid ""
 "<font color=green>Request</font><font color=blue>'%s'</font> has no missing "
 "input values"
 msgstr ""
-"<font color=green>Kérés</font><font color=blue>'%s'</font> nem hiányoznak a "
-"bemeneti értékek"
+"<font color=green>Kérés</font><font color=blue>'%s'</font>: nincsenek "
+"hiányzó bemeneti értékek"
 
 #, python-format
 msgid ""
 "<font color=red>Request</font><font color=blue>'%s'</font> has missing inputs"
 msgstr ""
-"<font color=red>Kérés</font><font color=blue>'%s'</font> hiányzó "
-"bemenetekkel rendelkezik"
+"<font color=red>Kérés</font><font color=blue>'%s'</font>: hiányzó bemenetek"
 
 #, python-format
 msgid "<font color=orange> - '%s'</font>"
@@ -1556,13 +1581,13 @@ msgid "Data name;Description"
 msgstr "Adat neve;Leírás"
 
 msgid "Goto data"
-msgstr "Az adatokhoz"
+msgstr "Ugrás az adatokhoz"
 
 msgid "Remove"
 msgstr "Eltávolít"
 
 msgid "Add to screen"
-msgstr "Képernyõhöz adás"
+msgstr "Hozzáadás a képernyőhöz"
 
 msgid "ECU Function address"
 msgstr "ECU funkciócím"
@@ -1631,7 +1656,7 @@ msgid "Data length"
 msgstr "Adathossz"
 
 msgid "Shift byte count"
-msgstr "Bájteltolás száma"
+msgstr "Eltolási bájtok száma"
 
 msgid "Data name;Start byte;Bit offset;Bit count;Endianess"
 msgstr "Adatnév;Kezdő bájt;Biteltolás;Bitek száma;Endianitás"
@@ -1658,7 +1683,7 @@ msgid "Engineering"
 msgstr "Mérnöki mód"
 
 msgid "Supplier"
-msgstr "Gyártó"
+msgstr "Beszállító"
 
 msgid "Reload requests"
 msgstr "Kérések újratöltése"
@@ -1676,7 +1701,7 @@ msgid "Request name;Bytes;Manual"
 msgstr "Kérés neve;Bájtok;Kézi"
 
 msgid "No request named"
-msgstr "Nincs elnevezett kérés"
+msgstr "Nincs ilyen nevű kérés:"
 
 msgid "Found similar"
 msgstr "Hasonló található"
@@ -1698,7 +1723,7 @@ msgid ""
 "this application more reliable</center>"
 msgstr ""
 "<center>Ez a szoftver ingyenes, de pénzre van szükségem kábelek/ECU-k "
-"vásárlásához és ehhez az alkalmazás megbízhatóbbá tételéhez</center>"
+"vásárlásához és az alkalmazás megbízhatóbbá tételéhez</center>"
 
 msgid "Yes I contribute"
 msgstr "Igen, hozzájárulok"
@@ -1707,7 +1732,7 @@ msgid "No, I don't"
 msgstr "Nem, nem fogok"
 
 msgid "Thank you for you contribution, if nothing happens, please go to"
-msgstr "Köszönjük a hozzájárulást, ha semmi sem történik, kérjük, lépjen a"
+msgstr "Köszönjük a hozzájárulást, ha semmi sem történik, kérjük, lépjen ide:"
 
 msgid "ECU Finder"
 msgstr "ECU kereső"
@@ -1723,6 +1748,51 @@ msgstr "Jármű keresése"
 
 msgid "No vehicles available"
 msgstr "Nincs elérhető jármű"
+
+msgid "connected"
+msgstr "csatlakoztatva"
+
+msgid "in use by another program"
+msgstr "másik program használja"
+
+msgid "not detected"
+msgstr "nem észlelhető"
+
+msgid "driver error"
+msgstr "illesztőprogram-hiba"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "A J2534 keresés sikertelen: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "J2534 illesztőprogram megnyitása: "
+
+msgid "Battery voltage: "
+msgstr "Akkumulátorfeszültség: "
+
+msgid "Battery voltage not available: "
+msgstr "Az akkumulátorfeszültség nem elérhető: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "Az 500 kbps sebességű ISO15765 csatorna sikeresen megnyitva"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Az ISO15765 csatorna nem nyitható meg: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "Nincs adat"
+
+msgid "Scanning for J2534 devices..."
+msgstr "J2534 eszközök keresése..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr ""
+"Nem található J2534 illesztőprogram. Telepítse az interfész "
+"illesztőprogramját."
 
 #, python-format
 msgid "%d loaded ECUs in database."
@@ -1754,14 +1824,14 @@ msgstr ""
 "PyQtWebEngine-t:"
 
 msgid "Visit the online documentation at:"
-msgstr "Látogasson el az online dokumentációhoz:"
+msgstr "Az online dokumentáció itt érhető el:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
 "Ez az alap nézet továbbra is megjeleníti az ECU dokumentációt, ha elérhető."
 
 msgid "Refresh rate (ms):"
-msgstr "Frissítés (ms):"
+msgstr "Frissítési gyakoriság (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
 msgstr "CAN időtúllépés (ms) [0:AUTO] :"
@@ -1836,7 +1906,7 @@ msgid "Zoom Out"
 msgstr "Kicsinyítés"
 
 msgid "UI Edit"
-msgstr "UI szerkesztés"
+msgstr "UI szerkesztése"
 
 msgid "File"
 msgstr "Fájl"
@@ -1848,7 +1918,7 @@ msgid "Save current ECU"
 msgstr "Aktuális ECU mentése"
 
 msgid "Save last record"
-msgstr "Utolsó rekord mentése"
+msgstr "Utolsó felvétel mentése"
 
 msgid "Save ECU list"
 msgstr "ECU-lista mentése"
@@ -1923,13 +1993,13 @@ msgid "About Developers"
 msgstr "A fejlesztőkről"
 
 msgid "Get Git update"
-msgstr "Git frissítés beszerzése"
+msgstr "Git frissítés letöltése"
 
 msgid "About"
 msgstr "Névjegy"
 
 msgid "About DDT4ALL"
-msgstr "A DDT4ALL-ről"
+msgstr "A DDT4ALL névjegye"
 
 msgid " version:"
 msgstr " verzió:"
@@ -1944,10 +2014,10 @@ msgid "Last selected vehicle and ECU history has been cleared."
 msgstr "Az utoljára kiválasztott jármű és ECU előzményei törölve lettek."
 
 msgid "Configuration Reset"
-msgstr "Konfiguráció törölve"
+msgstr "Konfiguráció visszaállítva"
 
 msgid "The configuration has been reset."
-msgstr "A konfiguráció törölve lett."
+msgstr "A konfiguráció vissza lett állítva."
 
 msgid "Options"
 msgstr "Beállítások"
@@ -1993,7 +2063,7 @@ msgid "No database found"
 msgstr "Nem található adatbázis"
 
 msgid "Check documentation"
-msgstr "Dokumentáció ellenőrzése"
+msgstr "Nézze meg a dokumentációt"
 
 msgid "Enter new name"
 msgstr "Adja meg az új nevet"
@@ -2002,40 +2072,40 @@ msgid "Enter category name"
 msgstr "Adja meg a kategória nevét"
 
 msgid "Please select a category before creating new screen"
-msgstr "Új képernyő létrehozásához válasszon ki egy kategóriát"
+msgstr "Új képernyő létrehozása előtt válasszon ki egy kategóriát"
 
 msgid "Enter screen name"
 msgstr "Adja meg a képernyő nevét"
 
 msgid "Scanning CAN"
-msgstr "CAN keresés"
+msgstr "CAN vizsgálata"
 
 msgid "Scanning KWP"
-msgstr "KWP keresés"
+msgstr "KWP vizsgálata"
 
 msgid "Scanning DoIP"
-msgstr "DoIP keresés"
+msgstr "DoIP vizsgálata"
 
 msgid "Scan options"
-msgstr "Keresési beállítások"
+msgstr "Vizsgálat beállításai"
 
 msgid "EDITION MODE"
-msgstr "SZERKESZTÉS MÓD"
+msgstr "SZERKESZTÉSI MÓD"
 
 msgid "CONNECTED"
-msgstr "CSATLAKOZVA"
+msgstr "CSATLAKOZTATVA"
 
 msgid "DISCONNECTED"
-msgstr "NINCS KAPCSOLAT"
+msgstr "LEVÁLASZTVA"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Jármű mentése ('.ecu' kiteresztés megtartása)"
+msgstr "Jármű mentése (tartsa meg az '.ecu' kiterjesztést)"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "ECU mentése ('.json' kiteresztés megtartása)"
+msgstr "ECU mentése (tartsa meg a '.json' kiterjesztést)"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Rekord mentése ('.txt' kiteresztés megtartása)"
+msgstr "Felvétel mentése (tartsa meg a '.txt' kiterjesztést)"
 
 msgid "Recorded "
 msgstr "Rögzített "
@@ -2084,23 +2154,23 @@ msgid "Interface language"
 msgstr "Felület nyelve"
 
 msgid "Port speed"
-msgstr "Port sebessége"
+msgstr "Portsebesség"
 
 msgid "Connected mode"
-msgstr "Kapcsolódott mód"
+msgstr "Csatlakoztatott mód"
 
 msgid "Edition mode"
 msgstr "Szerkesztési mód"
 
 msgid "ELM benchmark"
-msgstr "ELM kiértékelése"
+msgstr "ELM teljesítményteszt"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
 msgstr ""
-"Tisztában vagyok vele, hogy a helytelen használat kárt tehet a járművemben"
+"Tudomásul veszem, hogy a helytelen használat kárt okozhat a járművemben."
 
 msgid "Enable CAN2"
 msgstr "CAN2 engedélyezése"
@@ -2109,16 +2179,16 @@ msgid "Dark style"
 msgstr "Sötét stílus"
 
 msgid "WiFi Socket-TimeOut"
-msgstr "WiFi socket időtúllépés"
+msgstr "WiFi socket időtúllépése"
 
 msgid "Enable DoIP Scan"
-msgstr "DoIP szkennelés engedélyezése"
+msgstr "DoIP vizsgálat engedélyezése"
 
 msgid "DoIP (Diagnostics over IP) Configuration (Experimental)"
-msgstr "DoIP (Diagnosztika IP-n keresztül) Konfiguráció (Kísérleti)"
+msgstr "DoIP (Diagnosztika IP-n keresztül) konfiguráció (kísérleti)"
 
 msgid "Device Preset : "
-msgstr "Eszköz beállítás : "
+msgstr "Eszköz előbeállítása : "
 
 msgid "Custom"
 msgstr "Egyéni"
@@ -2127,10 +2197,10 @@ msgid "Bosch MTS"
 msgstr "Bosch MTS eszköz"
 
 msgid "VXDIAG VCX Nano"
-msgstr "VXDIAG VCX Nano interfész"
+msgstr "VXDIAG VCX Nano eszköz"
 
 msgid "VAG ODIS"
-msgstr "VAG ODIS diagnosztika"
+msgstr "VAG ODIS interfész"
 
 msgid "JLR DoIP VCI"
 msgstr "JLR DoIP VCI interfész"
@@ -2142,13 +2212,13 @@ msgid "DoIP Target IP : "
 msgstr "DoIP cél IP : "
 
 msgid "DoIP Port : "
-msgstr "DoIP portszám: "
+msgstr "DoIP port: "
 
 msgid "DoIP Timeout (seconds) : "
 msgstr "DoIP időtúllépés (másodperc) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Jármű bejelentés felfedezésének engedélyezése"
+msgstr "Járműbejelentések észlelésének engedélyezése"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Automatikus újracsatlakozás kapcsolatvesztés esetén"
@@ -2189,16 +2259,16 @@ msgid "Selected port is no longer available"
 msgstr "A kiválasztott port már nem elérhető"
 
 msgid "Attempting connection..."
-msgstr "Kapcsolódási kísérlet..."
+msgstr "Csatlakozási kísérlet..."
 
 msgid "Port: "
-msgstr "Portszám: "
+msgstr "Kommunikációs port: "
 
 msgid "Speed: "
 msgstr "Sebesség: "
 
 msgid "Connection test failed"
-msgstr "Kapcsolat tesztje sikertelen"
+msgstr "A kapcsolat tesztelése sikertelen"
 
 msgid "Troubleshooting suggestions:"
 msgstr "Hibaelhárítási javaslatok:"
@@ -2210,13 +2280,13 @@ msgid "2. Try different baud rates"
 msgstr "2. Próbáljon ki különböző baud sebességeket"
 
 msgid "3. Ensure device drivers are installed"
-msgstr "3. Győződjön meg róla, hogy az eszközillesztők telepítve vannak-e"
+msgstr "3. Győződjön meg róla, hogy az eszközillesztők telepítve vannak"
 
 msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Ellenőrizze a port jogosultságokat (Linux/macOS)"
+msgstr "4. Ellenőrizze a portjogosultságokat (Linux/macOS)"
 
 msgid "Connection test successful!"
-msgstr "Kapcsolat teszt sikeres!"
+msgstr "A kapcsolat tesztelése sikeres!"
 
 msgid "Error during connection test: "
 msgstr "Hiba a kapcsolat tesztelése során: "
@@ -2226,30 +2296,30 @@ msgstr "Visszaállítás és újraellenőrzés"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Portlista frissítési hiba: %s"
+msgstr "Hiba a portlista frissítésekor: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr ""
 "VGate iCar Pro kiválasztva - Kibővített STN/STPX támogatás engedélyezve"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Hosszú parancs támogatás és nagy sebességű kommunikáció elérhető"
+msgstr "Hosszú parancsok támogatása és nagy sebességű kommunikáció elérhető"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
-msgstr "DoIP beállítás alkalmazva: %(name)s -> %(ip)s"
+msgstr "DoIP előbeállítás alkalmazva: %(name)s -> %(ip)s"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s (IP unchanged)"
-msgstr "DoIP beállítás alkalmazva: %(name)s (IP változatlan)"
+msgstr "DoIP előbeállítás alkalmazva: %(name)s (IP változatlan)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
-msgstr "Hiba a DoIP frissítés előkészítésében: %s"
+msgstr "Hiba a DoIP frissítés előkészítésekor: %s"
 
 #, python-format
 msgid "Applied %s preset:"
-msgstr "%s beállítás alkalmazva:"
+msgstr "%s előbeállítás alkalmazva:"
 
 #, python-format
 msgid "  IP: %s"
@@ -2257,7 +2327,7 @@ msgstr "  IP-cím: %s"
 
 #, python-format
 msgid "  Port: %s"
-msgstr "  Portszám: %s"
+msgstr "  Kommunikációs port: %s"
 
 #, python-format
 msgid "  Timeout: %ss"
@@ -2268,25 +2338,22 @@ msgstr "  Konfiguráció mentve és eszközlista újratöltve"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Hiba a kényszerített DoIP frissítésben: %s"
+msgstr "Hiba a kényszerített DoIP frissítés során: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Hiba a késleltetett DoIP frissítésben: %s"
+msgstr "Hiba a késleltetett DoIP frissítés során: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
 msgstr "DoIP eszköz frissítve: %(ip)s:%(port)s"
 
 msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP eszköz eltávolítva a listából (szkennelés letiltva)"
+msgstr "DoIP eszköz eltávolítva a listából (vizsgálat letiltva)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Hiba a célzott DoIP frissítésben: %s"
-
-msgid "N/A"
-msgstr "Nincs adat"
+msgstr "Hiba a célzott DoIP frissítés során: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnosztika IP-n keresztül) kiválasztva"
@@ -2298,7 +2365,7 @@ msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Válasszon ki egy ISO 13400 DoIP entitást az IP-címe alapján"
 
 msgid "You must check the recommandations"
-msgstr "Ellenőriznie kell a javaslatokat"
+msgstr "Be kell jelölnie a javaslatokat"
 
 msgid "Please select a communication port"
 msgstr "Válasszon egy kommunikációs portot"
@@ -2322,7 +2389,7 @@ msgid "Compute frame"
 msgstr "Keret számítása"
 
 msgid "Data received"
-msgstr "Adatok fogadva"
+msgstr "Fogadott adatok"
 
 msgid "Execute"
 msgstr "Végrehajtás"
@@ -2334,16 +2401,16 @@ msgid ""
 msgstr ""
 "<center>Ez a funkció kísérleti</center>\n"
 "<center>Saját felelősségére használja</center>\n"
-"<center>és ha pontosan tudja, mit csinál</center>\n"
+"<center>és csak akkor, ha pontosan tudja, mit csinál</center>\n"
 
 msgid "Err, cannot rename "
 msgstr "Hiba, nem lehet átnevezni "
 
 msgid "To be able to edit your screen, first export it in JSON format"
-msgstr "A képernyő módosításához először exportálja JSON formátumba"
+msgstr "A képernyő szerkesztéséhez először exportálja azt JSON formátumba"
 
 msgid "Enter label name"
-msgstr "Címke nevének megadása"
+msgstr "Adja meg a címke nevét"
 
 msgid "Add button"
 msgstr "Gomb hozzáadása"
@@ -2370,19 +2437,19 @@ msgid "Output"
 msgstr "Kimenet"
 
 msgid "Protocol not supported"
-msgstr "Protokoll nem támogatott"
+msgstr "A protokoll nem támogatott"
 
 msgid "Protocol not supported: "
-msgstr "Protokoll nem támogatott: "
+msgstr "A protokoll nem támogatott: "
 
 msgid "XML file not found : "
-msgstr "XML fájl nem létezik: "
+msgstr "Az XML fájl nem található: "
 
 msgid "Invalid DDT file"
-msgstr "Hibás DDT fájl"
+msgstr "Érvénytelen DDT fájl"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "ELM kapcsolat elveszett, újracsatlakozás..."
+msgstr "Az ELM kapcsolat megszakadt, újracsatlakozási kísérlet..."
 
 msgid "Cannot reconnect..."
 msgstr "Nem lehet újracsatlakozni..."
@@ -2394,7 +2461,7 @@ msgid "Sending ELM request :"
 msgstr "ELM kérés küldése:"
 
 msgid "Blocked ELM request :"
-msgstr "Letiltott ELM kérés:"
+msgstr "Blokkolt ELM kérés:"
 
 msgid "Sending ELM request:"
 msgstr "ELM kérés küldése:"
@@ -2403,7 +2470,7 @@ msgid "Sending simulated ELM request :"
 msgstr "Szimulált ELM kérés küldése:"
 
 msgid "Bad ELM response :"
-msgstr "Rossz ELM válasz :"
+msgstr "Hibás ELM válasz:"
 
 msgid "ELM response : "
 msgstr "ELM válasz: "
@@ -2430,20 +2497,20 @@ msgid "Delay"
 msgstr "Késleltetés"
 
 msgid "For your safety"
-msgstr "A biztonságodért"
+msgstr "Az Ön biztonsága érdekében"
 
 msgid ""
 "<center>BLOCKED COMMAND</center>\n"
 "Activate expert mode to unlock"
 msgstr ""
 "<center>BLOKKOLT PARANCS</center>\n"
-"Aktiválja a szakértői módot a feloldáshoz"
+"A feloldáshoz aktiválja a haladó módot"
 
 msgid "Writing parameter"
 msgstr "Paraméter írása"
 
 msgid "Blocked writing parameter"
-msgstr "Blokkolt paraméter írás"
+msgstr "Paraméter írása blokkolva"
 
 msgid "Invalid"
 msgstr "Érvénytelen"
@@ -2455,7 +2522,7 @@ msgid "Cannot call request "
 msgstr "A kérés nem hívható meg "
 
 msgid "Update time"
-msgstr "Frissítési időpont"
+msgstr "Frissítési idő"
 
 msgid "Clearing DTC information"
 msgstr "DTC információk törlése"
@@ -2466,16 +2533,16 @@ msgstr ""
 "elküldésre"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
-msgstr "<center>Törölni fogod a diagnosztikai hibakódokat</center>"
+msgstr "<center>Ön a diagnosztikai hibakódok törlésére készül</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Tényleg ezt akarod.</center>"
+msgstr "<center>Biztos benne, hogy ezt szeretné?</center>"
 
 msgid "Clear DTC failed"
-msgstr "DTC törlése sikertelen"
+msgstr "A DTC törlése sikertelen"
 
 msgid "Clear DTC successfully done"
-msgstr "DTC törlése sikeresen megtörtént"
+msgstr "A DTC törlése sikeresen megtörtént"
 
 msgid "No ReadDTC request for that ECU"
 msgstr "Nincs ReadDTC kérés ehhez az ECU-hoz"
@@ -2484,7 +2551,7 @@ msgid "Invalid response for ReadDTC command"
 msgstr "Érvénytelen válasz a ReadDTC parancsra"
 
 msgid "Read DTC returned an error"
-msgstr "A Read DTC hibát adott vissza"
+msgstr "A DTC olvasása hibát adott vissza"
 
 msgid "No DTC"
 msgstr "Nincs DTC"
@@ -2499,7 +2566,7 @@ msgid "Diagnostic Trouble Codes"
 msgstr "Diagnosztikai hibakódok"
 
 msgid "Clear ALL DTC"
-msgstr "ÖSSZES DTC TÖRLÉSE"
+msgstr "ÖSSZES DTC törlése"
 
 msgid "ECU trouble codes"
 msgstr "ECU hibakódok"
@@ -2511,13 +2578,13 @@ msgid "found request in input "
 msgstr "kérés található a bemenetben "
 
 msgid "found in display "
-msgstr "kijelzőben található "
+msgstr "megtalálva a kijelzőben "
 
 msgid "found in button "
-msgstr "gombban található "
+msgstr "megtalálva a gombban "
 
 msgid "found in presend "
-msgstr "presend-ben található "
+msgstr "megtalálva a presendben "
 
 msgid "found data in input "
 msgstr "adat található a bemenetben "
@@ -2529,7 +2596,7 @@ msgid "Waiting..."
 msgstr "Várakozás..."
 
 msgid "Frame length error: "
-msgstr "Kerethossz hiba: "
+msgstr "Kerethosszhiba: "
 
 msgid "Frame hex error: "
-msgstr "Keret hex hiba: "
+msgstr "Hex hiba a keretben: "

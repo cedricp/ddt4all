@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-10 06:28+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -46,7 +46,7 @@ msgstr "Er is geen logisch DoIP-ECU-adres geselecteerd"
 
 #, python-format
 msgid "Invalid hex request format: %s"
-msgstr "Ongeldig hex verzoek formaat: %s"
+msgstr "Ongeldig formaat van hex-aanvraag: %s"
 
 msgid "ELM AT commands are not supported over DoIP"
 msgstr "ELM AT-opdrachten worden niet ondersteund via DoIP"
@@ -243,14 +243,14 @@ msgid "STPX/STN configuration warning: %s"
 msgstr "STPX/STN configuratie waarschuwing: %s"
 
 msgid "No ELM interface on port"
-msgstr "Geen ELM interface aangesloten"
+msgstr "Geen ELM-interface op poort"
 
 msgid "OBDLink Connection OK, attempting full speed UART switch"
 msgstr ""
 "OBDLink verbinding OK, poging tot schakelen naar UART op volledige snelheid"
 
 msgid "Failed to switch OBDLink to "
-msgstr "Overschakelen van OBDLink naar mislukt: "
+msgstr "OBDLink kan niet worden omgeschakeld naar "
 
 msgid "OBDLink Connection OK, using optimal settings"
 msgstr "OBDLink verbinding OK, optimale instellingen gebruiken"
@@ -273,18 +273,18 @@ msgstr "Poort is None - kan snelheid niet wisselen"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s baudrate wisseling OK, UART snelheid nu veranderen..."
+msgstr "%s: baudrate succesvol gewijzigd, UART-snelheid wordt nu gewijzigd..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s ELM baudrate wisseling OK, UART snelheid nu veranderen..."
+msgstr "%s: baudrate succesvol gewijzigd, UART-snelheid wordt nu gewijzigd..."
 
 #, python-format
 msgid "Not supported baudrate %s"
 msgstr "Niet-ondersteunde baudrate %s"
 
 msgid "ELM reset..."
-msgstr "ELM herstellen..."
+msgstr "ELM resetten..."
 
 msgid "Unknown address: "
 msgstr "Onbekend adres: "
@@ -352,7 +352,7 @@ msgid "OK/TIMEOUT"
 msgstr "OK/TIME-OUT"
 
 msgid "OK"
-msgstr "Akkoord"
+msgstr "OK"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "Ongeschikte adapter op ARM core"
@@ -488,7 +488,7 @@ msgid "TIMEOUT"
 msgstr "TIME-OUT"
 
 msgid "Checking port speed:"
-msgstr "Controleer poort snelheid:"
+msgstr "Poortsnelheid controleren:"
 
 msgid "WiFi connection - skipping baudrate check"
 msgstr "WiFi verbinding - baudrate controle overslaan"
@@ -501,6 +501,26 @@ msgstr "Start-COM-snelheid: "
 
 msgid "ELM not responding"
 msgstr "ELM reageert niet"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: stuurprogramma weigerde %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+"J2534-kanaal: %(baud)d bps, 29-bits=%(ext)s, opvulling=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Instellen van J2534-kanaal mislukt: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"K-lijn-ECU's (KWP2000 / ISO8) worden nog niet ondersteund door de J2534-"
+"module"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Instellen van J2534-sniffer mislukt: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Kan database niet zippen, geen 'ecus' map"
@@ -515,7 +535,7 @@ msgid " to "
 msgstr " naar "
 
 msgid "Skipping current file (cannot parse it)"
-msgstr "Huidige bestand overslaan (kan niet parsen)"
+msgstr "Huidig bestand overslaan (kan niet worden geparseerd)"
 
 msgid "Writing database"
 msgstr "Database schrijven"
@@ -533,7 +553,7 @@ msgid "parts as: "
 msgstr "onderdelen als: "
 
 msgid " please review dumpVehicles def."
-msgstr " gelieve dumpVehicles def. te bekijken."
+msgstr " controleer de definitie van dumpVehicles."
 
 msgid "ELS27 V5 CAN pin configuration complete"
 msgstr "ELS27 V5 CAN pin configuratie voltooid"
@@ -554,7 +574,7 @@ msgid "USB OBD Device"
 msgstr "USB OBD Apparaat"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Waarschuwing: Verzoek van leverancier mislukt:"
+msgstr "Waarschuwing: Verzoek van fabrikant mislukt:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -575,11 +595,18 @@ msgid "No COM port selected"
 msgstr "Geen COM poort geselecteerd"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "J2534-apparaat %s openen..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "ELM initialiseren met snelheid %i..."
 
 msgid "DoIP connection failed: "
 msgstr "DoIP-verbinding mislukt: "
+
+msgid "J2534 connection failed: "
+msgstr "J2534-verbinding mislukt: "
 
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
 msgstr "Geen ELM327 of OBDLINK-SX gedetecteerd op COM poort "
@@ -596,11 +623,11 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>DEZE PLUGIN ZAL "
-"AIRBAG CRASH DATA ONTSLUILEN<br>GA WEG ALS U GEEN IDEE HEEFT WAT DIT "
+"AIRBAG CRASH DATA ONTGRENDELEN<br>GA WEG ALS U GEEN IDEE HEEFT WAT DIT "
 "BETEKENT</font>"
 
 msgid "Check ACU Virgin"
-msgstr "Controleer ACU Virgin"
+msgstr "Controleer of ACU maagdelijk is"
 
 msgid "Waiting"
 msgstr "Wachten"
@@ -625,10 +652,10 @@ msgid "SDS stream: %s"
 msgstr "SDS-stroom: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR UITGEVOERD</font>"
+msgstr "<font color='green'>WISSEN UITGEVOERD</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR MISLUKT</font>"
+msgstr "<font color='red'>WISSEN MISLUKT</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Megane/Scenic II kaart programmeren"
@@ -637,7 +664,7 @@ msgid "Keys"
 msgstr "Sleutels"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "NA VERKOOP MODUS INVOEREN"
+msgstr "AFTERSALES-MODUS ACTIVEREN"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -668,10 +695,10 @@ msgid "Num key learnt"
 msgstr "Aantal geleerde sleutels"
 
 msgid "CARD IDE"
-msgstr "Kaart-IDE"
+msgstr "Kaart-identificatie (IDE)"
 
 msgid "Cannot get ISK, check connections and UCH compatibility"
-msgstr "Kan ISK niet krijgen, controleer verbindingen en UCH compatibiliteit"
+msgstr "Kan ISK niet ophalen, controleer verbindingen en UCH-compatibiliteit"
 
 msgid "<font color='red'>PIN CODE NOT RECOGNIZED</font>"
 msgstr "<font color='red'>PIN CODE NIET HERKEND</font>"
@@ -743,7 +770,7 @@ msgstr ""
 "RESETTEN<br>GA WEG ALS U GEEN IDEE HEEFT WAT DIT BETEKENT</font>"
 
 msgid "Check EPS Virgin"
-msgstr "Controleer EPS Virgin"
+msgstr "Controleer of EPS maagdelijk is"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS niet operationeel</font>"
@@ -908,7 +935,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - wacht x seconden"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <bestand>         - voer hier een ander .cmd uit"
+msgstr "include <bestand>      - voer hier een ander .cmd uit"
 
 msgid "Variables:"
 msgstr "Variabelen:"
@@ -1267,7 +1294,7 @@ msgstr ""
 "UITWISSEN<br>GA WEG ALS U GEEN IDEE HEEFT WAT DIT BETEKENT</font>"
 
 msgid "Check UCH Virgin"
-msgstr "Controleer UCH Virgin"
+msgstr "Controleer of UCH maagdelijk is"
 
 msgid "Virginize UCH"
 msgstr "UCH maagdelijk maken"
@@ -1364,7 +1391,7 @@ msgid "CRC CALCULATOR"
 msgstr "CRC-CALCULATOR"
 
 msgid "Zoe water pump Reset"
-msgstr "Zoe waterpomp Reset"
+msgstr "Herstel Zoe waterpomp"
 
 msgid "EVC Tools"
 msgstr "EVC Gereedschap"
@@ -1385,7 +1412,7 @@ msgid "Low Speed"
 msgstr "Lage snelheid"
 
 msgid "Middle Speed"
-msgstr "Middelsnelheid"
+msgstr "Gemiddelde snelheid"
 
 msgid "High Speed"
 msgstr "Hoge snelheid"
@@ -1417,9 +1444,9 @@ msgid ""
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>TIPS</h1><ul><li>Voeg sleutelkaart in</li><li>Zet in D-positie</"
-"li><li>Druk/Houd START ingedrukt tot <b>Verwijder kaart</b> bericht</"
-"li><li>Zet in P-positie</li><li>Houd sleutelkaart ingevoegd</li></ul>"
+"<h1>TIPS</h1><ul><li>Steek de sleutelKAART in</li><li>Zet in D-positie</"
+"li><li>Houd START ingedrukt tot het bericht <b>Verwijder kaart</b></"
+"li><li>Zet in P-positie</li><li>Laat de sleutelkaart in de lezer</li></ul>"
 
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Waarden gelezen</font>"
@@ -1428,34 +1455,34 @@ msgid "Reading Low speed"
 msgstr "Lage snelheid lezen"
 
 msgid "Reading Middle speed"
-msgstr "Middelsnelheid lezen"
+msgstr "Gemiddelde snelheid lezen"
 
 msgid "Reading High speed"
 msgstr "Hoge snelheid lezen"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON UITGEVOERD</font>"
+msgstr "<font color='green'>WISSEN VAN V_Timer_DrivWEP_ON UITGEVOERD</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>CLEAR V_Timer_DrivWEP_ON MISLUKT</font>"
+msgstr "<font color='red'>WISSEN VAN V_Timer_DrivWEP_ON MISLUKT</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Low UITGEVOERD</font>"
+msgstr "<font color='green'>WISSEN VAN LAGE SNELHEID UITGEVOERD</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR Low MISLUKT</font>"
+msgstr "<font color='red'>WISSEN VAN LAGE SNELHEID MISLUKT</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR Medium UITGEVOERD</font>"
+msgstr "<font color='green'>WISSEN VAN GEMIDDELDE SNELHEID UITGEVOERD</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR Medium MISLUKT</font>"
+msgstr "<font color='red'>WISSEN VAN GEMIDDELDE SNELHEID MISLUKT</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR HIGH UITGEVOERD</font>"
+msgstr "<font color='green'>WISSEN VAN HOGE SNELHEID UITGEVOERD</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR HIGH MISLUKT</font>"
+msgstr "<font color='red'>WISSEN VAN HOGE SNELHEID MISLUKT</font>"
 
 msgid "Add"
 msgstr "Toevoegen"
@@ -1464,7 +1491,7 @@ msgid "Del"
 msgstr "Verwijderen"
 
 msgid "Move up"
-msgstr "Naar boven"
+msgstr "Omhoog verplaatsen"
 
 msgid "Check"
 msgstr "Controleren"
@@ -1496,7 +1523,7 @@ msgid "Delay;Request"
 msgstr "Vertraging;Aanvraag"
 
 msgid "Screen initialization"
-msgstr "Scherm initialisatie"
+msgstr "Scherminitialisatie"
 
 msgid "Requests to send before screen drawing"
 msgstr "Te verzenden aanvragen vóór het tekenen van het scherm"
@@ -1508,10 +1535,10 @@ msgid "New"
 msgstr "Nieuw"
 
 msgid "Duplicate selected"
-msgstr "Dupliceer geselecteerde"
+msgstr "Selectie dupliceren"
 
 msgid "Remove selected"
-msgstr "Verwijder geselecteerde"
+msgstr "Selectie verwijderen"
 
 msgid "Reload"
 msgstr "Herladen"
@@ -1542,10 +1569,10 @@ msgid "New data"
 msgstr "Nieuwe data"
 
 msgid "Replace me with request description"
-msgstr "Vervang dit met een aanvraag beschrijving"
+msgstr "Vervang mij door de aanvraagbeschrijving"
 
 msgid "Data name;Description"
-msgstr "Data naam;Beschrijving"
+msgstr "Gegevensnaam;Beschrijving"
 
 msgid "Goto data"
 msgstr "Ga naar data"
@@ -1557,7 +1584,7 @@ msgid "Add to screen"
 msgstr "Aan scherm toevoegen"
 
 msgid "ECU Function address"
-msgstr "ECU Functie Adres"
+msgstr "ECU-functieadres"
 
 msgid "ECU Protocol"
 msgstr "ECU-protocol"
@@ -1569,16 +1596,16 @@ msgid "Ecu > Tool ID (Hex)"
 msgstr "ECU > Gereedschap-ID (Hex)"
 
 msgid "Coding"
-msgstr "Coderen"
+msgstr "Codering"
 
 msgid "ECU Auto identification"
-msgstr "ECU Auto identificatie"
+msgstr "Automatische ECU-identificatie"
 
 msgid "Add new"
-msgstr "Voeg nieuw toe"
+msgstr "Nieuw toevoegen"
 
 msgid "Delete selected"
-msgstr "Verwijder geselecteerde"
+msgstr "Selectie verwijderen"
 
 msgid "Number of bits"
 msgstr "Aantal bits"
@@ -1599,7 +1626,7 @@ msgid "Value;Text"
 msgstr "Waarde;Tekst"
 
 msgid "Number of bit"
-msgstr "Bit nummer"
+msgstr "Aantal bits"
 
 msgid "Unit"
 msgstr "Eenheid"
@@ -1620,10 +1647,10 @@ msgid "Receive bytes (HEX)"
 msgstr "Ontvang bytes (HEX)"
 
 msgid "Data length"
-msgstr "Data lengte"
+msgstr "Datalengte"
 
 msgid "Shift byte count"
-msgstr "Verschuivingsaantal bytes"
+msgstr "Aantal verschuivingsbytes"
 
 msgid "Data name;Start byte;Bit offset;Bit count;Endianess"
 msgstr "Gegevensnaam;Startbyte;Bit-offset;Bit-aantal;Endianness"
@@ -1644,7 +1671,7 @@ msgid "Plant"
 msgstr "Fabriek"
 
 msgid "After Sale"
-msgstr "Na verkoop"
+msgstr "Aftersales"
 
 msgid "Engineering"
 msgstr "Ontwikkeling"
@@ -1653,7 +1680,7 @@ msgid "Supplier"
 msgstr "Leverancier"
 
 msgid "Reload requests"
-msgstr "Aanvraag herladen"
+msgstr "Aanvragen herladen"
 
 msgid "Add request"
 msgstr "Aanvraag toevoegen"
@@ -1716,6 +1743,51 @@ msgstr "Voertuig zoeken"
 msgid "No vehicles available"
 msgstr "Geen voertuigen beschikbaar"
 
+msgid "connected"
+msgstr "verbonden"
+
+msgid "in use by another program"
+msgstr "in gebruik door een ander programma"
+
+msgid "not detected"
+msgstr "niet gedetecteerd"
+
+msgid "driver error"
+msgstr "fout in stuurprogramma"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "Zoeken naar J2534 mislukt: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "J2534-stuurprogramma openen: "
+
+msgid "Battery voltage: "
+msgstr "Accuspanning: "
+
+msgid "Battery voltage not available: "
+msgstr "Accuspanning niet beschikbaar: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "ISO15765-kanaal op 500 kbps succesvol geopend"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Kan ISO15765-kanaal niet openen: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "N.v.t."
+
+msgid "Scanning for J2534 devices..."
+msgstr "Zoeken naar J2534-apparaten..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr ""
+"Geen J2534-stuurprogramma's gevonden. Installeer het stuurprogramma van uw "
+"interface."
+
 #, python-format
 msgid "%d loaded ECUs in database."
 msgstr "%d ECU's geladen in database."
@@ -1742,19 +1814,17 @@ msgstr "WebEngine niet beschikbaar."
 
 msgid ""
 "For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Voor volledige documentatie met web-browse-mogelijkheid, installeer "
-"PyQtWebEngine:"
+msgstr "Installeer PyQtWebEngine voor volledige documentatie met webbrowser:"
 
 msgid "Visit the online documentation at:"
 msgstr "Bezoek de online documentatie op:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
-"Deze basis weergave zal nog steeds ECU documentatie tonen indien beschikbaar."
+"Deze basisweergave toont nog steeds ECU-documentatie indien beschikbaar."
 
 msgid "Refresh rate (ms):"
-msgstr "Verversingstijd (ms):"
+msgstr "Verversingssnelheid (ms):"
 
 msgid "Can timeout (ms) [0:AUTO] :"
 msgstr "CAN timeout (ms) [0:AUTO] :"
@@ -1781,19 +1851,19 @@ msgid "Ecu parameters"
 msgstr "ECU parameters"
 
 msgid "Screen Window"
-msgstr "Scherm venster"
+msgstr "Schermvenster"
 
 msgid "Screens"
 msgstr "Schermen"
 
 msgid "Logs Window"
-msgstr "Logs Venster"
+msgstr "Logboekvenster"
 
 msgid "Ecu Window"
-msgstr "ECU Venster"
+msgstr "ECU-venster"
 
 msgid "Ecu List Window"
-msgstr "ECU Lijst Venster"
+msgstr "ECU-lijstvenster"
 
 msgid "ToolBar"
 msgstr "Werkbalk"
@@ -1802,16 +1872,16 @@ msgid "Read DTC"
 msgstr "DTC Lezen"
 
 msgid "Full log"
-msgstr "Volledige logboek"
+msgstr "Volledig logboek"
 
 msgid "Expert mode (enable writing)"
-msgstr "Expert modus (schrijven toestaan)"
+msgstr "Expertmodus (schrijven toestaan)"
 
 msgid "Auto refresh"
-msgstr "Auto verversen"
+msgstr "Automatisch verversen"
 
 msgid "Refresh (one shot)"
-msgstr "Verversen (één keer)"
+msgstr "Verversen (eenmalig)"
 
 msgid "Manual command"
 msgstr "Handmatig commando"
@@ -1829,7 +1899,7 @@ msgid "Zoom Out"
 msgstr "Uitzoomen"
 
 msgid "UI Edit"
-msgstr "UI Bewerken"
+msgstr "UI bewerken"
 
 msgid "File"
 msgstr "Bestand"
@@ -1841,10 +1911,10 @@ msgid "Save current ECU"
 msgstr "Huidige ECU opslaan"
 
 msgid "Save last record"
-msgstr "Laatste record opslaan"
+msgstr "Laatste opname opslaan"
 
 msgid "Save ECU list"
-msgstr "ECU lijst opslaan"
+msgstr "ECU-lijst opslaan"
 
 msgid "Exit"
 msgstr "Afsluiten"
@@ -1856,22 +1926,22 @@ msgid "Identify ECU"
 msgstr "ECU identificeren"
 
 msgid "Create New ECU"
-msgstr "Maak nieuwe ECU"
+msgstr "Nieuwe ECU maken"
 
 msgid "Zip database"
 msgstr "Database zippen"
 
 msgid "Clear DDT4ALL History"
-msgstr "Wis de geschiedenis van DDT4ALL"
+msgstr "DDT4ALL-geschiedenis wissen"
 
 msgid "Reset DDT4ALL Settings"
-msgstr "Reset de instellingen van DDT4ALL"
+msgstr "DDT4ALL-instellingen resetten"
 
 msgid "View"
 msgstr "Weergave"
 
 msgid "CarList Order"
-msgstr "Autolijst volgorde"
+msgstr "Volgorde autolijst"
 
 msgid "By Project Code"
 msgstr "Op projectcode"
@@ -1898,7 +1968,7 @@ msgid "New Screen"
 msgstr "Nieuw scherm"
 
 msgid "Rename"
-msgstr "Hernoemen"
+msgstr "Naam wijzigen"
 
 msgid "Plugins"
 msgstr "Plug-ins"
@@ -1913,10 +1983,10 @@ msgid "Web Wiki"
 msgstr "Webwiki"
 
 msgid "About Developers"
-msgstr "Over ontwikkelaars"
+msgstr "Over de ontwikkelaars"
 
 msgid "Get Git update"
-msgstr "Git-update verkrijgen"
+msgstr "Git-update ophalen"
 
 msgid "About"
 msgstr "Over"
@@ -1938,35 +2008,35 @@ msgstr ""
 "De geschiedenis van het laatst geselecteerde voertuig en de ECU is gewist."
 
 msgid "Configuration Reset"
-msgstr "Configuratie gewist"
+msgstr "Configuratie gereset"
 
 msgid "The configuration has been reset."
-msgstr "De configuratie is gewist."
+msgstr "De configuratie is gereset."
 
 msgid "Options"
 msgstr "Opties"
 
 #, python-format
 msgid "Error updating menu bar: %s"
-msgstr "Fout bij updaten menubalk: %s"
+msgstr "Fout bij het bijwerken van de menubalk: %s"
 
 msgid "CAN Line 1 Auto"
-msgstr "CAN lijn 1 Auto"
+msgstr "CAN-lijn 1 Auto"
 
 msgid "CAN Line 1@500K"
-msgstr "CAN lijn 1@500K"
+msgstr "CAN-lijn 1@500K"
 
 msgid "CAN Line 1@250K"
-msgstr "CAN lijn 1@250K"
+msgstr "CAN-lijn 1@250K"
 
 msgid "CAN Line 2@500K"
-msgstr "CAN lijn 2@500K"
+msgstr "CAN-lijn 2@500K"
 
 msgid "CAN Line 2@250K"
-msgstr "CAN lijn 2@250K"
+msgstr "CAN-lijn 2@250K"
 
 msgid "CAN Line 2@125K"
-msgstr "CAN lijn 2@125K"
+msgstr "CAN-lijn 2@125K"
 
 msgid "KWP2000"
 msgstr "KWP2000-protocol"
@@ -1975,10 +2045,10 @@ msgid "ISO8"
 msgstr "ISO8-protocol"
 
 msgid "Save database (keep '.zip' extension)"
-msgstr "Database opslaan (behoud '.zip' extensie)"
+msgstr "Database opslaan (behoud de extensie '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
-msgstr "XML database zippen... (dit kan een paar minuten duren)"
+msgstr "XML-database zippen... (dit kan enkele minuten duren)"
 
 msgid "Zip job finished"
 msgstr "Zippen voltooid"
@@ -1987,19 +2057,19 @@ msgid "No database found"
 msgstr "Geen database gevonden"
 
 msgid "Check documentation"
-msgstr "Documentatie controleren"
+msgstr "Raadpleeg de documentatie"
 
 msgid "Enter new name"
-msgstr "Nieuwe naam invullen"
+msgstr "Voer nieuwe naam in"
 
 msgid "Enter category name"
-msgstr "Categorie naam invullen"
+msgstr "Voer categorienaam in"
 
 msgid "Please select a category before creating new screen"
-msgstr "Selecteer een categorie voordat je een nieuw scherm maakt"
+msgstr "Selecteer een categorie voordat u een nieuw scherm maakt"
 
 msgid "Enter screen name"
-msgstr "Schermnaam invullen"
+msgstr "Voer schermnaam in"
 
 msgid "Scanning CAN"
 msgstr "CAN scannen"
@@ -2011,7 +2081,7 @@ msgid "Scanning DoIP"
 msgstr "DoIP scannen"
 
 msgid "Scan options"
-msgstr "Scan opties"
+msgstr "Scanopties"
 
 msgid "EDITION MODE"
 msgstr "BEWERKINGSMODUS"
@@ -2020,22 +2090,22 @@ msgid "CONNECTED"
 msgstr "VERBONDEN"
 
 msgid "DISCONNECTED"
-msgstr "NIET VERBONDEN"
+msgstr "VERBINDING VERBROKEN"
 
 msgid "Save vehicule (keep '.ecu' extension)"
-msgstr "Voertuig opslaan (bewaar '.ecu' extensie)"
+msgstr "Voertuig opslaan (behoud de extensie '.ecu')"
 
 msgid "Save ECU (keep '.json' extension)"
-msgstr "ECU opslaan (bewaar '.json' extensie)"
+msgstr "ECU opslaan (behoud de extensie '.json')"
 
 msgid "Save record (keep '.txt' extension)"
-msgstr "Record opslaan (bewaar '.txt' extensie)"
+msgstr "Opname opslaan (behoud de extensie '.txt')"
 
 msgid "Recorded "
 msgstr "Opgenomen "
 
 msgid " entries"
-msgstr " invoer"
+msgstr " vermeldingen"
 
 #, python-format
 msgid "Invalid DoIP ECU address: %s"
@@ -2045,7 +2115,7 @@ msgid "No"
 msgstr "Nee"
 
 msgid "ELM port selection"
-msgstr "ELM poort selectie"
+msgstr "ELM-poortselectie"
 
 msgid "USB"
 msgstr "USB-verbinding"
@@ -2057,16 +2127,16 @@ msgid "Bluetooth"
 msgstr "Bluetooth-verbinding"
 
 msgid "OBDLINK SX/EX"
-msgstr "OBDLINK SX/EX adapter"
+msgstr "OBDLINK SX/EX-adapter"
 
 msgid "ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"
-msgstr "ELS27/ELS27 V5 - Kan verschijnen als FTDI/CH340/CP210x apparaat"
+msgstr "ELS27/ELS27 V5 - Kan verschijnen als FTDI/CH340/CP210x-apparaat"
 
 msgid "Vlinker FS/MC"
-msgstr "Vlinker FS/MC adapter"
+msgstr "Vlinker FS/MC-adapter"
 
 msgid "DERLEK USB-DIAG2/3"
-msgstr "DERLEK USB-DIAG2/3 adapter"
+msgstr "DERLEK USB-DIAG2/3-adapter"
 
 msgid "VGate (High-Speed)"
 msgstr "VGate (Hoge snelheid)"
@@ -2075,7 +2145,7 @@ msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Diagnostiek via IP)"
 
 msgid "Interface language"
-msgstr "Interface taal"
+msgstr "Interfacetaal"
 
 msgid "Port speed"
 msgstr "Poortsnelheid"
@@ -2087,13 +2157,13 @@ msgid "Edition mode"
 msgstr "Bewerkingsmodus"
 
 msgid "ELM benchmark"
-msgstr "ELM Test"
+msgstr "ELM-prestatietest"
 
 msgid "WiFi port : "
-msgstr "Wi-fi poort: "
+msgstr "WiFi-poort: "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr "Ik snap dat ik de auto beschadig bij verkeerd gebruik"
+msgstr "Ik erken dat onjuist gebruik schade aan mijn voertuig kan veroorzaken."
 
 msgid "Enable CAN2"
 msgstr "CAN2 inschakelen"
@@ -2102,76 +2172,76 @@ msgid "Dark style"
 msgstr "Donkere stijl"
 
 msgid "WiFi Socket-TimeOut"
-msgstr "WiFi socket time-out"
+msgstr "WiFi-socket-time-out"
 
 msgid "Enable DoIP Scan"
 msgstr "DoIP-scan inschakelen"
 
 msgid "DoIP (Diagnostics over IP) Configuration (Experimental)"
-msgstr "DoIP (Diagnostiek via IP) Configuratie (Experimenteel)"
+msgstr "DoIP-configuratie (Diagnostiek via IP) (experimenteel)"
 
 msgid "Device Preset : "
-msgstr "Apparaat voorkeur : "
+msgstr "Apparaatvoorinstelling : "
 
 msgid "Custom"
 msgstr "Aangepast"
 
 msgid "Bosch MTS"
-msgstr "Bosch MTS apparaat"
+msgstr "Bosch MTS-apparaat"
 
 msgid "VXDIAG VCX Nano"
-msgstr "VXDIAG VCX Nano apparaat"
+msgstr "VXDIAG VCX Nano-apparaat"
 
 msgid "VAG ODIS"
-msgstr "VAG ODIS interface"
+msgstr "VAG ODIS-interface"
 
 msgid "JLR DoIP VCI"
-msgstr "JLR DoIP VCI interface"
+msgstr "JLR DoIP VCI-interface"
 
 msgid "Generic DoIP"
 msgstr "Generieke DoIP"
 
 msgid "DoIP Target IP : "
-msgstr "DoIP doel IP : "
+msgstr "DoIP-doel-IP : "
 
 msgid "DoIP Port : "
 msgstr "DoIP-poort: "
 
 msgid "DoIP Timeout (seconds) : "
-msgstr "DoIP timeout (seconden) : "
+msgstr "DoIP-time-out (seconden) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Voertuig aankondiging ontdekking inschakelen"
+msgstr "Detectie van voertuigaankondigingen inschakelen"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Automatisch opnieuw verbinden bij verbindingsverlies"
 
 msgid "Change UART speed"
-msgstr "UART snelheid wijzigen"
+msgstr "UART-snelheid wijzigen"
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
-msgstr "DoIP apparaat toegevoegd aan lijst: %(ip)s:%(port)s"
+msgstr "DoIP-apparaat toegevoegd aan lijst: %(ip)s:%(port)s"
 
 #, python-format
 msgid "Error adding DoIP device to list: %s"
-msgstr "Fout bij toevoegen DoIP apparaat aan lijst: %s"
+msgstr "Fout bij toevoegen van DoIP-apparaat aan lijst: %s"
 
 msgid "DoIP device removed from list"
-msgstr "DoIP-apparaat verwijderd uit de lijst"
+msgstr "DoIP-apparaat verwijderd uit lijst"
 
 #, python-format
 msgid "Error removing DoIP device from list: %s"
-msgstr "Fout bij verwijderen van het DoIP-apparaat uit de lijst: %s"
+msgstr "Fout bij verwijderen van DoIP-apparaat uit lijst: %s"
 
 msgid "Checking..."
 msgstr "Controleren..."
 
 msgid "Please enter WiFi adapter IP address"
-msgstr "Voer WiFi adapter IP adres in"
+msgstr "Voer het IP-adres van de WiFi-adapter in"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
-msgstr "Ongeldig WiFi formaat. Gebruik IP:PORT (bv. 192.168.0.10:35000)"
+msgstr "Ongeldig WiFi-formaat. Gebruik IP:PORT (bijv. 192.168.0.10:35000)"
 
 msgid "Please select a serial port"
 msgstr "Selecteer een seriële poort"
@@ -2180,7 +2250,7 @@ msgid "Selected port is no longer available"
 msgstr "Geselecteerde poort is niet langer beschikbaar"
 
 msgid "Attempting connection..."
-msgstr "Verbinding proberen..."
+msgstr "Verbinding maken..."
 
 msgid "Port: "
 msgstr "Poort: "
@@ -2192,22 +2262,22 @@ msgid "Connection test failed"
 msgstr "Verbindingstest mislukt"
 
 msgid "Troubleshooting suggestions:"
-msgstr "Probleemoplossing suggesties:"
+msgstr "Suggesties voor probleemoplossing:"
 
 msgid "1. Check device is properly connected"
-msgstr "1. Controleer of apparaat correct is aangesloten"
+msgstr "1. Controleer of het apparaat correct is aangesloten"
 
 msgid "2. Try different baud rates"
-msgstr "2. Probeer verschillende baud rates"
+msgstr "2. Probeer verschillende baudrates"
 
 msgid "3. Ensure device drivers are installed"
-msgstr "3. Zorg ervoor dat apparaatstuurprogramma's zijn geïnstalleerd"
+msgstr "3. Zorg ervoor dat de apparaatstuurprogramma's zijn geïnstalleerd"
 
 msgid "4. Check port permissions (Linux/macOS)"
 msgstr "4. Controleer poortrechten (Linux/macOS)"
 
 msgid "Connection test successful!"
-msgstr "Verbindingstest succesvol!"
+msgstr "Verbindingstest geslaagd!"
 
 msgid "Error during connection test: "
 msgstr "Fout tijdens verbindingstest: "
@@ -2217,30 +2287,31 @@ msgstr "Resetten en opnieuw controleren"
 
 #, python-format
 msgid "Error updating port list: %s"
-msgstr "Fout bij updaten poortlijst: %s"
+msgstr "Fout bij het bijwerken van de poortlijst: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
 msgstr ""
-"VGate iCar Pro geselecteerd - Verbeterde STN/STPX ondersteuning ingeschakeld"
+"VGate iCar Pro geselecteerd - Verbeterde STN/STPX-ondersteuning ingeschakeld"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Lange opdrachtondersteuning en hogesnelheidscommunicatie beschikbaar"
+msgstr ""
+"Ondersteuning voor lange opdrachten en hogesnelheidscommunicatie beschikbaar"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
-msgstr "DoIP preset toegepast: %(name)s -> %(ip)s"
+msgstr "DoIP-voorinstelling toegepast: %(name)s -> %(ip)s"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s (IP unchanged)"
-msgstr "DoIP preset toegepast: %(name)s (IP ongewijzigd)"
+msgstr "DoIP-voorinstelling toegepast: %(name)s (IP ongewijzigd)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
-msgstr "Fout bij voorbereiden DoIP update: %s"
+msgstr "Fout bij het voorbereiden van DoIP-update: %s"
 
 #, python-format
 msgid "Applied %s preset:"
-msgstr "%s preset toegepast:"
+msgstr "Voorinstelling %s toegepast:"
 
 #, python-format
 msgid "  IP: %s"
@@ -2259,43 +2330,40 @@ msgstr "  Configuratie opgeslagen en apparaatlijst herladen"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Fout in geforceerde DoIP update: %s"
+msgstr "Fout bij geforceerde DoIP-update: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Fout in uitgestelde DoIP update: %s"
+msgstr "Fout bij uitgestelde DoIP-update: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP apparaat bijgewerkt: %(ip)s:%(port)s"
+msgstr "DoIP-apparaat bijgewerkt: %(ip)s:%(port)s"
 
 msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP apparaat verwijderd uit lijst (scan uitgeschakeld)"
+msgstr "DoIP-apparaat verwijderd uit lijst (scan uitgeschakeld)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Fout in gerichte DoIP update: %s"
-
-msgid "N/A"
-msgstr "N.v.t."
+msgstr "Fout bij gerichte DoIP-update: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnostiek via IP) geselecteerd"
 
 msgid "Ethernet-based diagnostic communication"
-msgstr "Ethernet-gebaseerde diagnostische communicatie"
+msgstr "Diagnostische communicatie via Ethernet"
 
 msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Selecteer een ISO 13400 DoIP-entiteit op zijn IP-adres"
 
 msgid "You must check the recommandations"
-msgstr "Je moet de aanbevelingen controleren"
+msgstr "U moet de aanbevelingen aanvinken"
 
 msgid "Please select a communication port"
-msgstr "Selecteer aub een communicatiepoort"
+msgstr "Selecteer een communicatiepoort"
 
 msgid "ECU Command"
-msgstr "ECU Commando"
+msgstr "ECU-commando"
 
 msgid "Start diagnostic session"
 msgstr "Diagnostische sessie starten"
@@ -2313,7 +2381,7 @@ msgid "Compute frame"
 msgstr "Frame berekenen"
 
 msgid "Data received"
-msgstr "Data ontvangen"
+msgstr "Ontvangen gegevens"
 
 msgid "Execute"
 msgstr "Uitvoeren"
@@ -2325,16 +2393,17 @@ msgid ""
 msgstr ""
 "<center>Deze functie is experimenteel</center>\n"
 "<center>Gebruik op eigen risico</center>\n"
-"<center>en als u precies weet wat u doet</center>\n"
+"<center>en alleen als u precies weet wat u doet</center>\n"
 
 msgid "Err, cannot rename "
-msgstr "Fout, kan niet hernoemen "
+msgstr "Fout, kan naam niet wijzigen "
 
 msgid "To be able to edit your screen, first export it in JSON format"
-msgstr "Exporteer naar JSON formaat om dit scherm te kunnen bewerken"
+msgstr ""
+"Om uw scherm te kunnen bewerken, exporteert u het eerst naar JSON-formaat"
 
 msgid "Enter label name"
-msgstr "Labelnaam invoeren"
+msgstr "Voer labelnaam in"
 
 msgid "Add button"
 msgstr "Knop toevoegen"
@@ -2343,7 +2412,7 @@ msgid "Add label"
 msgstr "Label toevoegen"
 
 msgid "Rename label"
-msgstr "Label hernoemen"
+msgstr "Labelnaam wijzigen"
 
 msgid "Change color"
 msgstr "Kleur wijzigen"
@@ -2355,10 +2424,10 @@ msgid "Diagnotic session"
 msgstr "Diagnostische sessie"
 
 msgid "Input"
-msgstr "Ingang"
+msgstr "Invoer"
 
 msgid "Output"
-msgstr "Uitgang"
+msgstr "Uitvoer"
 
 msgid "Protocol not supported"
 msgstr "Protocol niet ondersteund"
@@ -2367,46 +2436,46 @@ msgid "Protocol not supported: "
 msgstr "Protocol niet ondersteund: "
 
 msgid "XML file not found : "
-msgstr "XML bestand niet gevonden: "
+msgstr "XML-bestand niet gevonden: "
 
 msgid "Invalid DDT file"
-msgstr "Ongeldig DDT bestand"
+msgstr "Ongeldig DDT-bestand"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "Verbinding met ELM verloren, proberen opnieuw te verbinden..."
+msgstr "Verbinding met ELM verloren, opnieuw verbinden..."
 
 msgid "Cannot reconnect..."
 msgstr "Kan niet opnieuw verbinden..."
 
 msgid "Switching to session mode"
-msgstr "Overschakelen naar sessie modus"
+msgstr "Overschakelen naar sessiemodus"
 
 msgid "Sending ELM request :"
-msgstr "ELM verzoek verzenden :"
+msgstr "ELM-aanvraag verzenden :"
 
 msgid "Blocked ELM request :"
 msgstr "Geblokkeerde ELM-aanvraag :"
 
 msgid "Sending ELM request:"
-msgstr "ELM aanvraag verzenden:"
+msgstr "ELM-aanvraag verzenden:"
 
 msgid "Sending simulated ELM request :"
-msgstr "Gesimuleerde ELM aanvraag verzenden:"
+msgstr "Gesimuleerde ELM-aanvraag verzenden:"
 
 msgid "Bad ELM response :"
-msgstr "Slechte ELM respons :"
+msgstr "Onjuiste ELM-respons :"
 
 msgid "ELM response : "
-msgstr "ELM respons: "
+msgstr "ELM-respons: "
 
 msgid "Button request not found : "
-msgstr "Knop aanvraag niet gevonden: "
+msgstr "Knopaanvraag niet gevonden: "
 
 msgid "Sending request :"
 msgstr "Aanvraag verzenden:"
 
 msgid "Unknown request "
-msgstr "Onbekend verzoek "
+msgstr "Onbekende aanvraag "
 
 msgid "Command aborted "
 msgstr "Commando afgebroken "
@@ -2427,14 +2496,14 @@ msgid ""
 "<center>BLOCKED COMMAND</center>\n"
 "Activate expert mode to unlock"
 msgstr ""
-"<center>GEBLOKKEERDE OPDRACHT</center>\n"
-"Activeer expert-modus om te ontgrendelen"
+"<center>GEBLOKKEERD COMMANDO</center>\n"
+"Activeer de expertmodus om te ontgrendelen"
 
 msgid "Writing parameter"
 msgstr "Parameter schrijven"
 
 msgid "Blocked writing parameter"
-msgstr "Geblokkeerde schrijfparameter"
+msgstr "Schrijven van parameter geblokkeerd"
 
 msgid "Invalid"
 msgstr "Ongeldig"
@@ -2446,63 +2515,62 @@ msgid "Cannot call request "
 msgstr "Kan aanvraag niet uitvoeren "
 
 msgid "Update time"
-msgstr "Tijdstip van update"
+msgstr "Updatetijd"
 
 msgid "Clearing DTC information"
-msgstr "DTC informatie opschonen"
+msgstr "DTC-informatie wissen"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
-msgstr "Geen ClearDTC voor die ECU, standaard 14FF00 wordt verstuurd"
+msgstr "Geen ClearDTC-aanvraag voor deze ECU, standaard 14FF00 wordt verzonden"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
 msgstr ""
-"<center>Je staat op het punt om diagnostische probleemcodes te verwijderen</"
-"center>"
+"<center>U staat op het punt de diagnostische foutcodes te wissen</center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Weet je zeker dat dit is wat je wilt?</center>"
+msgstr "<center>Weet u zeker dat u dit wilt?</center>"
 
 msgid "Clear DTC failed"
-msgstr "DTC verwijderen mislukt"
+msgstr "DTC wissen mislukt"
 
 msgid "Clear DTC successfully done"
-msgstr "DTC succesvol verwijderd"
+msgstr "DTC succesvol gewist"
 
 msgid "No ReadDTC request for that ECU"
-msgstr "Geen ReadDTC verzoek voor die ECU"
+msgstr "Geen ReadDTC-aanvraag voor deze ECU"
 
 msgid "Invalid response for ReadDTC command"
-msgstr "Ongeldig antwoord voor ReadDTC commando"
+msgstr "Ongeldig antwoord op ReadDTC-commando"
 
 msgid "Read DTC returned an error"
-msgstr "Lees DTC gaf een fout terug"
+msgstr "DTC lezen gaf een fout"
 
 msgid "No DTC"
 msgstr "Geen DTC"
 
 msgid "Invalid DTC response: "
-msgstr "Ongeldige DTC respons: "
+msgstr "Ongeldige DTC-respons: "
 
 msgid "DTC parsing error - response: "
 msgstr "DTC-verwerkingsfout - respons: "
 
 msgid "Diagnostic Trouble Codes"
-msgstr "Diagnostische probleemcodes"
+msgstr "Diagnostische foutcodes"
 
 msgid "Clear ALL DTC"
-msgstr "ALLE DTC verwijderen"
+msgstr "ALLE DTC wissen"
 
 msgid "ECU trouble codes"
-msgstr "ECU probleem codes"
+msgstr "ECU-foutcodes"
 
 msgid "Parsing screen "
-msgstr "Scherminvoer parseren "
+msgstr "Scherm analyseren "
 
 msgid "found request in input "
 msgstr "aanvraag gevonden in invoer "
 
 msgid "found in display "
-msgstr "gevonden in display "
+msgstr "gevonden in weergave "
 
 msgid "found in button "
 msgstr "gevonden in knop "
@@ -2511,16 +2579,16 @@ msgid "found in presend "
 msgstr "gevonden in presend "
 
 msgid "found data in input "
-msgstr "data gevonden in invoer "
+msgstr "gegevens gevonden in invoer "
 
 msgid "found data in display "
-msgstr "data gevonden in weergave "
+msgstr "gegevens gevonden in weergave "
 
 msgid "Waiting..."
 msgstr "Wachten..."
 
 msgid "Frame length error: "
-msgstr "Frame lengte fout: "
+msgstr "Fout in framelengte: "
 
 msgid "Frame hex error: "
-msgstr "Frame hex fout: "
+msgstr "Hex-fout in frame: "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 00:02+0100\n"
+"POT-Creation-Date: 2026-12-13 16:57+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: ROMANIAN <numaialmeu@yahoo.com>\n"
@@ -100,10 +100,10 @@ msgid "Found: "
 msgstr "Găsit: "
 
 msgid "Identified ECU"
-msgstr "ECU identificat"
+msgstr "ECU identificată"
 
 msgid "Found ECU"
-msgstr "ECU găsit"
+msgstr "ECU găsită"
 
 msgid "(not perfect match)"
 msgstr "(potrivire nu perfectă)"
@@ -250,7 +250,7 @@ msgid "OBDLink Connection OK, attempting full speed UART switch"
 msgstr "Conectare OBDLink OK, încercare de comutare UART la viteză maximă"
 
 msgid "Failed to switch OBDLink to "
-msgstr "Comutarea OBDLink la a eșuat "
+msgstr "Nu s-a putut comuta OBDLink la "
 
 msgid "OBDLink Connection OK, using optimal settings"
 msgstr "Conectare OBDLink OK, utilizare setări optime"
@@ -273,11 +273,11 @@ msgstr "Portul este None - nu se poate comuta viteza"
 
 #, python-format
 msgid "%s switched baudrate OK, changing UART speed now..."
-msgstr "%s a comutat cu succes baudrate, schimbare viteza UART acum..."
+msgstr "%s: baudrate comutat cu succes, se schimbă acum viteza UART..."
 
 #, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
-msgstr "%s baudrate comutat OK, schimb viteza UART acum..."
+msgstr "%s: baudrate comutat cu succes, se schimbă acum viteza UART..."
 
 #, python-format
 msgid "Not supported baudrate %s"
@@ -350,10 +350,10 @@ msgid "FAIL"
 msgstr "EȘEC"
 
 msgid "OK/TIMEOUT"
-msgstr "CONFIRMĂ/EXPIRAT"
+msgstr "OK/EXPIRAT"
 
 msgid "OK"
-msgstr "Confirmă"
+msgstr "OK"
 
 msgid "Incompatible adapter on ARM core"
 msgstr "Adaptor incompatibil pe miezul ARM"
@@ -466,10 +466,10 @@ msgstr "Nu se pot decoda octeții %s"
 
 #, python-format
 msgid "Error in read(): %s"
-msgstr "Eroare la citire: %s"
+msgstr "Eroare în read(): %s"
 
 msgid "WiFi connection - baudrate change not applicable"
-msgstr "Conexiune WiFi - schimbare baudrate nu este aplicabilă"
+msgstr "Conexiune WiFi - schimbarea baudrate-ului nu este aplicabilă"
 
 msgid "Attempting WiFi reconnection..."
 msgstr "Încercare reconectare WiFi..."
@@ -492,16 +492,35 @@ msgid "Checking port speed:"
 msgstr "Verificarea vitezei portului:"
 
 msgid "WiFi connection - skipping baudrate check"
-msgstr "Conexiune WiFi - omite verificarea baudrate"
+msgstr "Conexiune WiFi - se omite verificarea baudrate-ului"
 
 msgid "Bluetooth connection - skipping baudrate check"
-msgstr "Conexiune Bluetooth - omite verificarea baudrate"
+msgstr "Conexiune Bluetooth - se omite verificarea baudrate-ului"
 
 msgid "Start COM speed: "
 msgstr "Viteză inițială COM : "
 
 msgid "ELM not responding"
-msgstr "ELM nu raspunde"
+msgstr "ELM nu răspunde"
+
+#, python-format
+msgid "J2534: driver refused %(name)s: %(error)s"
+msgstr "J2534: driverul a refuzat %(name)s: %(error)s"
+
+#, python-format
+msgid "J2534 channel: %(baud)d bps, 29-bit=%(ext)s, padding=%(pad)s %(timing)s"
+msgstr ""
+"Canal J2534: %(baud)d bps, 29 de biți=%(ext)s, completare=%(pad)s %(timing)s"
+
+msgid "J2534 channel setup failed: "
+msgstr "Configurarea canalului J2534 a eșuat: "
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
+msgstr ""
+"ECU-urile pe linia K (KWP2000 / ISO8) nu sunt încă acceptate de modulul J2534"
+
+msgid "J2534 sniffer setup failed: "
+msgstr "Configurarea snifferului J2534 a eșuat: "
 
 msgid "Cannot zip database, no 'ecus' directory"
 msgstr "Nu se poate arhiva baza de date, nu există directorul 'ecus'"
@@ -534,7 +553,7 @@ msgid "parts as: "
 msgstr "părți ca: "
 
 msgid " please review dumpVehicles def."
-msgstr " vă rugăm să revizuiți dumpVehicles def."
+msgstr " vă rugăm să verificați definiția dumpVehicles."
 
 msgid "ELS27 V5 CAN pin configuration complete"
 msgstr "Configurare pini CAN ELS27 V5 finalizată"
@@ -555,7 +574,7 @@ msgid "USB OBD Device"
 msgstr "Dispozitiv USB OBD"
 
 msgid "Warning: Vendor request failed:"
-msgstr "Avertisment: Cererea furnizorului a eșuat:"
+msgstr "Avertisment: Cererea producătorului a eșuat:"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -576,14 +595,21 @@ msgid "No COM port selected"
 msgstr "Niciun port COM nu a fost selectat"
 
 #, python-format
+msgid "Opening J2534 device %s..."
+msgstr "Se deschide dispozitivul J2534 %s..."
+
+#, python-format
 msgid "Initializing ELM with speed %i..."
 msgstr "Inițializare ELM cu viteza %i..."
 
 msgid "DoIP connection failed: "
 msgstr "Conectarea DoIP a eșuat: "
 
+msgid "J2534 connection failed: "
+msgstr "Conectarea J2534 a eșuat: "
+
 msgid "No ELM327 or OBDLINK-SX detected on COM port "
-msgstr "Niciun ELM327 sau OBDLINK-SX nu a fost detectat în portul COM "
+msgstr "Niciun ELM327 sau OBDLINK-SX nu a fost detectat pe portul COM "
 
 msgid "AB90 AIRBAG Reset"
 msgstr "Resetare Airbag AB90"
@@ -597,11 +623,11 @@ msgid ""
 "font>"
 msgstr ""
 "AB90 (Clio III)/2<br>AIRBAG VIRGINIZER<br><font color='red'>ACEST PLUGIN VA "
-"DEBLOCA DATELE DE CIURNIRE AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE "
-"INSEAMNĂ</font>"
+"DEBLOCA DATELE DE COLIZIUNE AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEE CE "
+"ÎNSEAMNĂ</font>"
 
 msgid "Check ACU Virgin"
-msgstr "Verificare ACU Virgin"
+msgstr "Verifică dacă ACU este curat"
 
 msgid "Waiting"
 msgstr "Așteptare"
@@ -616,20 +642,20 @@ msgid "<font color='orange'>UNEXPECTED RESPONSE</font>"
 msgstr "<font color='orange'>RĂSPUNS NEAȘTEPTAT</font>"
 
 msgid "<font color='red'>CRASH DETECTED</font>"
-msgstr "<font color='red'>ACCIDENT DETECTAT</font>"
+msgstr "<font color='red'>COLIZIUNE DETECTATĂ</font>"
 
 msgid "<font color='green'>NO CRASH DETECTED</font>"
-msgstr "<font color='green'>NU A FOST DETECTAT NICIUN ACCIDENT</font>"
+msgstr "<font color='green'>NICIO COLIZIUNE DETECTATĂ</font>"
 
 #, python-format
 msgid "SDS stream: %s"
 msgstr "Flux SDS: %s"
 
 msgid "<font color='green'>CLEAR EXECUTED</font>"
-msgstr "<font color='green'>CLEAR EXECUTAT</font>"
+msgstr "<font color='green'>ȘTERGERE EXECUTATĂ</font>"
 
 msgid "<font color='red'>CLEAR FAILED</font>"
-msgstr "<font color='red'>CLEAR EȘUAT</font>"
+msgstr "<font color='red'>ȘTERGERE EȘUATĂ</font>"
 
 msgid "Megane/Scenic II card programming"
 msgstr "Programarea cardului Megane/Scenic II"
@@ -638,7 +664,7 @@ msgid "Keys"
 msgstr "Chei"
 
 msgid "ENTER AFTER SALE MODE"
-msgstr "INTRATI ÎN MODUL DE DUPĂ VÂNZARE"
+msgstr "INTRARE ÎN MODUL POST-VÂNZARE"
 
 msgid ""
 "<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED "
@@ -678,10 +704,10 @@ msgid "<font color='red'>PIN CODE NOT RECOGNIZED</font>"
 msgstr "<font color='red'>COD PIN NERECUNOSCUT</font>"
 
 msgid "<font color='green'>PIN CODE OK / KEY LEARNING</font>"
-msgstr "<font color='green'>COD PIN BUN / ÎNVĂȚARE CHEIE</font>"
+msgstr "<font color='green'>COD PIN OK / ÎNVĂȚARE CHEIE</font>"
 
 msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
-msgstr "<font color='green'>COD PIN BUN / ÎNVĂȚARE UCH</font>"
+msgstr "<font color='green'>COD PIN OK / ÎNVĂȚARE UCH</font>"
 
 msgid "Modus/Clio III EPS Reset"
 msgstr "Resetare EPS Modus/Clio III"
@@ -694,7 +720,7 @@ msgid ""
 "EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Modus/Clio III EPS VIRGINIZER<br><font color='red'>ACEST PLUGIN VA RESETA "
-"DATELE IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DATELE IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "BLANK STATUS & VIN READ"
 msgstr "STATUS GOL ȘI CITIRE VIN"
@@ -703,10 +729,10 @@ msgid "Virginize EPS"
 msgstr "Verginizare EPS"
 
 msgid "VIN - READ"
-msgstr "VIN - CITESTE"
+msgstr "VIN - CITIRE"
 
 msgid "VIN - WRITE"
-msgstr "VIN - SCRIE"
+msgstr "VIN - SCRIERE"
 
 msgid "Write VIN"
 msgstr "Scrie VIN"
@@ -715,13 +741,13 @@ msgid "<font color='red'>VIN - INVALID</font>"
 msgstr "<font color='red'>VIN - NEVALID</font>"
 
 msgid "<font color='red'>VIN - BAD LENGTH</font>"
-msgstr "<font color='red'>VIN - LUNGIME FALSA</font>"
+msgstr "<font color='red'>VIN - LUNGIME INCORECTĂ</font>"
 
 msgid "<font color='orange'>VIN WRITE FAILED</font>"
 msgstr "<font color='orange'>SCRIERE VIN EȘUATĂ</font>"
 
 msgid "<font color='green'>VIN WRITE OK</font>"
-msgstr "<font color='green'>SCRIERE VIN BINE</font>"
+msgstr "<font color='green'>SCRIERE VIN OK</font>"
 
 msgid "<font color='green'>EPS virgin</font>"
 msgstr "<font color='green'>EPS curat (nou)</font>"
@@ -741,10 +767,10 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Clio IV EPS VIRGINIZER<br><font color='red'>ACEST PLUGIN VA RESETA DATELE "
-"IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "Check EPS Virgin"
-msgstr "Verifică EPS Virgin"
+msgstr "Verifică dacă EPS este curat"
 
 msgid "<font color='green'>EPS not operational</font>"
 msgstr "<font color='green'>EPS nu funcționează</font>"
@@ -785,7 +811,7 @@ msgstr ""
 "        <deplasare> - deplasarea în octeți până la primul octet modificat "
 "(începe de la 1, nu 0) \n"
 "        <mască hex> - mască de biți pentru biții modificați, 1 - "
-"modificabil, 0 - neatins\n"
+"modificabil, 0 - intangibil\n"
 "        <valoare hex> - valoarea bitului\n"
 "    <mască hex> și <valoare hex> trebuie să aibă aceeași lungime\n"
 
@@ -814,7 +840,7 @@ msgstr ""
 "        <deplasare> - deplasarea în octeți până la primul octet modificat "
 "(începe de la 1, nu 0) \n"
 "        <mască hex> - mască de biți pentru biții modificați, 1 - "
-"modificabil, 0 - neatins\n"
+"modificabil, 0 - intangibil\n"
 "        <valoare hex> - valoarea bitului\n"
 "        <etichetă> - etichetă de salt\n"
 "    <mască hex> și <valoare hex> trebuie să aibă aceeași lungime\n"
@@ -845,7 +871,7 @@ msgstr ""
 "        <deplasare> - deplasarea în octeți până la primul octet modificat "
 "(începe de la 1, nu 0) \n"
 "        <mască hex> - mască de biți pentru biții modificați, 1 - "
-"modificabil, 0 - neatins\n"
+"modificabil, 0 - intangibil\n"
 "        <pasul valorii> - pasul valorii\n"
 "        <deplasarea valorii> - deplasarea valorii\n"
 "        <împărțitorul valorii> - divizorul valorii\n"
@@ -911,7 +937,7 @@ msgid "wait|sleep x           - wait x seconds"
 msgstr "wait|sleep x           - așteaptă x secunde"
 
 msgid "include <file>         - play another .cmd here"
-msgstr "include <fișier>         - execută alt fișier .cmd aici"
+msgstr "include <fișier>       - execută alt fișier .cmd aici"
 
 msgid "Variables:"
 msgstr "Variabile:"
@@ -1129,7 +1155,7 @@ msgstr "Eroare de parsare în %(file)s: %(error)s"
 
 #, python-format
 msgid "%(macro)s (defined in %(file)s)"
-msgstr "%(macro)s (definit în %(file)s)"
+msgstr "%(macro)s (definită în %(file)s)"
 
 #, python-format
 msgid "Host: %(host)s"
@@ -1266,10 +1292,10 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA II UCH VIRGINIZER<br><font color='red'>ACEST PLUGIN VA ȘTERGE UCH-ul "
-"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "Check UCH Virgin"
-msgstr "Verifică UCH Virgin"
+msgstr "Verifică dacă UCH este curat"
 
 msgid "Virginize UCH"
 msgstr "Verginizare UCH"
@@ -1288,7 +1314,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "LAGUNA III UCH VIRGINIZER<br><font color='red'>ACEST PLUGIN VA ȘTERGE UCH-ul "
-"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "Megane/Scenic II UCH Reset"
 msgstr "Resetare UCH Megane/Scenic II"
@@ -1298,7 +1324,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE II UCH VIRGINIZER<br><font color='red'>ACEST PLUGIN VA ȘTERGE UCH-ul "
-"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "Megane3 AIRBAG Reset"
 msgstr "Resetare Airbag Megane3"
@@ -1308,7 +1334,7 @@ msgid ""
 "AIRBAG CRASH DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Megane III<br>AIRBAG VIRGINIZER<br><font color='red'>ACEST PLUGIN VA DEBLOCA "
-"DATELE DE CIURNIRE AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DATELE DE COLIZIUNE AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 #, python-format
 msgid "SDS FA stream: %s"
@@ -1323,7 +1349,7 @@ msgid ""
 "MEANS</font>"
 msgstr ""
 "ZOE/FLENCE/Megane III/Scenic III EPS VIRGINIZER<br><font color='red'>ACEST "
-"PLUGIN VA RESETA DATELE IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</"
+"PLUGIN VA RESETA DATELE IMMO EPS<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</"
 "font>"
 
 msgid "Megane/Scenic III UCH Reset"
@@ -1334,7 +1360,7 @@ msgid ""
 "UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "MEGANE III UCH VIRGINIZER<br><font color='red'>ACEST PLUGIN VA ȘTERGE UCH-ul "
-"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"DVS.<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "RSAT4 AIRBAG Reset"
 msgstr "Resetare Airbag RSAT4"
@@ -1345,8 +1371,8 @@ msgid ""
 "DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "TWINGO III/ZOE/DOKKER/DUSTER ph2/TRAFIC III/CAPTUR/LODGY ph1/2<br>AIRBAG "
-"VIRGINIZER<br><font color='red'>ACEST PLUGIN VA DEBLOCA DATELE DE CIURNIRE "
-"AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"VIRGINIZER<br><font color='red'>ACEST PLUGIN VA DEBLOCA DATELE DE COLIZIUNE "
+"AIRBAG<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 #, python-format
 msgid "SdSEX stream: %s"
@@ -1368,7 +1394,7 @@ msgid "Zoe water pump Reset"
 msgstr "Resetare pompă apă Zoe"
 
 msgid "EVC Tools"
-msgstr "Unelte EVC"
+msgstr "Instrumente EVC"
 
 msgid "Water pump counters"
 msgstr "Contoare pompă apă"
@@ -1402,7 +1428,7 @@ msgid ""
 "PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"
 msgstr ""
 "Contoare pompă apă Zoe<br><font color='red'>ACEST PLUGIN VA ȘTERGE "
-"CONTOARELE POMPEI DE APĂ<br>PLECAȚI DACĂ NU AVEȚI IDEIE CE INSEAMNĂ</font>"
+"CONTOARELE POMPEI DE APĂ<br>PLECAȚI DACĂ NU AVEȚI IDEE CE ÎNSEAMNĂ</font>"
 
 msgid "Check values"
 msgstr "Verifică valori"
@@ -1411,17 +1437,16 @@ msgid "Waiting action"
 msgstr "Așteptare acțiune"
 
 msgid "Reset all counters"
-msgstr "Resetare toate contoarele"
+msgstr "Resetează toate contoarele"
 
 msgid ""
 "<h1>TIPS</h1><ul><li>Insert key CARD</li><li>Put D position</li><li>Press/"
 "Stay START until <b>Remove card</b> message</li><li>Put P position</"
 "li><li>Keep key card inserted</li></ul>"
 msgstr ""
-"<h1>SFATURI</h1><ul><li>Introduceți cardul cheie</li><li>Puneți în poziția "
-"D</li><li>Apăsați/Țineți apăsat START până apare mesajul <b>Eliminați "
-"cardul</b></li><li>Puneți în poziția P</li><li>Păstrați cardul cheie "
-"introdus</li></ul>"
+"<h1>SFATURI</h1><ul><li>Introduceți CARDUL cheie</li><li>Puneți în poziția "
+"D</li><li>Țineți apăsat START până apare mesajul <b>Scoateți cardul</b></"
+"li><li>Puneți în poziția P</li><li>Păstrați cardul cheie introdus</li></ul>"
 
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Valori citite</font>"
@@ -1436,28 +1461,28 @@ msgid "Reading High speed"
 msgstr "Citire viteză mare"
 
 msgid "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"
-msgstr "<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTAT</font>"
+msgstr "<font color='green'>ȘTERGERE V_Timer_DrivWEP_ON EXECUTATĂ</font>"
 
 msgid "<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"
-msgstr "<font color='red'>CLEAR V_Timer_DrivWEP_ON EȘUAT</font>"
+msgstr "<font color='red'>ȘTERGERE V_Timer_DrivWEP_ON EȘUATĂ</font>"
 
 msgid "<font color='green'>CLEAR Low EXECUTED</font>"
-msgstr "<font color='green'>CLEAR SCĂZUT EXECUTAT</font>"
+msgstr "<font color='green'>ȘTERGERE VITEZĂ MICĂ EXECUTATĂ</font>"
 
 msgid "<font color='red'>CLEAR Low FAILED</font>"
-msgstr "<font color='red'>CLEAR SCĂZUT EȘUAT</font>"
+msgstr "<font color='red'>ȘTERGERE VITEZĂ MICĂ EȘUATĂ</font>"
 
 msgid "<font color='green'>CLEAR Medium EXECUTED</font>"
-msgstr "<font color='green'>CLEAR MEDIU EXECUTAT</font>"
+msgstr "<font color='green'>ȘTERGERE VITEZĂ MEDIE EXECUTATĂ</font>"
 
 msgid "<font color='red'>CLEAR Medium FAILED</font>"
-msgstr "<font color='red'>CLEAR MEDIU EȘUAT</font>"
+msgstr "<font color='red'>ȘTERGERE VITEZĂ MEDIE EȘUATĂ</font>"
 
 msgid "<font color='green'>CLEAR HIGH EXECUTED</font>"
-msgstr "<font color='green'>CLEAR RIDICAT EXECUTAT</font>"
+msgstr "<font color='green'>ȘTERGERE VITEZĂ MARE EXECUTATĂ</font>"
 
 msgid "<font color='red'>CLEAR HIGH FAILED</font>"
-msgstr "<font color='red'>CLEAR RIDICAT EȘUAT</font>"
+msgstr "<font color='red'>ȘTERGERE VITEZĂ MARE EȘUATĂ</font>"
 
 msgid "Add"
 msgstr "Adaugă"
@@ -1494,10 +1519,10 @@ msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
 msgid "Delay;Request"
-msgstr "Intarziere;Cerere"
+msgstr "Întârziere;Cerere"
 
 msgid "Screen initialization"
-msgstr "Initializarea ecranului"
+msgstr "Inițializarea ecranului"
 
 msgid "Requests to send before screen drawing"
 msgstr "Cereri de trimis înainte de afișarea ecranului"
@@ -1515,10 +1540,10 @@ msgid "Remove selected"
 msgstr "Elimină selecția"
 
 msgid "Reload"
-msgstr "Reincarca"
+msgstr "Reîncarcă"
 
 msgid "Validate changes"
-msgstr "Validați modificările"
+msgstr "Validează modificările"
 
 msgid "Description"
 msgstr "Descriere"
@@ -1530,32 +1555,32 @@ msgid "Numeric"
 msgstr "Numeric"
 
 msgid "Numeric items"
-msgstr "Articole numerice"
+msgstr "Elemente numerice"
 
 msgid "Hex"
 msgstr "Hexazecimal"
 
 #, python-format
 msgid "Data is used by request %s"
-msgstr "Datele sunt utilizate la cererea %s"
+msgstr "Datele sunt utilizate de cererea %s"
 
 msgid "New data"
 msgstr "Date noi"
 
 msgid "Replace me with request description"
-msgstr "Inlocuiti-ma cu descrierea cererii"
+msgstr "Înlocuiți-mă cu descrierea cererii"
 
 msgid "Data name;Description"
 msgstr "Nume date;Descriere"
 
 msgid "Goto data"
-msgstr "Accesati datele"
+msgstr "Mergi la date"
 
 msgid "Remove"
-msgstr "Elimina"
+msgstr "Elimină"
 
 msgid "Add to screen"
-msgstr "Adăugați pe ecran"
+msgstr "Adaugă pe ecran"
 
 msgid "ECU Function address"
 msgstr "Adresa funcției ECU"
@@ -1582,7 +1607,7 @@ msgid "Delete selected"
 msgstr "Șterge selecția"
 
 msgid "Number of bits"
-msgstr "Numar de biti"
+msgstr "Număr de biți"
 
 msgid "Signed"
 msgstr "Cu semn"
@@ -1600,7 +1625,7 @@ msgid "Value;Text"
 msgstr "Valoare;Text"
 
 msgid "Number of bit"
-msgstr "Numar de biti"
+msgstr "Număr de biți"
 
 msgid "Unit"
 msgstr "Unitate"
@@ -1615,10 +1640,10 @@ msgid "Number of bytes"
 msgstr "Număr de octeți"
 
 msgid "Send request bytes (HEX)"
-msgstr "Trimiteți octeți de cerere (HEX)"
+msgstr "Trimite octeții cererii (HEX)"
 
 msgid "Receive bytes (HEX)"
-msgstr "Primiti octeti (HEX)"
+msgstr "Primește octeți (HEX)"
 
 msgid "Data length"
 msgstr "Lungimea datelor"
@@ -1645,7 +1670,7 @@ msgid "Plant"
 msgstr "Uzină"
 
 msgid "After Sale"
-msgstr "După vânzare"
+msgstr "Post-vânzare"
 
 msgid "Engineering"
 msgstr "Inginerie"
@@ -1654,22 +1679,22 @@ msgid "Supplier"
 msgstr "Furnizor"
 
 msgid "Reload requests"
-msgstr "Reincarcare cereri"
+msgstr "Reîncarcă cererile"
 
 msgid "Add request"
-msgstr "Adăugați o cerere"
+msgstr "Adaugă cerere"
 
 msgid "Send bytes"
 msgstr "Trimite octeți"
 
 msgid "Receive bytes"
-msgstr "Primiti octeti"
+msgstr "Primește octeți"
 
 msgid "Request name;Bytes;Manual"
 msgstr "Numele cererii;Octeți;Manual"
 
 msgid "No request named"
-msgstr "Nicio cerere numită"
+msgstr "Nicio cerere cu numele"
 
 msgid "Found similar"
 msgstr "Găsit similar"
@@ -1684,7 +1709,7 @@ msgid "Cannot draw input "
 msgstr "Nu se poate afișa intrarea "
 
 msgid "No Value"
-msgstr "Valori"
+msgstr "Nicio valoare"
 
 msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
@@ -1697,7 +1722,7 @@ msgid "Yes I contribute"
 msgstr "Da, contribui"
 
 msgid "No, I don't"
-msgstr "Nu, nu vreu"
+msgstr "Nu, nu contribui"
 
 msgid "Thank you for you contribution, if nothing happens, please go to"
 msgstr ""
@@ -1718,6 +1743,49 @@ msgstr "Căutare vehicul"
 
 msgid "No vehicles available"
 msgstr "Nu sunt vehicule disponibile"
+
+msgid "connected"
+msgstr "conectat"
+
+msgid "in use by another program"
+msgstr "utilizat de alt program"
+
+msgid "not detected"
+msgstr "nedetectat"
+
+msgid "driver error"
+msgstr "eroare de driver"
+
+#, python-format
+msgid "J2534 scan failed: %s"
+msgstr "Căutarea J2534 a eșuat: %s"
+
+msgid "Opening J2534 driver: "
+msgstr "Se deschide driverul J2534: "
+
+msgid "Battery voltage: "
+msgstr "Tensiunea bateriei: "
+
+msgid "Battery voltage not available: "
+msgstr "Tensiunea bateriei nu este disponibilă: "
+
+msgid "ISO15765 channel at 500 kbps opened successfully"
+msgstr "Canalul ISO15765 la 500 kbps a fost deschis cu succes"
+
+msgid "Cannot open ISO15765 channel: "
+msgstr "Nu se poate deschide canalul ISO15765: "
+
+msgid "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+msgstr "J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Scanning for J2534 devices..."
+msgstr "Se caută dispozitive J2534..."
+
+msgid "No J2534 drivers found. Install the driver of your interface."
+msgstr "Nu s-au găsit drivere J2534. Instalați driverul interfeței dvs."
 
 #, python-format
 msgid "%d loaded ECUs in database."
@@ -1749,7 +1817,7 @@ msgstr ""
 "PyQtWebEngine:"
 
 msgid "Visit the online documentation at:"
-msgstr "Vizitează documentația online la:"
+msgstr "Vizitați documentația online la:"
 
 msgid "This basic view will still show ECU documentation when available."
 msgstr ""
@@ -1799,22 +1867,22 @@ msgid "Ecu List Window"
 msgstr "Fereastră listă ECU"
 
 msgid "ToolBar"
-msgstr "Bară unelte"
+msgstr "Bară de instrumente"
 
 msgid "Read DTC"
-msgstr "Cititi DTC"
+msgstr "Citește DTC"
 
 msgid "Full log"
 msgstr "Jurnal complet"
 
 msgid "Expert mode (enable writing)"
-msgstr "Mod expert (activare scriere)"
+msgstr "Mod expert (activează scrierea)"
 
 msgid "Auto refresh"
 msgstr "Reîmprospătare automată"
 
 msgid "Refresh (one shot)"
-msgstr "Reimprospatati (o singura data)"
+msgstr "Reîmprospătează (o singură dată)"
 
 msgid "Manual command"
 msgstr "Comanda manuală"
@@ -1823,7 +1891,7 @@ msgid "Manual request"
 msgstr "Cerere manuală"
 
 msgid "Software flow control"
-msgstr "Control flux software"
+msgstr "Control software al fluxului"
 
 msgid "Zoom In"
 msgstr "Mărește"
@@ -1841,28 +1909,28 @@ msgid "Open XML"
 msgstr "Deschide XML"
 
 msgid "Save current ECU"
-msgstr "Salvați ECU curent"
+msgstr "Salvează ECU curentă"
 
 msgid "Save last record"
-msgstr "Salvați ultima înregistrare"
+msgstr "Salvează ultima înregistrare"
 
 msgid "Save ECU list"
-msgstr "Salvați lista ECU"
+msgstr "Salvează lista ECU"
 
 msgid "Exit"
-msgstr "Iesire"
+msgstr "Ieșire"
 
 msgid "Tools"
 msgstr "Instrumente"
 
 msgid "Identify ECU"
-msgstr "Identificați ECU"
+msgstr "Identifică ECU"
 
 msgid "Create New ECU"
-msgstr "Creati un nou ECU"
+msgstr "Creează ECU nouă"
 
 msgid "Zip database"
-msgstr "Arhivare zip a bazei de date"
+msgstr "Arhivează baza de date (zip)"
 
 msgid "Clear DDT4ALL History"
 msgstr "Șterge istoricul DDT4ALL"
@@ -1874,7 +1942,7 @@ msgid "View"
 msgstr "Vizualizare"
 
 msgid "CarList Order"
-msgstr "Ordinea listei de masini"
+msgstr "Ordinea listei de mașini"
 
 msgid "By Project Code"
 msgstr "După codul proiectului"
@@ -1889,22 +1957,22 @@ msgid "Dark Theme"
 msgstr "Temă întunecată"
 
 msgid "Light Theme"
-msgstr "Tema deschisa"
+msgstr "Temă deschisă"
 
 msgid "Panels"
 msgstr "Panouri"
 
 msgid "New Category"
-msgstr "Categorie noua"
+msgstr "Categorie nouă"
 
 msgid "New Screen"
 msgstr "Ecran nou"
 
 msgid "Rename"
-msgstr "Redenumiti"
+msgstr "Redenumește"
 
 msgid "Plugins"
-msgstr "Module (Plug-in)"
+msgstr "Plugin-uri"
 
 msgid "Cannot load plugin "
 msgstr "Plugin-ul nu poate fi încărcat "
@@ -1940,10 +2008,10 @@ msgid "Last selected vehicle and ECU history has been cleared."
 msgstr "Istoricul ultimului vehicul și ECU selectate a fost șters."
 
 msgid "Configuration Reset"
-msgstr "Configurație ștearsă"
+msgstr "Configurație resetată"
 
 msgid "The configuration has been reset."
-msgstr "Configurația a fost ștearsă."
+msgstr "Configurația a fost resetată."
 
 msgid "Options"
 msgstr "Opțiuni"
@@ -1980,19 +2048,19 @@ msgid "Save database (keep '.zip' extension)"
 msgstr "Salvați baza de date (păstrați extensia '.zip')"
 
 msgid "Zipping XML database... (this can take a few minutes)"
-msgstr "Arhivarea bazei de date XML... (poate dura câteva minute)"
+msgstr "Se arhivează baza de date XML... (poate dura câteva minute)"
 
 msgid "Zip job finished"
-msgstr "S-a terminat arhivarea"
+msgstr "Arhivare finalizată"
 
 msgid "No database found"
-msgstr "Baza de date zip"
+msgstr "Nu s-a găsit nicio bază de date"
 
 msgid "Check documentation"
-msgstr "Documentatie"
+msgstr "Consultați documentația"
 
 msgid "Enter new name"
-msgstr "Introduceți un nume nou"
+msgstr "Introduceți noul nume"
 
 msgid "Enter category name"
 msgstr "Introduceți numele categoriei"
@@ -2007,7 +2075,7 @@ msgid "Scanning CAN"
 msgstr "Scanare CAN"
 
 msgid "Scanning KWP"
-msgstr "Scanarea KWP"
+msgstr "Scanare KWP"
 
 msgid "Scanning DoIP"
 msgstr "Scanare DoIP"
@@ -2034,10 +2102,10 @@ msgid "Save record (keep '.txt' extension)"
 msgstr "Salvați înregistrarea (păstrați extensia '.txt')"
 
 msgid "Recorded "
-msgstr "Inregistrat "
+msgstr "Înregistrate "
 
 msgid " entries"
-msgstr " inregistrari"
+msgstr " intrări"
 
 #, python-format
 msgid "Invalid DoIP ECU address: %s"
@@ -2047,7 +2115,7 @@ msgid "No"
 msgstr "Nu"
 
 msgid "ELM port selection"
-msgstr "Selectie port ELM"
+msgstr "Selectare port ELM"
 
 msgid "USB"
 msgstr "Conexiune USB"
@@ -2062,7 +2130,7 @@ msgid "OBDLINK SX/EX"
 msgstr "Adaptor OBDLINK SX/EX"
 
 msgid "ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"
-msgstr "ELS27/ELS27 V5 - Poate aparea ca dispozitiv FTDI/CH340/CP210x"
+msgstr "ELS27/ELS27 V5 - Poate apărea ca dispozitiv FTDI/CH340/CP210x"
 
 msgid "Vlinker FS/MC"
 msgstr "Adaptor Vlinker FS/MC"
@@ -2071,13 +2139,13 @@ msgid "DERLEK USB-DIAG2/3"
 msgstr "Adaptor DERLEK USB-DIAG2/3"
 
 msgid "VGate (High-Speed)"
-msgstr "VGate (Viteza mare)"
+msgstr "VGate (Viteză mare)"
 
 msgid "DoIP (Diagnostics over IP)"
-msgstr "DoIP (Diagnosticare prin IP)"
+msgstr "DoIP (Diagnostică prin IP)"
 
 msgid "Interface language"
-msgstr "Limba interfetei"
+msgstr "Limba interfeței"
 
 msgid "Port speed"
 msgstr "Viteza portului"
@@ -2086,29 +2154,28 @@ msgid "Connected mode"
 msgstr "Mod conectat"
 
 msgid "Edition mode"
-msgstr "Mod editare"
+msgstr "Mod de editare"
 
 msgid "ELM benchmark"
-msgstr "Referinta ELM"
+msgstr "Test de performanță ELM"
 
 msgid "WiFi port : "
 msgstr "Port WiFi : "
 
 msgid "I acknowledge that improper use may cause damage to my vehicle."
-msgstr ""
-"Sunt conștient că folosirea necorespunzătoare poate deteriora vehiculul meu."
+msgstr "Înțeleg că utilizarea necorespunzătoare poate deteriora vehiculul meu."
 
 msgid "Enable CAN2"
-msgstr "Activați CAN2"
+msgstr "Activează CAN2"
 
 msgid "Dark style"
-msgstr "Stil intunecat"
+msgstr "Stil întunecat"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Timeout socket WiFi"
 
 msgid "Enable DoIP Scan"
-msgstr "Activați scanarea DoIP"
+msgstr "Activează scanarea DoIP"
 
 msgid "DoIP (Diagnostics over IP) Configuration (Experimental)"
 msgstr "Configurare DoIP (Diagnostică prin IP) (Experimental)"
@@ -2132,10 +2199,10 @@ msgid "JLR DoIP VCI"
 msgstr "Interfață JLR DoIP VCI"
 
 msgid "Generic DoIP"
-msgstr "DoIP Generic"
+msgstr "DoIP generic"
 
 msgid "DoIP Target IP : "
-msgstr "IP Tinta DoIP : "
+msgstr "IP țintă DoIP : "
 
 msgid "DoIP Port : "
 msgstr "Port DoIP: "
@@ -2144,13 +2211,13 @@ msgid "DoIP Timeout (seconds) : "
 msgstr "Timeout DoIP (secunde) : "
 
 msgid "Enable Vehicle Announcement Discovery"
-msgstr "Activare descoperire anunț vehicul"
+msgstr "Activează detectarea anunțurilor vehiculelor"
 
 msgid "Auto-reconnect on connection loss"
 msgstr "Reconectare automată la pierderea conexiunii"
 
 msgid "Change UART speed"
-msgstr "Modificare viteza UART"
+msgstr "Modifică viteza UART"
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2171,10 +2238,10 @@ msgid "Checking..."
 msgstr "Verificare..."
 
 msgid "Please enter WiFi adapter IP address"
-msgstr "Vă rugăm introduceți adresa IP a adaptorului WiFi"
+msgstr "Introduceți adresa IP a adaptorului WiFi"
 
 msgid "Invalid WiFi format. Use IP:PORT (e.g., 192.168.0.10:35000)"
-msgstr "Format WiFi invalid. Folositi IP:PORT (ex. 192.168.0.10:35000)"
+msgstr "Format WiFi invalid. Folosiți IP:PORT (ex. 192.168.0.10:35000)"
 
 msgid "Please select a serial port"
 msgstr "Vă rugăm selectați un port serial"
@@ -2183,13 +2250,13 @@ msgid "Selected port is no longer available"
 msgstr "Portul selectat nu mai este disponibil"
 
 msgid "Attempting connection..."
-msgstr "Incercare de conectare..."
+msgstr "Încercare de conectare..."
 
 msgid "Port: "
-msgstr "Port conexiune: "
+msgstr "Port de comunicare: "
 
 msgid "Speed: "
-msgstr "Viteza: "
+msgstr "Viteză: "
 
 msgid "Connection test failed"
 msgstr "Testul de conexiune a eșuat"
@@ -2201,7 +2268,7 @@ msgid "1. Check device is properly connected"
 msgstr "1. Verificați dacă dispozitivul este conectat corect"
 
 msgid "2. Try different baud rates"
-msgstr "2. Încercați rate de baud diferite"
+msgstr "2. Încercați viteze de transmisie diferite"
 
 msgid "3. Ensure device drivers are installed"
 msgstr "3. Asigurați-vă că driverele dispozitivului sunt instalate"
@@ -2213,28 +2280,28 @@ msgid "Connection test successful!"
 msgstr "Testul de conexiune a reușit!"
 
 msgid "Error during connection test: "
-msgstr "Eroare in timpul testului de conexiune: "
+msgstr "Eroare în timpul testului de conexiune: "
 
 msgid "Reset and Recheck"
-msgstr "Resetare și reverificare"
+msgstr "Resetează și verifică din nou"
 
 #, python-format
 msgid "Error updating port list: %s"
 msgstr "Eroare la actualizarea listei de porturi: %s"
 
 msgid "VGate iCar Pro selected - Enhanced STN/STPX support enabled"
-msgstr "VGate iCar Pro selectat - Suport STN/STPX imbunatatit activat"
+msgstr "VGate iCar Pro selectat - Suport STN/STPX îmbunătățit activat"
 
 msgid "Long command support and high-speed communication available"
-msgstr "Suport comenzi lungi și comunicare viteză mare disponibil"
+msgstr "Suport pentru comenzi lungi și comunicare de mare viteză disponibile"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s -> %(ip)s"
-msgstr "Predefinită DoIP aplicată: %(name)s -> %(ip)s"
+msgstr "Presetare DoIP aplicată: %(name)s -> %(ip)s"
 
 #, python-format
 msgid "DoIP preset applied: %(name)s (IP unchanged)"
-msgstr "Predefinită DoIP aplicată: %(name)s (IP neschimbat)"
+msgstr "Presetare DoIP aplicată: %(name)s (IP neschimbat)"
 
 #, python-format
 msgid "Error preparing DoIP update: %s"
@@ -2242,7 +2309,7 @@ msgstr "Eroare la pregătirea actualizării DoIP: %s"
 
 #, python-format
 msgid "Applied %s preset:"
-msgstr "Predefinită %s aplicată:"
+msgstr "Presetare %s aplicată:"
 
 #, python-format
 msgid "  IP: %s"
@@ -2250,22 +2317,22 @@ msgstr "  Adresă IP: %s"
 
 #, python-format
 msgid "  Port: %s"
-msgstr "  Port comunicare: %s"
+msgstr "  Port de comunicare: %s"
 
 #, python-format
 msgid "  Timeout: %ss"
 msgstr "  Timp limită: %ss"
 
 msgid "  Configuration saved and device list reloaded"
-msgstr "  Configurare salvată și listă de dispozitive reîncărcată"
+msgstr "  Configurația a fost salvată și lista de dispozitive reîncărcată"
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr "Eroare în actualizarea forțată DoIP: %s"
+msgstr "Eroare la actualizarea DoIP forțată: %s"
 
 #, python-format
 msgid "Error in delayed DoIP update: %s"
-msgstr "Eroare în actualizarea întârziată DoIP: %s"
+msgstr "Eroare la actualizarea DoIP întârziată: %s"
 
 #, python-format
 msgid "DoIP device updated: %(ip)s:%(port)s"
@@ -2276,28 +2343,25 @@ msgstr "Dispozitiv DoIP eliminat din listă (scanare dezactivată)"
 
 #, python-format
 msgid "Error in targeted DoIP update: %s"
-msgstr "Eroare în actualizarea țintită DoIP: %s"
-
-msgid "N/A"
-msgstr "N/D"
+msgstr "Eroare la actualizarea DoIP țintită: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
-msgstr "DoIP (Diagnosticare prin IP) selectat"
+msgstr "DoIP (Diagnostică prin IP) selectat"
 
 msgid "Ethernet-based diagnostic communication"
-msgstr "Comunicare de diagnosticare bazata pe Ethernet"
+msgstr "Comunicare de diagnosticare bazată pe Ethernet"
 
 msgid "Select an ISO 13400 DoIP entity by its IP address"
 msgstr "Selectați o entitate DoIP ISO 13400 după adresa IP"
 
 msgid "You must check the recommandations"
-msgstr "Trebuie să verificați recomandările"
+msgstr "Trebuie să bifați recomandările"
 
 msgid "Please select a communication port"
 msgstr "Vă rugăm să selectați un port de comunicare"
 
 msgid "ECU Command"
-msgstr "Comanda ECU"
+msgstr "Comandă ECU"
 
 msgid "Start diagnostic session"
 msgstr "Pornește sesiunea de diagnosticare"
@@ -2327,7 +2391,7 @@ msgid ""
 msgstr ""
 "<center>Această funcție este experimentală</center>\n"
 "<center>Folosiți-o pe propriul risc</center>\n"
-"<center>și dacă știți exact ce faceți</center>\n"
+"<center>și numai dacă știți exact ce faceți</center>\n"
 
 msgid "Err, cannot rename "
 msgstr "Eroare, nu se poate redenumi "
@@ -2339,19 +2403,19 @@ msgid "Enter label name"
 msgstr "Introduceți numele etichetei"
 
 msgid "Add button"
-msgstr "Adăugați butonul"
+msgstr "Adaugă buton"
 
 msgid "Add label"
-msgstr "Adăugați eticheta"
+msgstr "Adaugă etichetă"
 
 msgid "Rename label"
-msgstr "Redenumiți eticheta"
+msgstr "Redenumește eticheta"
 
 msgid "Change color"
-msgstr "Schimbati culoarea"
+msgstr "Schimbă culoarea"
 
 msgid "Remove element"
-msgstr "Eliminati elementul"
+msgstr "Elimină elementul"
 
 msgid "Diagnotic session"
 msgstr "Sesiune de diagnosticare"
@@ -2360,7 +2424,7 @@ msgid "Input"
 msgstr "Intrare"
 
 msgid "Output"
-msgstr "Iesire"
+msgstr "Ieșire"
 
 msgid "Protocol not supported"
 msgstr "Protocol neacceptat"
@@ -2369,55 +2433,55 @@ msgid "Protocol not supported: "
 msgstr "Protocol neacceptat: "
 
 msgid "XML file not found : "
-msgstr "Fișierul XML nu a fost găsit : "
+msgstr "Fișierul XML nu a fost găsit: "
 
 msgid "Invalid DDT file"
-msgstr "Fișier DDT nevalid"
+msgstr "Fișier DDT invalid"
 
 msgid "Connection to ELM lost, trying to reconnect..."
-msgstr "S-a pierdut conexiunea cu ELM, încerc reconectarea..."
+msgstr "Conexiunea cu ELM s-a pierdut, se încearcă reconectarea..."
 
 msgid "Cannot reconnect..."
-msgstr "Nu se poate reconecta..."
+msgstr "Reconectare imposibilă..."
 
 msgid "Switching to session mode"
-msgstr "Trecere la modul sesiune"
+msgstr "Comutare la modul sesiune"
 
 msgid "Sending ELM request :"
-msgstr "Trimite cererea ELM :"
+msgstr "Se trimite cererea ELM:"
 
 msgid "Blocked ELM request :"
-msgstr "Cerere ELM blocata :"
+msgstr "Cerere ELM blocată:"
 
 msgid "Sending ELM request:"
-msgstr "Trimite cererea ELM:"
+msgstr "Se trimite cererea ELM:"
 
 msgid "Sending simulated ELM request :"
-msgstr "Trimite o cerere ELM simulata :"
+msgstr "Se trimite cererea ELM simulată:"
 
 msgid "Bad ELM response :"
-msgstr "Raspuns fals ELM :"
+msgstr "Răspuns ELM greșit:"
 
 msgid "ELM response : "
-msgstr "Raspuns ELM : "
+msgstr "Răspuns ELM: "
 
 msgid "Button request not found : "
-msgstr "Cererea butonului nu a fost găsită : "
+msgstr "Cererea butonului nu a fost găsită: "
 
 msgid "Sending request :"
-msgstr "Trimite cerere :"
+msgstr "Se trimite cererea:"
 
 msgid "Unknown request "
 msgstr "Cerere necunoscută "
 
 msgid "Command aborted "
-msgstr "Comandă anulată "
+msgstr "Comandă întreruptă "
 
 msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Eroare de valoare: s-ar putea să fie necesar un gateway bypass."
 
 msgid "Request aborted (look at red paramters entries): "
-msgstr "Cerere anulată (verificați intrările cu parametri roșii): "
+msgstr "Cerere întreruptă (verificați parametrii marcați cu roșu): "
 
 msgid "Delay"
 msgstr "Întârziere"
@@ -2430,67 +2494,71 @@ msgid ""
 "Activate expert mode to unlock"
 msgstr ""
 "<center>COMANDĂ BLOCATĂ</center>\n"
-"Activați modul expert pentru a debloca"
+"Activați modul expert pentru deblocare"
 
 msgid "Writing parameter"
 msgstr "Scriere parametru"
 
 msgid "Blocked writing parameter"
-msgstr "Parametru de scriere blocat"
+msgstr "Scriere parametru blocată"
 
 msgid "Invalid"
 msgstr "Nevalid"
 
 msgid "ECU uses SDS "
-msgstr "ECU utilizeaza SDS "
+msgstr "ECU utilizează SDS "
 
 msgid "Cannot call request "
 msgstr "Nu se poate apela cererea "
 
 msgid "Update time"
-msgstr "Ora actualizării"
+msgstr "Timp de actualizare"
 
 msgid "Clearing DTC information"
-msgstr "Ștergerea informațiilor DTC"
+msgstr "Se șterg informațiile DTC"
 
 msgid "No ClearDTC request for that ECU, will send default 14FF00"
-msgstr "Nicio cerere ClearDTC pentru acest ECU, se va trimite implicit 14FF00"
+msgstr ""
+"Nicio cerere ClearDTC pentru această ECU, se va trimite valoarea implicită "
+"14FF00"
 
 msgid "<center>You are about to clear diagnostic troubles codes</center>"
-msgstr "<center>Esti pe cale sa stergi codurile de diagnosticare</center>"
+msgstr ""
+"<center>Sunteți pe cale să ștergeți codurile de eroare de diagnosticare</"
+"center>"
 
 msgid "<center>Ae you sure this is what you want.</center>"
-msgstr "<center>Sunteti sigur ca asta doriti.</center>"
+msgstr "<center>Sunteți sigur că asta doriți?</center>"
 
 msgid "Clear DTC failed"
-msgstr "Ștergere DTC eșuată"
+msgstr "Ștergerea DTC a eșuat"
 
 msgid "Clear DTC successfully done"
-msgstr "Ștergere DTC efectuată cu succes"
+msgstr "Ștergerea DTC a fost efectuată cu succes"
 
 msgid "No ReadDTC request for that ECU"
-msgstr "Nicio cerere ReadDTC pentru acest ECU implicit"
+msgstr "Nicio cerere ReadDTC pentru această ECU"
 
 msgid "Invalid response for ReadDTC command"
-msgstr "Răspuns nevalid pentru comanda ReadDTC"
+msgstr "Răspuns invalid la comanda ReadDTC"
 
 msgid "Read DTC returned an error"
 msgstr "Citirea DTC a returnat o eroare"
 
 msgid "No DTC"
-msgstr "Fara DTC"
+msgstr "Niciun DTC"
 
 msgid "Invalid DTC response: "
 msgstr "Răspuns DTC invalid: "
 
 msgid "DTC parsing error - response: "
-msgstr "Eroare parsare DTC - răspuns: "
+msgstr "Eroare de analiză DTC - răspuns: "
 
 msgid "Diagnostic Trouble Codes"
 msgstr "Coduri de eroare de diagnosticare"
 
 msgid "Clear ALL DTC"
-msgstr "Ștergeți TOATE DTC"
+msgstr "Șterge TOATE DTC"
 
 msgid "ECU trouble codes"
 msgstr "Coduri de eroare ECU"
@@ -2517,7 +2585,7 @@ msgid "found data in display "
 msgstr "date găsite în afișaj "
 
 msgid "Waiting..."
-msgstr "Aşteptare..."
+msgstr "Așteptare..."
 
 msgid "Frame length error: "
 msgstr "Eroare lungime cadru: "
