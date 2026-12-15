@@ -169,8 +169,8 @@ class EcuScanner:
                 text1 = _("(not perfect match)")
                 # accessbbitity blue color for reason in window bad reader
                 line = f"<font color='blue'>{text} {ecu_type} {text1} :" \
-                       "%s DIAGVERSION [%s] SUPPLIER [%s] SOFT [%s] VERSION [%s instead %s]</font>" \
-                       % (kept_ecu.name, diagversion, supplier, soft, version, tgt.version)
+                       "%s DIAGVERSION [%s] SUPPLIER [%s] SOFT [%s] VERSION ECU [%s] approximate ECU file [%s]</font>" \
+                       % (kept_ecu.name, diagversion, supplier, soft, version, kept_ecu.version)
 
                 options.main_window.logview.append(line)
 
