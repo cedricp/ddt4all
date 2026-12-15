@@ -6,6 +6,12 @@
 # CAN Messaging (125 kbps CAN)          ?ATSP B?
 # ISO8                                  ?ATSP 3?
 
+def _normalize(value, ignore_case=False):
+    """Strip surrounding whitespace and, if asked, fold letter casing."""
+    value = value.strip()
+    return value.casefold() if ignore_case else value
+
+
 class EcuIdent:
     def __init__(self, diagversion, supplier, soft, version, name, group, href, protocol, projects, address,
                  zipped=False):
@@ -34,31 +40,33 @@ class EcuIdent:
         self.hash = diagversion + supplier + soft + version
         self.zipped = zipped
 
-    def checkWith(self, diagversion, supplier, soft, version, addr):
+    # ignore_case is opt-in: some database entries pointing to different files
+    # differ only by casing, so callers must try the exact casing first.
+    def checkWith(self, diagversion, supplier, soft, version, addr, ignore_case=False):
         if self.diagversion == "":
             return
-        supplier_strip = self.supplier.strip()
-        soft_strip = self.soft.strip()
-        version_strip = self.version.strip()
+        supplier_strip = _normalize(self.supplier, ignore_case)
+        soft_strip = _normalize(self.soft, ignore_case)
+        version_strip = _normalize(self.version, ignore_case)
         if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
             return False
-        if supplier_strip != supplier.strip()[:len(supplier_strip)]:
+        if supplier_strip != _normalize(supplier, ignore_case)[:len(supplier_strip)]:
             return False
-        if soft_strip != soft.strip()[:len(soft_strip)]:
+        if soft_strip != _normalize(soft, ignore_case)[:len(soft_strip)]:
             return False
-        if version_strip != version.strip()[:len(version_strip)]:
+        if version_strip != _normalize(version, ignore_case)[:len(version_strip)]:
             return False
 
         self.addr = addr
         return True
 
     # Minimal checking
-    def checkApproximate(self, diagversion, supplier, soft, addr):
+    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False):
         if self.diagversion == "":
             return
-        if self.supplier.strip() != supplier.strip():
+        if _normalize(self.supplier, ignore_case) != _normalize(supplier, ignore_case):
             return False
-        if self.soft.strip() != soft.strip():
+        if _normalize(self.soft, ignore_case) != _normalize(soft, ignore_case):
             return False
 
         self.addr = addr
