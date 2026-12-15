@@ -91,8 +91,9 @@ class EcuScanner:
         for ignore_case in (False, True):
             # Approximate matches with the exact casing win over the others
             collect_approximate = not found_approximate
-            targetNum = 0
-            for target in self.ecu_database.targets:
+            exact_target = None
+            exact_num = 0
+            for targetNum, target in enumerate(self.ecu_database.targets):
                 target_protocol = target.protocol.upper()
                 if protocol.upper() == "DOIP":
                     if target_protocol not in ("CAN", "DOIP"):
@@ -104,28 +105,35 @@ class EcuScanner:
                         continue
 
                 if target.checkWith(diagversion, supplier, soft, version, addr, ignore_case):
-                    ecuname = "[ " + target.group + " ] " + target.name
-
-                    self.ecus[ecuname] = target
-                    self.num_ecu_found += 1
-                    if label is not None:
-                        label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
-                    found_exact = True
-                    href = target.href
-                    line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
-                                                                          "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
-                           % (ecu_type, target.addr, href, diagversion, supplier, soft, version, targetNum)
-
-                    options.main_window.logview.append(line)
-                    break
+                    # The same identifiers can be shared by ECUs at different
+                    # addresses (UDM / UDM_29b): prefer the scanned address, and
+                    # only fall back on the first match found elsewhere.
+                    same_addr = target.hasAddress(addr)
+                    if exact_target is None or same_addr:
+                        exact_target = target
+                        exact_num = targetNum
+                    if same_addr:
+                        break
                 elif collect_approximate and target.checkApproximate(
-                        diagversion, supplier, soft, addr, ignore_case):
+                        diagversion, supplier, soft, addr, ignore_case,
+                        check_addr=protocol.upper() != "DOIP"):
                     approximate_ecu.append(target)
                     found_approximate = True
 
-                targetNum += 1
+            if exact_target is not None:
+                found_exact = True
+                exact_target.addr = addr
+                ecuname = "[ " + exact_target.group + " ] " + exact_target.name
 
-            if found_exact:
+                self.ecus[ecuname] = exact_target
+                self.num_ecu_found += 1
+                if label is not None:
+                    label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
+                line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
+                                                                      "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
+                       % (ecu_type, addr, exact_target.href, diagversion, supplier, soft, version, exact_num)
+
+                options.main_window.logview.append(line)
                 break
 
         # Try to find the closest possible version of an ECU
@@ -160,6 +168,7 @@ class EcuScanner:
                     kept_ecu = tgt
 
             if kept_ecu:
+                kept_ecu.addr = addr
                 self.approximate_ecus[kept_ecu.name] = kept_ecu
                 self.num_ecu_found += 1
                 if label is not None:
