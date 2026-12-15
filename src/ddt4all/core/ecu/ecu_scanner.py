@@ -85,38 +85,48 @@ class EcuScanner:
         else:
             ecu_type = "UNKNOWN"
 
-        targetNum = 0
-        for target in self.ecu_database.targets:
-            target_protocol = target.protocol.upper()
-            if protocol.upper() == "DOIP":
-                if target_protocol not in ("CAN", "DOIP"):
-                    continue
-            else:
-                if target_protocol == "CAN" and protocol != "CAN":
-                    continue
-                if target_protocol.startswith("KWP") and protocol != "KWP":
-                    continue
+        # Exact casing first, then ignoring case: the vehicle and the database do
+        # not always agree on casing ("LEAR" / "lear"), but some entries pointing
+        # to different files differ only by casing, so exact casing must win.
+        for ignore_case in (False, True):
+            # Approximate matches with the exact casing win over the others
+            collect_approximate = not found_approximate
+            targetNum = 0
+            for target in self.ecu_database.targets:
+                target_protocol = target.protocol.upper()
+                if protocol.upper() == "DOIP":
+                    if target_protocol not in ("CAN", "DOIP"):
+                        continue
+                else:
+                    if target_protocol == "CAN" and protocol != "CAN":
+                        continue
+                    if target_protocol.startswith("KWP") and protocol != "KWP":
+                        continue
 
-            if target.checkWith(diagversion, supplier, soft, version, addr):
-                ecuname = "[ " + target.group + " ] " + target.name
+                if target.checkWith(diagversion, supplier, soft, version, addr, ignore_case):
+                    ecuname = "[ " + target.group + " ] " + target.name
 
-                self.ecus[ecuname] = target
-                self.num_ecu_found += 1
-                if label is not None:
-                    label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
-                found_exact = True
-                href = target.href
-                line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
-                                                                      "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
-                       % (ecu_type, target.addr, href, diagversion, supplier, soft, version, targetNum)
+                    self.ecus[ecuname] = target
+                    self.num_ecu_found += 1
+                    if label is not None:
+                        label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
+                    found_exact = True
+                    href = target.href
+                    line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
+                                                                          "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
+                           % (ecu_type, target.addr, href, diagversion, supplier, soft, version, targetNum)
 
-                options.main_window.logview.append(line)
+                    options.main_window.logview.append(line)
+                    break
+                elif collect_approximate and target.checkApproximate(
+                        diagversion, supplier, soft, addr, ignore_case):
+                    approximate_ecu.append(target)
+                    found_approximate = True
+
+                targetNum += 1
+
+            if found_exact:
                 break
-            elif target.checkApproximate(diagversion, supplier, soft, addr):
-                approximate_ecu.append(target)
-                found_approximate = True
-
-            targetNum += 1
 
         # Try to find the closest possible version of an ECU
         if not found_exact and found_approximate:

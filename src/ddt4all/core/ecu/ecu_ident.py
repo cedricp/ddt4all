@@ -6,17 +6,10 @@
 # CAN Messaging (125 kbps CAN)          ?ATSP B?
 # ISO8                                  ?ATSP 3?
 
-
-def _normalize(value):
-    """Normalize a string for case-insensitive comparison.
-
-    Strips surrounding whitespace and folds case so that, for example, a
-    vehicle-reported supplier ``LEAR`` matches a database entry ``lear``
-    (and likewise for the software and version fields). Vehicle-reported
-    values and database entries may use different letter casings, so the
-    comparison must not be case-sensitive.
-    """
-    return str(value).strip().casefold()
+def _normalize(value, ignore_case=False):
+    """Strip surrounding whitespace and, if asked, fold letter casing."""
+    value = value.strip()
+    return value.casefold() if ignore_case else value
 
 
 class EcuIdent:
@@ -47,31 +40,33 @@ class EcuIdent:
         self.hash = diagversion + supplier + soft + version
         self.zipped = zipped
 
-    def checkWith(self, diagversion, supplier, soft, version, addr):
+    # ignore_case is opt-in: some database entries pointing to different files
+    # differ only by casing, so callers must try the exact casing first.
+    def checkWith(self, diagversion, supplier, soft, version, addr, ignore_case=False):
         if self.diagversion == "":
             return
-        supplier_strip = _normalize(self.supplier)
-        soft_strip = _normalize(self.soft)
-        version_strip = _normalize(self.version)
+        supplier_strip = _normalize(self.supplier, ignore_case)
+        soft_strip = _normalize(self.soft, ignore_case)
+        version_strip = _normalize(self.version, ignore_case)
         if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
             return False
-        if supplier_strip != _normalize(supplier)[:len(supplier_strip)]:
+        if supplier_strip != _normalize(supplier, ignore_case)[:len(supplier_strip)]:
             return False
-        if soft_strip != _normalize(soft)[:len(soft_strip)]:
+        if soft_strip != _normalize(soft, ignore_case)[:len(soft_strip)]:
             return False
-        if version_strip != _normalize(version)[:len(version_strip)]:
+        if version_strip != _normalize(version, ignore_case)[:len(version_strip)]:
             return False
 
         self.addr = addr
         return True
 
     # Minimal checking
-    def checkApproximate(self, diagversion, supplier, soft, addr):
+    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False):
         if self.diagversion == "":
             return
-        if _normalize(self.supplier) != _normalize(supplier):
+        if _normalize(self.supplier, ignore_case) != _normalize(supplier, ignore_case):
             return False
-        if _normalize(self.soft) != _normalize(soft):
+        if _normalize(self.soft, ignore_case) != _normalize(soft, ignore_case):
             return False
 
         self.addr = addr
