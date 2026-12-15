@@ -6,6 +6,19 @@
 # CAN Messaging (125 kbps CAN)          ?ATSP B?
 # ISO8                                  ?ATSP 3?
 
+
+def _normalize(value):
+    """Normalize a string for case-insensitive comparison.
+
+    Strips surrounding whitespace and folds case so that, for example, a
+    vehicle-reported supplier ``LEAR`` matches a database entry ``lear``
+    (and likewise for the software and version fields). Vehicle-reported
+    values and database entries may use different letter casings, so the
+    comparison must not be case-sensitive.
+    """
+    return str(value).strip().casefold()
+
+
 class EcuIdent:
     def __init__(self, diagversion, supplier, soft, version, name, group, href, protocol, projects, address,
                  zipped=False):
@@ -37,16 +50,16 @@ class EcuIdent:
     def checkWith(self, diagversion, supplier, soft, version, addr):
         if self.diagversion == "":
             return
-        supplier_strip = self.supplier.strip()
-        soft_strip = self.soft.strip()
-        version_strip = self.version.strip()
+        supplier_strip = _normalize(self.supplier)
+        soft_strip = _normalize(self.soft)
+        version_strip = _normalize(self.version)
         if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
             return False
-        if supplier_strip != supplier.strip()[:len(supplier_strip)]:
+        if supplier_strip != _normalize(supplier)[:len(supplier_strip)]:
             return False
-        if soft_strip != soft.strip()[:len(soft_strip)]:
+        if soft_strip != _normalize(soft)[:len(soft_strip)]:
             return False
-        if version_strip != version.strip()[:len(version_strip)]:
+        if version_strip != _normalize(version)[:len(version_strip)]:
             return False
 
         self.addr = addr
@@ -56,9 +69,9 @@ class EcuIdent:
     def checkApproximate(self, diagversion, supplier, soft, addr):
         if self.diagversion == "":
             return
-        if self.supplier.strip() != supplier.strip():
+        if _normalize(self.supplier) != _normalize(supplier):
             return False
-        if self.soft.strip() != soft.strip():
+        if _normalize(self.soft) != _normalize(soft):
             return False
 
         self.addr = addr
