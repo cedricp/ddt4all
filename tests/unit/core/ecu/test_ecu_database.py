@@ -60,6 +60,91 @@ def test_vehiclemap_keeps_full_project_codes_from_zip_database(tmp_path, monkeyp
     assert database.vehiclemap == {"X95PH2": [("CAN", "26")]}
 
 
+def test_zip_database_adds_each_identification_once(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    ident = {"diagnostic_version": "01", "supplier_code": "SUPPLIER", "soft_version": "SOFT"}
+    dbdict = {
+        "two_idents.json": {
+            "group": "UCH", "protocol": "CAN", "projects": ["X95PH2"], "address": "26",
+            "ecuname": "Two idents",
+            "autoidents": [dict(ident, version="0001"), dict(ident, version="0002")],
+        },
+        "no_ident.json": {
+            "group": "ABS", "protocol": "CAN", "projects": ["X95PH2"], "address": "28",
+            "ecuname": "No ident", "autoidents": [],
+        },
+    }
+    with zipfile.ZipFile("ecu.zip", mode="w") as zf:
+        zf.writestr("db.json", json.dumps(dbdict))
+
+    database = EcuDatabase()
+
+    assert database.numecu == 2
+    assert [(t.href, t.version) for t in database.targets] == [
+        ("two_idents.json", "0001"),
+        ("two_idents.json", "0002"),
+        ("no_ident.json", ""),
+    ]
+
+
+def test_all_three_sources_are_loaded_and_json_targets_come_first(tmp_path, monkeypatch):
+    """./json/*.json.targets, ecu.zip and ecus/eculist.xml loaded together.
+
+    The same identification is present in ./json and in ecu.zip: both entries
+    are kept, nothing is overwritten, and the user's ./json file comes first.
+    """
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(options, "ecus_dir", "ecus/")
+    ident = {"diagnostic_version": "01", "supplier_code": "SUPPLIER",
+             "soft_version": "SOFT", "version": "0001"}
+
+    # 1. ./json/*.json.targets: the user's own file, same identification as in ecu.zip
+    json_dir = tmp_path / "json"
+    json_dir.mkdir()
+    (json_dir / "user_uch.json.targets").write_text(json.dumps(
+        [dict(ident, group="UCH", projects=["X95PH2"], protocol="CAN", address="26")]
+    ))
+
+    # 2. ecu.zip: the same identification, plus a file with another one
+    dbdict = {
+        "zip_uch.json": {
+            "group": "UCH", "protocol": "CAN", "projects": ["X95PH2"], "address": "26",
+            "ecuname": "Zip UCH", "autoidents": [ident, dict(ident, version="0002")],
+        },
+    }
+    with zipfile.ZipFile("ecu.zip", mode="w") as zf:
+        zf.writestr("db.json", json.dumps(dbdict))
+
+    # 3. ecus/eculist.xml: the same identification once more (address 38 = 0x26)
+    ecus_dir = tmp_path / "ecus"
+    ecus_dir.mkdir()
+    (ecus_dir / "eculist.xml").write_text("""\
+<ECUlist>
+  <Function Address="38">
+    <Target group="UCH" href="xml_uch.xml" Name="Xml UCH">
+      <Protocol>CAN</Protocol>
+      <Projects><X95PH2/></Projects>
+      <AutoIdents>
+        <AutoIdent DiagVersion="01" Supplier="SUPPLIER" Soft="SOFT" Version="0001"/>
+      </AutoIdents>
+    </Target>
+  </Function>
+</ECUlist>
+""")
+
+    database = EcuDatabase()
+
+    assert database.numecu == 3
+    assert [(t.name, t.version) for t in database.targets] == [
+        ("user_uch.json", "0001"),
+        ("Zip UCH", "0001"),
+        ("Zip UCH", "0002"),
+        ("Xml UCH", "0001"),
+    ]
+    assert len({id(t) for t in database.targets}) == len(database.targets)
+    assert database.vehiclemap == {"X95PH2": [("CAN", "26")]}
+
+
 def test_missing_zip_database_is_nonfatal_and_later_install_is_detected(
     tmp_path, monkeypatch
 ):

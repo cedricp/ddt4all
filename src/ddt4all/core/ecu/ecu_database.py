@@ -121,8 +121,6 @@ class EcuDatabase:
                 for proj in ecuprojects:
                     self.addVehicleMapEntry(proj, ecuprotocol, ecuaddress)
 
-                self.targets.append(ecu_ident)
-
         if os.path.exists(xmlfile):
             xdom = xml.dom.minidom.parse(xmlfile)
             self.xmldoc = xdom.documentElement
