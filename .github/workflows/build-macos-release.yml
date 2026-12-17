@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
 jobs:
   build:
     name: macOS ${{ matrix.arch }}
@@ -24,10 +27,10 @@ jobs:
 
     steps:
       - name: Check out tagged source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -85,7 +88,7 @@ jobs:
           test -s "setup_tools/mac-os/dist/${{ matrix.arch }}/DDT4ALL-macOS-v${GITHUB_REF_NAME#v}-${{ matrix.arch }}.dmg"
 
       - name: Upload architecture installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: DDT4ALL-macOS-${{ matrix.arch }}
           path: setup_tools/mac-os/dist/${{ matrix.arch }}/DDT4ALL-macOS-v*-${{ matrix.arch }}.dmg
@@ -98,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download both architecture installers
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: DDT4ALL-macOS-*
           path: release-assets
