@@ -107,7 +107,7 @@ class Virginizer(gui.QDialog):
         self.status_check.setText(_("<font color='green'>VIN WRITE OK</font>"))
 
     def ecu_connect(self):
-        connection = self.clio_eps.connect_to_hardware()
+        connection = self.clio_eps.connect_to_hardware() and self.clio_eps.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
             self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")

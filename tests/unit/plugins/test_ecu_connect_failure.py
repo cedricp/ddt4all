@@ -24,11 +24,17 @@ PLUGINS = [
 ]
 
 
+@pytest.mark.parametrize(
+    "connected, responding",
+    [pytest.param(False, True, id="init-failed"), pytest.param(True, False, id="no-answer")],
+)
 @pytest.mark.parametrize("module_name, class_name", PLUGINS)
-def test_dialog_is_inert_when_connection_fails(qapp, mocker, module_name, class_name):
+def test_dialog_is_inert_when_connection_fails(
+        qapp, mocker, module_name, class_name, connected, responding):
     module = import_module("ddt4all.plugins." + module_name)
     ecu = MagicMock()
-    ecu.connect_to_hardware.return_value = False
+    ecu.connect_to_hardware.return_value = connected
+    ecu.is_responding.return_value = responding
     mocker.patch.object(module, "EcuFile", return_value=ecu)
     mocker.patch.object(options, "main_window", MagicMock(), create=True)
     mocker.patch.object(options, "elm", MagicMock())

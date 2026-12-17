@@ -226,7 +226,7 @@ class CardProg(gui.QDialog):
         return get_isk(isk)
 
     def ecu_connect(self):
-        connection = self.megane_ecu.connect_to_hardware()
+        connection = self.megane_ecu.connect_to_hardware() and self.megane_ecu.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
         return connection

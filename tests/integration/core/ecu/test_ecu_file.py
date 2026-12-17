@@ -443,6 +443,44 @@ def test_ecu_file_connect_to_hardware_kline_init_failure_returns_false(dummy_ecu
     assert ecu.connect_to_hardware() is False
 
 
+@pytest.mark.parametrize(
+    "responses, expected",
+    [
+        (["50 C0"], True),
+        (["NR:12:NR: SubFunction Not Supported"], True),
+        (["", "50 C0"], True),
+        (["", ""], False),
+        (["WRONG RESPONSE", "WRONG RESPONSE"], False),
+        (["61 06 21", "61 06 21"], False),  # broadcast data, not an answer to 10C0
+    ],
+)
+def test_ecu_file_is_responding_can(mocker, responses, expected):
+    ecu = EcuFile(None)
+    ecu.ecu_protocol = "CAN"
+    mock_elm = mocker.Mock()
+    mock_elm.cmd.side_effect = responses
+    mocker.patch.object(options, "simulation_mode", False)
+    mocker.patch.object(options, "elm", mock_elm)
+
+    assert ecu.is_responding() is expected
+    assert mock_elm.cmd.call_count == len(responses)
+
+
+@pytest.mark.parametrize(
+    "protocol, simulation, doip",
+    [("KWP2000", False, False), ("CAN", True, False), ("CAN", False, True)],
+)
+def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation, doip):
+    ecu = EcuFile(None)
+    ecu.ecu_protocol = protocol
+    mock_elm = mocker.Mock(is_doip_device=doip)
+    mocker.patch.object(options, "simulation_mode", simulation)
+    mocker.patch.object(options, "elm", mock_elm)
+
+    assert ecu.is_responding() is True
+    mock_elm.cmd.assert_not_called()
+
+
 def test_ecu_file_connect_to_hardware_unknown_protocol_returns_false():
     ecu = EcuFile(None)
     ecu.ecu_protocol = "UNKNOWN"

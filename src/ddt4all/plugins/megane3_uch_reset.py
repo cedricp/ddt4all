@@ -44,7 +44,7 @@ class Virginizer(gui.QDialog):
         self.ecu_connect()
 
     def ecu_connect(self):
-        connection = self.megane_uch.connect_to_hardware()
+        connection = self.megane_uch.connect_to_hardware() and self.megane_uch.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
             self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")

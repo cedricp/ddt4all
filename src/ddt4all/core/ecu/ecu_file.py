@@ -307,6 +307,27 @@ class EcuFile:
 
         return True
 
+    def is_responding(self):
+        """Check that the ECU really answers, after connect_to_hardware().
+
+        On CAN, connect_to_hardware() only configures the adapter, so a session
+        request is sent here. Any answer, even a negative one, proves that the
+        ECU is there. K-line and DoIP already fail in connect_to_hardware().
+        """
+        if (
+            options.simulation_mode
+            or self.ecu_protocol.upper() != 'CAN'
+            or getattr(options.elm, "is_doip_device", False) is True
+        ):
+            return True
+
+        for _attempt in range(2):
+            response = (options.elm.cmd("10C0") or "").replace(' ', '').upper()
+            # send_can() reports a negative answer as "NR:<code>:<text>"
+            if response.startswith(('50', '7F10', 'NR:')):
+                return True
+        return False
+
     def dump_idents(self):
         idents = {}
         idents["address"] = self.funcaddr

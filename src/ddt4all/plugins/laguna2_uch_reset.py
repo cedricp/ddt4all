@@ -47,7 +47,7 @@ class Virginizer(gui.QDialog):
             self.start_diag_session_study()
 
     def ecu_connect(self):
-        connection = self.laguna_uch.connect_to_hardware()
+        connection = self.laguna_uch.connect_to_hardware() and self.laguna_uch.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
             self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
