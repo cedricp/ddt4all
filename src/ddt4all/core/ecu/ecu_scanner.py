@@ -309,7 +309,12 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
 
-        soft = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
+        try:
+            soft = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
+        except ValueError:
+            # Negative response ("NR: ...") or corrupted frame
+            self._close_uds_session()
+            return False
         # Check soft version
         if options.simulation_mode:
             # Give scanner something to eat...
@@ -334,7 +339,12 @@ class EcuScanner:
                 return False
 
         # Remove unwanted non-ascii FF from string
-        soft_version = bytes.fromhex(can_response.replace(' ', '')[6:38]).decode("utf8", "ignore")
+        try:
+            soft_version = bytes.fromhex(can_response.replace(' ', '')[6:38]).decode("utf8", "ignore")
+        except ValueError:
+            # Negative response ("NR: ...") or corrupted frame
+            self._close_uds_session()
+            return False
         if diagversion == "":
             self._close_uds_session()
             return False
