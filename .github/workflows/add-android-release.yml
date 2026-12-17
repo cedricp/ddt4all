@@ -32,11 +32,20 @@ jobs:
           echo "${digest#sha256:}  $APK" | sha256sum --check
           mkdir -p release-assets
           mv "$APK" "release-assets/EcuTweaker-Android-${version}.apk"
+          # Note added to the release text, pointing to the official repository
+          {
+            echo
+            echo "### Android"
+            echo "\`EcuTweaker-Android-${version}.apk\` is the official EcuTweaker app, unmodified, from [$SOURCE_REPO](https://github.com/$SOURCE_REPO)."
+            echo "Source code and release notes: [EcuTweaker ${version}]($(jq -r .html_url latest.json))."
+          } > android-notes.md
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           files: release-assets/EcuTweaker-Android-*.apk
+          body_path: android-notes.md
+          append_body: true
           fail_on_unmatched_files: true
           overwrite_files: true
