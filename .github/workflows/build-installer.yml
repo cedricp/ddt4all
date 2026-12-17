@@ -120,3 +120,49 @@ jobs:
           files: setup_tools/inno-win-setup/Output/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Windows XP is not built anymore: its last installer (v1.0.3) is copied,
+  # unmodified, to each release.
+  windows-xp:
+    name: Windows XP Installer (v1.0.3)
+    # Only on the tag push: the release event would add the note a second time
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the Windows XP installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          XP_TAG: v1.0.3
+          XP_FILE: DDT4ALL-Windows-Installer-v1.0.3_Windows-XP.exe
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$XP_TAG" > xp.json
+          digest="$(jq -r --arg f "$XP_FILE" '.assets[] | select(.name == $f) | .digest' xp.json)"
+          [[ "$digest" == sha256:* ]]
+          gh release download "$XP_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$XP_FILE"
+          echo "${digest#sha256:}  $XP_FILE" | sha256sum --check
+          mkdir -p release-assets
+          mv "$XP_FILE" release-assets/
+          {
+            echo
+            echo "### Windows XP"
+            echo "\`$XP_FILE\` is the last version that runs on Windows XP, unchanged since [DDT4All $XP_TAG]($(jq -r .html_url xp.json)): it does not have the changes of this release."
+            echo
+            echo "Only for those who must keep an old Windows XP computer (32 or 64 bits): it brings its own Python 2.7 and PyQt4, nothing else to install."
+            echo "Python 2 is not supported anymore and this version gets no fixes. On any newer Windows, use the x64 or x86 installer above."
+          } > xp-notes.md
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: release-assets/DDT4ALL-Windows-Installer-*_Windows-XP.exe
+          body_path: xp-notes.md
+          append_body: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
+
