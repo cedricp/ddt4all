@@ -240,10 +240,10 @@ class EcuScanner:
         
         try:
             diagversion = str(int(value_diag, 16))
-        except ValueError as err:
-            # debug
-            # print(f"Failed to convert '{value_diag}': {err}")
-            diagversion = value_diag
+        except ValueError:
+            # 22F1A0 refused ("NR: ...") or empty: this ECU may only answer the old method (2180)
+            self._close_uds_session()
+            return False
 
         # Check supplier ident
         if options.simulation_mode:
@@ -346,10 +346,6 @@ class EcuScanner:
             # Negative response ("NR: ...") or corrupted frame
             self._close_uds_session()
             return False
-        if diagversion == "":
-            self._close_uds_session()
-            return False
-
         self.check_ecu2(diagversion, supplier, soft, soft_version, label, addr, "CAN")
         # Close the 1003 session before moving to the next ECU
         self._close_uds_session()
