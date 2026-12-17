@@ -24,8 +24,8 @@ __contributors__ = {
     "walkman2021": "Translator"
 }
 __license__ = "GPL"
-__version__ = "3.1.8"
+__version__ = "3.1.9"
 __maintainer__ = "Cedric PAILLE"
 __email__ = "cedricpaille@gmail.com"
-__codename__ = "Aetherion Continuum"
+__codename__ = "Caelvorn"
 __status__ = "dev"

@@ -13,7 +13,7 @@ through various OBD-II interfaces, including ELM327, Vlinker FS/MC, VGate iCar P
 OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 (Tactrix OpenPort 2.0, GODIAG GD101, ...) on Windows.
 
-- **Current version:** `v3.1.8` (Aetherion Continuum)
+- **Current version:** `v3.1.9` (Caelvorn)
 - **License:** [GPL-3.0-or-later](https://opensource.org/licenses/GPL-3.0)
 
 ---
