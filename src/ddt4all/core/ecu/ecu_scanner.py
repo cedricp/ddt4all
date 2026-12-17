@@ -137,9 +137,9 @@ class EcuScanner:
                 break
 
         # Try to find the closest possible version of an ECU
+        kept_ecu = None
         if not found_exact and found_approximate:
             min_delta_version = 0xFFFFFF
-            kept_ecu = None
             for tgt in approximate_ecu:
                 if protocol.upper() == "DOIP":
                     if tgt.protocol.upper() not in ("CAN", "DOIP"):
@@ -183,7 +183,8 @@ class EcuScanner:
 
                 options.main_window.logview.append(line)
 
-        if not found_exact and not found_approximate:
+        # Also when the versions can't be compared (text): never hide an ECU that answered
+        if not found_exact and kept_ecu is None:
             text = _("Found ECU")
             text1 = _("(no relevant ECU file found)")
             line = f"<font color='red'>{text} {ecu_type} {text1} :" \
@@ -338,9 +339,9 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
 
-        # Remove unwanted non-ascii FF from string
+        # Keep the whole version (it can exceed 16 characters), without its 00/FF/space padding
         try:
-            soft_version = bytes.fromhex(can_response.replace(' ', '')[6:38]).decode("utf8", "ignore")
+            soft_version = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
         except ValueError:
             # Negative response ("NR: ...") or corrupted frame
             self._close_uds_session()
