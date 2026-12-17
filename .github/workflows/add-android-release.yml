@@ -1,0 +1,42 @@
+name: Add Android App
+
+# The Android application lives in its own repository. Its latest stable APK is
+# copied, unmodified, to each DDT4All release.
+on:
+  push:
+    tags:
+      - 'v*'
+      - '[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: EcuTweaker APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the latest EcuTweaker APK
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REPO: cedricp/ecutweaker
+          APK: EcuTweaker-release.apk
+        run: |
+          set -euo pipefail
+          gh api "repos/$SOURCE_REPO/releases/latest" > latest.json
+          version="$(jq -r .tag_name latest.json)"
+          digest="$(jq -r --arg apk "$APK" '.assets[] | select(.name == $apk) | .digest' latest.json)"
+          [[ "$digest" == sha256:* ]]
+          gh release download "$version" --repo "$SOURCE_REPO" --pattern "$APK"
+          echo "${digest#sha256:}  $APK" | sha256sum --check
+          mkdir -p release-assets
+          mv "$APK" "release-assets/EcuTweaker-Android-${version}.apk"
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: release-assets/EcuTweaker-Android-*.apk
+          fail_on_unmatched_files: true
+          overwrite_files: true
