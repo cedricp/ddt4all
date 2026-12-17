@@ -2,8 +2,14 @@ name: DDT4ALL APP
 
 on:
   push:
+    branches: [ master ]
   pull_request:
     branches: [ master ]
+
+# A new push replaces the run still in progress for the same PR or branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
