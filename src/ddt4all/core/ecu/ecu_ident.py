@@ -24,6 +24,8 @@ class EcuIdent:
         self.projects = projects
         self.href = href
         self.addr = address
+        # Address from the database: addr is overwritten once the ECU is identified
+        self.db_addr = address
         if "CAN" in protocol.upper():
             self.protocol = 'CAN'
         elif "KWP" in protocol.upper():
@@ -39,6 +41,9 @@ class EcuIdent:
             self.protocol = 'UNKNOWN'
         self.hash = diagversion + supplier + soft + version
         self.zipped = zipped
+
+    def hasAddress(self, addr):
+        return str(self.db_addr).upper() == str(addr).upper()
 
     # ignore_case is opt-in: some database entries pointing to different files
     # differ only by casing, so callers must try the exact casing first.
@@ -57,19 +62,22 @@ class EcuIdent:
         if version_strip != _normalize(version, ignore_case)[:len(version_strip)]:
             return False
 
-        self.addr = addr
         return True
 
-    # Minimal checking
-    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False):
+    # Everything must match but the version. check_addr=False is meant for DoIP,
+    # whose logical addresses are not comparable with the database ones.
+    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False, check_addr=True):
         if self.diagversion == "":
             return
+        if check_addr and not self.hasAddress(addr):
+            return False
+        if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
+            return False
         if _normalize(self.supplier, ignore_case) != _normalize(supplier, ignore_case):
             return False
         if _normalize(self.soft, ignore_case) != _normalize(soft, ignore_case):
             return False
 
-        self.addr = addr
         return True
 
     def dump(self):
