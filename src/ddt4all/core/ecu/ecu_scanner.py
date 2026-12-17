@@ -91,8 +91,9 @@ class EcuScanner:
         for ignore_case in (False, True):
             # Approximate matches with the exact casing win over the others
             collect_approximate = not found_approximate
-            targetNum = 0
-            for target in self.ecu_database.targets:
+            exact_target = None
+            exact_num = 0
+            for targetNum, target in enumerate(self.ecu_database.targets):
                 target_protocol = target.protocol.upper()
                 if protocol.upper() == "DOIP":
                     if target_protocol not in ("CAN", "DOIP"):
@@ -104,34 +105,41 @@ class EcuScanner:
                         continue
 
                 if target.checkWith(diagversion, supplier, soft, version, addr, ignore_case):
-                    ecuname = "[ " + target.group + " ] " + target.name
-
-                    self.ecus[ecuname] = target
-                    self.num_ecu_found += 1
-                    if label is not None:
-                        label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
-                    found_exact = True
-                    href = target.href
-                    line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
-                                                                          "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
-                           % (ecu_type, target.addr, href, diagversion, supplier, soft, version, targetNum)
-
-                    options.main_window.logview.append(line)
-                    break
+                    # The same identifiers can be shared by ECUs at different
+                    # addresses (UDM / UDM_29b): prefer the scanned address, and
+                    # only fall back on the first match found elsewhere.
+                    same_addr = target.hasAddress(addr)
+                    if exact_target is None or same_addr:
+                        exact_target = target
+                        exact_num = targetNum
+                    if same_addr:
+                        break
                 elif collect_approximate and target.checkApproximate(
-                        diagversion, supplier, soft, addr, ignore_case):
+                        diagversion, supplier, soft, addr, ignore_case,
+                        check_addr=protocol.upper() != "DOIP"):
                     approximate_ecu.append(target)
                     found_approximate = True
 
-                targetNum += 1
+            if exact_target is not None:
+                found_exact = True
+                exact_target.addr = addr
+                ecuname = "[ " + exact_target.group + " ] " + exact_target.name
 
-            if found_exact:
+                self.ecus[ecuname] = exact_target
+                self.num_ecu_found += 1
+                if label is not None:
+                    label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
+                line = "<font color='green'>" + _("Identified ECU") + " [%s]@%s : %s DIAGVERSION [%s]" \
+                                                                      "SUPPLIER [%s] SOFT [%s] VERSION [%s] {%i}</font>" \
+                       % (ecu_type, addr, exact_target.href, diagversion, supplier, soft, version, exact_num)
+
+                options.main_window.logview.append(line)
                 break
 
         # Try to find the closest possible version of an ECU
+        kept_ecu = None
         if not found_exact and found_approximate:
             min_delta_version = 0xFFFFFF
-            kept_ecu = None
             for tgt in approximate_ecu:
                 if protocol.upper() == "DOIP":
                     if tgt.protocol.upper() not in ("CAN", "DOIP"):
@@ -160,6 +168,7 @@ class EcuScanner:
                     kept_ecu = tgt
 
             if kept_ecu:
+                kept_ecu.addr = addr
                 self.approximate_ecus[kept_ecu.name] = kept_ecu
                 self.num_ecu_found += 1
                 if label is not None:
@@ -174,7 +183,8 @@ class EcuScanner:
 
                 options.main_window.logview.append(line)
 
-        if not found_exact and not found_approximate:
+        # Also when the versions can't be compared (text): never hide an ECU that answered
+        if not found_exact and kept_ecu is None:
             text = _("Found ECU")
             text1 = _("(no relevant ECU file found)")
             line = f"<font color='red'>{text} {ecu_type} {text1} :" \
@@ -230,10 +240,10 @@ class EcuScanner:
         
         try:
             diagversion = str(int(value_diag, 16))
-        except ValueError as err:
-            # debug
-            # print(f"Failed to convert '{value_diag}': {err}")
-            diagversion = value_diag
+        except ValueError:
+            # 22F1A0 refused ("NR: ...") or empty: this ECU may only answer the old method (2180)
+            self._close_uds_session()
+            return False
 
         # Check supplier ident
         if options.simulation_mode:
@@ -270,7 +280,9 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
         try:
-            supplier = bytes.fromhex(can_response.replace(' ', '')[6:132]).decode("utf8", "ignore")
+            # Whole field (64 bytes), one character per byte as in the database: some
+            # suppliers contain or are padded with DE / FF bytes, which are not valid UTF-8
+            supplier = bytes.fromhex(can_response.replace(' ', '')[6:]).decode("latin-1")
         except ValueError:
             self._close_uds_session()
             return False
@@ -300,7 +312,12 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
 
-        soft = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
+        try:
+            soft = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
+        except ValueError:
+            # Negative response ("NR: ...") or corrupted frame
+            self._close_uds_session()
+            return False
         # Check soft version
         if options.simulation_mode:
             # Give scanner something to eat...
@@ -324,12 +341,13 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
 
-        # Remove unwanted non-ascii FF from string
-        soft_version = bytes.fromhex(can_response.replace(' ', '')[6:38]).decode("utf8", "ignore")
-        if diagversion == "":
+        # Keep the whole version (it can exceed 16 characters), without its 00/FF/space padding
+        try:
+            soft_version = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
+        except ValueError:
+            # Negative response ("NR: ...") or corrupted frame
             self._close_uds_session()
             return False
-
         self.check_ecu2(diagversion, supplier, soft, soft_version, label, addr, "CAN")
         # Close the 1003 session before moving to the next ECU
         self._close_uds_session()

@@ -407,6 +407,7 @@ class ELM:
     busLoad = 0  # I am sure than it should be zero
     srvsDelay = 0  # the delay next command requested by service
     lastCMDtime = 0  # time when last command was sent to bus
+    lastIOtime = 0  # time of the last exchange with the adapter (never reset by init_can & co)
     portTimeout = 5  # timeout of port (com or tcp)
     elmTimeout = 0  # timeout set by ATST
 
@@ -713,6 +714,11 @@ class ELM:
         '''
         self.rsp_cache = {}
 
+    def log_address(self):
+        """CAN TX ID of the current ECU for the log (11 or 29 bits), or the raw address."""
+        addr = self.currentaddress
+        return dnat.get(addr) or dnat_ext.get(addr) or addr
+
     def request(self, req, positive='', cache=True, serviceDelay="0"):
         ''' Check if request is saved in L2 cache.
             If not then
@@ -757,12 +763,7 @@ class ELM:
             if rsp[6:8] in list(negrsp.keys()):
                 errorstr = errorval(rsp[6:8])
             tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-            if self.currentaddress in dnat_ext and len(self.currentaddress) == 8:
-                self.vf.write(tmstr + ";" + dnat_ext[self.currentaddress] + ";" + req.replace(' ', '') + ";" + rsp + ";" + errorstr + "\n")
-            elif self.currentaddress in dnat:
-                self.vf.write(tmstr + ";" + dnat[self.currentaddress] + ";" + req.replace(' ', '') + ";" + rsp + ";" + errorstr + "\n")
-            else:
-                print(_("Unknown address: "), self.currentaddress, req.replace(' ', ''))
+            self.vf.write(tmstr + ";" + self.log_address() + ";" + req.replace(' ', '') + ";" + rsp + ";" + errorstr + "\n")
             self.vf.flush()
 
         return rsp
@@ -778,7 +779,9 @@ class ELM:
         tb = options.dtt4all_time()  # renew start time
 
         # If we use wifi and there was more than keepAlive seconds of silence then reinit tcp
-        if self.port is not None and (tb - self.lastCMDtime) > self.keepAlive:
+        # lastCMDtime can't be used here: it is reset to 0 on every address change, which
+        # would reopen the socket for each scanned ECU.
+        if self.port is not None and self.lastIOtime and (tb - self.lastIOtime) > self.keepAlive:
             self.port.init_wifi(True)
 
         # If we are on CAN and there was more than keepAlive seconds of silence and
@@ -814,9 +817,7 @@ class ELM:
                     self.lf.write("# [" + str(tc - tb) + "] rsp: " + line + ": " + negrsp[line[6:8]] + "\n")
                     self.lf.flush()
                 if self.vf != 0:
-                    tmp_addr = self.currentaddress
-                    if self.currentaddress in list(dnat.keys()):
-                        tmp_addr = dnat[self.currentaddress]
+                    tmp_addr = self.log_address()
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(tmstr + ";" + tmp_addr + ";" + command + ";" + line + ";" + negrsp[line[6:8]] + "\n")
                     self.vf.flush()
@@ -1056,7 +1057,7 @@ class ELM:
                 if self.vf != 0:
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
-                        tmstr + ";" + dnat[self.currentaddress] + ";" + command + ";" + result + ";" + negrsp[
+                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
                             result[4:6]] + "\n")
                     self.vf.flush()
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
@@ -1127,7 +1128,7 @@ class ELM:
                 if self.vf != 0:
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
-                        tmstr + ";" + dnat[self.currentaddress] + ";" + command + ";" + result + ";" + negrsp[
+                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
                             result[4:6]] + "\n")
                     self.vf.flush()
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
@@ -1303,12 +1304,7 @@ class ELM:
                 errorstr = errorval(result[4:6])
             if self.vf != 0:
                 tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                if self.currentaddress in dnat_ext and len(self.currentaddress) == 8:
-                    self.vf.write(tmstr + ";" + dnat_ext[
-                        self.currentaddress] + ";" + command + ";" + result + ";" + errorstr + "\n")
-                elif self.currentaddress in dnat:
-                    self.vf.write(tmstr + ";" + dnat[
-                        self.currentaddress] + ";" + command + ";" + result + ";" + errorstr + "\n")
+                self.vf.write(tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + errorstr + "\n")
                 self.vf.flush()
 
         # populate L1 cache
@@ -1329,7 +1325,7 @@ class ELM:
                     # print result
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
-                        tmstr + ";" + dnat[self.currentaddress] + ";" + command + ";" + result + ";" + negrsp[
+                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
                             result[4:6]] + "\n")
                     self.vf.flush()
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
@@ -1506,7 +1502,7 @@ class ELM:
                 if self.vf != 0:
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
-                        tmstr + ";" + dnat[self.currentaddress] + ";" + command + ";" + result + ";" + negrsp[
+                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
                             result[4:6]] + "\n")
                     self.vf.flush()
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
@@ -1558,6 +1554,7 @@ class ELM:
             self.error_rx += 1
         if "CAN ERROR" in self.buff:
             self.error_can += 1
+        self.lastIOtime = tc
         roundtrip = tc - tb
         self.screenRefreshTime += roundtrip
         if command[0].isdigit() or command.startswith('STPX'):
@@ -1933,6 +1930,20 @@ class ELM:
                 self.lf.flush()
             self.cmd("AT SP 5")  # fast init mode 5
             self.lastinitrsp = self.cmd("AT FI")    # perform fast init mode 5
+
+            # Some STN adapters (vLinker FS) fail with BUS INIT: FB ERROR when
+            # fast init is the first bus activity. A slow init attempt, even a
+            # failed one, lets the next fast init succeed (issue #1969).
+            if not options.opt_si and "ERROR" in self.lastinitrsp:
+                if self.lf != 0:
+                    self.lf.write('### Fast init failed: try slow init, then fast init again\n')
+                    self.lf.flush()
+                self.cmd("AT SP 4")
+                self.cmd("AT IIA " + addr)
+                self.lastinitrsp = self.cmd("AT SI")
+                if 'OK' not in self.lastinitrsp:
+                    self.cmd("AT SP 5")
+                    self.lastinitrsp = self.cmd("AT FI")
 
         if 'OK' not in self.lastinitrsp:
             self.cmd("AT AT 1")                     # leave if fail enable adaptive timing

@@ -81,7 +81,12 @@ class EcuDatabase:
 
         if os.path.exists("ecu.zip") and not forceXML:
             zf = zipfile.ZipFile("ecu.zip", mode='r')
-            jsdb = zf.read("db.json")
+            try:
+                jsdb = zf.read("db.json")
+            except:
+                print("Malformed ecu.zip file.")
+                return
+
             dbdict = json.loads(jsdb)
             for href, targetv in dbdict.items():
                 self.numecu += 1
