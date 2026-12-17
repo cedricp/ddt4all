@@ -280,7 +280,9 @@ class EcuScanner:
                 self._close_uds_session()
                 return False
         try:
-            supplier = bytes.fromhex(can_response.replace(' ', '')[6:132]).decode("utf8", "ignore")
+            # Whole field (64 bytes), one character per byte as in the database: some
+            # suppliers contain or are padded with DE / FF bytes, which are not valid UTF-8
+            supplier = bytes.fromhex(can_response.replace(' ', '')[6:]).decode("latin-1")
         except ValueError:
             self._close_uds_session()
             return False

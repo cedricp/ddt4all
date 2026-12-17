@@ -73,7 +73,8 @@ class EcuIdent:
             return False
         if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
             return False
-        if _normalize(self.supplier, ignore_case) != _normalize(supplier, ignore_case):
+        # FF bytes at the end are padding
+        if _normalize(self.supplier.rstrip("\xff"), ignore_case) != _normalize(supplier.rstrip("\xff"), ignore_case):
             return False
         if _normalize(self.soft, ignore_case) != _normalize(soft, ignore_case):
             return False
