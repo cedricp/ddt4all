@@ -8,6 +8,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -47,7 +48,9 @@ class Virginizer(gui.QDialog):
         connection = self.airbag_ecu.connect_to_hardware()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+            self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+        return connection
 
     def check_virgin_status(self):
         self.start_diag_session()

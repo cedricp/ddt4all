@@ -10,6 +10,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -117,8 +118,9 @@ class CardProg(gui.QDialog):
         self.learn_validate_request = self.megane_ecu.requests[u'SORTIE DU MODE APV : VALIDATION']
         self.learn_cancel_request = self.megane_ecu.requests[u'SORTIE DU MODE APV : ABANDON']
 
-        self.ecu_connect()
-        self.start_diag_session()
+        connected = self.ecu_connect()
+        if connected:
+            self.start_diag_session()
 
         self.apv_access_button = gui.QPushButton(_("ENTER AFTER SALE MODE"))
         self.apv_access_button.clicked.connect(self.set_apv_from_input)
@@ -173,6 +175,11 @@ class CardProg(gui.QDialog):
         self.tester_timer.setInterval(1500)
         self.tester_timer.timeout.connect(self.check_all)
 
+        if not connected:
+            self.apv_status.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+            return
+
         isk = self.get_isk()
         self.iskoutput.setText(isk)
 
@@ -222,7 +229,7 @@ class CardProg(gui.QDialog):
         connection = self.megane_ecu.connect_to_hardware()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+        return connection
 
     def check_all(self):
         self.check_apv_status()

@@ -1,11 +1,17 @@
 import sys
 
 import PyQt5.QtGui as gui
+import PyQt5.QtWidgets as widgets
 
 PATH_PNG_ODB = ":/icons/odb.png"
 
 def unicode(a):
     return str(a)
+
+def disable_buttons(parent):
+    """Disable every push button of a widget, e.g. when its ECU is unreachable."""
+    for button in parent.findChildren(widgets.QPushButton):
+        button.setEnabled(False)
 
 def getChildNodesByName(parent, name):
     nodes = []
