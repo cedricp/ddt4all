@@ -22,6 +22,8 @@ from ddt4all.ui.parameters.ecu_command import EcuCommand
 from ddt4all.ui.utils import PATH_PNG_ODB
 import ddt4all.version as version
 
+button_unique_count = 0
+
 _ = options.translator('ddt4all')
 
 
@@ -176,7 +178,6 @@ class ParamWidget(widgets.QWidget):
                 "<font color=red>" + _("To be able to edit your screen, first export it in JSON format") + "</font>")
             return
 
-        self.init(screenname)
         if issend:
             input_dict = {}
             input_dict['text'] = item
@@ -200,6 +201,8 @@ class ParamWidget(widgets.QWidget):
         self.init(screenname)
 
     def addButton(self):
+        global button_unique_count
+
         if self.parser != "json":
             self.logview.append(
                 "<font color=red>" + _("To be able to edit your screen, first export it in JSON format") + "</font>")
@@ -211,7 +214,8 @@ class ParamWidget(widgets.QWidget):
 
         button_dict = {}
         button_dict['text'] = "Newbutton"
-        button_dict['uniquename'] = "Newbutton_0"
+        button_dict['uniquename'] = f"Newbutton_{button_unique_count}"
+        button_unique_count += 1
         button_dict['color'] = "rgb(200,200,200)"
         button_dict['width'] = 3000
         button_dict['rect'] = {'width': 4000, 'height': 400, 'top': posy, 'left': posx}
@@ -249,72 +253,73 @@ class ParamWidget(widgets.QWidget):
         if self.currentwidget is None:
             return
 
-        if isinstance(self.currentwidget, LabelWidget):
-            colordialog = widgets.QColorDialog()
-            color = colordialog.getColor()
-            if color.isValid():
-                self.currentwidget.jsondata['color'] = "rgb(%i,%i,%i)" % (color.red(), color.green(), color.blue())
+        class IgnoreHoverMoveFilter(core.QObject):
+            def eventFilter(self, obj, event):
+                if event.type() == core.QEvent.MouseMove and int(event.buttons()) == 0:
+                    return True
+                return False
 
-        self.reinitScreen()
+
+        dlg = widgets.QColorDialog(self)
+
+        ignorehover = IgnoreHoverMoveFilter(dlg)
+        for child in dlg.findChildren(core.QObject):
+            child.installEventFilter(ignorehover)
+
+        if dlg.exec_() != widgets.QDialog.Accepted:
+            return
+
+        color = dlg.selectedColor()
+        rgb_str = f"rgb({color.red()}, {color.green()}, {color.blue()})"
+        if color.isValid():
+            self.currentwidget.jsondata['color'] = rgb_str
+            existing_style = self.currentwidget.styleSheet()
+            self.currentwidget.setStyleSheet(f"{existing_style}; background-color: {rgb_str};")
 
     def renameLabel(self):
         if self.currentwidget is None:
             return
 
-        if isinstance(self.currentwidget, LabelWidget):
-            for label in self.layoutdict['screens'][self.current_screen]['labels']:
-                txt = label['text']
-                if txt == self.currentwidget.text():
-                    nln = widgets.QInputDialog.getText(self, 'DDT4All', _('Enter label name'))
-                    if not nln[1]:
-                        return
-                    newlabelname = nln[0]
-                    label['text'] = newlabelname
-                    break
-
-        self.reinitScreen()
-
-    def removeElement(self):
         if self.currentwidget is None:
             return
 
         if isinstance(self.currentwidget, LabelWidget):
-            count = 0
-            for label in self.layoutdict['screens'][self.current_screen]['labels']:
-                txt = label['text']
-                if txt == self.currentwidget.text():
-                    self.layoutdict['screens'][self.current_screen]['labels'].pop(count)
-                    break
-                count += 1
+            newlabelname, ok = widgets.QInputDialog.getText(
+                self, 'DDT4All', _('Enter label name'), text=self.currentwidget.text()
+            )
+            if not ok:
+                return
 
-        if isinstance(self.currentwidget, InputWidget):
-            count = 0
-            for inp in self.layoutdict['screens'][self.current_screen]['inputs']:
-                txt = inp['text']
-                if txt == self.currentwidget.qlabel.text():
-                    self.layoutdict['screens'][self.current_screen]['inputs'].pop(count)
-                    break
-                count += 1
+            self.currentwidget.jsondata['text'] = newlabelname
 
-        if isinstance(self.currentwidget, DisplayWidget):
-            count = 0
-            for display in self.layoutdict['screens'][self.current_screen]['displays']:
-                txt = display['text']
-                if txt == self.currentwidget.qlabel.text():
-                    self.layoutdict['screens'][self.current_screen]['displays'].pop(count)
-                    break
-                count += 1
+            self.currentwidget.setText(newlabelname)
+            self.currentwidget.toggle_selected(False)
+            self.movingwidgets = []
 
-        if isinstance(self.currentwidget, ButtonRequest):
-            count = 0
-            for button in self.layoutdict['screens'][self.current_screen]['buttons']:
-                txt = button['uniquename']
-                if txt == self.currentwidget.uniquename:
-                    self.layoutdict['screens'][self.current_screen]['buttons'].pop(count)
-                    break
-                count += 1
+    def removeElement(self):
+        if self.currentwidget is None:
+            return
+        for mv in self.movingwidgets:
+            mv.toggle_selected(False)
+        self.movingwidgets = []
 
-        self.reinitScreen()
+        screen_data = self.layoutdict['screens'][self.current_screen]
+
+       # Remove from the underlying JSON dictionary (using jsondata identity)
+        target_dict = self.currentwidget.jsondata
+        for section in ('labels', 'buttons', 'displays', 'inputs'):
+            if section in screen_data and target_dict in screen_data[section]:
+                screen_data[section].remove(target_dict)
+                break
+
+
+        # safely get rid of self.currentwidget
+        widget = self.currentwidget
+        self.currentwidget = None
+
+        widget.hide()
+        widget.setParent(None)
+        widget.deleteLater()
 
     def mousePressEvent(self, event):
         if options.simulation_mode and options.mode_edit:
@@ -350,22 +355,23 @@ class ParamWidget(widgets.QWidget):
                     removeaction = widgets.QAction(_("Remove element"), popmenu)
                     popmenu.addSeparator()
                     popmenu.addAction(removeaction)
-                    removeaction.triggered.connect(self.removeElement)
+                    removeaction.triggered.connect(lambda: core.QTimer.singleShot(0, self.removeElement))
+
 
                 popmenu.exec_(gui.QCursor.pos())
 
             if event.button() == core.Qt.LeftButton:
-                if not found or widget == self.panel:
+                self.mouseOldX = event.globalX()
+                self.mouseOldY = event.globalY()
+
+                if not found or widget == self.panel or widget in self.movingwidgets:
                     for mv in self.movingwidgets:
                         mv.toggle_selected(False)
                     self.movingwidgets = []
-                    return
-
-                self.mouseOldX = event.globalX()
-                self.mouseOldY = event.globalY()
-                if widget not in self.movingwidgets:
-                    self.movingwidgets.append(widget)
-                widget.toggle_selected(True)
+                else:
+                    if widget not in self.movingwidgets:
+                        self.movingwidgets.append(widget)
+                    widget.toggle_selected(True)
         else:
             if event.button() == core.Qt.LeftButton:
                 self.sliding = True
@@ -453,7 +459,9 @@ class ParamWidget(widgets.QWidget):
             return False
 
         scr_init = self.initScreen(screen)
-        self.layout.addWidget(self.panel)
+        if scr_init:
+            self.layout.addWidget(self.panel)
+
         return scr_init
 
     def command_editor(self):
