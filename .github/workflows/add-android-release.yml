@@ -38,6 +38,7 @@ jobs:
             echo "### Android"
             echo "\`EcuTweaker-Android-${version}.apk\` is the official EcuTweaker app, unmodified, from [$SOURCE_REPO](https://github.com/$SOURCE_REPO)."
             echo "Source code and release notes: [EcuTweaker ${version}]($(jq -r .html_url latest.json))."
+            echo "The Android app is developed in its own repository: please report its problems in [$SOURCE_REPO issues](https://github.com/$SOURCE_REPO/issues), not here."
           } > android-notes.md
 
       - name: Upload to Release
