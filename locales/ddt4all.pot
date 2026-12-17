@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:23+0100\n"
+"POT-Creation-Date: 2026-12-17 21:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -269,9 +269,6 @@ msgid "Not supported baudrate %s"
 msgstr ""
 
 msgid "ELM reset..."
-msgstr ""
-
-msgid "Unknown address: "
 msgstr ""
 
 msgid "send_can: received first frame only — AT CAF0 may have been reset by AT SP, or FC failed"
@@ -1616,10 +1613,13 @@ msgstr ""
 msgid "No ECU database is installed"
 msgstr ""
 
-msgid "Restart DDT4ALL after installing or updating the database."
-msgstr ""
-
-msgid "Download the ECU database separately and copy the file (`ecu.zip` or the original DDT2000 XML database (`DDT2000DATA`)) to:\n"
+#, python-format
+msgid ""
+"Download the ECU database separately and copy the file (`ecu.zip` or the original DDT2000 XML database (`DDT2000DATA`)) to:\n"
+"%s\n"
+"(or in MacOs in (`~/Library/Application Support/ddt4all/`)\n"
+"\n"
+"Restart DDT4ALL after installing or updating the database."
 msgstr ""
 
 msgid "DDT4All Documentation"
