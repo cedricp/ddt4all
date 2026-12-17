@@ -86,7 +86,7 @@ class MainWidget(widgets.QMainWindow):
             msgbox.setWindowTitle(version.__appname__)
             msgbox.setIcon(widgets.QMessageBox.Warning)
             msgbox.setText(_("No ECU database is installed"))
-            msgbox.setInformativeText(_("Download the ECU database separately and copy the file (`ecu.zip` or the original DDT2000 XML database (`DDT2000DATA`)) to:\n %s \n\n" "Restart DDT4ALL after installing or updating the database.") % str(get_dir(".")))
+            msgbox.setInformativeText(_("Download the ECU database separately and copy the file (`ecu.zip` or the original DDT2000 XML database (`DDT2000DATA`)) to:\n%s\n(or in MacOs in (`~/Library/Application Support/ddt4all/`)\n\nRestart DDT4ALL after installing or updating the database.") % str(get_dir(".")))
             msgbox.exec_()
             exit(0)
 

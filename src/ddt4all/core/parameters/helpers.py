@@ -5,13 +5,8 @@ import os
 import xml.dom.minidom
 import zipfile
 
-from ddt4all.core.ecu.ecu_database import (
-    EcuDatabase,
-    addressing,
-    doip_addressing
-)
+from ddt4all.core.ecu.ecu_database import EcuDatabase
 from ddt4all.core.ecu.ecu_file import EcuFile
-import ddt4all.core.elm.elm as elm
 from ddt4all.file_manager import get_dir
 import ddt4all.options as options
 from ddt4all.ui.utils import (
@@ -23,6 +18,12 @@ from ddt4all.ui.utils import (
 )
 
 _ = options.translator('ddt4all')
+
+# Wrong CAN IDs of the DDT2000 vehicle files -> right ones.
+# D5 (eCALL) of PZ1A/addressing.xml: not a 29-bit ID of the 18DAxxF1 family, and some
+# adapters truncate it into a broadcast. 18DAE5F1 goes with its reply ID (18DAF1E5) and is
+# what the only D5 ECU file uses (a rear inverter; the real eCALL ID is unknown).
+CAN_ID_FIXES = {"27C4A31": "18DAE5F1"}
 
 def zipConvertXML(dbfilename="ecu.zip"):
     zipoutput = BytesIO()
@@ -113,7 +114,7 @@ def dumpXML(xmlname):
 def dumpAddressing(file):
     xdom = xml.dom.minidom.parse(file)
     xdoc = xdom.documentElement
-    dictionary = addressing
+    dictionary = {}
     xml_funcs = getChildNodesByName(xdoc, u"Function")
     for func in xml_funcs:
         shortname = func.getAttribute(u"Name")
@@ -251,92 +252,76 @@ def dumpDOC(xdoc):
     return json.dumps({'screens': js_screens, 'categories': js_categories}, indent=1)
 
 
-def dumpSNAT(file):
-    xdom = xml.dom.minidom.parse(file)
-    xdoc = xdom.documentElement
-    dictionary = elm.snat
-    xml_funcs = getChildNodesByName(xdoc, u"Function")
-    for func in xml_funcs:
-        address = func.getAttribute(u"Address")
-        protolist = getChildNodesByName(func, u"ProtocolList")
-        for rid in protolist:
-            proto = getChildNodesByName(rid, u"Protocol")
-            for prtc in proto:
-                grid = getChildNodesByName(prtc, u"Address")
-                for ok in grid:
-                    ext = ok.getAttribute(u"Extended")
-                    if ext == "0":
-                        rid_add = ok.getAttribute(u"Rid")
-                        strHex = "%0.2X" % int(address)
-                        dictionary[strHex] = rid_add
+def _dumpCanIds(file, attribute, extended):
+    """Map ECU address -> CAN ID (attribute "Xid" or "Rid") of an addressing file."""
+    xdoc = xml.dom.minidom.parse(file).documentElement
+    dictionary = {}
+    for func in getChildNodesByName(xdoc, u"Function"):
+        strHex = "%0.2X" % int(func.getAttribute(u"Address"))
+        for protolist in getChildNodesByName(func, u"ProtocolList"):
+            for prtc in getChildNodesByName(protolist, u"Protocol"):
+                for node in getChildNodesByName(prtc, u"Address"):
+                    if node.getAttribute(u"Extended") == extended:
+                        can_id = node.getAttribute(attribute).strip()
+                        dictionary[strHex] = CAN_ID_FIXES.get(can_id, can_id)
                         break
     return dictionary
+
+
+def dumpSNAT(file):
+    return _dumpCanIds(file, u"Rid", "0")
 
 
 def dumpSNAT_ext(file):
-    xdom = xml.dom.minidom.parse(file)
-    xdoc = xdom.documentElement
-    dictionary = elm.snat_ext
-    xml_funcs = getChildNodesByName(xdoc, u"Function")
-    for func in xml_funcs:
-        address = func.getAttribute(u"Address")
-        protolist = getChildNodesByName(func, u"ProtocolList")
-        for rid in protolist:
-            proto = getChildNodesByName(rid, u"Protocol")
-            for prtc in proto:
-                grid = getChildNodesByName(prtc, u"Address")
-                for ok in grid:
-                    ext = ok.getAttribute(u"Extended")
-                    if ext == "1":
-                        rid_add = ok.getAttribute(u"Rid")
-                        strHex = "%0.2X" % int(address)
-                        dictionary[strHex] = rid_add
-                        break
-    return dictionary
+    return _dumpCanIds(file, u"Rid", "1")
 
 
 def dumpDNAT(file):
-    xdom = xml.dom.minidom.parse(file)
-    xdoc = xdom.documentElement
-    dictionary = elm.dnat
-    xml_funcs = getChildNodesByName(xdoc, u"Function")
-    for func in xml_funcs:
-        address = func.getAttribute(u"Address")
-        protolist = getChildNodesByName(func, u"ProtocolList")
-        for xid in protolist:
-            proto = getChildNodesByName(xid, u"Protocol")
-            for prtc in proto:
-                gxid = getChildNodesByName(prtc, u"Address")
-                for ok in gxid:
-                    ext = ok.getAttribute(u"Extended")
-                    if ext == "0":
-                        xid_add = ok.getAttribute(u"Xid")
-                        strHex = "%0.2X" % int(address)
-                        dictionary[strHex] = xid_add
-                        break
-    return dictionary
+    return _dumpCanIds(file, u"Xid", "0")
 
 
 def dumpDNAT_ext(file):
-    xdom = xml.dom.minidom.parse(file)
-    xdoc = xdom.documentElement
-    dictionary = elm.dnat_ext
-    xml_funcs = getChildNodesByName(xdoc, u"Function")
-    for func in xml_funcs:
-        address = func.getAttribute(u"Address")
-        protolist = getChildNodesByName(func, u"ProtocolList")
-        for xid in protolist:
-            proto = getChildNodesByName(xid, u"Protocol")
-            for prtc in proto:
-                gxid = getChildNodesByName(prtc, u"Address")
-                for ok in gxid:
-                    ext = ok.getAttribute(u"Extended")
-                    if ext == "1":
-                        xid_add = ok.getAttribute(u"Xid")
-                        strHex = "%0.2X" % int(address)
-                        dictionary[strHex] = xid_add
-                        break
-    return dictionary
+    return _dumpCanIds(file, u"Xid", "1")
+
+
+def dumpAddressingMaps(file):
+    return {
+        "addressing": dumpAddressing(file),
+        "snat": dumpSNAT(file),
+        "snat_ext": dumpSNAT_ext(file),
+        "dnat": dumpDNAT(file),
+        "dnat_ext": dumpDNAT_ext(file),
+    }
+
+
+def dump29BitOnly(project):
+    """ECU addresses that a vehicle of projects.xml only has on 29-bit CAN IDs.
+
+    An ECU can be declared with both an 11-bit and a 29-bit ID; Present="1" tells which
+    one the vehicle really uses. Classic CAN is what the adapters use, so CAN FD only
+    counts for the ECUs that have no classic CAN ID.
+    """
+    present = {"diagoncan": {}, "diagoncanfd": {}}
+    for protocols in getChildNodesByName(project, u"ProtocolList"):
+        for prtc in getChildNodesByName(protocols, u"Protocol"):
+            ecus = present.get(prtc.getAttribute(u"Name").lower())
+            if ecus is None:
+                continue
+            for fct in getChildNodesByName(prtc, u"Fct"):
+                strHex = "%0.2X" % int(fct.getAttribute(u"Value"), 16)
+                for node in getChildNodesByName(fct, u"Address"):
+                    if node.getAttribute(u"Present") == "1":
+                        ecus.setdefault(strHex, set()).add(node.getAttribute(u"Extended"))
+    merged = {**present["diagoncanfd"], **present["diagoncan"]}
+    return {addr for addr, extended in merged.items() if extended == {"1"}}
+
+
+def prefer29Bit(maps, addresses):
+    """Drop the 11-bit IDs of these addresses, when a 29-bit one exists."""
+    for addr in addresses:
+        if addr in maps["dnat_ext"] and addr in maps["snat_ext"]:
+            maps["dnat"].pop(addr, None)
+            maps["snat"].pop(addr, None)
 
 
 def convertXML():
@@ -387,7 +372,7 @@ def convertXML():
             jsfile.close()
 
 def dumpProtocols(protocols):
-    dictionary = doip_addressing
+    dictionary = {}
     for protocol in protocols:
         proto = getChildNodesByName(protocol, u"Protocol")
         for prtc in proto:
@@ -413,12 +398,12 @@ def dumpVehicles(file=os.path.join("vehicles", "projects.xml")):
     dictionary["projects"] = {}
     dictionary["projects"]["All"] = {}
     dictionary["projects"]["All"]["code"] = "ALL"
-    dictionary["projects"]["All"]["addressing"] = dumpAddressing(os.path.join("vehicles", "GenericAddressing.xml"))
-    dictionary["projects"]["All"]["snat"] = dumpSNAT(os.path.join("vehicles", "GenericAddressing.xml"))
-    dictionary["projects"]["All"]["snat_ext"] = dumpSNAT_ext(os.path.join("vehicles", "GenericAddressing.xml"))
-    dictionary["projects"]["All"]["dnat"] = dumpDNAT(os.path.join("vehicles", "GenericAddressing.xml"))
-    dictionary["projects"]["All"]["dnat_ext"] = dumpDNAT_ext(os.path.join("vehicles", "GenericAddressing.xml"))
-    dictionary["projects"]["All"]["DoIP"] = doip_addressing
+    generic = dumpAddressingMaps(os.path.join("vehicles", "GenericAddressing.xml"))
+    # "All" gathers the addresses of every vehicle, see below
+    every = {key: dict(values) for key, values in generic.items()}
+    every["DoIP"] = {}
+    every_29bit = set()
+    dictionary["projects"]["All"].update(every)
     manufacturers = getChildNodesByName(xdoc, u"Manufacturer")
     for manufacturer in manufacturers:
         name = str(manufacturer.getElementsByTagName(u"name")[0].childNodes[0].nodeValue).lower().title()
@@ -451,15 +436,26 @@ def dumpVehicles(file=os.path.join("vehicles", "projects.xml")):
 
             dictionary["projects"][project_name] = {}
             dictionary["projects"][project_name]["code"] = str(code).upper()
-            dictionary["projects"][project_name]["addressing"] = dumpAddressing(addressing)
-            dictionary["projects"][project_name]["snat"] = dumpSNAT(addressing)
-            dictionary["projects"][project_name]["snat_ext"] = dumpSNAT_ext(addressing)
-            dictionary["projects"][project_name]["dnat"] = dumpDNAT(addressing)
-            dictionary["projects"][project_name]["dnat_ext"] = dumpDNAT_ext(addressing)
-            protocols = getChildNodesByName(project, u"ProtocolList")
-            dictionary["projects"][project_name]["DoIP"] = dumpProtocols(protocols)
+            vehicle = dumpAddressingMaps(addressing)
+            vehicle["DoIP"] = dumpProtocols(getChildNodesByName(project, u"ProtocolList"))
+            for key, values in vehicle.items():
+                for addr, value in values.items():
+                    every[key].setdefault(addr, value)
+                # Vehicle files are often incomplete: the generic addresses fill the gaps,
+                # otherwise the scan would skip ECUs known for this vehicle.
+                dictionary["projects"][project_name][key] = {**generic.get(key, {}), **values}
+
+            # The 11-bit ID wins when an ECU has both: drop it if the vehicle only uses 29 bits
+            maps = dictionary["projects"][project_name]
+            only_29bit = dump29BitOnly(project)
+            every_29bit |= only_29bit
+            prefer29Bit(maps, only_29bit)
             print(f'{code:18} => {addressing:40} => OK')
             projects_list.append(code)
+
+    # No vehicle is selected with "All": use 29 bits as soon as one vehicle requires it.
+    # Nearly all the ECU files of these addresses are 29-bit ones.
+    prefer29Bit(every, every_29bit)
 
     sd = sorted(dictionary["projects"].items())
     new_dict = {"projects": {}}
