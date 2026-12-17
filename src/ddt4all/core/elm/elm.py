@@ -1934,6 +1934,20 @@ class ELM:
             self.cmd("AT SP 5")  # fast init mode 5
             self.lastinitrsp = self.cmd("AT FI")    # perform fast init mode 5
 
+            # Some STN adapters (vLinker FS) fail with BUS INIT: FB ERROR when
+            # fast init is the first bus activity. A slow init attempt, even a
+            # failed one, lets the next fast init succeed (issue #1969).
+            if not options.opt_si and "ERROR" in self.lastinitrsp:
+                if self.lf != 0:
+                    self.lf.write('### Fast init failed: try slow init, then fast init again\n')
+                    self.lf.flush()
+                self.cmd("AT SP 4")
+                self.cmd("AT IIA " + addr)
+                self.lastinitrsp = self.cmd("AT SI")
+                if 'OK' not in self.lastinitrsp:
+                    self.cmd("AT SP 5")
+                    self.lastinitrsp = self.cmd("AT FI")
+
         if 'OK' not in self.lastinitrsp:
             self.cmd("AT AT 1")                     # leave if fail enable adaptive timing
             return False
