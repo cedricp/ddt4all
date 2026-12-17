@@ -57,10 +57,12 @@ class Virginizer(gui.QDialog):
         crash_reset_request = self.airbag_ecu.requests[u'Synthèse état UCE']
         values_dict = crash_reset_request.send_request({}, "62 02 04 00 00 00 00 00 00 00 00 00 00 00 00")
 
-        if values_dict is None:
-            self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
+        crash = values_dict[u'crash détecté'] if values_dict is not None else None
 
-        crash = values_dict[u'crash détecté']
+        # Never report "no crash" without having read it
+        if crash is None:
+            self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
+            return
 
         if crash == u'crash détecté':
             self.status_check.setText(_("<font color='red'>CRASH DETECTED</font>"))

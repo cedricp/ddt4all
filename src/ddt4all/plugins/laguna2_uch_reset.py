@@ -89,7 +89,7 @@ class Virginizer(gui.QDialog):
         if options.simulation_mode:
             print("SdSS stream", sds_stream)
             return
-        options.elm.request(sds_stream)
+        options.elm.request(sds_stream, cache=False)
 
     def reset_ecu(self):
         self.start_diag_session_study()

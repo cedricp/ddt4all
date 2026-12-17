@@ -70,7 +70,7 @@ class Virginizer(gui.QDialog):
                 self.status_check.setText(_("<font color='red'>UCH coded</font>"))
                 return
 
-        self.status_check.setText("<font color='orange'>UNEXPECTED RESPONSE</font>")
+        self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
 
     def start_diag_session_aftersales(self):
         sds_request = self.megane_uch.requests[u"Start Diagnostic Session"]

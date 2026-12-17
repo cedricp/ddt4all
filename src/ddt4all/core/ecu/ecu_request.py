@@ -135,18 +135,20 @@ class EcuRequest:
                 # return default reply bytes...
                 elmstream = self.replybytes
         else:
-            elmstream = options.elm.request(request_stream)
+            # Never from the cache: a write must reach the ECU, and a value read
+            # again after it must be the current one
+            elmstream = options.elm.request(request_stream, cache=False)
 
         if options.debug:
             print(_("Received stream "), elmstream)
 
-        if elmstream.startswith('WRONG RESPONSE'):
-            return None
-
-        if elmstream.startswith('7F'):
-            nrsp = options.elm.errorval(elmstream[6:8])
-            print(_("Request ECU Error"), nrsp)
-            return None
+        # Only a positive answer to this request counts, not a refusal ("7F 3B 33",
+        # "NR:33:..."), "WRONG RESPONSE", or the empty string of a silent ECU
+        if not options.simulation_mode:
+            expected = "%02X" % (int(request_stream[:2], 16) + 0x40)
+            if not elmstream.strip().upper().startswith(expected):
+                print(_("Request ECU Error"), elmstream)
+                return None
 
         values = self.get_values_from_stream(elmstream)
 
