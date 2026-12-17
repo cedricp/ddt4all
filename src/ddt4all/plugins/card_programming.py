@@ -10,6 +10,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -117,8 +118,9 @@ class CardProg(gui.QDialog):
         self.learn_validate_request = self.megane_ecu.requests[u'SORTIE DU MODE APV : VALIDATION']
         self.learn_cancel_request = self.megane_ecu.requests[u'SORTIE DU MODE APV : ABANDON']
 
-        self.ecu_connect()
-        self.start_diag_session()
+        connected = self.ecu_connect()
+        if connected:
+            self.start_diag_session()
 
         self.apv_access_button = gui.QPushButton(_("ENTER AFTER SALE MODE"))
         self.apv_access_button.clicked.connect(self.set_apv_from_input)
@@ -173,6 +175,11 @@ class CardProg(gui.QDialog):
         self.tester_timer.setInterval(1500)
         self.tester_timer.timeout.connect(self.check_all)
 
+        if not connected:
+            self.apv_status.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+            return
+
         isk = self.get_isk()
         self.iskoutput.setText(isk)
 
@@ -209,20 +216,20 @@ class CardProg(gui.QDialog):
             reply = "61 AB 02 FC 0D 08 51 4C 86 55 54 00 00 00 00 00 00 00 00 8D E8 EE 16 79 D3 C9 A7 A7 CC " \
                     "F6 AC 00 00 00 00 00 00 2A"
         else:
-            reply = options.elm.request(self.reserved_frame_request.sentbytes)
+            reply = options.elm.request(self.reserved_frame_request.sentbytes, cache=False)
 
-        if reply.startswith('7F') or reply.startswith('WRONG'):
+        isk = get_isk(reply)
+        if not reply.replace(' ', '').upper().startswith('61AB') or len(isk) != 12:
             options.main_window.logview.append(_("Cannot get ISK, check connections and UCH compatibility"))
-            return
+            return ""
 
-        isk = reply.replace(' ', '').strip()
-        return get_isk(isk)
+        return isk
 
     def ecu_connect(self):
-        connection = self.megane_ecu.connect_to_hardware()
+        connection = self.megane_ecu.connect_to_hardware() and self.megane_ecu.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+        return connection
 
     def check_all(self):
         self.check_apv_status()
@@ -243,6 +250,9 @@ class CardProg(gui.QDialog):
         key_bits_status_values = self.key_bits_status.send_request({}, "61 06 21 21 20 00 00 00 08 00 00 80 03")
 
         if key_bits_status_values is None:
+            self.apvok = False
+            self.enable_buttons(False)
+            self.apv_status.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
             return
 
         value_apv_ok = key_bits_status_values[u'VSC Code APV_Reconnu']

@@ -203,7 +203,7 @@ class EcuData:
             asciival = ""
             for i in range(self.bytescount):
                 if not test_mode:
-                    asciival += hex(ord(value[i]))[2:].upper()
+                    asciival += "%02X" % ord(value[i])
                 else:
                     asciival += "FF"
 

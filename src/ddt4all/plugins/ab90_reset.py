@@ -7,6 +7,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -43,10 +44,12 @@ class Virginizer(gui.QDialog):
         self.ecu_connect()
 
     def ecu_connect(self):
-        connection = self.airbag_ecu.connect_to_hardware()
+        connection = self.airbag_ecu.connect_to_hardware() and self.airbag_ecu.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+            self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+        return connection
 
     def check_virgin_status(self):
         self.start_diag_session()
@@ -54,10 +57,12 @@ class Virginizer(gui.QDialog):
         crash_reset_request = self.airbag_ecu.requests[u'Synthèse état UCE']
         values_dict = crash_reset_request.send_request({}, "62 02 04 00 00 00 00 00 00 00 00 00 00 00 00")
 
-        if values_dict is None:
-            self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
+        crash = values_dict[u'crash détecté'] if values_dict is not None else None
 
-        crash = values_dict[u'crash détecté']
+        # Never report "no crash" without having read it
+        if crash is None:
+            self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
+            return
 
         if crash == u'crash détecté':
             self.status_check.setText(_("<font color='red'>CRASH DETECTED</font>"))

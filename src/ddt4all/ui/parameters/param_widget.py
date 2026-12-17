@@ -541,7 +541,13 @@ class ParamWidget(widgets.QWidget):
     def initELM(self):
         connection_status = self.ecurequestsparser.connect_to_hardware(self.canline)
         if not connection_status:
-            self.logview.append("<font color='red'>" + _("Protocol not supported") + "</font>")
+            if self.ecurequestsparser.ecu_protocol.upper() in ("KWP2000", "ISO8"):
+                message = _("Cannot connect to ECU")
+            else:
+                message = _("Protocol not supported")
+            self.logview.append("<font color='red'>" + message + "</font>")
+            if self.main_protocol_status:
+                self.main_protocol_status.setText("")
             return
 
         if self.main_protocol_status:

@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 import ddt4all.options as options
 _ = options.translator('ddt4all')
 from ddt4all.core.ecu.ecu_file import EcuFile
@@ -378,6 +380,7 @@ def test_ecu_file_connect_to_hardware_kwp2000_fastinit(dummy_ecu_file, mocker):
     assert ecu.kw2 == "82"
 
     mock_elm = mocker.Mock()
+    mock_elm.set_iso_addr.return_value = True
     mocker.patch.object(options, "simulation_mode", False)
     mocker.patch.object(options, "elm", mock_elm)
     mocker.patch.object(options, "opt_si", None)
@@ -409,6 +412,7 @@ def test_ecu_file_connect_to_hardware_iso8(dummy_ecu_file, mocker):
     assert ecu.kw2 == "92"
 
     mock_elm = mocker.Mock()
+    mock_elm.set_iso8_addr.return_value = True
     mocker.patch.object(options, "simulation_mode", False)
     mocker.patch.object(options, "elm", mock_elm)
 
@@ -425,6 +429,56 @@ def test_ecu_file_connect_to_hardware_iso8(dummy_ecu_file, mocker):
             "protocol": "ISO8",
         },
     )
+
+
+@pytest.mark.parametrize("protocol, method", [("kwp", "set_iso_addr"), ("iso8", "set_iso8_addr")])
+def test_ecu_file_connect_to_hardware_kline_init_failure_returns_false(dummy_ecu_file, mocker, protocol, method):
+    ecu = EcuFile(str(dummy_ecu_file(protocol=protocol, type="xml")), isfile=True)
+    mock_elm = mocker.Mock()
+    getattr(mock_elm, method).return_value = False
+    mocker.patch.object(options, "simulation_mode", False)
+    mocker.patch.object(options, "elm", mock_elm)
+    mocker.patch.object(options, "opt_si", None)
+
+    assert ecu.connect_to_hardware() is False
+
+
+@pytest.mark.parametrize(
+    "responses, expected",
+    [
+        (["50 C0"], True),
+        (["NR:12:NR: SubFunction Not Supported"], True),
+        (["", "50 C0"], True),
+        (["", ""], False),
+        (["WRONG RESPONSE", "WRONG RESPONSE"], False),
+        (["61 06 21", "61 06 21"], False),  # broadcast data, not an answer to 10C0
+    ],
+)
+def test_ecu_file_is_responding_can(mocker, responses, expected):
+    ecu = EcuFile(None)
+    ecu.ecu_protocol = "CAN"
+    mock_elm = mocker.Mock()
+    mock_elm.cmd.side_effect = responses
+    mocker.patch.object(options, "simulation_mode", False)
+    mocker.patch.object(options, "elm", mock_elm)
+
+    assert ecu.is_responding() is expected
+    assert mock_elm.cmd.call_count == len(responses)
+
+
+@pytest.mark.parametrize(
+    "protocol, simulation, doip",
+    [("KWP2000", False, False), ("CAN", True, False), ("CAN", False, True)],
+)
+def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation, doip):
+    ecu = EcuFile(None)
+    ecu.ecu_protocol = protocol
+    mock_elm = mocker.Mock(is_doip_device=doip)
+    mocker.patch.object(options, "simulation_mode", simulation)
+    mocker.patch.object(options, "elm", mock_elm)
+
+    assert ecu.is_responding() is True
+    mock_elm.cmd.assert_not_called()
 
 
 def test_ecu_file_connect_to_hardware_unknown_protocol_returns_false():

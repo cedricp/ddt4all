@@ -15,6 +15,7 @@ from PyQt5.QtWidgets import (
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -98,19 +99,33 @@ class Virginizer(gui.QDialog):
         self.ecu_connect()
 
     def ecu_connect(self):
-        connection = self.evc_ecu.connect_to_hardware()
+        connection = self.evc_ecu.connect_to_hardware() and self.evc_ecu.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+            self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+        return connection
 
     def get_counters_values(self):
         self.start_diag_session()
-        self.get_low_speed_counter()
-        self.get_medium_speed_counter()
-        self.get_high_speed_counter()
-        self.get_timer_DrivWEP_ON()
-        self.status_check.setText(_("<font color='green'>Values read</font>"))
+        results = [
+            self.get_low_speed_counter(),
+            self.get_medium_speed_counter(),
+            self.get_high_speed_counter(),
+            self.get_timer_DrivWEP_ON(),
+        ]
+        if all(results):
+            self.status_check.setText(_("<font color='green'>Values read</font>"))
+        else:
+            self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
 
+    def show_value(self, row, values, key_name):
+        """Show a counter in the table. Returns False if it could not be read."""
+        value = values.get(key_name) if values is not None else None
+        text = str(value) if value is not None else "Not found"
+        options.main_window.logview.append(text)
+        self.table.setItem(row, 1, QTableWidgetItem(text))
+        return value is not None
 
     def get_timer_DrivWEP_ON(self):
         key_name = "($3531) V_Timer_DrivWEP_ON"
@@ -119,11 +134,7 @@ class Virginizer(gui.QDialog):
 
         options.main_window.logview.append("reading V_Timer_DrivWEP_ON")
         pumptimer_check_values = pumptimer_check_request.send_request()
-        if pumptimer_check_values:
-            value = pumptimer_check_values.get(key_name)
-        else:
-            value = "Not found"
-        self.table.setItem(3, 1, QTableWidgetItem(value))
+        return self.show_value(3, pumptimer_check_values, key_name)
 
     def get_low_speed_counter(self):
         key_name = "($3349) Time Counter for the driving WEP in Low Speed"
@@ -131,12 +142,7 @@ class Virginizer(gui.QDialog):
             u'DataRead.($3349) Time Counter for the driving WEP in Low Speed']
         options.main_window.logview.append(_("Reading Low speed"))
         lowspeed_check_values = lowspeed_check_request.send_request()
-        print(lowspeed_check_values)
-        value = lowspeed_check_values.get(key_name)
-        value = str(value)
-
-        options.main_window.logview.append(value)
-        self.table.setItem(0, 1, QTableWidgetItem(value))
+        return self.show_value(0, lowspeed_check_values, key_name)
 
     def get_medium_speed_counter(self):
         key_name = "($334A) Time Counter for the driving WEP in Middle Speed"
@@ -146,12 +152,7 @@ class Virginizer(gui.QDialog):
         options.main_window.logview.append(_("Reading Middle speed"))
 
         middlespeed_check_values = middlespeed_check_request.send_request()
-        print(middlespeed_check_values)
-        value = middlespeed_check_values.get(key_name)
-        value = str(value)
-
-        options.main_window.logview.append(value)
-        self.table.setItem(1, 1, QTableWidgetItem(value))
+        return self.show_value(1, middlespeed_check_values, key_name)
 
     def get_high_speed_counter(self):
         key_name = "($334B) Time Counter for the driving WEP in High Speed"
@@ -161,12 +162,7 @@ class Virginizer(gui.QDialog):
         options.main_window.logview.append(_("Reading High speed"))
 
         highspeed_check_values = highspeed_check_request.send_request()
-        print(highspeed_check_values)
-        value = highspeed_check_values.get(key_name)
-        value = str(value)
-
-        options.main_window.logview.append(value)
-        self.table.setItem(2, 1, QTableWidgetItem(value))
+        return self.show_value(2, highspeed_check_values, key_name)
 
     def start_diag_extend_session(self):
         sds_request = self.evc_ecu.requests[u"StartDiagnosticSession.ExtendedDiagnosticSession"]
@@ -203,11 +199,17 @@ class Virginizer(gui.QDialog):
         self.reset_timer_DrivWEP()
 
     def reset_ecu(self):
-        self.start_diag_session()
-        self.reset_low_speed_counter()
-        self.reset_middlecounter()
-        self.reset_high_speed_counter()
-        self.reset_timer_DrivWEP()
+        self.start_diag_extend_session()
+        results = [
+            self.reset_low_speed_counter(),
+            self.reset_middle_speed_counter(),
+            self.reset_high_speed_counter(),
+            self.reset_timer_DrivWEP(),
+        ]
+        if all(results):
+            self.status_check.setText(_("<font color='green'>CLEAR EXECUTED</font>"))
+        else:
+            self.status_check.setText(_("<font color='red'>CLEAR FAILED</font>"))
 
     def reset_timer_DrivWEP(self):
         reset_request = self.evc_ecu.requests[u"DataWrite.($3531) V_Timer_DrivWEP_ON"]
@@ -217,7 +219,7 @@ class Virginizer(gui.QDialog):
             self.status_check.setText(_("<font color='green'>CLEAR V_Timer_DrivWEP_ON EXECUTED</font>"))
         else:
             self.status_check.setText(_("<font color='red'>CLEAR V_Timer_DrivWEP_ON FAILED</font>"))
-        # self.get_timer_DrivWEP_ON()
+        return request_response is not None
 
     def reset_low_speed_counter(self):
         reset_request = self.evc_ecu.requests[u"DataWrite.($3349) Time Counter for the driving WEP in Low Speed"]
@@ -227,7 +229,7 @@ class Virginizer(gui.QDialog):
             self.status_check.setText(_("<font color='green'>CLEAR Low EXECUTED</font>"))
         else:
             self.status_check.setText(_("<font color='red'>CLEAR Low FAILED</font>"))
-        # self.get_low_speed_counter()
+        return request_response is not None
 
     def reset_middle_speed_counter(self):
         reset_request = self.evc_ecu.requests[u"DataWrite.($334A) Time Counter for the driving WEP in Middle Speed"]
@@ -237,7 +239,7 @@ class Virginizer(gui.QDialog):
             self.status_check.setText(_("<font color='green'>CLEAR Medium EXECUTED</font>"))
         else:
             self.status_check.setText(_("<font color='red'>CLEAR Medium FAILED</font>"))
-        # self.get_medium_speed_counter()
+        return request_response is not None
 
     def reset_high_speed_counter(self):
         reset_request = self.evc_ecu.requests[u"DataWrite.($334B) Time Counter for the driving WEP in High Speed"]
@@ -247,7 +249,7 @@ class Virginizer(gui.QDialog):
             self.status_check.setText(_("<font color='green'>CLEAR HIGH EXECUTED</font>"))
         else:
             self.status_check.setText(_("<font color='red'>CLEAR HIGH FAILED</font>"))
-        # self.get_high_speed_counter()
+        return request_response is not None
 
 def plugin_entry():
     v = Virginizer()

@@ -8,6 +8,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
 
@@ -43,10 +44,12 @@ class Virginizer(gui.QDialog):
         self.ecu_connect()
 
     def ecu_connect(self):
-        connection = self.megane_uch.connect_to_hardware()
+        connection = self.megane_uch.connect_to_hardware() and self.megane_uch.is_responding()
         if not connection:
             options.main_window.logview.append(_("Cannot connect to ECU"))
-            self.finished()
+            self.status_check.setText("<font color='red'>" + _("Cannot connect to ECU") + "</font>")
+            disable_buttons(self)
+        return connection
 
     def check_virgin_status(self):
         self.start_diag_session_aftersales()
@@ -67,7 +70,7 @@ class Virginizer(gui.QDialog):
                 self.status_check.setText(_("<font color='red'>UCH coded</font>"))
                 return
 
-        self.status_check.setText("<font color='orange'>UNEXPECTED RESPONSE</font>")
+        self.status_check.setText(_("<font color='orange'>UNEXPECTED RESPONSE</font>"))
 
     def start_diag_session_aftersales(self):
         sds_request = self.megane_uch.requests[u"Start Diagnostic Session"]

@@ -14,10 +14,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python 3.13 x64
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13.2"
           architecture: 'x64'
@@ -51,7 +51,7 @@ jobs:
           & $iscc "setup_tools\inno-win-setup\wininstaller.iss"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: installer-x64
           path: setup_tools/inno-win-setup/Output/*.exe
@@ -59,7 +59,7 @@ jobs:
 
       - name: Upload to Release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: setup_tools/inno-win-setup/Output/*.exe
         env:
@@ -70,10 +70,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python 3.8 x86
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.8.6"
           architecture: 'x86'
@@ -107,7 +107,7 @@ jobs:
           & $iscc "setup_tools\inno-win-setup\wininstaller-py3.8.6-inno-5-32-bits.iss"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: installer-x86
           path: setup_tools/inno-win-setup/Output/*.exe
@@ -115,8 +115,54 @@ jobs:
 
       - name: Upload to Release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: setup_tools/inno-win-setup/Output/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Windows XP is not built anymore: its last installer (v1.0.3) is copied,
+  # unmodified, to each release.
+  windows-xp:
+    name: Windows XP Installer (v1.0.3)
+    # Only on the tag push: the release event would add the note a second time
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the Windows XP installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          XP_TAG: v1.0.3
+          XP_FILE: DDT4ALL-Windows-Installer-v1.0.3_Windows-XP.exe
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$XP_TAG" > xp.json
+          digest="$(jq -r --arg f "$XP_FILE" '.assets[] | select(.name == $f) | .digest' xp.json)"
+          [[ "$digest" == sha256:* ]]
+          gh release download "$XP_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$XP_FILE"
+          echo "${digest#sha256:}  $XP_FILE" | sha256sum --check
+          mkdir -p release-assets
+          mv "$XP_FILE" release-assets/
+          {
+            echo
+            echo "### Windows XP"
+            echo "\`$XP_FILE\` is the last version that runs on Windows XP, unchanged since [DDT4All $XP_TAG]($(jq -r .html_url xp.json)): it does not have the changes of this release."
+            echo
+            echo "Only for those who must keep an old Windows XP computer (32 or 64 bits): it brings its own Python 2.7 and PyQt4, nothing else to install."
+            echo "Python 2 is not supported anymore and this version gets no fixes. On any newer Windows, use the x64 or x86 installer above."
+          } > xp-notes.md
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: release-assets/DDT4ALL-Windows-Installer-*_Windows-XP.exe
+          body_path: xp-notes.md
+          append_body: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
+
