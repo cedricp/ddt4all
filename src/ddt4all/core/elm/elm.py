@@ -1917,6 +1917,8 @@ class ELM:
         self.cmd("AT IB10")                         # baud rate 10400
         self.cmd("AT ST FF")                        # set timeout to 1 second
         self.cmd("AT AT 0")                         # disable adaptive timing
+        self.cmd("AT H0")                           # headers off
+        self.cmd("AT AL")                           # Allow Long (>7 byte) messages
 
         if options.opt_si:
             self.cmd("AT SP 4")                     # slow init mode 4

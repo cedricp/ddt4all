@@ -869,6 +869,13 @@ class MainWidget(widgets.QMainWindow):
             self.logview.append(_("Scanning DoIP") + " -> " + project)
             self.ecu_scan.scan_doip(self.progressstatus, self.infostatus, project)
 
+        # Clear previous results, otherwise every new scan appends duplicates
+        self.treeview_ecu.clear()
+        self.treeview_params.clear()
+        self.ecunamemap = {}
+        if self.paramview:
+            self.paramview.init(None)
+
         for ecu in self.ecu_scan.ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
