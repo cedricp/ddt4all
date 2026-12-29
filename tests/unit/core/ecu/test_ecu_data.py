@@ -52,3 +52,44 @@ def test_get_hex_value_little_endian_respects_bit_offset():
 
     assert data.getHexValue("FF 01", item, "Big") == "fe"
     assert data.getHexValue("FF", item, "Big") is None
+
+
+@pytest.mark.parametrize(
+    "scaling",
+    [
+        {"step": 0.1, "format": "0.0"},
+        {"step": 0.4, "format": "0.0"},
+        {"step": 0.05, "format": "0.00"},
+        {"divideby": 100.0, "format": "0.00"},
+        {"step": 0.75, "offset": -48.0, "format": "0.00"},
+        {"signed": True},
+        {"signed": True, "divideby": 10.0, "format": "0.0"},
+    ],
+)
+@pytest.mark.parametrize("endian", ["Big", "Little"])
+def test_set_value_keeps_a_displayed_scaled_value(scaling, endian):
+    data = EcuData({"bitscount": 8, "scaled": True, **scaling})
+    item = DataItem({"firstbyte": 1, "endian": endian}, "")
+
+    for raw in range(256):
+        stream = ["%02X" % raw]
+        displayed = data.getDisplayValue(stream[0], item, "Big")
+        assert data.setValue(displayed, ["00"], item, "Big") == stream
+
+
+def test_set_value_writes_negative_values_as_twos_complement():
+    data = EcuData({"bitscount": 16, "bytescount": 2, "scaled": True, "signed": True, "divideby": 10.0})
+    item = DataItem({"firstbyte": 1}, "")
+
+    assert data.setValue("-10", ["00", "00"], item, "Big") == ["FF", "9C"]
+
+
+@pytest.mark.parametrize(
+    ("signed", "value"),
+    [(False, "256"), (False, "-1"), (True, "256"), (True, "-129")],
+)
+def test_set_value_refuses_scaled_values_that_do_not_fit(signed, value):
+    data = EcuData({"bitscount": 8, "scaled": True, "signed": signed})
+    item = DataItem({"firstbyte": 1}, "")
+
+    assert data.setValue(value, ["12"], item, "Big") is None
