@@ -1,0 +1,57 @@
+name: uv lockfile
+
+on:
+  pull_request:
+    branches: [ master ]
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/uv-lock.yml
+  push:
+    branches: [ master ]
+    paths:
+      - pyproject.toml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Check lockfile
+        run: uv lock --check
+
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Refresh lockfile
+        run: uv lock
+
+      - name: Open lockfile pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "chore(uv): refresh uv.lock"
+          title: "chore(uv): refresh uv.lock"
+          branch: chore/uv-lock
