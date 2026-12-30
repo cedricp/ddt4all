@@ -213,6 +213,39 @@ pip install -e ".[dev,can,network,bluetooth]"
 pip install "PyQt5>=5.15,<5.16" "PyQtWebEngine>=5.15,<5.16" pyserial==3.5 pyusb==1.2.1 crcmod==1.7 polib platformdirs
 ```
 
+### With uv
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
+
+```bash
+uv sync
+uv run ddt4all
+```
+
+`uv sync` creates `.venv` and installs the package from `pyproject.toml`. `uv run` launches the app without activating the environment.
+
+Optional extras:
+
+```bash
+uv sync --extra dev                    # pytest, linting
+uv sync --extra can                    # python-can, obd
+uv sync --extra network                # requests, websockets
+uv sync --extra bluetooth              # pybluez / bleak
+# all together:
+uv sync --extra dev --extra can --extra network --extra bluetooth
+```
+
+On Windows, uv installs the last PyQt5 / Qt wheels published for that platform.
+
+### With uvx / uv tool
+
+Install from the upstream `master` branch without cloning the repo:
+
+```bash
+uv tool install --from git+https://github.com/cedricp/ddt4all@master ddt4all
+ddt4all
+```
+
 ---
 
 ## Platform notes
