@@ -8,6 +8,7 @@ from ddt4all.ui.displaymod.style_label import StyleLabel
 from ddt4all.ui.utils import (
     colorConvert,
     fontStyle,
+    fitFont,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -86,7 +87,7 @@ class DisplayWidget(widgets.QWidget):
         color = display.getAttribute("Color")
         width = int(display.getAttribute("Width")) / self.uiscale
         rect = getRectangleXML(getChildNodesByName(display, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(display, self.uiscale)
+        qfnt = fitFont(getXMLFont(display, self.uiscale), rect['height'])
         if req_name not in self.ecurequestsparser.requests:
             print(_("No request named"), req_name)
             return
@@ -164,7 +165,7 @@ class DisplayWidget(widgets.QWidget):
         color = display['color']
         width = display['width'] / self.uiscale
         rect = display['rect']
-        qfnt = jsonFont(display['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(display['font'], self.uiscale), rect['height'] / self.uiscale)
         fontcolor = display['fontcolor']
 
         req = self.ecurequestsparser.requests[req_name]

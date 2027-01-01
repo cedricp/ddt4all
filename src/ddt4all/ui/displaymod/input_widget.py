@@ -9,6 +9,7 @@ from ddt4all.ui.utils import (
     getXMLFont,
     SCREEN_BOX_STYLE,
     colorConvert,
+    fitFont,
     fontStyle,
     unicode,
     getFontColor,
@@ -93,7 +94,7 @@ class InputWidget(widgets.QWidget):
         color = input.getAttribute("Color")
         width = int(input.getAttribute("Width")) / self.uiscale
         rect = getRectangleXML(getChildNodesByName(input, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(input, self.uiscale)
+        qfnt = fitFont(getXMLFont(input, self.uiscale), rect['height'] - 2)
 
         if not color:
             color = 0xAAAAAA
@@ -161,7 +162,7 @@ class InputWidget(widgets.QWidget):
         color = jsoninput['color']
         width = int(jsoninput['width'] / self.uiscale)
         rect = jsoninput['rect']
-        qfnt = jsonFont(jsoninput['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(jsoninput['font'], self.uiscale), rect['height'] / self.uiscale - 2)
         fntcolor = jsoninput['fontcolor']
 
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)

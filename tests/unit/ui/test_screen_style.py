@@ -11,6 +11,9 @@ from ddt4all.ui.displaymod.button_request import ButtonRequest
 from ddt4all.ui.displaymod.display_widget import DisplayWidget
 from ddt4all.ui.displaymod.input_widget import InputWidget
 from ddt4all.ui.displaymod.label_widget import LabelWidget
+from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
+from ddt4all.ui.parameters.param_widget import ParamWidget
+from ddt4all.ui.utils import fitFont, jsonFont
 
 THEME = """QWidget { color: #010203; background-color: #040506; font-family: "Courier New"; font-size: 30pt; }
 QLineEdit, QComboBox, QPushButton { border: 9px solid #ff00ff; padding: 9px; min-width: 300px; }"""
@@ -57,7 +60,39 @@ def test_theme_does_not_change_the_screens(qapp, name):
                     continue
                 child.ensurePolished()
                 font = child.font()
-                assert (font.family(), font.pixelSize(), font.bold(), font.italic()) == ("Arial", 14, True, True)
+                assert (font.family(), font.pixelSize(), font.bold(), font.italic()) == ("Arial", 20, True, True)
         assert images[0] == images[1]
     finally:
         qapp.setStyleSheet(previous)
+
+
+@pytest.mark.parametrize("scale, size", [(8, 20), (12, 13), (20, 8)])
+def test_font_follows_the_zoom(qapp, scale, size):
+    font = jsonFont({"name": "Ms Sans Serif", "size": 8.0}, scale)
+    assert (font.family(), font.pixelSize()) == ("Microsoft Sans Serif", size)
+
+
+def test_font_is_reduced_in_low_boxes(qapp):
+    font = jsonFont({"name": "Arial", "size": 10.0}, 10)
+    assert fitFont(font, 100).pixelSize() == 20
+    assert 14 <= fitFont(font, 18).pixelSize() < 20
+    assert fitFont(font, 1).pixelSize() == 14
+
+
+def test_screens_do_not_become_wider(qapp):
+    """Each opened screen was 50 pixels wider than the previous one."""
+    area = widgets.QScrollArea()
+    area.resize(600, 400)
+    holder = widgets.QWidget()
+    holder.scrollarea = area
+    widths = []
+    for content in (9000, 2000, 2000, 9000):
+        screen = {"width": content, "height": 1000, "color": "rgb(0,0,0)", "presend": []}
+        holder.panel = ScreenWidget(holder, 10)
+        holder.panel.initJson(screen)
+        holder.resize(holder.panel.content_width + SCREEN_MARGIN, 150)
+        ParamWidget.fit_width(holder)
+        widths.append(holder.width())
+        assert screen["width"] == content
+    full = area.maximumViewportSize().width()
+    assert widths == [950, full, full, 950]

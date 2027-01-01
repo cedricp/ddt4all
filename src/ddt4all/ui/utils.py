@@ -58,21 +58,7 @@ def getFontXML(xml):
 
 
 def getXMLFont(xml, scale=1):
-    font = getChildNodesByName(xml, "Font")[0]
-    font_name = font.getAttribute("Name")
-    font_size = float(font.getAttribute("Size").replace(',', '.'))
-    if sys.platform[:3] == "dar":
-        font_name = "Arial"
-        font_size = 11
-    font_bold = font.getAttribute("Bold") or font.getAttribute("bold")
-    font_italic = font.getAttribute("Italic")
-
-    weight = gui.QFont.Bold if font_bold == '1' else gui.QFont.Normal
-
-    font_size: float = font_size / float(scale) * 14.
-    qfnt = gui.QFont(font_name, int(font_size), weight, font_italic == '1')
-    qfnt.setPixelSize(int(font_size))
-    return qfnt
+    return jsonFont(getFontXML(xml), scale)
 
 
 # The style sheet of the application (*.qss) must not change the ECU screens, which have
@@ -80,6 +66,18 @@ def getXMLFont(xml, scale=1):
 # of the screen widgets.
 SCREEN_BOX_STYLE = ("border: 1px solid #808080; border-radius: 0px; padding: 0px; "
                     "min-width: 0px; max-width: 16777215px;")
+
+
+TWIPS_PER_POINT = 20
+
+
+def fitFont(qfnt, height):
+    """Reduce the font, by 30% at most, if a line of text is higher than its box."""
+    qfnt = gui.QFont(qfnt)
+    smallest = max(int(qfnt.pixelSize() * 0.7), 1)
+    while qfnt.pixelSize() > smallest and gui.QFontMetrics(qfnt).height() > height + 1:
+        qfnt.setPixelSize(qfnt.pixelSize() - 1)
+    return qfnt
 
 
 def fontStyle(qfnt):
@@ -93,7 +91,10 @@ def jsonFont(fnt, scale):
     font_size = fnt['size']
     if sys.platform[:3] == "dar":
         font_name = "Arial"
-        font_size = 11
+        font_size = 8
+    elif font_name.lower() == "ms sans serif":
+        # Bitmap font, which has only a few sizes: use the scalable one, with the same widths
+        font_name = "Microsoft Sans Serif"
     if 'bold' in fnt:
         font_bold = fnt['bold']
     else:
@@ -105,7 +106,8 @@ def jsonFont(fnt, scale):
 
     weight = gui.QFont.Bold if font_bold == '1' else gui.QFont.Normal
 
-    font_size = int(font_size / float(scale) * 14.)
+    # The screens are in twips: 20 for each point of the font
+    font_size = max(round(font_size * TWIPS_PER_POINT / float(scale)), 1)
 
     qfnt = gui.QFont(font_name, font_size, weight, font_italic == '1')
     qfnt.setPixelSize(font_size)

@@ -1147,15 +1147,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.paramview.pagename = screen
         inited = self.paramview.init(screen, self.screenlogfile)
-        
-        # Adjust screen width to use full viewport width while preserving vertical scrolling
-        if inited and hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
-        
+
         self.diagaction.setEnabled(inited)
         self.hexinput.setEnabled(inited)
         self.cominput.setEnabled(inited)
@@ -1187,12 +1179,8 @@ class MainWidget(widgets.QMainWindow):
         super(MainWidget, self).resizeEvent(event)
         
         # Adjust screen width when window is resized
-        if hasattr(self, 'paramview') and self.paramview and hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
+        if getattr(self, 'paramview', None):
+            self.paramview.fit_width()
 
     def changeECU(self, index):
         item = self.treeview_ecu.model().itemData(index)
@@ -1272,15 +1260,7 @@ class MainWidget(widgets.QMainWindow):
         self.paramview.uiscale = uiscale_mem
 
         self.scrollview.setWidget(self.paramview)
-        
-        # Adjust screen width to use full viewport width while preserving vertical scrolling
-        if hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
-        
+
         screens = self.paramview.categories.keys()
         self.screennames = []
         for screen in screens:

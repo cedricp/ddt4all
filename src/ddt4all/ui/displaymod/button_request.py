@@ -9,6 +9,7 @@ import ddt4all.options as options
 from ddt4all.ui.utils import (
     SCREEN_BOX_STYLE,
     fontStyle,
+    fitFont,
     jsonFont,
     getChildNodesByName,
     getRectangleXML,
@@ -45,7 +46,7 @@ class ButtonRequest(widgets.QPushButton):
     def initXML(self, xmldata):
         text = xmldata.getAttribute("Text")
         rect = getRectangleXML(getChildNodesByName(xmldata, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(xmldata, self.uiscale)
+        qfnt = fitFont(getXMLFont(xmldata, self.uiscale), rect['height'] - 2)
         self.messages = getChildNodesByName(xmldata, "Message")
         as_picture = False
 
@@ -79,7 +80,7 @@ class ButtonRequest(widgets.QPushButton):
     def initJson(self, jsdata):
         text = jsdata['text']
         rect = jsdata['rect']
-        qfnt = jsonFont(jsdata['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(jsdata['font'], self.uiscale), rect['height'] / self.uiscale - 2)
         self.messages = jsdata['messages']
         as_picture = False
 

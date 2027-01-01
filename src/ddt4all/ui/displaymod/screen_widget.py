@@ -5,6 +5,10 @@ from ddt4all.ui.utils import (
     getChildNodesByName,
 )
 
+# Added around the screen by ParamWidget
+SCREEN_MARGIN = 50
+
+
 class ScreenWidget(widgets.QFrame):
     def __init__(self, parent, uiscale):
         super(ScreenWidget, self).__init__(parent)
@@ -14,6 +18,8 @@ class ScreenWidget(widgets.QFrame):
         self.setContentsMargins(0, 0, 0, 0)
         self.screen_height = 0
         self.screen_width = 0
+        # Width in the ECU file, screen_width is the displayed one
+        self.content_width = 0
         self.presend = []
         self.toggle_selected(False)
 
@@ -33,19 +39,7 @@ class ScreenWidget(widgets.QFrame):
         self.screen_height = int(int(xmldata.getAttribute("Height")) / self.uiscale)
         self.setStyleSheet("background-color: %s" % self.screencolor)
         
-        # Use full width of scroll area viewport if available, otherwise use XML width
-        parent = self.parent()
-        if parent:
-            # Check if parent is a QScrollArea or has a viewport
-            if hasattr(parent, 'viewport'):
-                viewport_width = parent.viewport().width()
-                if viewport_width > self.screen_width:
-                    self.screen_width = viewport_width
-            elif hasattr(parent, 'width'):
-                parent_width = parent.width()
-                if parent_width > self.screen_width:
-                    self.screen_width = parent_width
-        
+        self.content_width = self.screen_width
         self.resize(self.screen_width, self.screen_height)
 
         for elem in getChildNodesByName(xmldata, u"Send"):
@@ -58,19 +52,7 @@ class ScreenWidget(widgets.QFrame):
         self.screen_height = int(int(jsdata['height']) / self.uiscale)
         self.setStyleSheet("background-color: %s" % jsdata['color'])
         
-        # Use full width of scroll area viewport if available, otherwise use JSON width
-        parent = self.parent()
-        if parent:
-            # Check if parent is a QScrollArea or has a viewport
-            if hasattr(parent, 'viewport'):
-                viewport_width = parent.viewport().width()
-                if viewport_width > self.screen_width:
-                    self.screen_width = viewport_width
-            elif hasattr(parent, 'width'):
-                parent_width = parent.width()
-                if parent_width > self.screen_width:
-                    self.screen_width = parent_width
-        
+        self.content_width = self.screen_width
         self.resize(self.screen_width, self.screen_height)
         self.presend = jsdata['presend']
         self.jsondata = jsdata

@@ -17,7 +17,7 @@ from ddt4all.ui.displaymod.button_request import ButtonRequest
 from ddt4all.ui.displaymod.display_widget import DisplayWidget
 from ddt4all.ui.displaymod.input_widget import InputWidget
 from ddt4all.ui.displaymod.label_widget import LabelWidget
-from ddt4all.ui.displaymod.screen_widget import ScreenWidget
+from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
 from ddt4all.ui.parameters.ecu_command import EcuCommand
 from ddt4all.ui.utils import PATH_PNG_ODB
 import ddt4all.version as version
@@ -807,6 +807,17 @@ class ParamWidget(widgets.QWidget):
     def reinitScreen(self):
         self.init(self.current_screen)
 
+    def fit_width(self):
+        """Use the full width of the window, or the one of the screen if it is larger."""
+        if not self.panel:
+            return
+        available = self.scrollarea.maximumViewportSize()
+        width = available.width()
+        if self.height() > available.height():
+            width -= self.scrollarea.verticalScrollBar().sizeHint().width()
+        # The layout resizes the panel, without changing the width kept in the ECU file
+        self.resize(max(width, self.panel.content_width + SCREEN_MARGIN), self.height())
+
     def initScreen(self, screen_name):
         self.movingwidgets = []
         self.sliding = False
@@ -833,7 +844,8 @@ class ParamWidget(widgets.QWidget):
             self.panel.initJson(screen)
 
         self.setContentsMargins(0, 0, 0, 0)
-        self.resize(self.panel.screen_width + 50, self.panel.screen_height + 50)
+        self.resize(self.panel.content_width + SCREEN_MARGIN, self.panel.screen_height + SCREEN_MARGIN)
+        self.fit_width()
 
         self.drawLabels(screen)
         self.drawDisplays(screen)
