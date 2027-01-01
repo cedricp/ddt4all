@@ -4,6 +4,8 @@ import string
 import PyQt5.QtCore as core
 import PyQt5.QtWidgets as widgets
 
+from ddt4all.ui.theme import ThemeLabel, color
+
 class BitContainer(widgets.QFrame):
     def __init__(self, data, num, parent=None):
         super(BitContainer, self).__init__(parent)
@@ -27,12 +29,11 @@ class BitContainer(widgets.QFrame):
                 cb.setChecked(True)
             self.checkboxes.append(cb)
             cblayout.addWidget(cb)
-            cb.setStyleSheet("color: green")
 
         label = widgets.QLabel(str(num + 1).zfill(2))
         label.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
 
-        self.labelvaluehex = widgets.QLabel("$00")
+        self.labelvaluehex = ThemeLabel("$00")
         self.labelvaluehex.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
 
         self.layout.addWidget(label)
@@ -68,9 +69,9 @@ class BitContainer(widgets.QFrame):
         binary = bin(int("0x" + byte, 16))[2:].zfill(8)
         for i in range(8):
             if binary[i] == "1":
-                self.checkboxes[i].setStyleSheet("border: 1px solid #00FF00;")
+                self.checkboxes[i].setStyleSheet("border: 1px solid %s;" % color("green"))
             else:
-                self.checkboxes[i].setStyleSheet("border: 1px solid #FFFFFF;")
+                self.checkboxes[i].setStyleSheet("border: 1px solid %s;" % color("border"))
 
 
 def decode_hex(string):

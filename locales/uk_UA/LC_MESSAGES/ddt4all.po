@@ -1980,6 +1980,9 @@ msgstr "За назвою автомобіля"
 msgid "Theme"
 msgstr "Тема"
 
+msgid "System Theme"
+msgstr "Системна тема"
+
 msgid "Dark Theme"
 msgstr "Темна тема"
 
@@ -2195,9 +2198,6 @@ msgstr ""
 
 msgid "Enable CAN2"
 msgstr "Увімкнути CAN2"
-
-msgid "Dark style"
-msgstr "Темний стиль"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Таймаут сокета WiFi"

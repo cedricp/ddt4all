@@ -23,6 +23,7 @@ from ddt4all.core.j2534.j2534_device import (
     J2534Lib,
     scan_j2534_devices,
 )
+from ddt4all.ui.theme import set_item_background
 
 try:
     from ddt4all.ui.main_window.icons_paths import ICON_J2534
@@ -196,7 +197,7 @@ class J2534TileMixin:
 
             item = widgets.QListWidgetItem(self.listview)
             item.setText(text)
-            item.setBackground(gui.QColor(*_STATUS_COLORS.get(entry.get("status"), (192, 192, 192))))
+            set_item_background(item, *_STATUS_COLORS.get(entry.get("status"), (192, 192, 192)))
             if entry.get("message"):
                 item.setToolTip(entry["message"])
             if entry.get("status") == "online":

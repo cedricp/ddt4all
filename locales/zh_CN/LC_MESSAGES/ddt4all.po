@@ -1934,6 +1934,9 @@ msgstr "按车型名称"
 msgid "Theme"
 msgstr "主题"
 
+msgid "System Theme"
+msgstr "系统主题"
+
 msgid "Dark Theme"
 msgstr "暗黑主题"
 
@@ -2148,9 +2151,6 @@ msgstr "我了解使用不当可能会损坏我的车辆。"
 
 msgid "Enable CAN2"
 msgstr "启用 CAN2 总线"
-
-msgid "Dark style"
-msgstr "暗黑风格"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi Socket 超时时间"

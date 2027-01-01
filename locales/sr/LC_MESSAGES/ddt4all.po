@@ -1970,6 +1970,9 @@ msgstr "Po imenu automobila"
 msgid "Theme"
 msgstr "Tema"
 
+msgid "System Theme"
+msgstr "Sistemska tema"
+
 msgid "Dark Theme"
 msgstr "Tamna tema"
 
@@ -2184,9 +2187,6 @@ msgstr "Prihvatam da nepravilna upotreba može oštetiti moje vozilo."
 
 msgid "Enable CAN2"
 msgstr "Omogući CAN2"
-
-msgid "Dark style"
-msgstr "Tamni stil"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Timeout WiFi soketa"

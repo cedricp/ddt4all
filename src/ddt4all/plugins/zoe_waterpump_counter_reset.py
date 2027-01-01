@@ -15,6 +15,7 @@ from PyQt5.QtWidgets import (
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
@@ -73,12 +74,12 @@ class Virginizer(gui.QDialog):
         # Add table to layout
         layout.addWidget(self.table)
 
-        infos = gui.QLabel(_("Zoe water pump counters<br>"
+        infos = ThemeLabel(_("Zoe water pump counters<br>"
                              "<font color='red'>THIS PLUGIN WILL ERASE WATER PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
 
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("Check values"))
-        self.status_check = gui.QLabel(_("Waiting action"))
+        self.status_check = ThemeLabel(_("Waiting action"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Reset all counters"))
         layout.addWidget(infos)

@@ -288,7 +288,7 @@ class ParamEditor(widgets.QFrame):
         if not self.current_request:
             return
 
-        self.inputreq.setStyleSheet("background-color: red")
+        self.inputreq.setStyleSheet("background-color: #b3001b; color: white")
 
         try:
             text = str(self.inputreq.text())
@@ -304,7 +304,7 @@ class ParamEditor(widgets.QFrame):
         if self.currentdataitem:
             self.update_bitview_value(self.currentdataitem)
 
-        self.inputreq.setStyleSheet("background-color: green")
+        self.inputreq.setStyleSheet("background-color: #0a6b1f; color: white")
 
         if self.send:
             self.current_request.sentbytes = text

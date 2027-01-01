@@ -1972,6 +1972,9 @@ msgstr "Op autonaam"
 msgid "Theme"
 msgstr "Thema"
 
+msgid "System Theme"
+msgstr "Systeemthema"
+
 msgid "Dark Theme"
 msgstr "Donker thema"
 
@@ -2187,9 +2190,6 @@ msgstr "Ik erken dat onjuist gebruik schade aan mijn voertuig kan veroorzaken."
 
 msgid "Enable CAN2"
 msgstr "CAN2 inschakelen"
-
-msgid "Dark style"
-msgstr "Donkere stijl"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi-socket-time-out"

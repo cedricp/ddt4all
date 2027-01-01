@@ -1980,6 +1980,9 @@ msgstr "Autónév szerint"
 msgid "Theme"
 msgstr "Téma"
 
+msgid "System Theme"
+msgstr "Rendszertéma"
+
 msgid "Dark Theme"
 msgstr "Sötét téma"
 
@@ -2195,9 +2198,6 @@ msgstr ""
 
 msgid "Enable CAN2"
 msgstr "CAN2 engedélyezése"
-
-msgid "Dark style"
-msgstr "Sötét stílus"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi socket időtúllépése"

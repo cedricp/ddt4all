@@ -1981,6 +1981,9 @@ msgstr "Według nazwy samochodu"
 msgid "Theme"
 msgstr "Motyw"
 
+msgid "System Theme"
+msgstr "Motyw systemowy"
+
 msgid "Dark Theme"
 msgstr "Ciemny motyw"
 
@@ -2196,9 +2199,6 @@ msgstr ""
 
 msgid "Enable CAN2"
 msgstr "Włącz CAN2"
-
-msgid "Dark style"
-msgstr "Ciemny styl"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Limit czasu gniazda WiFi"

@@ -86,6 +86,7 @@ class InputWidget(widgets.QWidget):
             "QLineEdit, QComboBox { %s }"
             "QComboBox QAbstractItemView { border: 1px solid #808080;"
             " selection-background-color: #0078d4; selection-color: #ffffff; }"
+            "QComboBox::down-arrow { image: url(\":/icons/down_arrow-n.png\"); }"
             % (fontStyle(qfnt), SCREEN_BOX_STYLE))
 
     def initXML(self, input, inputdict):

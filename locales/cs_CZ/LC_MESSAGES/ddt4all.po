@@ -1972,6 +1972,9 @@ msgstr "Podle názvu auta"
 msgid "Theme"
 msgstr "Téma"
 
+msgid "System Theme"
+msgstr "Motiv systému"
+
 msgid "Dark Theme"
 msgstr "Tmavé téma"
 
@@ -2186,9 +2189,6 @@ msgstr "Beru na vědomí, že nesprávné použití může poškodit mé vozidlo
 
 msgid "Enable CAN2"
 msgstr "Povolit CAN2"
-
-msgid "Dark style"
-msgstr "Tmavý styl"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Časový limit WiFi socketu"

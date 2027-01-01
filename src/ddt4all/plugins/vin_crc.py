@@ -12,6 +12,7 @@ import PyQt5.QtWidgets as gui
 import crcmod.predefined
 
 import ddt4all.options as options
+from ddt4all.ui.theme import color
 
 _ = options.translator('ddt4all')
 
@@ -43,7 +44,7 @@ class CrcWidget(gui.QDialog):
         layout = gui.QVBoxLayout()
         self.input = gui.QLineEdit()
         self.output = gui.QLineEdit()
-        self.output.setStyleSheet("QLineEdit { color: rgb(255, 0, 0); }")
+        self.output.setStyleSheet("QLineEdit { color: %s; }" % color("red"))
         info = gui.QLabel(_("CRC CALCULATOR"))
         info.setAlignment(core.Qt.AlignHCenter)
         self.output.setAlignment(core.Qt.AlignHCenter)

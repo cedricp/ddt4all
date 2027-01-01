@@ -42,10 +42,10 @@ from ddt4all.ui.main_window.icons_paths import (
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
     isWritable,
-    scan_color,
     set_theme_style
 )
 from ddt4all.ui.parameters.param_widget import ParamWidget
+from ddt4all.ui.theme import ThemeTextEdit, color, notifier
 from ddt4all.ui.sniffer.sniffer import Sniffer
 import ddt4all.version as version
 
@@ -217,7 +217,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.treedock_logs = widgets.QDockWidget(self)
         self.treedock_logs.setWindowTitle(_("Logs Window"))
-        self.logview = widgets.QTextEdit()
+        self.logview = ThemeTextEdit()
         self.logview.setReadOnly(True)
         if self.database_info:
             self.logview.append(self.database_info)
@@ -252,10 +252,7 @@ class MainWidget(widgets.QMainWindow):
         self.log.setCheckable(True)
         self.log.setChecked(options.log_all)
         self.log.triggered.connect(self.changeLogMode)
-        if options.dark_mode:
-            self.expert = widgets.QAction(gui.QIcon(ICON_EXPERT_B), _("Expert mode (enable writing)"), self)
-        else:
-            self.expert = widgets.QAction(gui.QIcon(ICON_EXPERT), _("Expert mode (enable writing)"), self)
+        self.expert = widgets.QAction(_("Expert mode (enable writing)"), self)
         self.expert.setCheckable(True)
         self.expert.setChecked(options.promode)
         self.expert.triggered.connect(self.changeUserMode)
@@ -396,6 +393,8 @@ class MainWidget(widgets.QMainWindow):
 
         # Theme menu (moved under View menu) with explicit Dark/Light selection
         theme_menu = view_menu.addMenu(_("Theme"))
+        theme_system_action = widgets.QAction(_("System Theme"), theme_menu)
+        theme_system_action.setCheckable(True)
         theme_dark_action = widgets.QAction(_("Dark Theme"), theme_menu)
         theme_dark_action.setCheckable(True)
         theme_light_action = widgets.QAction(_("Light Theme"), theme_menu)
@@ -413,22 +412,14 @@ class MainWidget(widgets.QMainWindow):
 
         # Group theme actions so only one can be active
         theme_action_group = widgets.QActionGroup(self)
-        theme_action_group.addAction(theme_dark_action)
-        theme_action_group.addAction(theme_light_action)
         theme_action_group.setExclusive(True)
-
-        # Set initial checked state
-        if options.dark_mode:
-            theme_dark_action.setChecked(True)
-        else:
-            theme_light_action.setChecked(True)
-
-        # Connect actions to set the theme explicitly
-        theme_dark_action.triggered.connect(lambda checked: set_theme_style(app, 2))
-        theme_light_action.triggered.connect(lambda checked: set_theme_style(app, 0))
-
-        theme_menu.addAction(theme_dark_action)
-        theme_menu.addAction(theme_light_action)
+        self.theme_actions = {"system": theme_system_action, "dark": theme_dark_action, "light": theme_light_action}
+        for name, action in self.theme_actions.items():
+            theme_action_group.addAction(action)
+            theme_menu.addAction(action)
+            action.triggered.connect(lambda checked, theme_name=name: set_theme_style(app, theme_name))
+        self.theme_changed()
+        notifier.changed.connect(self.theme_changed)
 
         actionmenu = self.screenmenu.addMenu(_("Action"))
         cat_action = widgets.QAction(_("New Category"), actionmenu)
@@ -657,7 +648,11 @@ class MainWidget(widgets.QMainWindow):
     def toggle_theme(self):
         """Toggle theme between light and dark"""
         new_theme = not options.dark_mode
-        set_theme_style(app=self.app, onoff=2 if new_theme else 0)
+        set_theme_style(self.app, "dark" if new_theme else "light")
+
+    def theme_changed(self):
+        self.theme_actions.get(options.configuration.get("theme"), self.theme_actions["light"]).setChecked(True)
+        self.expert.setIcon(gui.QIcon(ICON_EXPERT_B if options.dark_mode else ICON_EXPERT))
         
     def show_options_dialog(self):
         """Show options dialog for device settings"""
@@ -907,15 +902,15 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(scan_color("xml"))
+                item.setForeground(gui.QColor(color("yellow")))
             else:
-                item.setForeground(scan_color("json"))
+                item.setForeground(gui.QColor(color("green")))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(scan_color("approximate"))
+            item.setForeground(gui.QColor(color("blue")))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)
@@ -985,15 +980,15 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(scan_color("xml"))
+                item.setForeground(gui.QColor(color("yellow")))
             else:
-                item.setForeground(scan_color("json"))
+                item.setForeground(gui.QColor(color("green")))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(scan_color("approximate"))
+            item.setForeground(gui.QColor(color("blue")))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)
@@ -1007,10 +1002,10 @@ class MainWidget(widgets.QMainWindow):
             self.connectedstatus.setText(_("EDITION MODE"))
             return
         if on:
-            self.connectedstatus.setStyleSheet("background-color : green; color: black")
+            self.connectedstatus.setStyleSheet("background-color : #2ecc40; color: black")
             self.connectedstatus.setText(_("CONNECTED"))
         else:
-            self.connectedstatus.setStyleSheet("background-color : red; color: black")
+            self.connectedstatus.setStyleSheet("background-color : #ff6b6b; color: black")
             self.connectedstatus.setText(_("DISCONNECTED"))
 
     def saveEcus(self):

@@ -1784,6 +1784,9 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+msgid "System Theme"
+msgstr ""
+
 msgid "Dark Theme"
 msgstr ""
 
@@ -1997,9 +2000,6 @@ msgid "I acknowledge that improper use may cause damage to my vehicle."
 msgstr ""
 
 msgid "Enable CAN2"
-msgstr ""
-
-msgid "Dark style"
 msgstr ""
 
 msgid "WiFi Socket-TimeOut"

@@ -1994,6 +1994,9 @@ msgstr "Par nom de voiture"
 msgid "Theme"
 msgstr "Thème"
 
+msgid "System Theme"
+msgstr "Thème du système"
+
 msgid "Dark Theme"
 msgstr "Thème sombre"
 
@@ -2210,9 +2213,6 @@ msgstr "Je reconnais qu'une mauvaise utilisation peut endommager mon véhicule."
 
 msgid "Enable CAN2"
 msgstr "Activer CAN2"
-
-msgid "Dark style"
-msgstr "Style sombre"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Délai d'expiration du socket WiFi"

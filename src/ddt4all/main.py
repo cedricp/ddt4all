@@ -104,12 +104,14 @@ def main(argv=None) -> int:
     try:
         with open(get_config_dir() / "config.json", "r", encoding="UTF-8") as f:
             configuration = json.loads(f.read())
-        set_theme_style(app, 2 if configuration.get("dark") else 0)
+        set_theme_style(app, configuration.get("theme", "dark" if configuration.get("dark") else "light"))
         set_socket_timeout(1 if configuration.get("socket_timeout") else 0)
     except (FileNotFoundError, json.JSONDecodeError, KeyError):
-        set_theme_style(app, 0)
+        set_theme_style(app, "light")
 
-    app.setStyle("plastic")
+    if os.name != "nt":
+        # Same drawing on Linux and macOS: the native style of macOS ignores parts of the style sheets
+        app.setStyle("Fusion")
 
     if os.path.exists(options.ecus_dir + '/eculist.xml'):
         print(_("Using custom DDT database"))

@@ -1968,6 +1968,9 @@ msgstr "Araç Adına Göre"
 msgid "Theme"
 msgstr "Tema"
 
+msgid "System Theme"
+msgstr "Sistem Teması"
+
 msgid "Dark Theme"
 msgstr "Karanlık Tema"
 
@@ -2182,9 +2185,6 @@ msgstr "Hatalı kullanımın aracıma zarar verebileceğini kabul ediyorum."
 
 msgid "Enable CAN2"
 msgstr "CAN2'yi etkinleştir"
-
-msgid "Dark style"
-msgstr "Karanlık stil"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi soketi zaman aşımı"

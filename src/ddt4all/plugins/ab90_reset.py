@@ -7,6 +7,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
@@ -25,12 +26,12 @@ class Virginizer(gui.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("AB90 AIRBAG Reset"))
         layout = gui.QVBoxLayout()
-        infos = gui.QLabel(_("AB90 (Clio III)/2<br>"
+        infos = ThemeLabel(_("AB90 (Clio III)/2<br>"
                              "AIRBAG VIRGINIZER<br><font color='red'>THIS PLUGIN WILL UNLOCK AIRBAG CRASH DATA<br>"
                              "GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("Check ACU Virgin"))
-        self.status_check = gui.QLabel(_("Waiting"))
+        self.status_check = ThemeLabel(_("Waiting"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Virginize ACU"))
         layout.addWidget(infos)

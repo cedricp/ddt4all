@@ -27,6 +27,7 @@ from ddt4all.ui.main_window.utils import (
     set_theme_style,
     set_socket_timeout
 )
+from ddt4all.ui.theme import ThemeTextEdit, set_item_background
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
@@ -241,14 +242,15 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         layout.addLayout(can2checklayout)
 
         darkstylelayout = widgets.QHBoxLayout()
-        self.darklayoutcheck = widgets.QCheckBox()
-        self.darklayoutcheck.setChecked(options.dark_mode)
-        self.darklayoutcheck.stateChanged.connect(
-            lambda onoff: set_theme_style(app, onoff)
+        self.themecombo = widgets.QComboBox()
+        for name, text in (("system", _("System Theme")), ("light", _("Light Theme")), ("dark", _("Dark Theme"))):
+            self.themecombo.addItem(text, name)
+        self.themecombo.setCurrentIndex(max(self.themecombo.findData(options.configuration.get("theme")), 0))
+        self.themecombo.currentIndexChanged.connect(
+            lambda index: set_theme_style(app, self.themecombo.itemData(index))
         )
-        darkstylelabel = widgets.QLabel(_("Dark style"))
-        darkstylelayout.addWidget(self.darklayoutcheck)
-        darkstylelayout.addWidget(darkstylelabel)
+        darkstylelayout.addWidget(widgets.QLabel(_("Theme")))
+        darkstylelayout.addWidget(self.themecombo)
         darkstylelayout.addStretch()
         layout.addLayout(darkstylelayout)
 
@@ -373,7 +375,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         button_layout.addWidget(button_elm_chk)
         layout.addLayout(button_layout)
 
-        self.logview = widgets.QTextEdit()
+        self.logview = ThemeTextEdit()
         layout.addWidget(self.logview)
         self.logview.hide()
 
@@ -393,7 +395,6 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
     def save_config(self):
         # Save configuration (language is already saved by real-time switching)
-        options.configuration["dark"] = options.dark_mode
         options.configuration["socket_timeout"] = options.socket_timeout
 
         # Save DoIP configuration
@@ -474,7 +475,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             # Add DoIP device to list
             item = widgets.QListWidgetItem(self.listview)
             item.setText(itemname)
-            item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
+            set_item_background(item, 150, 50, 50)  # Dark red for offline
             self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
             
             print(_("DoIP device added to list: %(ip)s:%(port)s") % {"ip": doip_ip, "port": doip_port})
@@ -628,19 +629,19 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 if is_obd_device:
                     if 'doip' in desc_lower:
                         item.setData(32, "doip")  # Qt.UserRole + 1 for device type
-                        item.setBackground(gui.QColor(135, 206, 235))  # Sky blue for DoIP
+                        set_item_background(item, 135, 206, 235)  # Sky blue for DoIP
                     else:
                         item.setData(32, "obd")  # Qt.UserRole + 1 for device type
-                        item.setBackground(gui.QColor(144, 238, 144))  # Light green for OBD
+                        set_item_background(item, 144, 238, 144)  # Light green for OBD
                     font = item.font()
                     font.setBold(True)
                     item.setFont(font)
                 elif status == "online":
-                    item.setBackground(gui.QColor(60, 179, 113))  # Medium sea green
+                    set_item_background(item, 60, 179, 113)  # Medium sea green
                 elif status == "offline":
-                    item.setBackground(gui.QColor(205, 92, 92))  # Indian red
+                    set_item_background(item, 205, 92, 92)  # Indian red
                 else:
-                    item.setBackground(gui.QColor(192, 192, 192))  # Silver
+                    set_item_background(item, 192, 192, 192)  # Silver
 
             # Auto-select first OBD device if available
             if self.listview.count() > 0 and not self.listview.currentItem():
@@ -1074,7 +1075,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 item = widgets.QListWidgetItem(self.listview)
                 itemname = f"{doip_ip}:{doip_port}[DoIP Device - {doip_ip}:{doip_port}]"
                 item.setText(itemname)
-                item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
+                set_item_background(item, 150, 50, 50)  # Dark red for offline
                 self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
             
         except Exception as e:
@@ -1127,7 +1128,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 item = widgets.QListWidgetItem(self.listview)
                 itemname = f"{doip_ip}:{doip_port}[DoIP Device - {doip_ip}:{doip_port}]"
                 item.setText(itemname)
-                item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
+                set_item_background(item, 150, 50, 50)  # Dark red for offline
                 self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
                 print(_("DoIP device updated: %(ip)s:%(port)s") % {"ip": doip_ip, "port": doip_port})
             else:

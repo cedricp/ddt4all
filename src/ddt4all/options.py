@@ -82,6 +82,7 @@ lang_list = {
 
 configuration = {
     "lang": lang_list["Default"],
+    "theme": "light",
     "dark": False,
     "socket_timeout": False,
     "device_settings": {},
@@ -118,6 +119,7 @@ def save_config():
 
 def create_new_config():
     configuration["lang"] = get_translator_lang()
+    configuration["theme"] = "light"
     configuration["dark"] = False
     configuration["socket_timeout"] = False
     configuration["device_settings"] = {}
@@ -141,6 +143,8 @@ def load_configuration():
         # load config as multiplatform (mac fix macOs load conf)
         configuration["lang"] = config.get("lang", get_translator_lang())
         configuration["dark"] = config.get("dark", False)
+        # Only "dark" in the previous versions
+        configuration["theme"] = config.get("theme", "dark" if configuration["dark"] else "light")
         configuration["socket_timeout"] = config.get("socket_timeout", False)
         
         # Load enhanced device settings with defaults

@@ -20,6 +20,7 @@ from ddt4all.ui.displaymod.label_widget import LabelWidget
 from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
 from ddt4all.ui.parameters.ecu_command import EcuCommand
 from ddt4all.ui.utils import PATH_PNG_ODB
+from ddt4all.ui.theme import ThemeTextEdit
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
@@ -1416,7 +1417,7 @@ class ParamWidget(widgets.QWidget):
         appIcon = gui.QIcon(PATH_PNG_ODB)
         self.dtcdialog.setWindowIcon(appIcon)
         self.dtcdialog.setWindowTitle(_("Diagnostic Trouble Codes"))
-        dtc_view = widgets.QTextEdit(None)
+        dtc_view = ThemeTextEdit()
         dtc_view.setReadOnly(True)
         layout = widgets.QVBoxLayout()
         self.dtcdialog.setLayout(layout)

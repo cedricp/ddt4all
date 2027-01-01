@@ -1974,6 +1974,9 @@ msgstr "După numele mașinii"
 msgid "Theme"
 msgstr "Tema"
 
+msgid "System Theme"
+msgstr "Tema sistemului"
+
 msgid "Dark Theme"
 msgstr "Temă întunecată"
 
@@ -2188,9 +2191,6 @@ msgstr "Înțeleg că utilizarea necorespunzătoare poate deteriora vehiculul me
 
 msgid "Enable CAN2"
 msgstr "Activează CAN2"
-
-msgid "Dark style"
-msgstr "Stil întunecat"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Timeout socket WiFi"

@@ -10,6 +10,7 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel, color
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
@@ -129,12 +130,12 @@ class CardProg(gui.QDialog):
         self.pininput.setInputMask("H" * 12)
         self.iskoutput = gui.QLineEdit()
         self.iskoutput.setInputMask("H" * 12)
-        self.numkeys_label = gui.QLabel("0")
+        self.numkeys_label = ThemeLabel("0")
         self.currentcardide = gui.QLineEdit()
         self.currentcardide.setReadOnly(True)
-        self.apv_status = gui.QLabel("")
+        self.apv_status = ThemeLabel("")
         self.apv_status.setAlignment(core.Qt.AlignHCenter)
-        label = gui.QLabel(_("<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED YET</font>"))
+        label = ThemeLabel(_("<font color='red'>MEGANE II CARD PROGRAMMING<br>EXPERIMENTAL : NOT TESTED YET</font>"))
         label.setAlignment(core.Qt.AlignHCenter)
         self.learnbutton = gui.QPushButton(_("LEARN"))
         self.validatebutton = gui.QPushButton(_("VALIDATE"))
@@ -151,16 +152,16 @@ class CardProg(gui.QDialog):
 
         layout = gui.QGridLayout()
         layout.addWidget(label, 0, 0, 1, 0)
-        layout.addWidget(gui.QLabel(_("ISK")), 1, 0)
+        layout.addWidget(ThemeLabel(_("ISK")), 1, 0)
         layout.addWidget(self.iskoutput, 1, 1)
-        layout.addWidget(gui.QLabel(_("PIN")), 2, 0)
+        layout.addWidget(ThemeLabel(_("PIN")), 2, 0)
         layout.addWidget(self.pininput, 2, 1)
         layout.addWidget(self.algocheck, 3, 1)
         layout.addWidget(self.apv_access_button, 4, 0, 1, 0)
         layout.addWidget(self.apv_status, 5, 0, 1, 0)
-        layout.addWidget(gui.QLabel(_("Num key learnt")), 6, 0)
+        layout.addWidget(ThemeLabel(_("Num key learnt")), 6, 0)
         layout.addWidget(self.numkeys_label, 6, 1)
-        layout.addWidget(gui.QLabel(_("CARD IDE")), 7, 0)
+        layout.addWidget(ThemeLabel(_("CARD IDE")), 7, 0)
         layout.addWidget(self.currentcardide, 7, 1)
         layout.addWidget(self.learnbutton, 8, 0, 1, 0)
         layout.addWidget(self.validatebutton, 9, 0)
@@ -194,11 +195,11 @@ class CardProg(gui.QDialog):
                 PIN = a8(ISK)
             if PIN is not None:
                 self.pininput.setText(PIN.replace(' ', ''))
-                self.iskoutput.setStyleSheet("color: green;")
+                self.iskoutput.setStyleSheet("color: %s;" % color("green"))
                 return
 
         self.pininput.setText("000000000000")
-        self.iskoutput.setStyleSheet("color: red;")
+        self.iskoutput.setStyleSheet("color: %s;" % color("red"))
 
     def learn_action(self):
         self.learn_key_request.send_request()
