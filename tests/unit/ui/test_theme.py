@@ -5,7 +5,7 @@ import re
 
 from PyQt5.QtCore import QFile, Qt
 from PyQt5.QtGui import QColor, QPalette
-from PyQt5.QtWidgets import QListWidgetItem, QScrollBar, QStyle, QStyleFactory, QStyleOptionSlider
+from PyQt5.QtWidgets import QListWidgetItem, QScrollBar, QStyle, QStyleFactory, QStyleOptionSlider, QToolButton
 import pytest
 
 import ddt4all.generated.resources_rc  # noqa: F401
@@ -195,3 +195,15 @@ def test_selected_tab_is_readable_when_disabled(dark):
     tab = rules["QTabBar::tab:selected:disabled"]
     assert selectors.index("QTabBar::tab:selected:disabled") > selectors.index("QTabBar::tab:disabled")
     assert contrast(tab["color"], tab["background-color"]) >= 4.5
+
+
+@pytest.mark.parametrize("name", ["light", "dark"])
+def test_checked_tool_buttons_have_a_plain_background(qapp, name):
+    """Without a border in the style sheet, the system draws a pattern which hides the icon."""
+    utils.set_theme_style(qapp, name)
+    button = QToolButton()
+    button.setCheckable(True)
+    button.setChecked(True)
+    button.resize(40, 40)
+    image = button.grab().toImage()
+    assert len({image.pixel(x, y) for x in range(8, 32) for y in range(8, 32)}) == 1

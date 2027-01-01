@@ -2016,6 +2016,58 @@ msgstr "Starten Sie DDT4ALL neu, um diese Datenbank zu verwenden."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "Die XML-Datenbank ist schreibgeschützt. Um dieses Steuergerät zu bearbeiten, speichern Sie es als JSON-Datei (Menü Datei)."
 
+msgid "ECU name"
+msgstr "ECU-Name"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Projects"
+msgstr "Projekte"
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Numeric decimal"
+msgstr "Dezimalzahl"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "String"
+msgstr "Zeichenkette"
+
+msgid "Hexadecimal"
+msgstr "Hexadezimal"
+
+msgid "Not found"
+msgstr "Nicht gefunden"
+
+msgid "Scan vehicle"
+msgstr "Fahrzeug scannen"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Abort"
+msgstr "Abbrechen"
+
+msgid "There was an error clearing DTC"
+msgstr "Beim Löschen der DTC ist ein Fehler aufgetreten"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU hat einen Fehler gemeldet (siehe Protokoll)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "In den Ordner %s kann nicht geschrieben werden"
+
 msgid "System Theme"
 msgstr "Systemdesign"
 

@@ -112,6 +112,7 @@ class DataEditor(widgets.QWidget):
                     appIcon = gui.QIcon(ICON_OBD)
                     msgbox.setWindowIcon(appIcon)
                     msgbox.setWindowTitle(version.__appname__)
+                    msgbox.setIcon(widgets.QMessageBox.Warning)
                     msgbox.setText(_("Data is used by request %s") % reqname)
                     msgbox.exec_()
                     return
@@ -121,6 +122,7 @@ class DataEditor(widgets.QWidget):
                     appIcon = gui.QIcon(ICON_OBD)
                     msgbox.setWindowIcon(appIcon)
                     msgbox.setWindowTitle(version.__appname__)
+                    msgbox.setIcon(widgets.QMessageBox.Warning)
                     msgbox.setText(_("Data is used by request %s") % reqname)
                     msgbox.exec_()
                     return

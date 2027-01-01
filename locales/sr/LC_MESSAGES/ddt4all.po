@@ -1993,6 +1993,58 @@ msgstr "Ponovo pokrenite DDT4ALL da biste koristili ovu bazu podataka."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "XML baza podataka je samo za čitanje. Da biste uredili ovaj ECU, sačuvajte ga kao JSON datoteku (meni Datoteka)."
 
+msgid "ECU name"
+msgstr "Naziv ECU"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projekti"
+
+msgid "Key"
+msgstr "Ključ"
+
+msgid "Value"
+msgstr "Vrednost"
+
+msgid "Numeric decimal"
+msgstr "Decimalni broj"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Niz znakova"
+
+msgid "Hexadecimal"
+msgstr "Heksadecimalno"
+
+msgid "Not found"
+msgstr "Nije pronađeno"
+
+msgid "Scan vehicle"
+msgstr "Skeniraj vozilo"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Abort"
+msgstr "Prekini"
+
+msgid "There was an error clearing DTC"
+msgstr "Došlo je do greške pri brisanju DTC"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU je vratio grešku (pogledajte dnevnik)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nije moguće pisati u fasciklu %s"
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

@@ -2011,6 +2011,58 @@ msgstr "Reinicie o DDT4ALL para usar esta base de dados."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "A base de dados XML é só de leitura. Para editar esta ECU, guarde-a como ficheiro JSON (menu Ficheiro)."
 
+msgid "ECU name"
+msgstr "Nome da ECU"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "Projects"
+msgstr "Projetos"
+
+msgid "Key"
+msgstr "Chave"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Numeric decimal"
+msgstr "Número decimal"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Cadeia de texto"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimal"
+
+msgid "Not found"
+msgstr "Não encontrado"
+
+msgid "Scan vehicle"
+msgstr "Analisar veículo"
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Abort"
+msgstr "Abortar"
+
+msgid "There was an error clearing DTC"
+msgstr "Ocorreu um erro ao apagar os DTC"
+
+msgid "ECU returned error (check logview)"
+msgstr "A ECU devolveu um erro (ver o registo)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Não é possível escrever na pasta %s"
+
 msgid "System Theme"
 msgstr "Tema do sistema"
 

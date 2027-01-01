@@ -89,81 +89,90 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         medialayout = widgets.QHBoxLayout()
         self.usbbutton = widgets.QPushButton()
         self.usbbutton.setIcon(gui.QIcon(ICON_USB))
-        self.usbbutton.setIconSize(core.QSize(60, 60))
+        self.usbbutton.setIconSize(core.QSize(52, 52))
         self.usbbutton.setFixedHeight(64)
         self.usbbutton.setFixedWidth(64)
+        self.usbbutton.setProperty("adapter", True)
         self.usbbutton.setCheckable(True)
         self.usbbutton.setToolTip(_("USB"))
         medialayout.addWidget(self.usbbutton)
 
         self.wifibutton = widgets.QPushButton()
         self.wifibutton.setIcon(gui.QIcon(ICON_WIFI))
-        self.wifibutton.setIconSize(core.QSize(60, 60))
+        self.wifibutton.setIconSize(core.QSize(52, 52))
         self.wifibutton.setFixedHeight(64)
         self.wifibutton.setFixedWidth(64)
+        self.wifibutton.setProperty("adapter", True)
         self.wifibutton.setCheckable(True)
         self.wifibutton.setToolTip(_("WiFi"))
         medialayout.addWidget(self.wifibutton)
 
         self.btbutton = widgets.QPushButton()
         self.btbutton.setIcon(gui.QIcon(ICON_BT))
-        self.btbutton.setIconSize(core.QSize(60, 60))
+        self.btbutton.setIconSize(core.QSize(52, 52))
         self.btbutton.setFixedHeight(64)
         self.btbutton.setFixedWidth(64)
+        self.btbutton.setProperty("adapter", True)
         self.btbutton.setCheckable(True)
         self.btbutton.setToolTip(_("Bluetooth"))
         medialayout.addWidget(self.btbutton)
 
         self.obdlinkbutton = widgets.QPushButton()
         self.obdlinkbutton.setIcon(gui.QIcon(ICON_OBDLINK))
-        self.obdlinkbutton.setIconSize(core.QSize(60, 60))
+        self.obdlinkbutton.setIconSize(core.QSize(52, 52))
         self.obdlinkbutton.setFixedHeight(64)
         self.obdlinkbutton.setFixedWidth(64)
+        self.obdlinkbutton.setProperty("adapter", True)
         self.obdlinkbutton.setCheckable(True)
         self.obdlinkbutton.setToolTip(_("OBDLINK SX/EX"))
         medialayout.addWidget(self.obdlinkbutton)
 
         self.elsbutton = widgets.QPushButton()
         self.elsbutton.setIcon(gui.QIcon(ICON_ELS27))
-        self.elsbutton.setIconSize(core.QSize(60, 60))
+        self.elsbutton.setIconSize(core.QSize(52, 52))
         self.elsbutton.setFixedHeight(64)
         self.elsbutton.setFixedWidth(64)
+        self.elsbutton.setProperty("adapter", True)
         self.elsbutton.setCheckable(True)
         self.elsbutton.setToolTip(_("ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"))
         medialayout.addWidget(self.elsbutton)
 
         self.vlinkerbutton = widgets.QPushButton()
         self.vlinkerbutton.setIcon(gui.QIcon(ICON_VLINKER))
-        self.vlinkerbutton.setIconSize(core.QSize(60, 60))
+        self.vlinkerbutton.setIconSize(core.QSize(52, 52))
         self.vlinkerbutton.setFixedHeight(64)
         self.vlinkerbutton.setFixedWidth(64)
+        self.vlinkerbutton.setProperty("adapter", True)
         self.vlinkerbutton.setCheckable(True)
         self.vlinkerbutton.setToolTip(_("Vlinker FS/MC"))
         medialayout.addWidget(self.vlinkerbutton)
 
         self.derelekbutton = widgets.QPushButton()
         self.derelekbutton.setIcon(gui.QIcon(ICON_DERELEK))
-        self.derelekbutton.setIconSize(core.QSize(60, 60))
+        self.derelekbutton.setIconSize(core.QSize(52, 52))
         self.derelekbutton.setFixedHeight(64)
         self.derelekbutton.setFixedWidth(64)
+        self.derelekbutton.setProperty("adapter", True)
         self.derelekbutton.setCheckable(True)
         self.derelekbutton.setToolTip(_("DERLEK USB-DIAG2/3"))
         medialayout.addWidget(self.derelekbutton)
 
         self.vgatebutton = widgets.QPushButton()
         self.vgatebutton.setIcon(gui.QIcon(ICON_VGATE))
-        self.vgatebutton.setIconSize(core.QSize(60, 60))
+        self.vgatebutton.setIconSize(core.QSize(52, 52))
         self.vgatebutton.setFixedHeight(64)
         self.vgatebutton.setFixedWidth(64)
+        self.vgatebutton.setProperty("adapter", True)
         self.vgatebutton.setCheckable(True)
         self.vgatebutton.setToolTip(_("VGate (High-Speed)"))
         medialayout.addWidget(self.vgatebutton)
 
         self.doipbutton = widgets.QPushButton()
         self.doipbutton.setIcon(gui.QIcon(ICON_DOIP))
-        self.doipbutton.setIconSize(core.QSize(60, 60))
+        self.doipbutton.setIconSize(core.QSize(52, 52))
         self.doipbutton.setFixedHeight(64)
         self.doipbutton.setFixedWidth(64)
+        self.doipbutton.setProperty("adapter", True)
         self.doipbutton.setCheckable(True)
         self.doipbutton.setToolTip(_("DoIP (Diagnostics over IP)"))
         medialayout.addWidget(self.doipbutton)
@@ -1251,10 +1260,18 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(False)
         # self.elmchk.setEnabled(False)
 
-    def connectedMode(self):
+    def showEvent(self, event):
+        # Also when it is shown again after a failed connection
+        self.timer.start()
+        super().showEvent(event)
+
+    def done(self, result):
         self.timer.stop()
         if self._scan_worker is not None and self._scan_worker.isRunning():
             self._scan_worker.wait()
+        super().done(result)
+
+    def connectedMode(self):
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
         if not self.securitycheck:
@@ -1262,13 +1279,13 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             appIcon = gui.QIcon(ICON_OBD)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Warning)
             msgbox.setText(_("You must check the recommandations"))
             msgbox.exec_()
             return
 
-        options.simulation_mode = False
-
         if self.wifibutton.isChecked():
+            options.simulation_mode = False
             self.port = str(self.wifiinput.text())
             self.selectedportspeed = self.port_speed(self.port)
             self.mode = 1
@@ -1276,6 +1293,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         else:
             currentitem = self.listview.currentItem()
             if currentitem:
+                options.simulation_mode = False
                 portinfo = currentitem.text()
                 port_data = self.ports[portinfo]
                 self.port = port_data[0]
@@ -1289,13 +1307,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 appIcon = gui.QIcon(ICON_OBD)
                 msgbox.setWindowIcon(appIcon)
                 msgbox.setWindowTitle(version.__appname__)
+                msgbox.setIcon(widgets.QMessageBox.Warning)
                 msgbox.setText(_("Please select a communication port"))
                 msgbox.exec_()
 
     def demoMode(self):
-        self.timer.stop()
-        if self._scan_worker is not None and self._scan_worker.isRunning():
-            self._scan_worker.wait()
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
         self.port = 'DUMMY'

@@ -11,7 +11,8 @@ from PyQt5.QtCore import QSortFilterProxyModel
 import ddt4all.core.ecu.ecu_database as ecudb
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
-from ddt4all.ui.main_window.icons_paths import ICON_SCAN, ICON_FIND
+from ddt4all.ui.main_window.icons_paths import ICON_FIND, ICON_FIND_B, ICON_SCAN, ICON_SCAN_B
+from ddt4all.ui.theme import notifier
 
 _ = options.translator('ddt4all')
 
@@ -63,18 +64,20 @@ class EcuList(widgets.QWidget):
 
         # Search button - focuses combo box and shows completer popup
         self.search_button = widgets.QPushButton()
-        self.search_button.setIcon(gui.QIcon(ICON_FIND))
         self.search_button.setToolTip(_("Search vehicle"))
-        self.search_button.setFixedWidth(32)
         self.search_button.clicked.connect(self._on_search_clicked)
 
-        scanbutton = widgets.QPushButton()
-        scanbutton.setIcon(gui.QIcon(ICON_SCAN))
-        scanbutton.clicked.connect(self.scanselvehicle)
+        self.scan_button = widgets.QPushButton()
+        self.scan_button.setToolTip(_("Scan vehicle"))
+        for button in (self.search_button, self.scan_button):
+            button.setIconSize(core.QSize(20, 20))
+        self.update_icons()
+        notifier.changed.connect(self.update_icons)
+        self.scan_button.clicked.connect(self.scanselvehicle)
 
         layouth.addWidget(self.search_button)
         layouth.addWidget(self.vehicle_combo, 1)  # Stretch factor 1 to fill available space
-        layouth.addWidget(scanbutton)
+        layouth.addWidget(self.scan_button)
         layout.addLayout(layouth)
         self.setLayout(layout)
         self.list = widgets.QTreeWidget(self)
@@ -86,6 +89,10 @@ class EcuList(widgets.QWidget):
         
         # Schedule auto-filter and auto-select of last ECU after initialization is complete
         core.QTimer.singleShot(100, self.auto_restore_state)
+
+    def update_icons(self):
+        self.search_button.setIcon(gui.QIcon(ICON_FIND_B if options.dark_mode else ICON_FIND))
+        self.scan_button.setIcon(gui.QIcon(ICON_SCAN_B if options.dark_mode else ICON_SCAN))
 
     def populateVehicleCombo(self):
         """Populate vehicle combo box based on current sorting mode"""
@@ -207,14 +214,14 @@ class EcuList(widgets.QWidget):
         self.list.clear()
         self.list.setSortingEnabled(True)
         self.list.setColumnCount(8)
-        self.list.model().setHeaderData(0, core.Qt.Horizontal, 'ECU name')
+        self.list.model().setHeaderData(0, core.Qt.Horizontal, _('ECU name'))
         self.list.model().setHeaderData(1, core.Qt.Horizontal, 'ID')
-        self.list.model().setHeaderData(2, core.Qt.Horizontal, 'Protocol')
-        self.list.model().setHeaderData(3, core.Qt.Horizontal, 'Supplier')
+        self.list.model().setHeaderData(2, core.Qt.Horizontal, _('Protocol'))
+        self.list.model().setHeaderData(3, core.Qt.Horizontal, _('Supplier'))
         self.list.model().setHeaderData(4, core.Qt.Horizontal, 'Diag')
         self.list.model().setHeaderData(5, core.Qt.Horizontal, 'Soft')
         self.list.model().setHeaderData(6, core.Qt.Horizontal, 'Version')
-        self.list.model().setHeaderData(7, core.Qt.Horizontal, 'Projets')
+        self.list.model().setHeaderData(7, core.Qt.Horizontal, _('Projects'))
         self.list.sortByColumn(0, core.Qt.AscendingOrder)
         stored_ecus = {"Custom": []}
 

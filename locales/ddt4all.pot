@@ -1805,6 +1805,58 @@ msgstr ""
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr ""
 
+msgid "ECU name"
+msgstr ""
+
+msgid "Protocol"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Numeric decimal"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "String"
+msgstr ""
+
+msgid "Hexadecimal"
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Scan vehicle"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Abort"
+msgstr ""
+
+msgid "There was an error clearing DTC"
+msgstr ""
+
+msgid "ECU returned error (check logview)"
+msgstr ""
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr ""
+
 msgid "System Theme"
 msgstr ""
 

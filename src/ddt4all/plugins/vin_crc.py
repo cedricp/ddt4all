@@ -53,6 +53,7 @@ class CrcWidget(gui.QDialog):
         layout.addWidget(self.output)
         self.input.textChanged.connect(self.recalc)
         self.setLayout(layout)
+        self.setMinimumWidth(320)
         self.output.setReadOnly(True)
 
     def recalc(self):

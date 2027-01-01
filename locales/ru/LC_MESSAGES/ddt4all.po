@@ -2002,6 +2002,58 @@ msgstr "Перезапустите DDT4ALL, чтобы использовать 
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "База данных XML доступна только для чтения. Чтобы изменить этот ЭБУ, сохраните его в файл JSON (меню «Файл»)."
 
+msgid "ECU name"
+msgstr "Имя ЭБУ"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Projects"
+msgstr "Проекты"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "Value"
+msgstr "Значение"
+
+msgid "Numeric decimal"
+msgstr "Десятичное число"
+
+msgid "List"
+msgstr "Список"
+
+msgid "String"
+msgstr "Строка"
+
+msgid "Hexadecimal"
+msgstr "Шестнадцатеричный"
+
+msgid "Not found"
+msgstr "Не найдено"
+
+msgid "Scan vehicle"
+msgstr "Сканировать автомобиль"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Abort"
+msgstr "Прервать"
+
+msgid "There was an error clearing DTC"
+msgstr "Произошла ошибка при удалении DTC"
+
+msgid "ECU returned error (check logview)"
+msgstr "ЭБУ вернул ошибку (см. журнал)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Невозможно записать в папку %s"
+
 msgid "System Theme"
 msgstr "Системная тема"
 

@@ -85,3 +85,35 @@ def test_automatic_speed_in_the_options(qapp, mocker, monkeypatch):
     assert dialog.port_speed("COM3") == 57600
     dialog.usb()
     assert dialog.port_speed("COM4") == 38400
+
+
+def test_ports_are_still_searched_after_a_warning(qapp, mocker, monkeypatch):
+    """An adapter plugged in after the warning has to appear in the list."""
+    import ddt4all.ui.main_window.main_window_options as dialogs
+    mocker.patch.object(options, "save_config")
+    mocker.patch.object(dialogs.MainWindowOptions, "rescan_ports")
+    message = mocker.patch.object(dialogs.widgets.QMessageBox, "exec_")
+    monkeypatch.setattr(options, "simulation_mode", True)
+    dialog = dialogs.MainWindowOptions(qapp)
+    dialog.show()
+    dialog.connectedMode()  # safety box not checked
+    dialog.safetycheck.setChecked(True)
+    dialog.listview.clear()
+    dialog.connectedMode()  # no port
+    assert message.call_count == 2
+    assert dialog.timer.isActive() and options.simulation_mode
+
+    dialog.reject()
+    assert not dialog.timer.isActive()
+    dialog.show()  # failed connection
+    assert dialog.timer.isActive()
+    dialog.reject()
+
+
+def test_adapters_are_listed_before_the_ports_of_the_motherboard(monkeypatch):
+    found = [("/dev/ttyS1", "n/a", "n/a"), ("/dev/ttyUSB0", "FT232R", "USB VID:PID=0403:6001"), ("/dev/ttyS0", "n/a", "n/a")]
+    monkeypatch.setitem(options.configuration, "doip_scan", False)
+    monkeypatch.setattr(elm_module, "_usb_port_cache", None)
+    monkeypatch.setattr(elm_module.list_ports, "comports", lambda: found)
+    monkeypatch.setattr(elm_module, "check_serial_port_status", lambda *args, **kwargs: "online")
+    assert [p[0] for p in elm_module.get_available_ports()] == ["/dev/ttyUSB0", "/dev/ttyS0", "/dev/ttyS1"]

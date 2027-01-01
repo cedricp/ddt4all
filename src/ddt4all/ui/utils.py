@@ -1,9 +1,10 @@
+import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
 from ddt4all.ui.fonts import screen_font
 
-PATH_PNG_ODB = ":/icons/odb.png"
+PATH_PNG_ODB = ":/icons/obd.png"
 
 def unicode(a):
     return str(a)
@@ -77,6 +78,18 @@ def fitFont(qfnt, height):
     smallest = max(int(qfnt.pixelSize() * 0.7), 1)
     while qfnt.pixelSize() > smallest and gui.QFontMetrics(qfnt).height() > height + 1:
         qfnt.setPixelSize(qfnt.pixelSize() - 1)
+    return qfnt
+
+
+def fitLabelFont(qfnt, text, width, height):
+    """Font of a label, which can have several lines. It is not changed if they never fit."""
+    qfnt = fitFont(qfnt, height)
+    smaller = gui.QFont(qfnt)
+    for size in range(qfnt.pixelSize(), max(int(qfnt.pixelSize() * 0.7), 1) - 1, -1):
+        smaller.setPixelSize(size)
+        used = gui.QFontMetrics(smaller).boundingRect(0, 0, max(int(width), 1), 10000, core.Qt.TextWordWrap, text)
+        if used.height() <= height + 1:
+            return smaller
     return qfnt
 
 

@@ -1991,6 +1991,58 @@ msgstr "Bu veritabanını kullanmak için DDT4ALL'ı yeniden başlatın."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "XML veritabanı salt okunurdur. Bu ECU'yu düzenlemek için JSON dosyası olarak kaydedin (Dosya menüsü)."
 
+msgid "ECU name"
+msgstr "ECU adı"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projeler"
+
+msgid "Key"
+msgstr "Anahtar"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "Numeric decimal"
+msgstr "Ondalık sayı"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "String"
+msgstr "Metin"
+
+msgid "Hexadecimal"
+msgstr "Onaltılık"
+
+msgid "Not found"
+msgstr "Bulunamadı"
+
+msgid "Scan vehicle"
+msgstr "Aracı tara"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Abort"
+msgstr "Durdur"
+
+msgid "There was an error clearing DTC"
+msgstr "DTC silinirken bir hata oluştu"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU hata döndürdü (günlüğe bakın)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "%s klasörüne yazılamıyor"
+
 msgid "System Theme"
 msgstr "Sistem Teması"
 

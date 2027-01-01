@@ -1997,6 +1997,58 @@ msgstr "Reporniți DDT4ALL pentru a folosi această bază de date."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "Baza de date XML este doar pentru citire. Pentru a edita acest ECU, salvați-l ca fișier JSON (meniul Fișier)."
 
+msgid "ECU name"
+msgstr "Nume ECU"
+
+msgid "Protocol"
+msgstr "Protocol"
+
+msgid "Projects"
+msgstr "Proiecte"
+
+msgid "Key"
+msgstr "Cheie"
+
+msgid "Value"
+msgstr "Valoare"
+
+msgid "Numeric decimal"
+msgstr "Număr zecimal"
+
+msgid "List"
+msgstr "Listă"
+
+msgid "String"
+msgstr "Șir de caractere"
+
+msgid "Hexadecimal"
+msgstr "Hexazecimal"
+
+msgid "Not found"
+msgstr "Negăsit"
+
+msgid "Scan vehicle"
+msgstr "Scanează vehiculul"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Cancel"
+msgstr "Anulare"
+
+msgid "Abort"
+msgstr "Abandonare"
+
+msgid "There was an error clearing DTC"
+msgstr "A apărut o eroare la ștergerea DTC"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU a returnat o eroare (vezi jurnalul)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nu se poate scrie în folderul %s"
+
 msgid "System Theme"
 msgstr "Tema sistemului"
 

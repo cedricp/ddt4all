@@ -35,6 +35,7 @@ from ddt4all.ui.main_window.icons_paths import (
     ICON_EXPERT,
     ICON_EXPERT_B,
     ICON_AUTOREFRESH,
+    ICON_AUTOREFRESH_B,
     ICON_REFRESH,
     ICON_HEX,
     ICON_COMMAND,
@@ -137,18 +138,15 @@ class MainWidget(widgets.QMainWindow):
         self.progressstatus = widgets.QProgressBar()
         self.infostatus = widgets.QLabel()
 
-        # Remove fixed widths to allow widgets to size properly
-        self.connectedstatus.setMinimumWidth(120)
+        # No minimum width for the labels: it would allow to cut their text
         self.connectedstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.protocolstatus.setMinimumWidth(180)
         self.protocolstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.progressstatus.setMinimumWidth(200)
+        self.progressstatus.setMinimumWidth(100)
         self.progressstatus.setMaximumHeight(20)
         self.progressstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.infostatus.setMinimumWidth(200)
         self.infostatus.setSizePolicy(widgets.QSizePolicy.Expanding, widgets.QSizePolicy.Fixed)
 
         self.refreshtimebox = widgets.QSpinBox()
@@ -260,7 +258,7 @@ class MainWidget(widgets.QMainWindow):
         self.expert.setChecked(options.promode)
         self.expert.triggered.connect(self.changeUserMode)
 
-        self.autorefresh = widgets.QAction(gui.QIcon(ICON_AUTOREFRESH), _("Auto refresh"), self)
+        self.autorefresh = widgets.QAction(_("Auto refresh"), self)
         self.autorefresh.setCheckable(True)
         self.autorefresh.setChecked(options.auto_refresh)
         self.autorefresh.triggered.connect(self.changeAutorefresh)
@@ -646,6 +644,7 @@ class MainWidget(widgets.QMainWindow):
     def theme_changed(self):
         self.theme_actions.get(options.configuration.get("theme"), self.theme_actions["light"]).setChecked(True)
         self.expert.setIcon(gui.QIcon(ICON_EXPERT_B if options.dark_mode else ICON_EXPERT))
+        self.autorefresh.setIcon(gui.QIcon(ICON_AUTOREFRESH_B if options.dark_mode else ICON_AUTOREFRESH))
         
     def show_options_dialog(self):
         """Show options dialog for device settings"""
@@ -729,7 +728,8 @@ class MainWidget(widgets.QMainWindow):
             appIcon = gui.QIcon(ICON_OBD)
             mbox.setWindowIcon(appIcon)
             mbox.setWindowTitle(version.__appname__)
-            mbox.setText("Cannot write to directory " + os.path.dirname(filename))
+            mbox.setIcon(widgets.QMessageBox.Critical)
+            mbox.setText(_("Cannot write to directory %s") % os.path.dirname(filename))
             mbox.exec_()
             return
 
@@ -916,6 +916,7 @@ class MainWidget(widgets.QMainWindow):
         appIcon = gui.QIcon(ICON_OBD)
         msgBox.setWindowIcon(appIcon)
         msgBox.setWindowTitle(version.__appname__)
+        msgBox.setIcon(widgets.QMessageBox.Question)
         msgBox.setText(_('Scan options'))
         scancan = False
         scankwp = False

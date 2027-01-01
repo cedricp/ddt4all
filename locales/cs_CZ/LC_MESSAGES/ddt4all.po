@@ -1995,6 +1995,58 @@ msgstr "Pro použití této databáze restartujte DDT4ALL."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "Databáze XML je pouze pro čtení. Chcete-li tuto ECU upravit, uložte ji jako soubor JSON (nabídka Soubor)."
 
+msgid "ECU name"
+msgstr "Název ECU"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projekty"
+
+msgid "Key"
+msgstr "Klíč"
+
+msgid "Value"
+msgstr "Hodnota"
+
+msgid "Numeric decimal"
+msgstr "Desetinné číslo"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "String"
+msgstr "Řetězec"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimální"
+
+msgid "Not found"
+msgstr "Nenalezeno"
+
+msgid "Scan vehicle"
+msgstr "Prohledat vozidlo"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Abort"
+msgstr "Přerušit"
+
+msgid "There was an error clearing DTC"
+msgstr "Při mazání DTC došlo k chybě"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU vrátila chybu (viz protokol)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nelze zapisovat do složky %s"
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

@@ -178,7 +178,8 @@ def get_available_ports():
         if item_count(portlist) == 0:
             return ports if ports else []
 
-        iterator = sorted(list(portlist))
+        # Linux lists serial ports of the motherboard which often do not exist: adapters first
+        iterator = sorted(portlist, key=lambda p: (p[0].startswith('/dev/ttyS') and p[2] == 'n/a', p))
         for port, desc, hwid in iterator:
             # Skip ports already listed via USB device detection (avoid duplicates)
             if port in usb_serial_ports or port in _usb_serial_cache:

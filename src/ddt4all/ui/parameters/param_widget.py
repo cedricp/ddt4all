@@ -13,6 +13,7 @@ from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.elm.elm import reconnect_elm
 from ddt4all.core.parameters.helpers import dumpXML, getScreens
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import use_available_width
 from ddt4all.ui.displaymod.button_request import ButtonRequest
 from ddt4all.ui.displaymod.display_widget import DisplayWidget
 from ddt4all.ui.displaymod.input_widget import InputWidget
@@ -476,6 +477,7 @@ class ParamWidget(widgets.QWidget):
         outputlabel.setAlignment(core.Qt.AlignCenter)
 
         self.diagsession = widgets.QComboBox()
+        use_available_width(self.diagsession)
         rqsts = self.ecurequestsparser.requests.keys()
         self.request_editor_sds = {}
 
@@ -515,6 +517,7 @@ class ParamWidget(widgets.QWidget):
         wlayout.addWidget(outputlabel)
         wlayout.addWidget(self.output)
         self.dialogbox.setLayout(wlayout)
+        self.dialogbox.setMinimumWidth(420)
         self.dialogbox.show()
 
     def changeSDS(self, qttext):
@@ -918,7 +921,10 @@ class ParamWidget(widgets.QWidget):
                 qbutton.initJson(button)
                 button_count += 1
 
-                self.button_messages = qbutton.messages
+                # Empty in most of the converted databases
+                messages = [message for message in qbutton.messages if message]
+                if messages:
+                    self.button_messages[qbutton.butname] = messages
 
                 if 'send' in button:
                     sendlist = button['send']
@@ -969,6 +975,7 @@ class ParamWidget(widgets.QWidget):
                 appIcon = gui.QIcon(PATH_PNG_ODB)
                 msgbox.setWindowIcon(appIcon)
                 msgbox.setWindowTitle(version.__appname__)
+                msgbox.setIcon(widgets.QMessageBox.Information)
                 msgbox.setText(message)
                 msgbox.exec_()
 
@@ -1047,6 +1054,7 @@ class ParamWidget(widgets.QWidget):
                 appIcon = gui.QIcon(PATH_PNG_ODB)
                 msgbox.setWindowIcon(appIcon)
                 msgbox.setWindowTitle(_("For your safety"))
+                msgbox.setIcon(widgets.QMessageBox.Warning)
                 msgbox.setText(_("<center>BLOCKED COMMAND</center>\nActivate expert mode to unlock"))
                 msgbox.exec_()
                 blocked = True
@@ -1081,7 +1089,7 @@ class ParamWidget(widgets.QWidget):
                             data.widget.setStyleSheet("background-color: white;color: black")
 
                     if data:
-                        data.widget.setText(value + ' ' + dd_ecu_data.unit)
+                        data.widget.setText(value.replace('\0', '') + ' ' + dd_ecu_data.unit)
 
         # Give some time to ECU to refresh parameters
         time.sleep(0.1)
@@ -1235,7 +1243,8 @@ class ParamWidget(widgets.QWidget):
             if options.auto_refresh:
                 self.recorddict[data_item.name] = out_value.replace(".", ",")
 
-            qlabel.setText(value + ' ' + ecu_data.unit)
+            # Linux draws a box for each null character. The fields keep them: they are sent to the ECU
+            qlabel.setText(value.replace('\0', '') + ' ' + ecu_data.unit)
 
             if update_inputs:
                 for inputkey in self.inputdict:
@@ -1287,6 +1296,7 @@ class ParamWidget(widgets.QWidget):
         appIcon = gui.QIcon(PATH_PNG_ODB)
         msgbox.setWindowIcon(appIcon)
         msgbox.setWindowTitle(version.__appname__)
+        msgbox.setIcon(widgets.QMessageBox.Warning)
         msgbox.setText(_("<center>You are about to clear diagnostic troubles codes</center>") +
                        _("<center>Ae you sure this is what you want.</center>"))
 
@@ -1317,7 +1327,8 @@ class ParamWidget(widgets.QWidget):
             appIcon = gui.QIcon(PATH_PNG_ODB)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText("There was an error clearing DTC")
+            msgbox.setIcon(widgets.QMessageBox.Critical)
+            msgbox.setText(_("There was an error clearing DTC"))
             msgbox.exec_()
             options.main_window.logview.append("<font color=red>" + _("Clear DTC failed") + "</font>")
         else:
@@ -1355,6 +1366,7 @@ class ParamWidget(widgets.QWidget):
             appIcon = gui.QIcon(PATH_PNG_ODB)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Critical)
             msgbox.setText(_("Invalid response for ReadDTC command"))
             msgbox.exec_()
             return
@@ -1367,6 +1379,7 @@ class ParamWidget(widgets.QWidget):
             appIcon = gui.QIcon(PATH_PNG_ODB)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Critical)
             msgbox.setText(_("Read DTC returned an error"))
             msgbox.exec_()
             return
@@ -1378,6 +1391,7 @@ class ParamWidget(widgets.QWidget):
             appIcon = gui.QIcon(PATH_PNG_ODB)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Information)
             msgbox.setText(_("No DTC"))
             msgbox.exec_()
             return
@@ -1453,6 +1467,7 @@ class ParamWidget(widgets.QWidget):
             can_response = can_response[shiftbytecount:]
 
         dtc_view.setHtml(html)
+        self.dtcdialog.resize(640, 480)
         self.dtcdialog.exec_()
 
     def requestNameChanged(self, oldname, newname):

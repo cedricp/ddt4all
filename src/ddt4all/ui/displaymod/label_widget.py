@@ -9,7 +9,7 @@ import ddt4all.options as options
 from ddt4all.ui.utils import (
     colorConvert,
     fontStyle,
-    fitFont,
+    fitLabelFont,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -81,7 +81,7 @@ class LabelWidget(widgets.QLabel):
             self.setText(text)
 
         rect = getRectangleXML(getChildNodesByName(xmldata, "Rectangle")[0], self.uiscale)
-        qfnt = fitFont(getXMLFont(xmldata, self.uiscale), rect['height'])
+        qfnt = fitLabelFont(getXMLFont(xmldata, self.uiscale), text, rect['width'], rect['height'])
 
         self.area = rect['width'] * rect['height']
         self.setFont(qfnt)
@@ -104,7 +104,8 @@ class LabelWidget(widgets.QLabel):
 
         rect = jsdata['bbox']
         self.area = rect['width'] * rect['height']
-        qfnt = fitFont(jsonFont(jsdata['font'], self.uiscale), rect['height'] / self.uiscale)
+        qfnt = fitLabelFont(jsonFont(jsdata['font'], self.uiscale), text,
+                            rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
         self.ismovable = True
         self.setFont(qfnt)

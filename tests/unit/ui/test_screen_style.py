@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+from PyQt5.QtGui import QFontMetrics
 import PyQt5.QtWidgets as widgets
 import pytest
 
@@ -14,7 +15,7 @@ from ddt4all.ui.displaymod.label_widget import LabelWidget
 from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
 from ddt4all.ui.fonts import screen_font
 from ddt4all.ui.parameters.param_widget import ParamWidget
-from ddt4all.ui.utils import fitFont, jsonFont
+from ddt4all.ui.utils import fitFont, fitLabelFont, jsonFont
 
 THEME = """QWidget { color: #010203; background-color: #040506; font-family: "Courier New"; font-size: 30pt; }
 QLineEdit, QComboBox, QPushButton { border: 9px solid #ff00ff; padding: 9px; min-width: 300px; }"""
@@ -104,3 +105,45 @@ def test_screens_do_not_become_wider(qapp):
         assert screen["width"] == content
     full = area.maximumViewportSize().width()
     assert widths == [950, full, full, 950]
+
+
+def test_labels_with_several_lines_are_not_cut(qapp):
+    font = jsonFont({"name": "Arial", "size": 8, "bold": "1"}, 10)
+    text = "Tires real circumference"
+    metrics = QFontMetrics(font)
+    width, line = metrics.width("circumference") + 4, metrics.height()
+    assert fitLabelFont(font, text, width, line * 2).pixelSize() == font.pixelSize()
+    smaller = fitLabelFont(font, text, width, line * 2 - 4)
+    assert font.pixelSize() * 0.7 - 1 <= smaller.pixelSize() < font.pixelSize()
+    # Readable rather than small and cut anyway
+    assert fitLabelFont(font, text * 20, width, line).pixelSize() == font.pixelSize()
+
+
+def test_messages_of_the_buttons(qapp):
+    """Each button of a JSON screen shows its own messages, the empty ones are ignored."""
+    font = {"name": "Arial", "size": 8}
+    buttons = [{"text": text, "uniquename": "%s_%i" % (text, i), "font": font, "messages": messages,
+                "rect": {"left": 0, "top": 0, "width": 900, "height": 300}, "send": []}
+               for i, (text, messages) in enumerate((("Reset", ["Switch the ignition on", ""]), ("Read", [""]),
+                                                     ("Write", ["Sure?"]), ("Stop", [])))]
+    panel = widgets.QWidget()
+    view = SimpleNamespace(parser="json", panel=panel, uiscale=10, ecurequestsparser=None)
+    ParamWidget.drawButtons(view, {"buttons": buttons})
+    assert view.button_messages == {"Reset_0": ["Switch the ignition on"], "Write_2": ["Sure?"]}
+    assert len(view.button_requests) == 4
+
+
+def test_null_characters_are_hidden_but_kept_in_the_fields():
+    """Linux draws a box for each of them, but a field without them would send other bytes."""
+    texts = {}
+    label = SimpleNamespace(setText=lambda text: texts.update(label=text), resetDefaultStyle=lambda: None)
+    field = SimpleNamespace(setText=lambda text: texts.update(field=text))
+    data = SimpleNamespace(name="VIN", unit="", getDisplayValue=lambda *args: "VF1" + chr(0) * 2)
+    request = SimpleNamespace(manualsend=False, sentbytes="2181", dataitems={"VIN": SimpleNamespace(name="VIN")},
+                              ecu_file=SimpleNamespace(endianness="Big"))
+    view = SimpleNamespace(
+        displaydict={"Read": SimpleNamespace(request=request, data=[SimpleNamespace(widget=label, data=data)])},
+        inputdict={"Write": SimpleNamespace(datadict={"VIN": SimpleNamespace(is_combo=False, widget=field)})},
+        sendElm=lambda *args: "", updatelog=False, logfile=None, recorddict={})
+    ParamWidget.updateDisplay(view, "Read", True)
+    assert texts == {"label": "VF1 ", "field": "VF1" + chr(0) * 2}

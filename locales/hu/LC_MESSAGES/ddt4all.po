@@ -2003,6 +2003,58 @@ msgstr "Az adatbázis használatához indítsa újra a DDT4ALL programot."
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "Az XML adatbázis csak olvasható. Az ECU szerkesztéséhez mentse JSON fájlként (Fájl menü)."
 
+msgid "ECU name"
+msgstr "ECU neve"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Projects"
+msgstr "Projektek"
+
+msgid "Key"
+msgstr "Kulcs"
+
+msgid "Value"
+msgstr "Érték"
+
+msgid "Numeric decimal"
+msgstr "Decimális szám"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Karakterlánc"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimális"
+
+msgid "Not found"
+msgstr "Nem található"
+
+msgid "Scan vehicle"
+msgstr "Jármű vizsgálata"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Abort"
+msgstr "Megszakítás"
+
+msgid "There was an error clearing DTC"
+msgstr "Hiba történt a DTC törlésekor"
+
+msgid "ECU returned error (check logview)"
+msgstr "Az ECU hibát adott vissza (lásd a naplót)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nem lehet írni a következő mappába: %s"
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

@@ -40,6 +40,19 @@ def follow_system():
         set_theme_style(widgets.QApplication.instance(), "system")
 
 
+class ButtonTranslator(core.QTranslator):
+    """Standard buttons of the message boxes: Qt does not have them in all our languages."""
+
+    def isEmpty(self):
+        return False
+
+    def translate(self, context, text, disambiguation=None, n=-1):
+        if context != "QPlatformTheme":
+            return None
+        return {"OK": _("OK"), "Yes": _("Yes"), "No": _("No"), "Cancel": _("Cancel"),
+                "Abort": _("Abort")}.get(text.replace("&", ""))
+
+
 def set_theme_style(app, name):
     """Apply a theme: "system", "light" or "dark", or the state of a check box (dark if checked)."""
     global _following_system, _default_dark

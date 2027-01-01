@@ -111,11 +111,12 @@ class J2534TileMixin:
         self.j2534button = widgets.QPushButton()
         if ICON_J2534:
             self.j2534button.setIcon(gui.QIcon(ICON_J2534))
-            self.j2534button.setIconSize(core.QSize(60, 60))
+            self.j2534button.setIconSize(core.QSize(52, 52))
         else:
             self.j2534button.setText("J2534")
         self.j2534button.setFixedHeight(64)
         self.j2534button.setFixedWidth(64)
+        self.j2534button.setProperty("adapter", True)
         self.j2534button.setCheckable(True)
         self.j2534button.setToolTip(_("J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"))
         self.j2534button.setVisible(sys.platform == "win32")  # J2534 drivers are Windows-only

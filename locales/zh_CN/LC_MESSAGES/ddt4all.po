@@ -1957,6 +1957,58 @@ msgstr "请重新启动 DDT4ALL 以使用此数据库。"
 msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
 msgstr "XML 数据库为只读。要编辑此 ECU，请将其保存为 JSON 文件（文件菜单）。"
 
+msgid "ECU name"
+msgstr "ECU 名称"
+
+msgid "Protocol"
+msgstr "协议"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "Key"
+msgstr "键"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Numeric decimal"
+msgstr "十进制数"
+
+msgid "List"
+msgstr "列表"
+
+msgid "String"
+msgstr "字符串"
+
+msgid "Hexadecimal"
+msgstr "十六进制"
+
+msgid "Not found"
+msgstr "未找到"
+
+msgid "Scan vehicle"
+msgstr "扫描车辆"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Abort"
+msgstr "中止"
+
+msgid "There was an error clearing DTC"
+msgstr "清除 DTC 时出错"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU 返回错误（请查看日志）"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "无法写入文件夹 %s"
+
 msgid "System Theme"
 msgstr "系统主题"
 

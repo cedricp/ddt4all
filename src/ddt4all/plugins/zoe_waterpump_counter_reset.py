@@ -123,7 +123,7 @@ class Virginizer(gui.QDialog):
     def show_value(self, row, values, key_name):
         """Show a counter in the table. Returns False if it could not be read."""
         value = values.get(key_name) if values is not None else None
-        text = str(value) if value is not None else "Not found"
+        text = str(value) if value is not None else _("Not found")
         options.main_window.logview.append(text)
         self.table.setItem(row, 1, QTableWidgetItem(text))
         return value is not None

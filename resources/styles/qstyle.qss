@@ -79,6 +79,13 @@ QAbstractItemView::item:selected {
   color: #ffffff;
   background-color: #0b57a4;
 }
+QTableView {
+  gridline-color: #c8ccd0;
+}
+QTableCornerButton::section {
+  background-color: #e2e6ea;
+  border: 1px solid #6b6b6b;
+}
 QHeaderView::section {
   color: #111111;
   background-color: #e2e6ea;
@@ -107,6 +114,9 @@ QDoubleSpinBox {
 QLineEdit {
   border-radius: 4px;
   padding: 1px;
+}
+QInputDialog QLineEdit {
+  min-width: 300px;
 }
 QLineEdit:focus,
 QSpinBox:focus,
@@ -229,13 +239,29 @@ QPushButton:disabled {
   color: #5c5c5c;
   background-color: #e6e6e6;
 }
+/* The pictures of the adapters have a white background */
+QPushButton[adapter="true"] {
+  color: #111111;
+  background-color: #ffffff;
+  padding: 0px;
+}
+QPushButton[adapter="true"]:checked {
+  border: 4px solid #0b57a4;
+}
+/* The borders avoid the pattern drawn by the system behind the icons */
+QToolButton {
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 2px;
+}
 QToolButton:hover {
   background-color: #cfe4fa;
 }
 QToolButton:pressed,
 QToolButton:checked {
-  color: #ffffff;
-  background-color: #0b57a4;
+  color: #111111;
+  background-color: #cfe2f7;
+  border: 2px solid #0b57a4;
 }
 
 /* Tabs */
@@ -409,6 +435,6 @@ QStatusBar QSpinBox {
 }
 QStatusBar QProgressBar {
   margin: 1px 2px;
-  min-width: 180px;
+  min-width: 100px;
   max-height: 18px;
 }

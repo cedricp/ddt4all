@@ -23,6 +23,7 @@ import ddt4all.options as options
 from ddt4all.ui.main_window.main_widget import MainWidget
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
+    ButtonTranslator,
     set_socket_timeout,
     set_theme_style
 )
@@ -100,6 +101,10 @@ def main(argv=None) -> int:
     options.socket_timeout = False
 
     app = widgets.QApplication(sys.argv)
+    # For the windows which do not set their own one
+    app.setWindowIcon(gui.QIcon(":icons/obd.png"))
+    button_translator = ButtonTranslator()
+    app.installTranslator(button_translator)
 
     try:
         with open(get_config_dir() / "config.json", "r", encoding="UTF-8") as f:
@@ -149,8 +154,10 @@ def main(argv=None) -> int:
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Warning)
             msgbox.setText(_("No COM port selected"))
             msgbox.exec_()
+            continue
 
         if pc.adapter.upper() == "DOIP":
             try:
@@ -176,6 +183,7 @@ def main(argv=None) -> int:
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Critical)
             if pc.adapter.upper() == "DOIP":
                 msgbox.setText(_("DoIP connection failed: ") + last_error)
             elif pc.adapter.upper() == "J2534":

@@ -55,5 +55,7 @@ def init_table(table, headers, *stretched):
     table.setWordWrap(False)
     table.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
     table.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+    for column in range(len(headers)):
+        table.setColumnWidth(column, max(table.columnWidth(column), table.horizontalHeader().sectionSizeHint(column)))
     for column in stretched:
         table.horizontalHeader().setSectionResizeMode(column, widgets.QHeaderView.Stretch)
