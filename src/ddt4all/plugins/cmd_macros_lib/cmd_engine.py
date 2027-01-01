@@ -467,13 +467,31 @@ class MacroEngine(object):
         ``mod_term.load_macro`` only walked ``./macro`` and forgot the
         sub-folder in the ``join``: fixed here. The folder is also remembered:
         it is where the ``include`` directives of a ``*.cmd`` are looked up.
+
+        The folder can also hold texts which are not macros (ECU dumps,
+        notes...): a file without macro, or which cannot be read, is ignored.
         """
         count = 0
         for root, _dirs, files in os.walk(folder):
             for mfile in sorted(files):
-                if mfile.lower().endswith('.txt'):
-                    self.parse_file(os.path.join(root, mfile))
-                    count += 1
+                if not mfile.lower().endswith('.txt'):
+                    continue
+                path = os.path.join(root, mfile)
+                found = MacroEngine(None, log=lambda _msg: None,
+                                    addresses=self.addresses)
+                found.var = {}
+                try:
+                    found.parse_file(path)
+                except (MacroError, OSError) as err:
+                    self.log(_("Parsing error %(file)s: %(error)s")
+                             % {"file": mfile, "error": err})
+                    continue
+                if not found.macro:
+                    continue
+                self.log(_("openning file: %(file)s") % {"file": path})
+                self.macro.update(found.macro)
+                self.var.update(found.var)
+                count += 1
         self.macro_folder = os.path.abspath(folder)
         return count
 
@@ -815,6 +833,8 @@ class MacroEngine(object):
             # because init.txt defines them as macros
             self._require_elm()
             getattr(self.elm, mname)()
+        elif mname in self.macro:
+            self.play_macro(mname)
         else:
             self.log(_("Unrecognized init command: %(name)s") % {"name": mname})
 

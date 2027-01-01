@@ -437,8 +437,17 @@ class MacroRunnerDialog(gui.QDialog):
         groups = 0
         seen = set()
 
-        for path in sorted(txts, key=natural_key):
-            rel = os.path.relpath(path, folder).replace(os.sep, '/')
+        # The macros of the chosen folder first: they replace the installed
+        # ones with the same name, as in load_named_macros()
+        files = [(path, os.path.relpath(path, folder).replace(os.sep, '/'))
+                 for path in sorted(txts, key=natural_key)]
+        if self.origin != 'installed':
+            installed, origin = installed_macro_dir(self.plugin_dir)
+            files += [(path, "%s - %s" % (os.path.relpath(path, installed).replace(os.sep, '/'),
+                                          self.origin_label(origin)))
+                      for path in sorted(scan_macro_dir(installed)[1], key=natural_key)]
+
+        for path, rel in files:
             engine = MacroEngine(None, log=lambda _m: None)
             try:
                 engine.parse_file(path)
@@ -468,6 +477,19 @@ class MacroRunnerDialog(gui.QDialog):
         tree.collapseAll()
         self.sort_tree(tree)
         return groups, len(seen)
+
+    def load_named_macros(self, engine):
+        """Gives the ``*.txt`` macros to the engine: a ``.cmd`` calls them too.
+
+        The installed ones (``init.txt``) are always available, even with
+        another folder, which can redefine them.
+        """
+        folder = self.folder_edit.text().strip()
+        installed, _origin = installed_macro_dir(self.plugin_dir)
+        if installed and macro_dir_origin(folder, self.plugin_dir) != 'installed':
+            engine.load_macro_dir(installed)
+        if folder:
+            engine.load_macro_dir(folder)
 
     def reload_macros(self):
         """Reloads both trees (``.cmd`` and named ``*.txt`` macros)."""
@@ -620,8 +642,16 @@ class MacroRunnerDialog(gui.QDialog):
             abort_hook=lambda: (self.worker is not None
                                 and self.worker.is_aborted()),
             interactive=True)
-        if kind == 'macro':
-            engine.load_macro_dir(self.folder_edit.text().strip())
+        self.load_named_macros(engine)
+        if kind == 'cmd':
+            try:
+                # Also replaces the "include" lines by the content of the files
+                target = engine.load_commands(target)
+            except MacroError as err:
+                self.append_log(_("ERROR: %(error)s") % {"error": err})
+                if journal is not None:
+                    journal.close()
+                return
 
         self.engine = engine
         self.worker = MacroWorker(engine, kind, target, name, self,
@@ -638,13 +668,7 @@ class MacroRunnerDialog(gui.QDialog):
         if not path:
             self.append_log(_("Select a .cmd file (double-click to run)."))
             return
-        try:
-            with open(path, 'rt', encoding='utf-8', errors='replace') as f:
-                lines = f.readlines()
-        except OSError as err:
-            self.append_log(_("Cannot read %(file)s: %(error)s") % {"file": path, "error": err})
-            return
-        self.start_worker('cmd', lines,
+        self.start_worker('cmd', path,
                           item.data(0, core.Qt.UserRole + 1)
                           or os.path.basename(path))
 
