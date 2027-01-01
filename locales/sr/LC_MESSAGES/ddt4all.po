@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ddt4all\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-10 06:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Serbian\n"
@@ -95,6 +95,10 @@ msgstr "Greška zahteva ECU"
 
 msgid "Decoded values"
 msgstr "Dekodirane vrednosti"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Nevažeća vrednost %(value)s za %(name)s"
 
 msgid "Found: "
 msgstr "Pronađeno: "
@@ -2391,6 +2395,16 @@ msgstr ""
 "<center>Ova funkcija je eksperimentalna</center>\n"
 "<center>Koristite je na sopstveni rizik</center>\n"
 "<center>i samo ako tačno znate šta radite</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Ulazni podaci nedostaju ili su nevažeći"
+
+msgid "Missing data in table"
+msgstr "Nedostaju podaci u tabeli"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Nevažeći podaci u tabeli: %s"
 
 msgid "Err, cannot rename "
 msgstr "Greška, nije moguće preimenovati "

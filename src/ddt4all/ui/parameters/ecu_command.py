@@ -72,9 +72,18 @@ class EcuCommand(widgets.QDialog):
 
     def recompute(self):
         frame = self.compute_frame(False)
-        self.isotp_frame_edit.setText(frame)
+        self.isotp_frame_edit.setText(_("Missing or invalid input data") if frame is None else frame)
+
+    def show_message(self, text):
+        msgbox = widgets.QMessageBox()
+        appIcon = gui.QIcon(PATH_PNG_ODB)
+        msgbox.setWindowIcon(appIcon)
+        msgbox.setWindowTitle(version.__appname__)
+        msgbox.setText(text)
+        msgbox.exec_()
 
     def compute_frame(self, check=True):
+        # Returns None if the frame cannot be built from the table
         data_to_stream = {}
         for i in range(0, self.com_table.rowCount()):
             cellwidget = self.com_table.cellWidget(i, 1)
@@ -85,13 +94,8 @@ class EcuCommand(widgets.QDialog):
                 curtext = self.com_table.item(i, 1).text()
             else:
                 if check:
-                    msgbox = widgets.QMessageBox()
-                    appIcon = gui.QIcon(PATH_PNG_ODB)
-                    msgbox.setWindowIcon(appIcon)
-                    msgbox.setWindowTitle(version.__appname__)
-                    msgbox.setText("Missing data in table")
-                    msgbox.exec_()
-                return "Missing input data"
+                    self.show_message(_("Missing data in table"))
+                return None
 
             if curtext is None:
                 # Error here
@@ -101,17 +105,23 @@ class EcuCommand(widgets.QDialog):
         try:
             stream_to_send = " ".join(self.current_request.build_data_stream(data_to_stream))
         except Exception as e:
-            return "Missing input data"
+            if check:
+                self.show_message(_("Invalid data in table: %s") % e)
+            return None
         return stream_to_send
 
     def execute(self):
         if self.current_request is None:
             return
 
+        # Nothing must reach the ECU if the input is not valid
+        stream_to_send = self.compute_frame()
+        if stream_to_send is None:
+            return
+
         sds = self.sds[self.sds_combo.currentText()]
         self.paramview.sendElm(sds)
 
-        stream_to_send = self.compute_frame()
         reveived_stream = self.paramview.sendElm(stream_to_send, False, True)
         if reveived_stream.startswith("WRONG"):
             msgbox = widgets.QMessageBox()

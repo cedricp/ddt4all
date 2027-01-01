@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-07 13:13+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: TURKISH\n"
@@ -94,6 +94,10 @@ msgstr "ECU isteği hatası"
 
 msgid "Decoded values"
 msgstr "Çözümlenmiş değerler"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "%(name)s için geçersiz değer: %(value)s"
 
 msgid "Found: "
 msgstr "Bulunan: "
@@ -2390,6 +2394,16 @@ msgstr ""
 "<center>Riski size ait olmak üzere</center>\n"
 "<center>ve yalnızca ne yaptığınızı tam olarak biliyorsanız kullanın</"
 "center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Eksik veya geçersiz giriş verisi"
+
+msgid "Missing data in table"
+msgstr "Tabloda eksik veri var"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Tabloda geçersiz veri: %s"
 
 msgid "Err, cannot rename "
 msgstr "Hata, yeniden adlandırılamıyor "

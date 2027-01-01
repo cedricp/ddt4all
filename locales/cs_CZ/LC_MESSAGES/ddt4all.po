@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:27+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Czech\n"
@@ -93,6 +93,10 @@ msgstr "Chyba požadavku ECU"
 
 msgid "Decoded values"
 msgstr "Dekódované hodnoty"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Neplatná hodnota %(value)s pro %(name)s"
 
 msgid "Found: "
 msgstr "Nalezeno: "
@@ -2394,6 +2398,16 @@ msgstr ""
 "<center>Tato funkce je experimentální</center>\n"
 "<center>Používejte ji na vlastní nebezpečí</center>\n"
 "<center>a pouze pokud přesně víte, co děláte</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Chybějící nebo neplatná vstupní data"
+
+msgid "Missing data in table"
+msgstr "V tabulce chybí data"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Neplatná data v tabulce: %s"
 
 msgid "Err, cannot rename "
 msgstr "Chyba, nelze přejmenovat "

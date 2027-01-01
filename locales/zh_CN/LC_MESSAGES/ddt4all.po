@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-09-07 00:00+0000\n"
 "Last-Translator: DDT4ALL Chinese Translation Team\n"
 "Language-Team: Simplified Chinese\n"
@@ -91,6 +91,10 @@ msgstr "ECU 请求错误"
 
 msgid "Decoded values"
 msgstr "解码后的值"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "%(name)s 的值 %(value)s 无效"
 
 msgid "Found: "
 msgstr "已找到： "
@@ -2355,6 +2359,16 @@ msgstr ""
 "<center>此功能为实验性功能</center>\n"
 "<center>使用风险自负</center>\n"
 "<center>并请确保您完全清楚自己在做什么</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "输入数据缺失或无效"
+
+msgid "Missing data in table"
+msgstr "表格中缺少数据"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "表格中的数据无效：%s"
 
 msgid "Err, cannot rename "
 msgstr "错误，无法重命名 "

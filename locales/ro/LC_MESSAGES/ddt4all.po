@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: ROMANIAN <numaialmeu@yahoo.com>\n"
@@ -95,6 +95,10 @@ msgstr "Eroare de cerere ECU"
 
 msgid "Decoded values"
 msgstr "Valori decodate"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Valoare nevalidă %(value)s pentru %(name)s"
 
 msgid "Found: "
 msgstr "Găsit: "
@@ -2395,6 +2399,16 @@ msgstr ""
 "<center>Această funcție este experimentală</center>\n"
 "<center>Folosiți-o pe propriul risc</center>\n"
 "<center>și numai dacă știți exact ce faceți</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Date de intrare lipsă sau nevalide"
+
+msgid "Missing data in table"
+msgstr "Date lipsă în tabel"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Date nevalide în tabel: %s"
 
 msgid "Err, cannot rename "
 msgstr "Eroare, nu se poate redenumi "

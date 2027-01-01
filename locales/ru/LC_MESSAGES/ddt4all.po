@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -98,6 +98,10 @@ msgstr "Ошибка запроса ЭБУ"
 
 msgid "Decoded values"
 msgstr "Декодированные значения"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Недопустимое значение %(value)s для %(name)s"
 
 msgid "Found: "
 msgstr "Найдено: "
@@ -2402,6 +2406,16 @@ msgstr ""
 "<center>Эта функция экспериментальная</center>\n"
 "<center>Используйте её на свой страх и риск</center>\n"
 "<center>и только если точно знаете, что делаете</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Входные данные отсутствуют или недопустимы"
+
+msgid "Missing data in table"
+msgstr "В таблице отсутствуют данные"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Недопустимые данные в таблице: %s"
 
 msgid "Err, cannot rename "
 msgstr "Ошибка, не удаётся переименовать "
