@@ -2159,6 +2159,9 @@ msgstr "Соединение DoIP закрыто удалённой сторон
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Активация маршрутизации DoIP отклонена с кодом 0x%02X"
 
+msgid "Default"
+msgstr "По умолчанию"
+
 msgid "System Theme"
 msgstr "Системная тема"
 

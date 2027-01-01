@@ -2114,6 +2114,9 @@ msgstr "DoIP 连接已被对方关闭"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "DoIP 路由激活被拒绝，代码 0x%02X"
 
+msgid "Default"
+msgstr "默认"
+
 msgid "System Theme"
 msgstr "系统主题"
 

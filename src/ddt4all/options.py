@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 import gettext
 import json
-import locale
 import os
 import time
 import sys
@@ -63,8 +62,11 @@ opt_stpx_full = False  # Full STPX support detected
 opt_stn_basic = False  # Basic STN protocol support detected
 elm_uart_buffer_size = 0x1ff  # UART buffer size for STN-based adapters
 
+# "Default" follows the language of the system: see current_language()
+DEFAULT_LANGUAGE = "default"
+
 lang_list = {
-    "Default":"en_US",
+    "Default": DEFAULT_LANGUAGE,
     "English": "en_US",
     "German": "de",
     "Spanish": "es",
@@ -137,7 +139,7 @@ def set_database_path(path):
 
 
 def create_new_config():
-    configuration["lang"] = get_translator_lang()
+    configuration["lang"] = DEFAULT_LANGUAGE
     configuration["database_path"] = ""
     configuration["theme"] = "light"
     configuration["dark"] = False
@@ -159,11 +161,12 @@ def create_new_config():
 
 
 def load_configuration():
+    system_language()  # before LANG is replaced
     try:
         f = open(get_config_dir() / "config.json", "r", encoding="UTF-8")
         config = json.loads(f.read())
         # load config as multiplatform (mac fix macOs load conf)
-        configuration["lang"] = config.get("lang", get_translator_lang())
+        configuration["lang"] = config.get("lang", DEFAULT_LANGUAGE)
         configuration["database_path"] = config.get("database_path", "")
         configuration["dark"] = config.get("dark", False)
         # Only "dark" in the previous versions
@@ -205,7 +208,7 @@ def load_configuration():
         configuration["last_selected_vehicle"] = config.get("last_selected_vehicle", None)
         configuration["last_opened_ecu"] = config.get("last_opened_ecu", None)
         
-        os.environ['LANG'] = str(configuration["lang"])
+        os.environ['LANG'] = current_language()
         f.close()
     except Exception:
         print("Configuration file not found. Creating new configuration...")
@@ -219,13 +222,34 @@ def get_last_error():
     return err
 
 
-def get_translator_lang():
-    """Return the system locale language or the configured default."""
-    try:
-        locale.setlocale(locale.LC_CTYPE, "")
-        return locale.getlocale()[0] or lang_list["Default"]
-    except (locale.Error, ValueError):
-        return lang_list["Default"]
+_system_language = None
+
+
+def system_language():
+    """The first language of the system that we have, or English."""
+    global _system_language
+    if _system_language is None:
+        # Only once: load_configuration() replaces LANG, which Qt reads on Linux
+        _system_language = "en_US"
+        try:
+            from PyQt5.QtCore import QLocale
+            names = QLocale.system().uiLanguages()
+        except ImportError:
+            names = [os.environ.get("LANG", "")]
+        ours = {code.split("_")[0]: code for code in lang_list.values() if code != DEFAULT_LANGUAGE}
+        for name in names:
+            code = ours.get(name.replace("_", "-").split("-")[0].lower())
+            if code:
+                _system_language = code
+                break
+    return _system_language
+
+
+def current_language():
+    """Code of the language in use: the one of the configuration, or the one of the system."""
+    lang = str(configuration.get("lang") or DEFAULT_LANGUAGE)
+    return system_language() if lang == DEFAULT_LANGUAGE else lang
+
 
 def get_device_settings(device_type, port=None):
     """Get device-specific settings with fallback to defaults"""
@@ -344,7 +368,7 @@ def clear_history():
 def translator(domain, lang=None):
     load_configuration()
     # Use provided language or configuration language
-    target_lang = lang if lang else configuration.get("lang", lang_list["Default"])
+    target_lang = lang if lang and lang != DEFAULT_LANGUAGE else current_language()
     # Set up message catalog access with specific language
     global _current_translation
     _current_translation = gettext.translation(domain, str(BASE_DIR / "generated" / "locales"), languages=[str(target_lang)], fallback=True)

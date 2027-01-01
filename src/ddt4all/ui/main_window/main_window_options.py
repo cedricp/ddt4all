@@ -192,20 +192,22 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.doipbutton.toggled.connect(self.doip)
 
         # languages setting
-        if "LANG" not in os.environ.keys():
-            os.environ["LANG"] = "en_US"
         langlayout = widgets.QHBoxLayout()
         self.langcombo = widgets.QComboBox()
         langlabels = widgets.QLabel(_("Interface language"))
         langlayout.addWidget(langlabels)
         langlayout.addWidget(self.langcombo)
-        for s in options.lang_list:
-            self.langcombo.addItem(s)
-            if options.lang_list[s].split("_")[0] == os.environ['LANG'].split("_")[0]:
-                self.langcombo.setCurrentText(s)
+        system = options.system_language()
+        for name, code in options.lang_list.items():
+            if code == options.DEFAULT_LANGUAGE:
+                # Show which one it is
+                name = _("Default") + " (%s)" % next(n for n, c in options.lang_list.items() if c == system)
+            self.langcombo.addItem(name, code)
+            if code.split("_")[0] == str(options.configuration["lang"]).split("_")[0]:
+                self.langcombo.setCurrentIndex(self.langcombo.count() - 1)
         
         # Connect to real-time language switching
-        self.langcombo.currentTextChanged.connect(self.change_language_realtime)
+        self.langcombo.activated.connect(self.change_language_realtime)
         
         layout.addLayout(langlayout)
         #
@@ -479,17 +481,16 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         options.save_config()
         self.close()  # Just close dialog, don't exit app
 
-    def change_language_realtime(self, language_name):
+    def change_language_realtime(self, index):
         """Handle real-time language change from combo box"""
-        # Get the language code from the selected language name
-        if language_name in options.lang_list:
-            lang_code = options.lang_list[language_name]
+        lang_code = self.langcombo.itemData(index)
+        if lang_code != options.configuration["lang"]:
 
             # Update configuration
             options.configuration["lang"] = lang_code
 
             # Update environment variable BEFORE saving
-            os.environ['LANG'] = lang_code
+            os.environ['LANG'] = options.current_language()
 
             # Save configuration
             options.save_config()

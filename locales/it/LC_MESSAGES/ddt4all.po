@@ -2161,6 +2161,9 @@ msgstr "Connessione DoIP chiusa dall'altro dispositivo"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Attivazione del routing DoIP rifiutata con codice 0x%02X"
 
+msgid "Default"
+msgstr "Predefinita"
+
 msgid "System Theme"
 msgstr "Tema di sistema"
 

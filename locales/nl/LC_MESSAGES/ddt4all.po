@@ -2152,6 +2152,9 @@ msgstr "DoIP-verbinding gesloten door de andere kant"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "DoIP-routeringsactivering geweigerd met code 0x%02X"
 
+msgid "Default"
+msgstr "Standaard"
+
 msgid "System Theme"
 msgstr "Systeemthema"
 

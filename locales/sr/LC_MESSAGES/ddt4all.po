@@ -2150,6 +2150,9 @@ msgstr "DoIP vezu je zatvorila druga strana"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Aktivacija DoIP rutiranja odbijena sa kodom 0x%02X"
 
+msgid "Default"
+msgstr "Podrazumevano"
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

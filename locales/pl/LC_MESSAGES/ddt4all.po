@@ -2161,6 +2161,9 @@ msgstr "Połączenie DoIP zamknięte przez drugą stronę"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Aktywacja routingu DoIP odrzucona z kodem 0x%02X"
 
+msgid "Default"
+msgstr "Domyślny"
+
 msgid "System Theme"
 msgstr "Motyw systemowy"
 

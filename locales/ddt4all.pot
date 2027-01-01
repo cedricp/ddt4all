@@ -1962,6 +1962,9 @@ msgstr ""
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr ""
 
+msgid "Default"
+msgstr ""
+
 msgid "System Theme"
 msgstr ""
 

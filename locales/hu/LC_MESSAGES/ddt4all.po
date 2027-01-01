@@ -2160,6 +2160,9 @@ msgstr "A DoIP-kapcsolatot a másik fél lezárta"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "A DoIP útválasztás aktiválása elutasítva, kód: 0x%02X"
 
+msgid "Default"
+msgstr "Alapértelmezett"
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

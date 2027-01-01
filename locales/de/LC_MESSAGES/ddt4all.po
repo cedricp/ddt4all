@@ -2173,6 +2173,9 @@ msgstr "DoIP-Verbindung von der Gegenstelle geschlossen"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "DoIP-Routing-Aktivierung mit Code 0x%02X abgelehnt"
 
+msgid "Default"
+msgstr "Standard"
+
 msgid "System Theme"
 msgstr "Systemdesign"
 

@@ -2152,6 +2152,9 @@ msgstr "Připojení DoIP ukončila druhá strana"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Aktivace směrování DoIP odmítnuta s kódem 0x%02X"
 
+msgid "Default"
+msgstr "Výchozí"
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

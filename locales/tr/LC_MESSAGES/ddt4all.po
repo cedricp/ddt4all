@@ -2148,6 +2148,9 @@ msgstr "DoIP bağlantısı karşı tarafça kapatıldı"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "DoIP yönlendirme etkinleştirmesi 0x%02X koduyla reddedildi"
 
+msgid "Default"
+msgstr "Varsayılan"
+
 msgid "System Theme"
 msgstr "Sistem Teması"
 

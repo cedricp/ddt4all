@@ -2160,6 +2160,9 @@ msgstr "З'єднання DoIP закрито віддаленою сторон�
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Активацію маршрутизації DoIP відхилено з кодом 0x%02X"
 
+msgid "Default"
+msgstr "За замовчуванням"
+
 msgid "System Theme"
 msgstr "Системна тема"
 

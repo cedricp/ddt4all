@@ -2164,6 +2164,9 @@ msgstr "El otro extremo cerró la conexión DoIP"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Activación de enrutamiento DoIP rechazada con el código 0x%02X"
 
+msgid "Default"
+msgstr "Predeterminado"
+
 msgid "System Theme"
 msgstr "Tema del sistema"
 

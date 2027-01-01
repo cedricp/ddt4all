@@ -2154,6 +2154,9 @@ msgstr "Conexiunea DoIP a fost închisă de celălalt dispozitiv"
 msgid "DoIP routing activation rejected with code 0x%02X"
 msgstr "Activarea rutării DoIP a fost respinsă cu codul 0x%02X"
 
+msgid "Default"
+msgstr "Implicită"
+
 msgid "System Theme"
 msgstr "Tema sistemului"
 
