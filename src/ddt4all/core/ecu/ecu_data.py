@@ -217,7 +217,17 @@ class EcuData:
                     return None
 
                 # Input value must be base 10
-                value = int((value * float(self.divideby) - float(self.offset)) / float(self.step))
+                # Round to the nearest raw value: 0.3 / 0.1 is 2.9999999999999996, which means 3
+                value = round((value * float(self.divideby) - float(self.offset)) / float(self.step))
+
+                # Refuse a value that does not fit, its bits would be cut into another value
+                limit = 1 << self.bitscount
+                lowest = -(limit >> 1) if self.signed else 0
+                if not lowest <= value < limit:
+                    return None
+
+                # Negative values are sent as two's complement
+                value &= limit - 1
             else:
                 value = int("0x" + value, 16)
         else:
