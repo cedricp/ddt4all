@@ -41,6 +41,8 @@ from ddt4all.ui.main_window.icons_paths import (
 )
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
+    get_database_info,
+    get_window_title,
     isWritable,
     set_theme_style
 )
@@ -75,16 +77,16 @@ class MainWidget(widgets.QMainWindow):
         self.plugins = {}
         self.carlist_sort_mode = "code"  # Default sorting by project code
         options.main_window = self  # Set reference for language switching
-        self.setWindowTitle(version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__)
         self.ecu_scan = EcuScanner()
         self.ecu_scan.qapp = app
         options.socket_timeout = False
         options.ecu_scanner = self.ecu_scan
         print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
-        self.database_info = self.get_database_info()
+        database = self.ecu_scan.ecu_database
+        self.database_info = get_database_info(database.zip_version, database.xml_version)
         if self.database_info:
             print(self.database_info)
-            self.setWindowTitle(self.windowTitle() + " - " + self.database_info)
+        self.setWindowTitle(get_window_title(self.database_info))
         if self.ecu_scan.getNumEcuDb() == 0:
             msgbox = widgets.QMessageBox()
             appIcon = gui.QIcon(ICON_OBD)
@@ -482,14 +484,6 @@ class MainWidget(widgets.QMainWindow):
         self.setConnected(True)
         self.tabbedview.setCurrentIndex(1)
         self.showMaximized()
-
-    def get_database_info(self):
-        """Version of ecu.zip and date of the XML database, empty if there is none of them."""
-        database = self.ecu_scan.ecu_database
-        versions = [v or _("unknown") for v in (database.zip_version, database.xml_version) if v is not None]
-        if not versions:
-            return ""
-        return _("ECU database version: %s") % " + ".join(versions)
 
     def about_content_msg(self):
         msgbox = widgets.QMessageBox()

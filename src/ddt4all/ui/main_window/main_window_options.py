@@ -1,12 +1,14 @@
 
 import os
 import re
+import sys
 import time
 
 import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
+from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
@@ -24,6 +26,8 @@ from ddt4all.ui.main_window.icons_paths import (
     ICON_WIFI,
 )
 from ddt4all.ui.main_window.utils import (
+    get_database_info,
+    get_window_title,
     set_theme_style,
     set_socket_timeout
 )
@@ -68,14 +72,15 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("Options"))
         layout = widgets.QVBoxLayout()
+        self.listview = widgets.QListWidget(self)
         label = widgets.QLabel(self)
         label.setText(_("ELM port selection"))
-        label.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
+        # Title of the list below it
+        label.setStyleSheet("font-size: %dpt; font-weight: bold;" % (16 if sys.platform == "darwin" else 12))
+        label.setBuddy(self.listview)
         donationwidget = DonationWidget()
         self.setLayout(layout)
         self.adjustSize()
-
-        self.listview = widgets.QListWidget(self)
 
         layout.addWidget(label)
         layout.addWidget(self.listview)
@@ -391,7 +396,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.usb()
         elm.detect_usb_device()  # must run on main thread before any PortScanWorker starts
         self.rescan_ports()
-        self.setWindowTitle(version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__)
+        # The database is not loaded yet, only its version is read
+        self.setWindowTitle(get_window_title(get_database_info(getZipVersion(), getXmlVersion())))
 
     def save_config(self):
         # Save configuration (language is already saved by real-time switching)

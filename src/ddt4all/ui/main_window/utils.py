@@ -10,6 +10,7 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 import ddt4all.ui.theme as theme
+import ddt4all.version as version
 
 _ = options.translator('ddt4all')
 
@@ -77,6 +78,19 @@ def set_theme_style(app, name):
     options.configuration["dark"] = options.dark_mode
     options.save_config()
     theme.notifier.changed.emit()
+
+
+def get_database_info(zip_version, xml_version):
+    """Version of ecu.zip and date of the XML database, empty if there is none of them."""
+    versions = [v or _("unknown") for v in (zip_version, xml_version) if v is not None]
+    if not versions:
+        return ""
+    return _("ECU database version: %s") % " + ".join(versions)
+
+
+def get_window_title(database_info):
+    title = version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__
+    return title + " - " + database_info if database_info else title
 
 
 def set_socket_timeout(onoff):

@@ -1,8 +1,11 @@
 from PyQt5.QtCore import Qt
 import pytest
 
+import ddt4all.ui.main_window.utils as utils
 from ddt4all.ui.main_window.utils import (
     isWritable,
+    get_database_info,
+    get_window_title,
     set_socket_timeout,
 )
 
@@ -31,3 +34,13 @@ class TestSetSocketTimeout:
     def test_set_stocket_timeout_off(self):
         set_socket_timeout(Qt.Unchecked)
 
+
+class TestWindowTitle:
+    def test_database_versions(self, monkeypatch):
+        monkeypatch.setattr(utils, "_", lambda text: text)
+        assert get_database_info(None, None) == ""
+        assert get_database_info("v6", None) == "ECU database version: v6"
+        assert get_database_info("", "2019-01-31") == "ECU database version: unknown + 2019-01-31"
+
+    def test_title_shows_the_database(self):
+        assert get_window_title("database v6") == get_window_title("") + " - database v6"
