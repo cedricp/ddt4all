@@ -396,6 +396,31 @@ def errorval(val):
     return "Unregistered error"
 
 
+def find_speed(port_name, speeds, adapter_type):
+    """Quick search of the speed of a serial adapter: (speed, open port), or (None, None).
+
+    The adapters which are not found here are tried again by ELM, more slowly.
+    """
+    port = Port(port_name, speeds[0], adapter_type)
+    if port.portType != 0 and port.hdr is not None:
+        return speeds[0], port  # WiFi and Bluetooth have no speed
+    if port.hdr is not None:
+        for speed in speeds:
+            try:
+                port.change_rate(speed)
+            except (OSError, ValueError):  # not supported by this port
+                continue
+            # The first command can be mixed with the ones sent at a wrong speed
+            for _attempt in range(2):
+                port.clear_input()
+                port.write("ATI\r")
+                if re.search("ELM|OBDII", port.expect(">", 0.4).upper()):
+                    port.settings["baudrate"] = speed
+                    return speed, port
+    port.close()
+    return None, None
+
+
 def is_hex(response):
     response = response.replace(" ", "")
     return bool(response) and all(c in string.hexdigits for c in response)
@@ -469,11 +494,19 @@ class ELM:
         # dict.fromkeys preserves order and removes duplicates (e.g. when rate == 38400).
         _speed_candidates = list(dict.fromkeys([int(rate), 38400, 115200, 230400, 57600, 9600, 500000, 1000000, 2000000]))
 
+        found_port = None
+        if not options.simulation_mode:
+            found_speed, found_port = find_speed(portName, _speed_candidates, adapter_type)
+            if found_port:
+                _speed_candidates.remove(found_speed)
+                _speed_candidates.insert(0, found_speed)
+
         for speed in _speed_candidates:
             print(_("Trying to open port ") + "%s @ %i" % (portName, speed))
 
             if not options.simulation_mode:
-                self.port = Port(portName, speed, self.adapter_type)
+                self.port = found_port or Port(portName, speed, self.adapter_type)
+                found_port = None
                 # Check if port initialization was successful
                 if not hasattr(self.port, 'hdr') or self.port.hdr is None:
                     options.elm_failed = True
@@ -666,6 +699,21 @@ class ELM:
             if not options.elm_failed:
                 print(_("Connection established successfully"))
 
+    def answers_at_this_speed(self):
+        """Identify the adapter again, its first answers can be lost or mixed with the end of the previous one."""
+        timeout, self.portTimeout = self.portTimeout, 1
+        try:
+            for _attempt in range(3):
+                time.sleep(0.1)
+                self.port.clear_input()
+                answer = self.send_raw("ATI")
+                if "TIMEOUT" not in answer and re.search("ELM|OBD|STN", answer.upper()):
+                    self.port.clear_input()
+                    return True
+            return False
+        finally:
+            self.portTimeout = timeout
+
     def change_device_speed(self, baudrate, device_name="ELM"):
         # Unified speed switch for ELM (ATBRD) and STN-based adapters (ST SBR)
         if self.port is None:
@@ -676,12 +724,20 @@ class ELM:
             # STN / VGate / OBDLink style switching
             if dev in ("VGATE", "OBDLINK", "VLINKER", "STN"):
                 cmd = "ST SBR " + str(baudrate)
-                rsp = self.send_raw(cmd)
+                # Do not wait for the prompt: it is sent at the new speed
+                rsp = self.send_raw(cmd, until="OK")
                 if "OK" in rsp:
                     print((_("%s switched baudrate OK, changing UART speed now...") % device_name))
+                    time.sleep(0.05)
                     self.port.change_rate(baudrate)
-                    time.sleep(0.5)
-                    return
+                    if self.answers_at_this_speed():
+                        return
+                    # It may have kept its speed: slower, but it works
+                    print(_("Failed to switch OBDLink to ").replace("OBDLink", device_name) + str(baudrate))
+                    self.port.change_rate(options.port_speed)
+                    if self.answers_at_this_speed():
+                        return
+                    raise Exception(f"{device_name} does not answer anymore")
                 else:
                     raise Exception(f"{device_name} speed switch failed: {rsp}")
 
@@ -1508,7 +1564,7 @@ class ELM:
             else:
                 return "WRONG RESPONSE"
 
-    def send_raw(self, command):
+    def send_raw(self, command, until='>'):
         command = command.upper()
         tb = options.dtt4all_time()  # start time
         # save command to log
@@ -1524,7 +1580,7 @@ class ELM:
             tc = options.dtt4all_time()
             if options.simulation_mode:
                 break
-            self.buff = self.port.expect('>', self.portTimeout)
+            self.buff = self.port.expect(until, self.portTimeout)
             tc = options.dtt4all_time()
             if (tc - tb) > self.portTimeout and "TIMEOUT" not in self.buff:
                 self.buff += "TIMEOUT"

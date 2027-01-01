@@ -341,6 +341,11 @@ class Port:
             if self.hdr and hasattr(self.hdr, 'baudrate'):
                 self.hdr.baudrate = rate
 
+    def clear_input(self):
+        """Forget what was received and not read yet."""
+        if self.portType != 1 and hasattr(self.hdr, "reset_input_buffer"):
+            self.hdr.reset_input_buffer()
+
     def write(self, data):
         """Enhanced write method with automatic reconnection and better error handling"""
         with self._lock:

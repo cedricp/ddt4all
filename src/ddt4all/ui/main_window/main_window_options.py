@@ -9,6 +9,7 @@ import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
 from ddt4all.core.ecu.ecu_database import findDatabase, getXmlVersion, getZipVersion
+from ddt4all.core.elm.device_manager import DeviceManager
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
@@ -224,10 +225,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         speedlayout.addWidget(speedlabel)
         speedlayout.addWidget(self.speedcombo)
 
+        self.speedcombo.addItem(_("Automatic"), 0)
         for s in portSpeeds:
-            self.speedcombo.addItem(str(s))
+            self.speedcombo.addItem(str(s), s)
 
-        self.speedcombo.setCurrentIndex(0)
+        self.set_default_speed(38400)
 
         layout.addLayout(speedlayout)
 
@@ -595,12 +597,12 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                     return
                 port = self.ports[portinfo][0]
 
-            speed = int(self.speedcombo.currentText())
+            speed = self.port_speed(port)
             
             # Show connection attempt
             self.logview.append(_("Attempting connection..."))
             self.logview.append(_("Port: ") + str(port))
-            self.logview.append(_("Speed: ") + str(speed))
+            self.logview.append(_("Speed: ") + (str(speed) if self.speedcombo.currentData() else _("Automatic")))
             
             # Process events to update UI
             core.QCoreApplication.processEvents()
@@ -717,6 +719,18 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         except Exception as e:
             print(_("Error updating port list: %s") % e)
 
+    def set_default_speed(self, speed):
+        """Usual speed of the selected adapter, the first one to be tried by the automatic mode."""
+        self.default_speed = speed
+        self.speedcombo.setCurrentIndex(0)
+
+    def port_speed(self, port):
+        """Chosen speed, or the one to begin with: the last one which worked with this adapter on this port."""
+        if self.speedcombo.currentData():
+            return self.speedcombo.currentData()
+        device = "%s_%s" % (DeviceManager.normalize_adapter_type(self.adapter), port)
+        return options.configuration.get("device_settings", {}).get(device, {}).get("baudrate", self.default_speed)
+
     def bt(self):
         self.adapter = "STD_BT"
         self.obdlinkspeedcombo.clear()
@@ -728,7 +742,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vlinkerbutton.blockSignals(True)
         self.derelekbutton.blockSignals(True)
 
-        self.speedcombo.setCurrentIndex(2)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(True)
         self.wifibutton.setChecked(False)
         self.usbbutton.setChecked(False)
@@ -796,7 +810,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(True)
-        self.speedcombo.setCurrentIndex(0)
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -830,7 +844,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for OBDLINK
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.elsbutton.setChecked(False)
@@ -858,7 +872,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vlinkerbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for ELS27
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -889,7 +903,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for Vlinker
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -924,7 +938,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for DERLEK
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -956,7 +970,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for VGate (high speed)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -997,7 +1011,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for VGate (high speed)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -1243,7 +1257,6 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             self._scan_worker.wait()
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
-        self.selectedportspeed = int(self.speedcombo.currentText())
         if not self.securitycheck:
             msgbox = widgets.QMessageBox()
             appIcon = gui.QIcon(ICON_OBD)
@@ -1257,6 +1270,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
         if self.wifibutton.isChecked():
             self.port = str(self.wifiinput.text())
+            self.selectedportspeed = self.port_speed(self.port)
             self.mode = 1
             self.done(True)
         else:
@@ -1265,6 +1279,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 portinfo = currentitem.text()
                 port_data = self.ports[portinfo]
                 self.port = port_data[0]
+                self.selectedportspeed = self.port_speed(self.port)
                 options.port_name = port_data[1]
                 self.mode = 1
                 self.raise_port_speed = self.obdlinkspeedcombo.currentText()
