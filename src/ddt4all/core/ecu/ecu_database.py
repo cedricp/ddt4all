@@ -17,12 +17,32 @@ doip_addressing = {}
 ZIP_VERSION_FILE = "version.json"
 
 
-def getZipVersion(filename="ecu.zip"):
+def findDatabase(path):
+    """Path for options.set_database_path() of a zip file or folder chosen by the user, None if it has no database."""
+    if os.path.isdir(path):
+        path = os.path.abspath(path)
+        # DDT2000 also has an EcuList.xml, without any ECU, next to the "ecus" folder
+        if os.path.exists(os.path.join(path, "ecus", "eculist.xml")):
+            return path
+        if os.path.basename(path).lower() == "ecus" and os.path.exists(os.path.join(path, "eculist.xml")):
+            return os.path.dirname(path)
+        path = os.path.join(path, "ecu.zip")
+    try:
+        with zipfile.ZipFile(path) as zf:
+            zf.getinfo("db.json")
+    except (KeyError, OSError, zipfile.BadZipFile):
+        return None
+    return os.path.abspath(path) if path.lower().endswith(".zip") else None
+
+
+def getZipVersion(filename=None):
     """Version of a zipped database: None without a zip file, "" if it has no version.
 
     It has its own file in the archive: the released versions of DDT4ALL and EcuTweaker
     take every key of db.json for an ECU, and cannot open a db.json with a "version".
     """
+    if filename is None:
+        filename = options.zip_file
     if not os.path.exists(filename):
         return None
     try:
@@ -37,6 +57,8 @@ def getXmlVersion():
 
     None without an eculist.xml, "" if it has no date.
     """
+    if not options.xml_database:
+        return None
     try:
         with open(os.path.join(options.ecus_dir, "eculist.xml"), "rb") as f:
             # It is at the beginning, and the file is big
@@ -117,8 +139,8 @@ class EcuDatabase:
 
                 self.targets.append(ecu_ident)
 
-        if os.path.exists("ecu.zip") and not forceXML:
-            zf = zipfile.ZipFile("ecu.zip", mode='r')
+        if os.path.exists(options.zip_file) and not forceXML:
+            zf = zipfile.ZipFile(options.zip_file, mode='r')
             try:
                 jsdb = zf.read("db.json")
             except:
@@ -168,7 +190,7 @@ class EcuDatabase:
                 for proj in ecuprojects:
                     self.addVehicleMapEntry(proj, ecuprotocol, ecuaddress)
 
-        if os.path.exists(xmlfile):
+        if options.xml_database and os.path.exists(xmlfile):
             xdom = xml.dom.minidom.parse(xmlfile)
             self.xmldoc = xdom.documentElement
 

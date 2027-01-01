@@ -25,27 +25,27 @@ _ = options.translator('ddt4all')
 # what the only D5 ECU file uses (a rear inverter; the real eCALL ID is unknown).
 CAN_ID_FIXES = {"27C4A31": "18DAE5F1"}
 
-def zipConvertXML(dbfilename="ecu.zip", dbversion=""):
+def zipConvertXML(dbfilename="ecu.zip", dbversion="", folder="."):
+    """Zip the DDT2000 files of a folder."""
     zipoutput = BytesIO()
-    options.ecus_dir = "./ecus"
 
-    ecus_glob = glob.glob("ecus/*.xml")
+    ecus_glob = glob.glob(os.path.join(glob.escape(folder), "ecus", "*.xml"))
     imgs = []
-    if os.path.exists("./graphics"):
-        for dirpath, dirs, files in os.walk("graphics/"):
+    if os.path.exists(os.path.join(folder, "graphics")):
+        for dirpath, dirs, files in os.walk(os.path.join(folder, "graphics")):
             for file in files:
                 if ".gif" in file.lower():
                     imgs.append(os.path.join(dirpath, file))
 
     folder_29 = []
-    if os.path.exists("./$29"):
-        for dirpath, dirs, files in os.walk("$29/"):
+    if os.path.exists(os.path.join(folder, "$29")):
+        for dirpath, dirs, files in os.walk(os.path.join(folder, "$29")):
             for file in files:
                 folder_29.append(os.path.join(dirpath, file))
 
     folder_utt = []
-    if os.path.exists("./utt_certificates"):
-        for dirpath, dirs, files in os.walk("utt_certificates/"):
+    if os.path.exists(os.path.join(folder, "utt_certificates")):
+        for dirpath, dirs, files in os.walk(os.path.join(folder, "utt_certificates")):
             for file in files:
                 folder_utt.append(os.path.join(dirpath, file))
 
@@ -65,17 +65,13 @@ def zipConvertXML(dbfilename="ecu.zip", dbversion=""):
     targetsdict = {}
     with zipfile.ZipFile(zipoutput, mode='w', compression=zipfile.ZIP_DEFLATED, allowZip64=True) as zf:
         for img in imgs:
-            zf.write(img)
+            zf.write(img, os.path.relpath(img, folder))
         for file_29 in folder_29:
-            zf.write(file_29)
+            zf.write(file_29, os.path.relpath(file_29, folder))
         for file_utt in folder_utt:
-            zf.write(file_utt)
+            zf.write(file_utt, os.path.relpath(file_utt, folder))
         for target in ecus:
-            filename = target.replace(".xml", ".json")
-            if filename.startswith("ecus/"):
-                filename = filename.replace("ecus/", "")
-            else:
-                filename = filename.replace("ecus\\", "")
+            filename = os.path.basename(target).replace(".xml", ".json")
             print(_("Starting processing ") + target + " " + str(i) + "/" + str(len(ecus)) + _(" to ") + filename)
 
             i += 1

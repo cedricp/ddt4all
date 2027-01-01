@@ -583,8 +583,8 @@ class ParamWidget(widgets.QWidget):
             jsondata = jsfile.read()
             jsfile.close()
         else:
-            zf = zipfile.ZipFile("ecu.zip", mode='r')
-            layoutfile = self.ddtfile[5:] + ".layout"
+            zf = zipfile.ZipFile(options.zip_file, mode='r')
+            layoutfile = os.path.basename(self.ddtfile) + ".layout"
             jsondata = zf.read(layoutfile)
         if os.path.exists(targetsfile):
             jsfile = open(targetsfile, "r")
@@ -592,7 +592,7 @@ class ParamWidget(widgets.QWidget):
             jsfile.close()
         else:
             # Fallback to main database (if zipped ECU)
-            tgt = options.main_window.ecu_scan.ecu_database.getTargetsByHref(self.ddtfile[5:])
+            tgt = options.main_window.ecu_scan.ecu_database.getTargetsByHref(os.path.basename(self.ddtfile))
             if tgt:
                 self.targetsdata = []
                 for t in tgt:

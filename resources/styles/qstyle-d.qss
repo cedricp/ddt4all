@@ -120,6 +120,13 @@ QComboBox:disabled {
   color: #a8a8a8;
   background-color: #303030;
 }
+QPushButton::menu-indicator {
+  image: url(":/icons/down_arrow.png");
+  subcontrol-origin: padding;
+  subcontrol-position: right center;
+  width: 11px;
+  height: 11px;
+}
 QAbstractSpinBox::up-button,
 QAbstractSpinBox::down-button {
   subcontrol-origin: border;

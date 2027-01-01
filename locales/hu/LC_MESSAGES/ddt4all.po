@@ -1980,6 +1980,29 @@ msgstr "Autónév szerint"
 msgid "Theme"
 msgstr "Téma"
 
+msgid "ECU database"
+msgstr "ECU adatbázis"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP fájl (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 mappa (XML fájlok)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Nincs ECU adatbázis itt:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Az adatbázis használatához indítsa újra a DDT4ALL programot."
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

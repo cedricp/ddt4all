@@ -1981,6 +1981,29 @@ msgstr "Według nazwy samochodu"
 msgid "Theme"
 msgstr "Motyw"
 
+msgid "ECU database"
+msgstr "Baza danych ECU"
+
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "Plik ZIP (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Folder DDT2000 (pliki XML)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Brak bazy danych ECU w:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Uruchom ponownie DDT4ALL, aby użyć tej bazy danych."
+
 msgid "System Theme"
 msgstr "Motyw systemowy"
 

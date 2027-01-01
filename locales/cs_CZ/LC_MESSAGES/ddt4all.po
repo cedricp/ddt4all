@@ -1972,6 +1972,29 @@ msgstr "Podle názvu auta"
 msgid "Theme"
 msgstr "Téma"
 
+msgid "ECU database"
+msgstr "Databáze ECU"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "Soubor ZIP (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Složka DDT2000 (soubory XML)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Žádná databáze ECU v:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Pro použití této databáze restartujte DDT4ALL."
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

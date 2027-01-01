@@ -113,7 +113,8 @@ def main(argv=None) -> int:
         # Same drawing on Linux and macOS: the native style of macOS ignores parts of the style sheets
         app.setStyle("Fusion")
 
-    if os.path.exists(options.ecus_dir + '/eculist.xml'):
+    options.set_database_path(options.configuration.get("database_path", ""))
+    if options.xml_database and os.path.exists(options.ecus_dir + '/eculist.xml'):
         print(_("Using custom DDT database"))
 
     Path(get_json_dir()).mkdir(parents=True, exist_ok=True)

@@ -41,8 +41,8 @@ class LabelWidget(widgets.QLabel):
         return
 
     def get_zip_graphic(self, name):
-        if os.path.exists("ecu.zip"):
-            zf = zipfile.ZipFile("ecu.zip", "r")
+        if os.path.exists(options.zip_file):
+            zf = zipfile.ZipFile(options.zip_file, "r")
             zname = "graphics/" + name + ".gif"
             if zname not in zf.namelist():
                 zname = "graphics/" + name + ".GIF"
@@ -69,6 +69,9 @@ class LabelWidget(widgets.QLabel):
                 # Ensure the path is a string and the file exists
                 if isinstance(imgname, str) and os.path.exists(imgname):
                     self.img = gui.QMovie(imgname)
+            if self.img is None:
+                # Image not found
+                pass
             elif self.img.isValid():
                 self.setMovie(self.img)
                 self.img.start()
@@ -117,6 +120,9 @@ class LabelWidget(widgets.QLabel):
                 # Ensure the path is a string and the file exists
                 if isinstance(imgname, str) and os.path.exists(imgname):
                     self.img = gui.QMovie(imgname)
+            if self.img is None:
+                # Image not found
+                pass
             elif self.img.isValid():
                 self.setMovie(self.img)
                 self.img.start()

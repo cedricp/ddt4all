@@ -362,8 +362,8 @@ class MainWidget(widgets.QMainWindow):
         identecu.triggered.connect(self.identEcu)
         newecuction = tools_menu.addAction(_("Create New ECU"))
         newecuction.triggered.connect(self.newEcu)
-        # Only show Zip database if ecu.zip doesn't exist (XML database)
-        if not os.path.exists("ecu.zip"):
+        # Only show Zip database if there is no zip file (XML database)
+        if options.xml_database and not os.path.exists(options.zip_file):
             zipdbaction = tools_menu.addAction(_("Zip database"))
             zipdbaction.triggered.connect(self.zipdb)
         clearhistoryaction = tools_menu.addAction(_("Clear DDT4ALL History"))
@@ -745,7 +745,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.logview.append(_("Zipping XML database... (this can take a few minutes)"))
         core.QCoreApplication.processEvents()
-        zipConvertXML(filename, dbversion)
+        zipConvertXML(filename, dbversion, os.path.dirname(os.path.dirname(options.ecus_dir)) or ".")
         self.logview.append(_("Zip job finished"))
 
     def launchPlugin(self, pim):

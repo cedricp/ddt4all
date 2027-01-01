@@ -48,8 +48,9 @@ class EcuFile:
 
         if isfile:
             if not os.path.exists(data):
-                if os.path.exists("./ecus/" + data + ".xml"):
-                    data = "./ecus/" + data + ".xml"
+                xmlname = os.path.join(options.ecus_dir, data + ".xml")
+                if options.xml_database and os.path.exists(xmlname):
+                    data = xmlname
 
         if isfile and ".xml" not in data[-4:] and ".json" not in data[-5:]:
             xmlname = data + ".xml"
@@ -71,8 +72,8 @@ class EcuFile:
                 jsfile.close()
             else:
                 # Zipped json here
-                if os.path.exists('ecu.zip'):
-                    zf = zipfile.ZipFile('ecu.zip', mode='r')
+                if os.path.exists(options.zip_file):
+                    zf = zipfile.ZipFile(options.zip_file, mode='r')
                     if data in zf.namelist():
                         jsdata = zf.read(data)
                     elif os.path.basename(data) in zf.namelist():

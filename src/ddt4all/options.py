@@ -34,6 +34,9 @@ elm_failed = False
 opt_si = False
 report_data = True
 dark_mode = False
+# Database: see set_database_path()
+zip_file = "ecu.zip"
+xml_database = True
 ecus_dir = "ecus/"
 graphics_dir = "graphics/"
 last_error = ""
@@ -82,6 +85,7 @@ lang_list = {
 
 configuration = {
     "lang": lang_list["Default"],
+    "database_path": "",
     "theme": "light",
     "dark": False,
     "socket_timeout": False,
@@ -117,8 +121,23 @@ def save_config():
     f.close()
 
 
+def set_database_path(path):
+    """Use this database: a zip file, or a folder with the DDT2000 files ("ecus" and "graphics").
+
+    If it is empty, use ecu.zip and the "ecus" folder of the current directory, as far as they exist.
+    """
+    global zip_file, xml_database, ecus_dir, graphics_dir
+    zip_file, xml_database, ecus_dir, graphics_dir = "ecu.zip", True, "ecus/", "graphics/"
+    if path.lower().endswith(".zip"):
+        zip_file, xml_database = path, False
+    elif path:
+        folder = Path(path).as_posix().rstrip("/")
+        zip_file, ecus_dir, graphics_dir = "", folder + "/ecus/", folder + "/graphics/"
+
+
 def create_new_config():
     configuration["lang"] = get_translator_lang()
+    configuration["database_path"] = ""
     configuration["theme"] = "light"
     configuration["dark"] = False
     configuration["socket_timeout"] = False
@@ -142,6 +161,7 @@ def load_configuration():
         config = json.loads(f.read())
         # load config as multiplatform (mac fix macOs load conf)
         configuration["lang"] = config.get("lang", get_translator_lang())
+        configuration["database_path"] = config.get("database_path", "")
         configuration["dark"] = config.get("dark", False)
         # Only "dark" in the previous versions
         configuration["theme"] = config.get("theme", "dark" if configuration["dark"] else "light")

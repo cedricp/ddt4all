@@ -1968,6 +1968,29 @@ msgstr "Araç Adına Göre"
 msgid "Theme"
 msgstr "Tema"
 
+msgid "ECU database"
+msgstr "ECU veritabanı"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP dosyası (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 klasörü (XML dosyaları)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Burada ECU veritabanı yok:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Bu veritabanını kullanmak için DDT4ALL'ı yeniden başlatın."
+
 msgid "System Theme"
 msgstr "Sistem Teması"
 

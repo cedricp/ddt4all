@@ -8,7 +8,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
-from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
+from ddt4all.core.ecu.ecu_database import findDatabase, getXmlVersion, getZipVersion
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
@@ -31,7 +31,7 @@ from ddt4all.ui.main_window.utils import (
     set_theme_style,
     set_socket_timeout
 )
-from ddt4all.ui.theme import ThemeTextEdit, set_item_background
+from ddt4all.ui.theme import ThemeLabel, ThemeTextEdit, set_item_background
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
@@ -199,6 +199,24 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         
         layout.addLayout(langlayout)
         #
+
+        databaselayout = widgets.QHBoxLayout()
+        self.databaseinput = widgets.QLineEdit()
+        self.databaseinput.setReadOnly(True)
+        databasebutton = widgets.QPushButton(_("Browse"))
+        databasemenu = widgets.QMenu(databasebutton)
+        databasemenu.addAction(_("ZIP file (ecu.zip)")).triggered.connect(lambda: self.choose_database_file())
+        databasemenu.addAction(_("DDT2000 folder (XML files)")).triggered.connect(lambda: self.choose_database_folder())
+        databasemenu.addAction(_("Automatic")).triggered.connect(lambda: self.set_database(""))
+        databasebutton.setMenu(databasemenu)
+        # Room for the arrow on both sides of the centered text
+        databasebutton.setMinimumWidth(databasebutton.sizeHint().width() + 24)
+        databaselayout.addWidget(widgets.QLabel(_("ECU database")))
+        databaselayout.addWidget(self.databaseinput)
+        databaselayout.addWidget(databasebutton)
+        layout.addLayout(databaselayout)
+        self.databaseerror = ThemeLabel("<font color='red'>%s</font>" % _("No database found"))
+        layout.addWidget(self.databaseerror)
 
         speedlayout = widgets.QHBoxLayout()
         self.speedcombo = widgets.QComboBox()
@@ -396,8 +414,43 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.usb()
         elm.detect_usb_device()  # must run on main thread before any PortScanWorker starts
         self.rescan_ports()
+        self.show_database()
+
+    def show_database(self):
+        path = options.configuration.get("database_path", "")
+        self.databaseinput.setText(os.path.normpath(path) if path else _("Automatic"))
+        self.databaseinput.setCursorPosition(0)
+        self.databaseinput.setToolTip(self.databaseinput.text())
+        self.databaseerror.setVisible(bool(path) and findDatabase(path) is None)
         # The database is not loaded yet, only its version is read
         self.setWindowTitle(get_window_title(get_database_info(getZipVersion(), getXmlVersion())))
+
+    def choose_database_file(self):
+        path = widgets.QFileDialog.getOpenFileName(
+            self, _("ZIP file (ecu.zip)"), options.configuration.get("database_path", ""), "*.zip")[0]
+        if path:
+            self.set_database(path)
+
+    def choose_database_folder(self):
+        path = widgets.QFileDialog.getExistingDirectory(
+            self, _("DDT2000 folder (XML files)"), options.configuration.get("database_path", ""))
+        if path:
+            self.set_database(path)
+
+    def set_database(self, path):
+        """Use the database of this zip file or folder, or the one of the DDT4ALL folder if it is empty."""
+        database = findDatabase(path) if path else ""
+        if database is None:
+            widgets.QMessageBox.warning(self, version.__appname__, _("No ECU database in:\n%s") % os.path.normpath(path))
+            return
+        options.configuration["database_path"] = database
+        options.save_config()
+        if options.main_window is None:
+            options.set_database_path(database)
+        else:
+            # The current one is already loaded
+            widgets.QMessageBox.information(self, version.__appname__, _("Restart DDT4ALL to use this database."))
+        self.show_database()
 
     def save_config(self):
         # Save configuration (language is already saved by real-time switching)

@@ -1934,6 +1934,29 @@ msgstr "按车型名称"
 msgid "Theme"
 msgstr "主题"
 
+msgid "ECU database"
+msgstr "ECU 数据库"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP 文件 (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 文件夹 (XML 文件)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"此处没有 ECU 数据库:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "请重新启动 DDT4ALL 以使用此数据库。"
+
 msgid "System Theme"
 msgstr "系统主题"
 

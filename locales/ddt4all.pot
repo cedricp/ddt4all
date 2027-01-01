@@ -1784,6 +1784,27 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+msgid "ECU database"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "ZIP file (ecu.zip)"
+msgstr ""
+
+msgid "DDT2000 folder (XML files)"
+msgstr ""
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+
+msgid "Restart DDT4ALL to use this database."
+msgstr ""
+
 msgid "System Theme"
 msgstr ""
 

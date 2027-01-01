@@ -1972,6 +1972,29 @@ msgstr "Op autonaam"
 msgid "Theme"
 msgstr "Thema"
 
+msgid "ECU database"
+msgstr "ECU-database"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP-bestand (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000-map (XML-bestanden)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Geen ECU-database in:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Herstart DDT4ALL om deze database te gebruiken."
+
 msgid "System Theme"
 msgstr "Systeemthema"
 

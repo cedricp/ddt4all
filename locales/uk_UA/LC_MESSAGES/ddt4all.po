@@ -1980,6 +1980,29 @@ msgstr "За назвою автомобіля"
 msgid "Theme"
 msgstr "Тема"
 
+msgid "ECU database"
+msgstr "База даних ЕБУ"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP-файл (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Папка DDT2000 (файли XML)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Немає бази даних ЕБУ в:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Перезапустіть DDT4ALL, щоб використовувати цю базу даних."
+
 msgid "System Theme"
 msgstr "Системна тема"
 

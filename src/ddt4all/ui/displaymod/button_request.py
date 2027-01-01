@@ -86,10 +86,10 @@ class ButtonRequest(widgets.QPushButton):
 
         if text.upper().startswith("::BTN:"):
             gifName = text.replace("::BTN:|", "").replace("::btn:|", "").replace("::btn:DOWN|", "").replace("::btn:UP|", "").replace("::btn:LEFT|", "").replace("::btn:RIGHT|", "").replace("\\", "/")
-            if os.path.exists("ecu.zip"):
-                image_data = self.extract_image_from_zip('ecu.zip', os.path.join(options.graphics_dir, gifName + '.gif'))
+            if os.path.exists(options.zip_file):
+                image_data = self.extract_image_from_zip(options.zip_file, os.path.join(options.graphics_dir, gifName + '.gif'))
                 if image_data is None:
-                    image_data = self.extract_image_from_zip('ecu.zip', os.path.join(options.graphics_dir, gifName + '.GIF'))
+                    image_data = self.extract_image_from_zip(options.zip_file, os.path.join(options.graphics_dir, gifName + '.GIF'))
                 if image_data:
                     pixmap = QPixmap()
                     byte_array = core.QByteArray(image_data)
