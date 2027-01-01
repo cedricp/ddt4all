@@ -1,3 +1,4 @@
+import datetime
 from importlib import import_module
 import json
 import os
@@ -1209,7 +1210,9 @@ class MainWidget(widgets.QMainWindow):
             self.tabbedview.setCurrentIndex(2)
         else:
             if self.screenlogfile:
-                self.screenlogfile.write("ECU : " + ecu.href + "\n")
+                now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                self.screenlogfile.write("# [%s] ECU : %s\n" % (now, ecu.href if ecu else ecu_name))
+                self.screenlogfile.flush()
 
         if self.paramview:
             if ecu_file == self.paramview.ddtfile:

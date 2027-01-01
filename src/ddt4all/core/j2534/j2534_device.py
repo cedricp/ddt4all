@@ -409,7 +409,8 @@ class J2534Device(elm_mod.ELM):
         if len(options.log) > 0:
             self.lf = open(os.path.join(get_logs_dir(), "elm_" + options.log + ".txt"), "at", encoding="utf-8")
             self.vf = open(os.path.join(get_logs_dir(), "ecu_" + options.log + ".txt"), "at", encoding="utf-8")
-            self.vf.write("# TimeStamp;Address;Command;Response;Error\n")
+            self.vf.write("# TimeStamp;Address;Command;Response;Error\n# "
+                          + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n")
 
     def _close_channel(self):
         if self.lib is not None and self.channel is not None:
@@ -492,7 +493,7 @@ class J2534Device(elm_mod.ELM):
         self.startSession = ""
         self.lastCMDtime = 0
         self.l1_cache = {}
-        tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+        tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
         self._write_lf('#' * 60 + "\n# [" + tmstr + "] Init CAN (J2534)\n" + '#' * 60 + "\n")
 
     @staticmethod

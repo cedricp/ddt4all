@@ -396,8 +396,22 @@ def errorval(val):
     return "Unregistered error"
 
 
+def is_hex(response):
+    response = response.replace(" ", "")
+    return bool(response) and all(c in string.hexdigits for c in response)
+
+
+def is_negative(response):
+    response = response.replace(" ", "")
+    return response[:2] == "7F" and response[4:6] in negrsp
+
+
 class ELM:
     '''ELM327 class'''
+
+    buff = ""
+    # Address of the KWP or ISO8 ECU which did not answer, for the log
+    failed_address = ""
 
     port = 0
     lf = 0
@@ -481,7 +495,9 @@ class ELM:
             if len(options.log) > 0:
                 self.lf = open(os.path.join(get_logs_dir(), "elm_" + options.log + ".txt"), "at", encoding="utf-8")
                 self.vf = open(os.path.join(get_logs_dir(), "ecu_" + options.log + ".txt"), "at", encoding="utf-8")
-                self.vf.write("# TimeStamp;Address;Command;Response;Error\n")
+                now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                self.lf.write("\n" + "#" * 60 + "\n# [" + now + "] Connection @ %i\n" % speed + "#" * 60 + "\n")
+                self.vf.write("# TimeStamp;Address;Command;Response;Error\n# " + now + "\n")
 
             self.lastCMDtime = 0
             self.ATCFC0 = options.opt_cfc0
@@ -720,7 +736,21 @@ class ELM:
     def log_address(self):
         """CAN TX ID of the current ECU for the log (11 or 29 bits), or the raw address."""
         addr = self.currentaddress
-        return dnat.get(addr) or dnat_ext.get(addr) or addr
+        return dnat.get(addr) or dnat_ext.get(addr) or addr or self.failed_address
+
+    def log_request(self, command, response, error):
+        """Add a line to ecu_*.txt, the error is empty for a positive response."""
+        if self.vf != 0:
+            tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
+            self.vf.write(";".join((tmstr, self.log_address(), command.replace(" ", ""), response.strip(), error)) + "\n")
+            self.vf.flush()
+
+    def adapter_error(self):
+        """Error of the adapter in its last answer, like CAN ERROR."""
+        for line in clean_answer(None, self.buff):
+            if re.search(r"ERROR|NO DATA|BUFFER FULL|UNABLE|BUSY|STOPPED|\?", line):
+                return line
+        return "TIMEOUT" if "TIMEOUT" in self.buff else "NO RESPONSE"
 
     def request(self, req, positive='', cache=True, serviceDelay="0"):
         ''' Check if request is saved in L2 cache.
@@ -736,7 +766,10 @@ class ELM:
         # send cmd
         rsp = self.cmd(req, serviceDelay)
         if 'WRONG' in rsp:
+            if self.vf != 0:
+                self.log_request(req, "", rsp)
             return rsp
+        answer = rsp
 
         # parse responce
         res = ""
@@ -761,13 +794,9 @@ class ELM:
 
         # save log
 
-        if self.vf != 0:
-            errorstr = "Unknown"
-            if rsp[6:8] in list(negrsp.keys()):
-                errorstr = errorval(rsp[6:8])
-            tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-            self.vf.write(tmstr + ";" + self.log_address() + ";" + req.replace(' ', '') + ";" + rsp + ";" + errorstr + "\n")
-            self.vf.flush()
+        if self.vf != 0 and not answer.startswith("NR:") and not is_negative(rsp):  # otherwise already logged
+            error = "" if is_hex(rsp) else self.adapter_error()
+            self.log_request(req, rsp if is_hex(rsp) else "", error)
 
         return rsp
 
@@ -819,11 +848,7 @@ class ELM:
                 if self.lf != 0:
                     self.lf.write("# [" + str(tc - tb) + "] rsp: " + line + ": " + negrsp[line[6:8]] + "\n")
                     self.lf.flush()
-                if self.vf != 0:
-                    tmp_addr = self.log_address()
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(tmstr + ";" + tmp_addr + ";" + command + ";" + line + ";" + negrsp[line[6:8]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, line, negrsp[line[6:8]])
         return cmdrsp
 
     def set_can_timeout(self, value):
@@ -1057,12 +1082,7 @@ class ELM:
             # debug
             # print "Size error: ", result
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1128,12 +1148,7 @@ class ELM:
             # debug
             # print "Size error: ", result
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1299,16 +1314,9 @@ class ELM:
                 self.error_frame += 1
                 noerrors = False
 
-        errorstr = "Unknown"
-        # check for negative response (repeat the same as in cmd())
+        # check for negative response, logged below
         if result[:2] == '7F':
             noerrors = False
-            if result[4:6] in list(negrsp.keys()):
-                errorstr = errorval(result[4:6])
-            if self.vf != 0:
-                tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                self.vf.write(tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + errorstr + "\n")
-                self.vf.flush()
 
         # populate L1 cache
         if noerrors and command[:2] in options.safe_commands and not options.opt_n1c:
@@ -1323,14 +1331,7 @@ class ELM:
         else:
             # check for negative response (repeat the same as in cmd())
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    # debug
-                    # print result
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1502,12 +1503,7 @@ class ELM:
             return result
         else:
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1544,7 +1540,7 @@ class ELM:
                 break
             elif self.lf != 0:
                 tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                self.lf.write("< [" + tmstr + "] Response: " + self.buff + "\n<shifted> Request: " + command + "\n")
+                self.lf.write("< [" + tmstr + "] Response: " + format_answer(command, self.buff) + "\n<shifted> Request: " + command + "\n")
                 self.lf.flush()
         # count errors
         if "?" in self.buff:
@@ -1564,7 +1560,7 @@ class ELM:
             self.response_time = ((self.response_time * 9) + roundtrip) / 10
         # save responce to log
         if self.lf != 0:
-            self.lf.write("< [" + str(round(roundtrip, 3)) + "] Response: " + self.buff + "\n")
+            self.lf.write("< [" + str(round(roundtrip, 3)) + "] Response: " + format_answer(command, self.buff) + "\n")
             self.lf.flush()
         return self.buff
 
@@ -1629,7 +1625,7 @@ class ELM:
         self.lastCMDtime = 0
         self.l1_cache = {}
         if self.lf != 0:
-            tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+            tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
             self.lf.write('#' * 60 + "\n# [" + tmstr + "] Init CAN\n" + '#' * 60 + "\n")
             self.lf.flush()
         self.cmd("AT WS")
@@ -1838,7 +1834,7 @@ class ELM:
         self.lastCMDtime = 0
         self.lastinitrsp = ""
         if self.lf != 0:
-            tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+            tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
             self.lf.write('#' * 60 + "\n# [" + tmstr + "] Init ISO\n" + '#' * 60 + "\n")
             self.lf.flush()
         self.cmd("AT WS")
@@ -1864,6 +1860,7 @@ class ELM:
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
+        self.failed_address = addr
         self.startSession = ""
         self.lastCMDtime = 0
         self.lastinitrsp = ""
@@ -1910,6 +1907,7 @@ class ELM:
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
+        self.failed_address = addr
         self.startSession = ""
         self.lastCMDtime = 0
         self.lastinitrsp = ""
@@ -1970,6 +1968,14 @@ def clean_answer(command, answer):
     if command in lines:
         lines = lines[lines.index(command) + 1:]
     return [line for line in lines if line]
+
+
+def format_answer(command, answer):
+    """Answer for the log: on the same line, or one line per frame if there are several ones."""
+    lines = clean_answer(command, answer)
+    if "TIMEOUT" in answer:
+        lines.append("TIMEOUT")
+    return "\n    ".join(lines) or "(empty)"
 
 
 def elm_checker(port, speed, adapter, logview, app):
