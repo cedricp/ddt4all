@@ -139,14 +139,14 @@ class Port:
 
         except serial.SerialException as e:
             error_msg = _("Serial connection error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             print(_("ELM not connected or wrong COM port"), self.portName)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except Exception as e:
             error_msg = _("Unexpected error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
@@ -238,19 +238,19 @@ class Port:
 
         except socket.timeout:
             error_msg = _("WiFi connection timeout to %(ip)s:%(port)s") % {"ip": self.ipaddr, "port": self.tcpprt}
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except socket.error as e:
             error_msg = _("WiFi connection error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except Exception as e:
             error_msg = _("Unexpected WiFi error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False

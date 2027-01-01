@@ -60,7 +60,7 @@ def load_this():
         elm.dnat_ext = vehicles_loc["projects"]["All"]["dnat_ext"]
         return vehicles_loc
     except (FileNotFoundError, json.JSONDecodeError, KeyError) as e:
-        print(_("resources/projects.json not found or invalid.") + f" Error: {e}")
+        print(_("resources/projects.json not found or invalid.") + " " + _("Error: ") + str(e))
         exit(-1) # TODO raise ?
 
 

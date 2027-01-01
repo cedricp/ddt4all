@@ -2055,6 +2055,105 @@ msgstr "După numele scurt"
 msgid "By Full Name"
 msgstr "După numele complet"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NU ESTE PREGĂTIT</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Se citește %s"
+
+msgid "None"
+msgstr "Niciuna"
+
+msgid "After sales (default)"
+msgstr "Post-vânzare (implicită)"
+
+msgid "Open File"
+msgstr "Deschide fișier"
+
+msgid "XML files"
+msgstr "Fișiere XML"
+
+msgid "Collaborator"
+msgstr "Colaborator"
+
+msgid "Contributor"
+msgstr "Contribuitor"
+
+msgid "Translator"
+msgstr "Traducător"
+
+msgid "insufficient data"
+msgstr "date insuficiente"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Eroare la filtrarea proiectului: %s"
+
+msgid "Error: "
+msgstr "Eroare: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Fișierul ecu.zip este deteriorat."
+
+msgid "Unknown Device"
+msgstr "Dispozitiv necunoscut"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Eroare la detectarea porturilor seriale: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Se încearcă reconectarea la %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Reconectarea a eșuat: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Conexiunea la %(port)s a eșuat: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Se încearcă %(adapter)s pe %(port)s cu setările salvate"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Se încearcă %(adapter)s pe %(port)s cu setările optime"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s nu mai răspunde"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Schimbarea vitezei %(device)s a eșuat: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "Driver pe 32 de biți: rulați DDT4All cu Python pe 32 de biți"
+
+msgid "DLL not found: "
+msgstr "DLL negăsit: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 este disponibil doar pe Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nu se poate încărca %(file)s (este necesar Python pe 32 de biți?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Neconectat la un dispozitiv DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Conexiunea DoIP a fost închisă de celălalt dispozitiv"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Activarea rutării DoIP a fost respinsă cu codul 0x%02X"
+
 msgid "System Theme"
 msgstr "Tema sistemului"
 

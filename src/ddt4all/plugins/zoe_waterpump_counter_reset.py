@@ -8,6 +8,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtGui as qtgui
 import PyQt5.QtWidgets as gui
 from PyQt5.QtWidgets import (
+    QHeaderView,
     QTableWidget,
     QTableWidgetItem,
     QLabel
@@ -40,6 +41,9 @@ class Virginizer(gui.QDialog):
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels([_("Name"), _("Values"), _("Action")])  # columns headers
         self.table.setColumnWidth(0, 200)
+        # The width of the window depends on the language
+        self.table.setMinimumWidth(430)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
 
         # Add data to table
         data = [
@@ -133,7 +137,7 @@ class Virginizer(gui.QDialog):
         pumptimer_check_request = self.evc_ecu.requests[
             u'DataRead.($3531) V_Timer_DrivWEP_ON']
 
-        options.main_window.logview.append("reading V_Timer_DrivWEP_ON")
+        options.main_window.logview.append(_("Reading %s") % "V_Timer_DrivWEP_ON")
         pumptimer_check_values = pumptimer_check_request.send_request()
         return self.show_value(3, pumptimer_check_values, key_name)
 

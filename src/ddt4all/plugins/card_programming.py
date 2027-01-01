@@ -281,7 +281,7 @@ class CardProg(gui.QDialog):
         self.apvok = False
         self.enable_buttons(False)
 
-        self.apv_status.setText("<font color='red'>UCH NOT READY</font>")
+        self.apv_status.setText(_("<font color='red'>UCH NOT READY</font>"))
 
     def check_num_key_learnt(self):
         key_bytes_status_value = self.key_bytes_status.send_request({}, "61 08 00 00 00 00 00 00 0A 00 00 00 00 00 00 "

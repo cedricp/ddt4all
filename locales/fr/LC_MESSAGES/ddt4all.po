@@ -2075,6 +2075,105 @@ msgstr "Par nom court"
 msgid "By Full Name"
 msgstr "Par nom complet"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NON PRÊTE</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Lecture de %s"
+
+msgid "None"
+msgstr "Aucune"
+
+msgid "After sales (default)"
+msgstr "Après-vente (par défaut)"
+
+msgid "Open File"
+msgstr "Ouvrir un fichier"
+
+msgid "XML files"
+msgstr "Fichiers XML"
+
+msgid "Collaborator"
+msgstr "Collaborateur"
+
+msgid "Contributor"
+msgstr "Contributeur"
+
+msgid "Translator"
+msgstr "Traducteur"
+
+msgid "insufficient data"
+msgstr "données insuffisantes"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Erreur lors du filtrage du projet : %s"
+
+msgid "Error: "
+msgstr "Erreur : "
+
+msgid "Malformed ecu.zip file."
+msgstr "Le fichier ecu.zip est mal formé."
+
+msgid "Unknown Device"
+msgstr "Appareil inconnu"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Erreur lors de la détection des ports série : %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Tentative de reconnexion à %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Échec de la reconnexion : %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Échec de la connexion à %(port)s : %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Essai de %(adapter)s sur %(port)s avec les réglages enregistrés"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Essai de %(adapter)s sur %(port)s avec les réglages optimaux"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s ne répond plus"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Échec du changement de vitesse de %(device)s : %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "Pilote 32 bits : lancez DDT4All avec Python 32 bits"
+
+msgid "DLL not found: "
+msgstr "DLL introuvable : "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 est uniquement disponible sous Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Impossible de charger %(file)s (Python 32 bits requis ?) : %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Non connecté à un appareil DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Connexion DoIP fermée par l'appareil distant"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Activation du routage DoIP refusée avec le code 0x%02X"
+
 msgid "System Theme"
 msgstr "Thème du système"
 

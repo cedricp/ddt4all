@@ -2065,6 +2065,105 @@ msgstr "Por nombre corto"
 msgid "By Full Name"
 msgstr "Por nombre completo"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NO PREPARADA</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Leyendo %s"
+
+msgid "None"
+msgstr "Ninguna"
+
+msgid "After sales (default)"
+msgstr "Postventa (predeterminada)"
+
+msgid "Open File"
+msgstr "Abrir archivo"
+
+msgid "XML files"
+msgstr "Archivos XML"
+
+msgid "Collaborator"
+msgstr "Colaborador"
+
+msgid "Contributor"
+msgstr "Contribuidor"
+
+msgid "Translator"
+msgstr "Traductor"
+
+msgid "insufficient data"
+msgstr "datos insuficientes"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Error al filtrar el proyecto: %s"
+
+msgid "Error: "
+msgstr "Error: "
+
+msgid "Malformed ecu.zip file."
+msgstr "El archivo ecu.zip está dañado."
+
+msgid "Unknown Device"
+msgstr "Dispositivo desconocido"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Error al detectar los puertos serie: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Intentando reconectar con %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Error al reconectar: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Error de conexión con %(port)s: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Probando %(adapter)s en %(port)s con la configuración guardada"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Probando %(adapter)s en %(port)s con la configuración óptima"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s ya no responde"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Error al cambiar la velocidad de %(device)s: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "Controlador de 32 bits: ejecute DDT4All con Python de 32 bits"
+
+msgid "DLL not found: "
+msgstr "DLL no encontrada: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 solo está disponible en Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "No se puede cargar %(file)s (¿se necesita Python de 32 bits?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Sin conexión con un dispositivo DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "El otro extremo cerró la conexión DoIP"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Activación de enrutamiento DoIP rechazada con el código 0x%02X"
+
 msgid "System Theme"
 msgstr "Tema del sistema"
 

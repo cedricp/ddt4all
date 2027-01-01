@@ -2053,6 +2053,105 @@ msgstr "Op korte naam"
 msgid "By Full Name"
 msgstr "Op volledige naam"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NIET GEREED</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "%s lezen"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "After sales (default)"
+msgstr "Aftersales (standaard)"
+
+msgid "Open File"
+msgstr "Bestand openen"
+
+msgid "XML files"
+msgstr "XML-bestanden"
+
+msgid "Collaborator"
+msgstr "Medewerker"
+
+msgid "Contributor"
+msgstr "Bijdrager"
+
+msgid "Translator"
+msgstr "Vertaler"
+
+msgid "insufficient data"
+msgstr "onvoldoende gegevens"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Fout bij het filteren van het project: %s"
+
+msgid "Error: "
+msgstr "Fout: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Het bestand ecu.zip is beschadigd."
+
+msgid "Unknown Device"
+msgstr "Onbekend apparaat"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Fout bij het detecteren van seriële poorten: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Opnieuw verbinden met %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Opnieuw verbinden mislukt: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Verbinding met %(port)s mislukt: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "%(adapter)s op %(port)s proberen met opgeslagen instellingen"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "%(adapter)s op %(port)s proberen met optimale instellingen"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s antwoordt niet meer"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Snelheid van %(device)s wijzigen mislukt: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32-bits stuurprogramma: start DDT4All met 32-bits Python"
+
+msgid "DLL not found: "
+msgstr "DLL niet gevonden: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 is alleen beschikbaar op Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Kan %(file)s niet laden (32-bits Python nodig?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Niet verbonden met een DoIP-apparaat"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP-verbinding gesloten door de andere kant"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "DoIP-routeringsactivering geweigerd met code 0x%02X"
+
 msgid "System Theme"
 msgstr "Systeemthema"
 

@@ -1657,10 +1657,10 @@ msgstr ""
 "Имя данных;Начальный байт;Битовое смещение;Количество бит;Порядок байтов"
 
 msgid "Little"
-msgstr "Прямой (Little-endian)"
+msgstr "Little-endian"
 
 msgid "Big"
-msgstr "Обратный (Big-endian)"
+msgstr "Big-endian"
 
 msgid "Inherits globals"
 msgstr "Наследует глобальные переменные"
@@ -2059,6 +2059,105 @@ msgstr "По короткому имени"
 
 msgid "By Full Name"
 msgstr "По полному имени"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH НЕ ГОТОВ</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Чтение %s"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "After sales (default)"
+msgstr "Послепродажная (по умолчанию)"
+
+msgid "Open File"
+msgstr "Открыть файл"
+
+msgid "XML files"
+msgstr "Файлы XML"
+
+msgid "Collaborator"
+msgstr "Соавтор"
+
+msgid "Contributor"
+msgstr "Участник"
+
+msgid "Translator"
+msgstr "Переводчик"
+
+msgid "insufficient data"
+msgstr "недостаточно данных"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Ошибка фильтрации проекта: %s"
+
+msgid "Error: "
+msgstr "Ошибка: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Файл ecu.zip повреждён."
+
+msgid "Unknown Device"
+msgstr "Неизвестное устройство"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Ошибка обнаружения последовательных портов: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Попытка переподключения к %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Не удалось переподключиться: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Не удалось подключиться к %(port)s: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Проверка %(adapter)s на %(port)s с сохранёнными настройками"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Проверка %(adapter)s на %(port)s с оптимальными настройками"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s больше не отвечает"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Не удалось изменить скорость %(device)s: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32-битный драйвер: запустите DDT4All с 32-битным Python"
+
+msgid "DLL not found: "
+msgstr "DLL не найдена: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 доступен только в Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Не удалось загрузить %(file)s (нужен 32-битный Python?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Нет соединения с устройством DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Соединение DoIP закрыто удалённой стороной"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Активация маршрутизации DoIP отклонена с кодом 0x%02X"
 
 msgid "System Theme"
 msgstr "Системная тема"

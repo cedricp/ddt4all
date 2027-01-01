@@ -205,7 +205,7 @@ class InputWidget(widgets.QWidget):
             self.editwidget = widgets.QLineEdit(self)
 
             self.editwidget.setFont(qfnt)
-            self.editwidget.setText("No Value")
+            self.editwidget.setText(_("No Value"))
             self.editwidget.setStyleSheet(
                 "background:%s; color:%s" % (color, fntcolor))
             if data.comment:

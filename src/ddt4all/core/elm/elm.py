@@ -218,7 +218,7 @@ def get_available_ports():
             ports.append((port, device_desc, hwid, status))
 
     except Exception as e:
-        print(f"Error detecting serial ports: {e}")
+        print(_("Error detecting serial ports: %s") % e)
         # Fallback: try common port patterns
         common_ports = []
         if platform.system().lower() == 'windows':
@@ -235,9 +235,9 @@ def get_available_ports():
                 # Test if port exists and is accessible
                 test_serial = serial.Serial(port, timeout=0.05)
                 test_serial.close()
-                ports.append((port, "Unknown Device", "", "online"))
+                ports.append((port, _("Unknown Device"), "", "online"))
             except Exception:
-                ports.append((port, "Unknown Device", "", "offline"))
+                ports.append((port, _("Unknown Device"), "", "offline"))
 
     return ports
 
@@ -341,7 +341,7 @@ def reconnect_elm():
                 status = "unknown"
 
             if port == options.port_name or desc == options.port_name:
-                print(f"Attempting reconnection to {port}")
+                print(_("Attempting reconnection to %s") % port)
                 try:
                     # Use saved settings for reconnection
                     device_key = DeviceManager.normalize_adapter_type(current_adapter)
@@ -352,7 +352,7 @@ def reconnect_elm():
                     if options.elm.connectionStatus:
                         return True
                 except Exception as e:
-                    print(f"Reconnection failed: {e}")
+                    print(_("Reconnection failed: %s") % e)
                     continue
 
     # Try other available ports
@@ -372,10 +372,10 @@ def reconnect_elm():
 
         if saved_settings and 'baudrate' in saved_settings:
             settings = saved_settings
-            print(f"Trying {current_adapter} device at {port} with saved settings")
+            print(_("Trying %(adapter)s at %(port)s with saved settings") % {"adapter": current_adapter, "port": port})
         else:
             settings = DeviceManager.get_optimal_settings(current_adapter)
-            print(f"Trying {current_adapter} device at {port} with optimal settings")
+            print(_("Trying %(adapter)s at %(port)s with optimal settings") % {"adapter": current_adapter, "port": port})
 
         try:
             options.elm = ELM(port, settings['baudrate'], current_adapter)
@@ -384,7 +384,7 @@ def reconnect_elm():
                 options.port_speed = settings['baudrate']
                 return True
         except Exception as e:
-            print(f"Connection to {port} failed: {e}")
+            print(_("Connection to %(port)s failed: %(error)s") % {"port": port, "error": e})
             continue
 
     return False
@@ -738,9 +738,9 @@ class ELM:
                     self.port.change_rate(options.port_speed)
                     if self.answers_at_this_speed():
                         return
-                    raise Exception(f"{device_name} does not answer anymore")
+                    raise Exception(_("%s does not answer anymore") % device_name)
                 else:
-                    raise Exception(f"{device_name} speed switch failed: {rsp}")
+                    raise Exception(_("%(device)s speed switch failed: %(answer)s") % {"device": device_name, "answer": rsp})
 
             # Default: ELM327 ATBRD switching
             if baudrate == 57600:

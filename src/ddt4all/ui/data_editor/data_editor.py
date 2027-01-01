@@ -65,7 +65,6 @@ class DataEditor(widgets.QWidget):
         self.read_only = False
         self.readonlylabel = ReadOnlyLabel()
         self.layoutv.addWidget(self.readonlylabel)
-        self.layoutv.addLayout(layout_action)
 
         desclayout = widgets.QHBoxLayout()
         labeldescr = widgets.QLabel(_("Description"))
@@ -90,7 +89,11 @@ class DataEditor(widgets.QWidget):
         self.layoutv.addWidget(self.nonePanel, 1)
         self.currentWidget = self.nonePanel
 
-        self.setLayout(self.layouth)
+        # The buttons above all: beside the table, they need too much width in some languages
+        layout = widgets.QVBoxLayout()
+        layout.addLayout(layout_action)
+        layout.addLayout(self.layouth)
+        self.setLayout(layout)
 
         self.typecombo.currentIndexChanged.connect(self.switchType)
 

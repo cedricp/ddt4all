@@ -1637,7 +1637,7 @@ msgid "Engineering"
 msgstr "工程"
 
 msgid "Supplier"
-msgstr "供应商级"
+msgstr "供应商"
 
 msgid "Reload requests"
 msgstr "重新加载请求"
@@ -2014,6 +2014,105 @@ msgstr "按简称"
 
 msgid "By Full Name"
 msgstr "按全称"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH 未就绪</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "正在读取 %s"
+
+msgid "None"
+msgstr "无"
+
+msgid "After sales (default)"
+msgstr "售后（默认）"
+
+msgid "Open File"
+msgstr "打开文件"
+
+msgid "XML files"
+msgstr "XML 文件"
+
+msgid "Collaborator"
+msgstr "协作者"
+
+msgid "Contributor"
+msgstr "贡献者"
+
+msgid "Translator"
+msgstr "翻译者"
+
+msgid "insufficient data"
+msgstr "数据不足"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "筛选项目时出错：%s"
+
+msgid "Error: "
+msgstr "错误： "
+
+msgid "Malformed ecu.zip file."
+msgstr "ecu.zip 文件格式错误。"
+
+msgid "Unknown Device"
+msgstr "未知设备"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "检测串口时出错：%s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "正在尝试重新连接 %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "重新连接失败：%s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "连接 %(port)s 失败：%(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "正在使用已保存的设置尝试 %(port)s 上的 %(adapter)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "正在使用最佳设置尝试 %(port)s 上的 %(adapter)s"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s 不再响应"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "%(device)s 切换速度失败：%(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32 位驱动程序：请用 32 位 Python 运行 DDT4All"
+
+msgid "DLL not found: "
+msgstr "未找到 DLL： "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 仅在 Windows 上可用"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "无法加载 %(file)s（需要 32 位 Python？）：%(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "未连接到 DoIP 设备"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP 连接已被对方关闭"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "DoIP 路由激活被拒绝，代码 0x%02X"
 
 msgid "System Theme"
 msgstr "系统主题"

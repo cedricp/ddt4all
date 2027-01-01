@@ -1971,7 +1971,7 @@ msgid "View"
 msgstr "Ver"
 
 msgid "CarList Order"
-msgstr "Ordem CarList"
+msgstr "Ordem da lista de carros"
 
 msgid "By Project Code"
 msgstr "Por código do projeto"
@@ -2068,6 +2068,105 @@ msgstr "Por nome curto"
 
 msgid "By Full Name"
 msgstr "Por nome completo"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NÃO PRONTA</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "A ler %s"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "After sales (default)"
+msgstr "Pós-venda (predefinida)"
+
+msgid "Open File"
+msgstr "Abrir ficheiro"
+
+msgid "XML files"
+msgstr "Ficheiros XML"
+
+msgid "Collaborator"
+msgstr "Colaborador"
+
+msgid "Contributor"
+msgstr "Contribuidor"
+
+msgid "Translator"
+msgstr "Tradutor"
+
+msgid "insufficient data"
+msgstr "dados insuficientes"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Erro ao filtrar o projeto: %s"
+
+msgid "Error: "
+msgstr "Erro: "
+
+msgid "Malformed ecu.zip file."
+msgstr "O ficheiro ecu.zip está malformado."
+
+msgid "Unknown Device"
+msgstr "Dispositivo desconhecido"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Erro ao detetar as portas série: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "A tentar religar a %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Falha ao religar: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Falha na ligação a %(port)s: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "A tentar %(adapter)s em %(port)s com as definições guardadas"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "A tentar %(adapter)s em %(port)s com as definições ideais"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s deixou de responder"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Falha ao mudar a velocidade de %(device)s: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "Driver de 32 bits: execute o DDT4All com Python de 32 bits"
+
+msgid "DLL not found: "
+msgstr "DLL não encontrada: "
+
+msgid "J2534 is only available on Windows"
+msgstr "O J2534 só está disponível no Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Não é possível carregar %(file)s (é preciso Python de 32 bits?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Sem ligação a um dispositivo DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Ligação DoIP fechada pelo outro dispositivo"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Ativação do encaminhamento DoIP recusada com o código 0x%02X"
 
 msgid "System Theme"
 msgstr "Tema do sistema"

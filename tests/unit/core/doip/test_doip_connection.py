@@ -130,7 +130,7 @@ def test_rejected_routing_activation_is_an_explicit_error(monkeypatch):
     connection = DoIPConnection()
     connection.connect()
 
-    with pytest.raises(DoIPProtocolError, match="rejected"):
+    with pytest.raises(DoIPProtocolError, match="0x01"):
         connection.routing_activation()
 
     connection.disconnect()

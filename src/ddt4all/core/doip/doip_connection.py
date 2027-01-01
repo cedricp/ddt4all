@@ -2,8 +2,11 @@ import socket
 import struct
 import time
 
+import ddt4all.options as options
 from ddt4all.core.doip.doip_message_type import DoIPMessageType
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
+
+_ = options.translator("ddt4all")
 
 
 class DoIPConnection:
@@ -148,7 +151,7 @@ class DoIPConnection:
 
     def _require_connection(self):
         if not self.connection_status or self.socket is None:
-            raise DoIPProtocolError("Not connected to a DoIP entity")
+            raise DoIPProtocolError(_("Not connected to a DoIP entity"))
 
     def send_message(self, message_type, payload=b""):
         self._require_connection()
@@ -166,7 +169,7 @@ class DoIPConnection:
             chunk = self.socket.recv(remaining)
             if not chunk:
                 self._invalidate_connection()
-                raise DoIPProtocolError("DoIP connection closed by peer")
+                raise DoIPProtocolError(_("DoIP connection closed by peer"))
             parts.append(chunk)
             remaining -= len(chunk)
         return b"".join(parts)
@@ -208,7 +211,7 @@ class DoIPConnection:
             raise DoIPProtocolError("Routing-activation response has the wrong tester address")
         if response_code != 0:
             raise DoIPProtocolError(
-                "DoIP routing activation rejected with code 0x%02X" % response_code
+                _("DoIP routing activation rejected with code 0x%02X") % response_code
             )
         self.routing_activated = True
         return response

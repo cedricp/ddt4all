@@ -51,6 +51,7 @@ from ddt4all.ui.main_window.utils import (
 from ddt4all.ui.parameters.param_widget import ParamWidget
 from ddt4all.ui.theme import ThemeTextEdit, color, notifier
 from ddt4all.ui.sniffer.sniffer import Sniffer
+from ddt4all.ui.utils import ElidedLabel
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
@@ -134,11 +135,11 @@ class MainWidget(widgets.QMainWindow):
 
         self.connectedstatus = widgets.QLabel()
         self.connectedstatus.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
-        self.protocolstatus = widgets.QLabel()
+        self.protocolstatus = ElidedLabel()
         self.progressstatus = widgets.QProgressBar()
-        self.infostatus = widgets.QLabel()
+        self.infostatus = ElidedLabel()
 
-        # No minimum width for the labels: it would allow to cut their text
+        # ElidedLabel: some languages need more width than a small screen has
         self.connectedstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
         self.protocolstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
@@ -156,7 +157,7 @@ class MainWidget(widgets.QMainWindow):
         self.refreshtimebox.setMinimumWidth(60)
         self.refreshtimebox.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         self.refreshtimebox.valueChanged.connect(self.changeRefreshTime)
-        refrestimelabel = widgets.QLabel(_("Refresh rate (ms):"))
+        refrestimelabel = ElidedLabel(_("Refresh rate (ms):"))
         refrestimelabel.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
 
         self.cantimeout = widgets.QSpinBox()
@@ -166,7 +167,7 @@ class MainWidget(widgets.QMainWindow):
         self.cantimeout.setMinimumWidth(60)
         self.cantimeout.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         self.cantimeout.valueChanged.connect(self.changeCanTimeout)
-        cantimeoutlabel = widgets.QLabel(_("Can timeout (ms) [0:AUTO] :"))
+        cantimeoutlabel = ElidedLabel(_("Can timeout (ms) [0:AUTO] :"))
         cantimeoutlabel.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
 
         self.statusbar_widget.addWidget(self.connectedstatus)
@@ -502,8 +503,9 @@ class MainWidget(widgets.QMainWindow):
             text_about += "\n" + self.database_info
         msgbox.setText(text_about)
         html = '<h2>' + _("Created by:") + " %s" % (version.__author__) + '</h2><table>'
+        roles = {"Collaborator": _("Collaborator"), "Contributor": _("Contributor"), "Translator": _("Translator")}
         for name, role in version.__contributors__.items():
-            html += f'<tr><td><a href="https://github.com/{name}" style="text-decoration: none; cursor: pointer;" target="_blank">{name}</a>: </td><td>{role}</td></tr>'
+            html += f'<tr><td><a href="https://github.com/{name}" style="text-decoration: none; cursor: pointer;" target="_blank">{name}</a>: </td><td>{roles.get(role, role)}</td></tr>'
         html += '</table>'
         msgbox.setInformativeText(html)
         msgbox.exec_()
@@ -1085,7 +1087,8 @@ class MainWidget(widgets.QMainWindow):
         self.paramview.export_record(filename)
 
     def openxml(self):
-        filename_tuple = widgets.QFileDialog.getOpenFileName(self, "Open File", "./", "XML files (*.xml *.XML)")
+        filename_tuple = widgets.QFileDialog.getOpenFileName(self, _("Open File"), "./",
+                                                            _("XML files") + " (*.xml *.XML)")
 
         filename = str(filename_tuple[0])
 

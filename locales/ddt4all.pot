@@ -1863,6 +1863,105 @@ msgstr ""
 msgid "By Full Name"
 msgstr ""
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr ""
+
+#, python-format
+msgid "Reading %s"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "After sales (default)"
+msgstr ""
+
+msgid "Open File"
+msgstr ""
+
+msgid "XML files"
+msgstr ""
+
+msgid "Collaborator"
+msgstr ""
+
+msgid "Contributor"
+msgstr ""
+
+msgid "Translator"
+msgstr ""
+
+msgid "insufficient data"
+msgstr ""
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr ""
+
+msgid "Error: "
+msgstr ""
+
+msgid "Malformed ecu.zip file."
+msgstr ""
+
+msgid "Unknown Device"
+msgstr ""
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr ""
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr ""
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr ""
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr ""
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr ""
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr ""
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr ""
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr ""
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr ""
+
+msgid "DLL not found: "
+msgstr ""
+
+msgid "J2534 is only available on Windows"
+msgstr ""
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr ""
+
+msgid "Not connected to a DoIP entity"
+msgstr ""
+
+msgid "DoIP connection closed by peer"
+msgstr ""
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr ""
+
 msgid "System Theme"
 msgstr ""
 

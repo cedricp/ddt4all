@@ -2053,6 +2053,105 @@ msgstr "Podle krátkého názvu"
 msgid "By Full Name"
 msgstr "Podle úplného názvu"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NENÍ PŘIPRAVENA</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Čtení %s"
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "After sales (default)"
+msgstr "Poprodejní (výchozí)"
+
+msgid "Open File"
+msgstr "Otevřít soubor"
+
+msgid "XML files"
+msgstr "Soubory XML"
+
+msgid "Collaborator"
+msgstr "Spolupracovník"
+
+msgid "Contributor"
+msgstr "Přispěvatel"
+
+msgid "Translator"
+msgstr "Překladatel"
+
+msgid "insufficient data"
+msgstr "nedostatek dat"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Chyba při filtrování projektu: %s"
+
+msgid "Error: "
+msgstr "Chyba: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Poškozený soubor ecu.zip."
+
+msgid "Unknown Device"
+msgstr "Neznámé zařízení"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Chyba při zjišťování sériových portů: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Pokus o opětovné připojení k %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Opětovné připojení selhalo: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Připojení k %(port)s selhalo: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Zkouší se %(adapter)s na %(port)s s uloženým nastavením"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Zkouší se %(adapter)s na %(port)s s optimálním nastavením"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s již neodpovídá"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Změna rychlosti %(device)s selhala: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32bitový ovladač: spusťte DDT4All s 32bitovým Pythonem"
+
+msgid "DLL not found: "
+msgstr "DLL nenalezena: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 je k dispozici pouze ve Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nelze načíst %(file)s (je potřeba 32bitový Python?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nepřipojeno k zařízení DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Připojení DoIP ukončila druhá strana"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Aktivace směrování DoIP odmítnuta s kódem 0x%02X"
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

@@ -2051,6 +2051,105 @@ msgstr "Po kratkom nazivu"
 msgid "By Full Name"
 msgstr "Po punom nazivu"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NIJE SPREMAN</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Čitanje %s"
+
+msgid "None"
+msgstr "Nema"
+
+msgid "After sales (default)"
+msgstr "Postprodaja (podrazumevano)"
+
+msgid "Open File"
+msgstr "Otvori datoteku"
+
+msgid "XML files"
+msgstr "XML datoteke"
+
+msgid "Collaborator"
+msgstr "Saradnik"
+
+msgid "Contributor"
+msgstr "Doprinosilac"
+
+msgid "Translator"
+msgstr "Prevodilac"
+
+msgid "insufficient data"
+msgstr "nedovoljno podataka"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Greška pri filtriranju projekta: %s"
+
+msgid "Error: "
+msgstr "Greška: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Datoteka ecu.zip je neispravna."
+
+msgid "Unknown Device"
+msgstr "Nepoznat uređaj"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Greška pri otkrivanju serijskih portova: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Pokušaj ponovnog povezivanja sa %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Ponovno povezivanje nije uspelo: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Povezivanje sa %(port)s nije uspelo: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Pokušaj %(adapter)s na %(port)s sa sačuvanim podešavanjima"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Pokušaj %(adapter)s na %(port)s sa optimalnim podešavanjima"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s više ne odgovara"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Promena brzine %(device)s nije uspela: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32-bitni drajver: pokrenite DDT4All sa 32-bitnim Python-om"
+
+msgid "DLL not found: "
+msgstr "DLL nije pronađen: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 je dostupan samo na Windows-u"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nije moguće učitati %(file)s (potreban 32-bitni Python?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nije povezano sa DoIP uređajem"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP vezu je zatvorila druga strana"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "Aktivacija DoIP rutiranja odbijena sa kodom 0x%02X"
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

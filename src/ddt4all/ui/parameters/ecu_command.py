@@ -151,7 +151,7 @@ class EcuCommand(widgets.QDialog):
             if v is not None:
                 item = widgets.QTableWidgetItem(v)
             else:
-                item = widgets.QTableWidgetItem("NONE")
+                item = widgets.QTableWidgetItem(_("None"))
             self.rcv_table.setItem(itemcount, 1, item)
             itemcount += 1
 

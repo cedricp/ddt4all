@@ -220,9 +220,9 @@ def scan_j2534_devices(timeout=3.0):
     devices = list_j2534_devices()
     for entry in devices:
         if entry.get("needs_32bit_python"):
-            entry["status"], entry["message"] = "error", "32-bit driver: run DDT4All with 32-bit Python"
+            entry["status"], entry["message"] = "error", _("32-bit driver: run DDT4All with 32-bit Python")
         elif not os.path.isfile(entry["dll"]):
-            entry["status"], entry["message"] = "error", "DLL not found: " + entry["dll"]
+            entry["status"], entry["message"] = "error", _("DLL not found: ") + entry["dll"]
         else:
             entry["status"], entry["message"] = probe_device(entry["dll"], timeout)
     return devices
@@ -233,11 +233,11 @@ class J2534Lib:
 
     def __init__(self, dll_path):
         if sys.platform != "win32":
-            raise J2534Error("J2534 is only available on Windows")
+            raise J2534Error(_("J2534 is only available on Windows"))
         try:
             self.dll = ctypes.WinDLL(dll_path)  # __stdcall
         except OSError as exc:
-            raise J2534Error("Cannot load %s (32-bit Python required?): %s" % (dll_path, exc))
+            raise J2534Error(_("Cannot load %(file)s (32-bit Python required?): %(error)s") % {"file": dll_path, "error": exc})
         self.device_id = ULONG(0)
         self.is_open = False
 

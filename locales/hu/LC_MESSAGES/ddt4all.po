@@ -2061,6 +2061,105 @@ msgstr "Rövid név szerint"
 msgid "By Full Name"
 msgstr "Teljes név szerint"
 
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>AZ UCH NEM KÉSZ</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "%s olvasása"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "After sales (default)"
+msgstr "Értékesítés utáni (alapértelmezett)"
+
+msgid "Open File"
+msgstr "Fájl megnyitása"
+
+msgid "XML files"
+msgstr "XML-fájlok"
+
+msgid "Collaborator"
+msgstr "Munkatárs"
+
+msgid "Contributor"
+msgstr "Közreműködő"
+
+msgid "Translator"
+msgstr "Fordító"
+
+msgid "insufficient data"
+msgstr "nincs elég adat"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Hiba a projekt szűrésekor: %s"
+
+msgid "Error: "
+msgstr "Hiba: "
+
+msgid "Malformed ecu.zip file."
+msgstr "Hibás ecu.zip fájl."
+
+msgid "Unknown Device"
+msgstr "Ismeretlen eszköz"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Hiba a soros portok keresésekor: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Újracsatlakozás ehhez: %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Az újracsatlakozás sikertelen: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "A csatlakozás sikertelen (%(port)s): %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "%(adapter)s próbája itt: %(port)s, mentett beállításokkal"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "%(adapter)s próbája itt: %(port)s, optimális beállításokkal"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s már nem válaszol"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "%(device)s sebességváltása sikertelen: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32 bites illesztőprogram: futtassa a DDT4All-t 32 bites Pythonnal"
+
+msgid "DLL not found: "
+msgstr "A DLL nem található: "
+
+msgid "J2534 is only available on Windows"
+msgstr "A J2534 csak Windowson érhető el"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nem tölthető be: %(file)s (32 bites Python szükséges?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nincs csatlakozva DoIP-eszközhöz"
+
+msgid "DoIP connection closed by peer"
+msgstr "A DoIP-kapcsolatot a másik fél lezárta"
+
+#, python-format
+msgid "DoIP routing activation rejected with code 0x%02X"
+msgstr "A DoIP útválasztás aktiválása elutasítva, kód: 0x%02X"
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

@@ -9,6 +9,22 @@ PATH_PNG_ODB = ":/icons/obd.png"
 def unicode(a):
     return str(a)
 
+class ElidedLabel(widgets.QLabel):
+    """Label that ends with "..." if there is no room for its text, shown whole in the tool tip.
+    Its text does not limit how small the window can be, as the one of a QLabel does."""
+
+    def minimumSizeHint(self):
+        hint = super().minimumSizeHint()
+        return core.QSize(min(hint.width(), 60), hint.height())
+
+    def paintEvent(self, event):
+        area = self.contentsRect()
+        text = self.fontMetrics().elidedText(self.text(), core.Qt.ElideRight, area.width())
+        self.setToolTip(self.text() if text != self.text() else "")
+        painter = gui.QPainter(self)
+        painter.drawText(area, int(self.alignment()) | core.Qt.TextSingleLine, text)
+
+
 def disable_buttons(parent):
     """Disable every push button of a widget, e.g. when its ECU is unreachable."""
     for button in parent.findChildren(widgets.QPushButton):

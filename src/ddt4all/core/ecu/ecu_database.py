@@ -144,7 +144,7 @@ class EcuDatabase:
             try:
                 jsdb = zf.read("db.json")
             except:
-                print("Malformed ecu.zip file.")
+                print(_("Malformed ecu.zip file."))
                 return
 
             dbdict = json.loads(jsdb)

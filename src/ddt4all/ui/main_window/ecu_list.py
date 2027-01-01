@@ -391,7 +391,7 @@ class EcuList(widgets.QWidget):
             try:
                 self.filterProject()
             except Exception as e:
-                print(f"Error filtering project: {e}")
+                print(_("Error filtering project: %s") % e)
         
         # Auto-select the last opened ECU
         last_ecu = options.get_last_opened_ecu()

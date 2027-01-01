@@ -37,11 +37,15 @@ class ButtonData(widgets.QFrame):
 
         layoutbar.addWidget(self.delaybox)
         layoutbar.addWidget(self.requestcombo)
-        layoutbar.addWidget(self.requestmoveupbutton)
         layoutbar.addWidget(self.requestaddbutton)
-        layoutbar.addWidget(self.requestdelbutton)
-        layoutbar.addWidget(self.requestrefbutton)
-        layoutbar.addWidget(self.requestcheckbutton)
+
+        # Own row: the names of the requests are long, and the buttons too in some languages
+        buttonbar = widgets.QHBoxLayout()
+        buttonbar.addWidget(self.requestmoveupbutton)
+        buttonbar.addWidget(self.requestdelbutton)
+        buttonbar.addWidget(self.requestrefbutton)
+        buttonbar.addWidget(self.requestcheckbutton)
+        buttonbar.addStretch()
 
         self.requestrefbutton.clicked.connect(self.refresh_request)
         self.requestdelbutton.clicked.connect(self.delete_request)
@@ -50,6 +54,7 @@ class ButtonData(widgets.QFrame):
         self.requestcheckbutton.clicked.connect(self.check_data)
 
         layout.addLayout(layoutbar)
+        layout.addLayout(buttonbar)
 
         self.setLayout(layout)
 

@@ -481,8 +481,8 @@ class ParamWidget(widgets.QWidget):
         rqsts = self.ecurequestsparser.requests.keys()
         self.request_editor_sds = {}
 
-        self.diagsession.addItem(u"None")
-        self.request_editor_sds[u'None'] = ""
+        self.diagsession.addItem(_("None"))
+        self.request_editor_sds[_("None")] = ""
 
         for diag in rqsts:
             if "start" in diag.lower() and "session" in diag.lower() and 'diag' in diag.lower():
@@ -654,8 +654,9 @@ class ParamWidget(widgets.QWidget):
 
         self.defaultdiagsessioncommand = "10C0"
 
-        options.main_window.sdscombo.addItem("After sales (default) [10C0]")
-        self.sds["After sales (default) [10C0]"] = "10C0"
+        default_session = _("After sales (default)") + " [10C0]"
+        options.main_window.sdscombo.addItem(default_session)
+        self.sds[default_session] = "10C0"
 
         # Init startDiagnosticSession combo
         for reqname, request in self.ecurequestsparser.requests.items():
@@ -1414,7 +1415,7 @@ class ParamWidget(widgets.QWidget):
             # Check if can_response[1] is a valid hex value
             if len(can_response) < 2 or not all(c in '0123456789ABCDEFabcdef' for c in can_response[1]):
                 # Invalid hex response, treat as no DTC - return silently
-                response_data = can_response[1] if len(can_response) > 1 else 'insufficient data'
+                response_data = can_response[1] if len(can_response) > 1 else _("insufficient data")
                 print(_("Invalid DTC response: ") + response_data)
                 return
             if can_response[0].upper() == "59" and can_response[1] == "02":
