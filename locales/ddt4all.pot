@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:13+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,6 +92,10 @@ msgid "Request ECU Error"
 msgstr ""
 
 msgid "Decoded values"
+msgstr ""
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
 msgstr ""
 
 msgid "Found: "
@@ -2201,6 +2205,16 @@ msgid ""
 "<center>This feature is experimental</center>\n"
 "<center>Use it at your own risk</center>\n"
 "<center>and if you know exactely what you do</center>\n"
+msgstr ""
+
+msgid "Missing or invalid input data"
+msgstr ""
+
+msgid "Missing data in table"
+msgstr ""
+
+#, python-format
+msgid "Invalid data in table: %s"
 msgstr ""
 
 msgid "Err, cannot rename "

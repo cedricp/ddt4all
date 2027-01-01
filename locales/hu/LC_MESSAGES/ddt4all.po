@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:28+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -95,6 +95,10 @@ msgstr "ECU-kérés hibája"
 
 msgid "Decoded values"
 msgstr "Dekódolt értékek"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Érvénytelen érték (%(value)s) ehhez: %(name)s"
 
 msgid "Found: "
 msgstr "Találat: "
@@ -2405,6 +2409,16 @@ msgstr ""
 "<center>Ez a funkció kísérleti</center>\n"
 "<center>Saját felelősségére használja</center>\n"
 "<center>és csak akkor, ha pontosan tudja, mit csinál</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Hiányzó vagy érvénytelen bemeneti adatok"
+
+msgid "Missing data in table"
+msgstr "Hiányzó adatok a táblázatban"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Érvénytelen adatok a táblázatban: %s"
 
 msgid "Err, cannot rename "
 msgstr "Hiba, nem lehet átnevezni "

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:27+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: French <kde-i18n-doc@kde.org>\n"
@@ -93,6 +93,10 @@ msgstr "Erreur de demande ECU"
 
 msgid "Decoded values"
 msgstr "Valeurs décodées"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Valeur invalide %(value)s pour %(name)s"
 
 msgid "Found: "
 msgstr "Trouvé : "
@@ -2421,6 +2425,16 @@ msgstr ""
 "<center>Cette fonctionnalité est expérimentale</center>\n"
 "<center>Utilisez-la à vos risques et périls</center>\n"
 "<center>et seulement si vous savez exactement ce que vous faites</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Données d'entrée manquantes ou invalides"
+
+msgid "Missing data in table"
+msgstr "Données manquantes dans le tableau"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Données invalides dans le tableau : %s"
 
 msgid "Err, cannot rename "
 msgstr "Erreur, impossible de renommer "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0100\n"
+"POT-Creation-Date: 2027-01-01 21:05+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -96,6 +96,10 @@ msgstr "Błąd żądania ECU"
 
 msgid "Decoded values"
 msgstr "Zdekodowane wartości"
+
+#, python-format
+msgid "Invalid value %(value)s for %(name)s"
+msgstr "Nieprawidłowa wartość %(value)s dla %(name)s"
 
 msgid "Found: "
 msgstr "Znaleziono: "
@@ -2403,6 +2407,16 @@ msgstr ""
 "<center>Ta funkcja jest eksperymentalna</center>\n"
 "<center>Używaj jej na własne ryzyko</center>\n"
 "<center>i tylko jeśli dokładnie wiesz, co robisz</center>\n"
+
+msgid "Missing or invalid input data"
+msgstr "Brakujące lub nieprawidłowe dane wejściowe"
+
+msgid "Missing data in table"
+msgstr "Brakujące dane w tabeli"
+
+#, python-format
+msgid "Invalid data in table: %s"
+msgstr "Nieprawidłowe dane w tabeli: %s"
 
 msgid "Err, cannot rename "
 msgstr "Błąd, nie można zmienić nazwy "
