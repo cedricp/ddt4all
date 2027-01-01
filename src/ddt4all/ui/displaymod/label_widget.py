@@ -8,6 +8,7 @@ import PyQt5.QtWidgets as widgets
 import ddt4all.options as options
 from ddt4all.ui.utils import (
     colorConvert,
+    fontStyle,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -81,7 +82,7 @@ class LabelWidget(widgets.QLabel):
         self.area = rect['width'] * rect['height']
         self.setFont(qfnt)
         self.resize(rect['width'], rect['height'])
-        self.setStyleSheet("background: %s; color: %s" % (colorConvert(color), getFontColor(xmldata)))
+        self.setStyleSheet("background: %s; color: %s; %s" % (colorConvert(color), getFontColor(xmldata), fontStyle(qfnt)))
 
         self.move(rect['left'], rect['top'])
         if alignment == '2':
@@ -124,7 +125,7 @@ class LabelWidget(widgets.QLabel):
             self.setText(text)
 
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
-        self.setStyleSheet("background: %s; color: %s" % (color, fontcolor))
+        self.setStyleSheet("background: %s; color: %s; %s" % (color, fontcolor, fontStyle(qfnt)))
 
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         if alignment == '2':

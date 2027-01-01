@@ -7,6 +7,7 @@ from ddt4all.ui.display_dict import DisplayDict
 from ddt4all.ui.displaymod.style_label import StyleLabel
 from ddt4all.ui.utils import (
     colorConvert,
+    fontStyle,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -117,6 +118,8 @@ class DisplayWidget(widgets.QWidget):
         self.move(rect['left'], rect['top'])
         self.resize(rect['width'], rect['height'])
 
+        # On the parent: the style of the value changes with its state
+        self.setStyleSheet("QLabel { %s }" % fontStyle(qfnt))
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)
@@ -185,6 +188,8 @@ class DisplayWidget(widgets.QWidget):
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
+        # On the parent: the style of the value changes with its state
+        self.setStyleSheet("QLabel { %s }" % fontStyle(qfnt))
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)

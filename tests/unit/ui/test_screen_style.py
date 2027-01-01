@@ -1,0 +1,63 @@
+"""The theme of the application (*.qss) must not change the ECU screens."""
+
+from types import SimpleNamespace
+
+import PyQt5.QtWidgets as widgets
+import pytest
+
+from ddt4all.core.ecu.ecu_data import EcuData
+from ddt4all.core.ecu.ecu_request import EcuRequest
+from ddt4all.ui.displaymod.button_request import ButtonRequest
+from ddt4all.ui.displaymod.display_widget import DisplayWidget
+from ddt4all.ui.displaymod.input_widget import InputWidget
+from ddt4all.ui.displaymod.label_widget import LabelWidget
+
+THEME = """QWidget { color: #010203; background-color: #040506; font-family: "Courier New"; font-size: 30pt; }
+QLineEdit, QComboBox, QPushButton { border: 9px solid #ff00ff; padding: 9px; min-width: 300px; }"""
+RECT = {"left": 0, "top": 0, "width": 2000, "height": 300}
+COMMON = {"color": "rgb(10,20,30)", "fontcolor": "rgb(200,210,220)", "request": "R", "width": 1000,
+          "font": {"name": "Arial", "size": 10.0, "bold": "1", "italic": "1"}}
+
+
+def draw(name):
+    ecu = SimpleNamespace(endianness="Big", data={
+        "Text": EcuData({}, "Text"), "List": EcuData({"lists": {"1": "one"}}, "List")})
+    request = EcuRequest({"name": "R", "sentbytes": "21", "receivebyte_dataitems": {"Text": {"firstbyte": 1}}}, ecu)
+    ecu.requests = {"R": request}
+    content = dict(COMMON, rect=dict(RECT), bbox=dict(RECT), alignment="0", messages=[], uniquename="b_0", text="Text")
+    if name == "label":
+        widget = LabelWidget(None, 10)
+        widget.initJson(content)
+    elif name == "button":
+        widget = ButtonRequest(None, 10, ecu, 0)
+        widget.initJson(content)
+    elif name == "display":
+        widget = DisplayWidget(None, 10, ecu)
+        widget.initJson(content, {})
+    else:
+        widget = InputWidget(None, 10, ecu)
+        widget.initJson(dict(content, text=name), {})
+        if name == "Text":
+            # As after a value was read
+            widget.editwidget.setStyleSheet("background-color: white;color: black")
+    return widget
+
+
+@pytest.mark.parametrize("name", ["label", "button", "display", "Text", "List"])
+def test_theme_does_not_change_the_screens(qapp, name):
+    previous = qapp.styleSheet()
+    try:
+        images = []
+        for theme in ("QWidget { color: #000000; }", THEME):
+            qapp.setStyleSheet(theme)
+            widget = draw(name)
+            images.append(widget.grab().toImage())
+            for child in [widget] + widget.findChildren((widgets.QLabel, widgets.QLineEdit, widgets.QComboBox)):
+                if isinstance(child, (DisplayWidget, InputWidget)):
+                    continue
+                child.ensurePolished()
+                font = child.font()
+                assert (font.family(), font.pixelSize(), font.bold(), font.italic()) == ("Arial", 14, True, True)
+        assert images[0] == images[1]
+    finally:
+        qapp.setStyleSheet(previous)

@@ -7,6 +7,8 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 from ddt4all.ui.utils import (
+    SCREEN_BOX_STYLE,
+    fontStyle,
     jsonFont,
     getChildNodesByName,
     getRectangleXML,
@@ -67,7 +69,9 @@ class ButtonRequest(widgets.QPushButton):
         if not as_picture:
             self.setFont(qfnt)
             self.setText(text)
-            self.setStyleSheet("background: yellow; color: black")
+            self.setStyleSheet("background: yellow; color: black; %s %s" % (SCREEN_BOX_STYLE, fontStyle(qfnt)))
+        else:
+            self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'], rect['height'])
         self.move(rect['left'], rect['top'])
         self.butname = text + "_" + str(self.count)
@@ -97,7 +101,9 @@ class ButtonRequest(widgets.QPushButton):
         if not as_picture:
             self.setFont(qfnt)
             self.setText(text)
-            self.setStyleSheet("background: yellow; color: black")
+            self.setStyleSheet("background: yellow; color: black; %s %s" % (SCREEN_BOX_STYLE, fontStyle(qfnt)))
+        else:
+            self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.butname = jsdata['text'] + "_" + str(self.count)

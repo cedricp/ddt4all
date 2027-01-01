@@ -7,7 +7,9 @@ from ddt4all.ui.utils import (
     getRectangleXML,
     getChildNodesByName,
     getXMLFont,
+    SCREEN_BOX_STYLE,
     colorConvert,
+    fontStyle,
     unicode,
     getFontColor,
     jsonFont
@@ -76,6 +78,15 @@ class InputWidget(widgets.QWidget):
         self.editwidget.move(valnewx, 0)
         self.update_json()
 
+    def setScreenStyle(self, qfnt):
+        # On the parent: the style of the input changes with its state
+        self.setStyleSheet(
+            "QLabel, QLineEdit, QComboBox, QComboBox QAbstractItemView { %s }"
+            "QLineEdit, QComboBox { %s }"
+            "QComboBox QAbstractItemView { border: 1px solid #808080;"
+            " selection-background-color: #0078d4; selection-color: #ffffff; }"
+            % (fontStyle(qfnt), SCREEN_BOX_STYLE))
+
     def initXML(self, input, inputdict):
         text = input.getAttribute("DataName")
         req_name = input.getAttribute("RequestName")
@@ -88,6 +99,7 @@ class InputWidget(widgets.QWidget):
             color = 0xAAAAAA
 
         self.resize(rect['width'], rect['height'])
+        self.setScreenStyle(qfnt)
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setWordWrap(True)
         self.qlabel.setFont(qfnt)
@@ -155,10 +167,11 @@ class InputWidget(widgets.QWidget):
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
+        self.setScreenStyle(qfnt)
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)
-        self.qlabel.setStyleSheet("background:%s; color:%s" % (color, jsoninput))
+        self.qlabel.setStyleSheet("background:%s; color:%s" % (color, fntcolor))
         self.qlabel.setWordWrap(True)
         self.qlabel.resize(int(width), int(rect['height'] / self.uiscale))
 

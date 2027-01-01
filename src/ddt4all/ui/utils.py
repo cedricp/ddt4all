@@ -67,18 +67,25 @@ def getXMLFont(xml, scale=1):
     font_bold = font.getAttribute("Bold") or font.getAttribute("bold")
     font_italic = font.getAttribute("Italic")
 
-    if font_bold == '1':
-        fnt_flags = gui.QFont.Bold
-    else:
-        fnt_flags = gui.QFont.Normal
-
-    if font_italic == '1':
-        fnt_flags |= gui.QFont.StyleItalic
+    weight = gui.QFont.Bold if font_bold == '1' else gui.QFont.Normal
 
     font_size: float = font_size / float(scale) * 14.
-    qfnt = gui.QFont(font_name, int(font_size), fnt_flags)
+    qfnt = gui.QFont(font_name, int(font_size), weight, font_italic == '1')
     qfnt.setPixelSize(int(font_size))
     return qfnt
+
+
+# The style sheet of the application (*.qss) must not change the ECU screens, which have
+# their own fonts and colors. It wins over setFont(), so all must be in the style sheets
+# of the screen widgets.
+SCREEN_BOX_STYLE = ("border: 1px solid #808080; border-radius: 0px; padding: 0px; "
+                    "min-width: 0px; max-width: 16777215px;")
+
+
+def fontStyle(qfnt):
+    return 'font-family: "%s"; font-size: %ipx; font-weight: %s; font-style: %s;' % (
+        qfnt.family(), max(qfnt.pixelSize(), 1),
+        "bold" if qfnt.bold() else "normal", "italic" if qfnt.italic() else "normal")
 
 
 def jsonFont(fnt, scale):
@@ -96,16 +103,10 @@ def jsonFont(fnt, scale):
     else:
         font_italic = '0'
 
-    if font_bold == '1':
-        fnt_flags = gui.QFont.Bold
-    else:
-        fnt_flags = gui.QFont.Normal
-
-    if font_italic == '1':
-        fnt_flags |= gui.QFont.StyleItalic
+    weight = gui.QFont.Bold if font_bold == '1' else gui.QFont.Normal
 
     font_size = int(font_size / float(scale) * 14.)
 
-    qfnt = gui.QFont(font_name, font_size, fnt_flags)
+    qfnt = gui.QFont(font_name, font_size, weight, font_italic == '1')
     qfnt.setPixelSize(font_size)
     return qfnt
