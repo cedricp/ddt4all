@@ -1786,8 +1786,8 @@ msgid "%d loaded ECUs in database."
 msgstr "Veritabanına %d adet ECU yüklendi."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "ECU veritabanı sürümü: %s"
+msgid "Database version: %s"
+msgstr "Veritabanı sürümü: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"

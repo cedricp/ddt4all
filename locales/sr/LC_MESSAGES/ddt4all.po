@@ -1786,8 +1786,8 @@ msgid "%d loaded ECUs in database."
 msgstr "%d učitanih ECU jedinica u bazi podataka."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "Verzija ECU baze podataka: %s"
+msgid "Database version: %s"
+msgstr "Verzija baze podataka: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"

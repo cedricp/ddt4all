@@ -1797,8 +1797,8 @@ msgid "%d loaded ECUs in database."
 msgstr "%d ECU betöltve az adatbázisban."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "ECU-adatbázis verziója: %s"
+msgid "Database version: %s"
+msgstr "Adatbázis verziója: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"

@@ -1798,8 +1798,8 @@ msgid "%d loaded ECUs in database."
 msgstr "%d ECU caricate nel database."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "Versione del database ECU: %s"
+msgid "Database version: %s"
+msgstr "Versione del database: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"

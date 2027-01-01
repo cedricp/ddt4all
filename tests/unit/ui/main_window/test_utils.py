@@ -39,8 +39,9 @@ class TestWindowTitle:
     def test_database_versions(self, monkeypatch):
         monkeypatch.setattr(utils, "_", lambda text: text)
         assert get_database_info(None, None) == ""
-        assert get_database_info("v6", None) == "ECU database version: v6"
-        assert get_database_info("", "2019-01-31") == "ECU database version: unknown + 2019-01-31"
+        assert get_database_info("v6", None) == "Database version: ECU v6"
+        assert get_database_info(None, "2026-01-27") == "Database version: DDT2000data 2026-01-27"
+        assert get_database_info("", "2019-01-31") == "Database version: ECU unknown + DDT2000data 2019-01-31"
 
     def test_title_shows_the_database(self):
         assert get_window_title("database v6") == get_window_title("") + " - database v6"

@@ -82,10 +82,11 @@ def set_theme_style(app, name):
 
 def get_database_info(zip_version, xml_version):
     """Version of ecu.zip and date of the XML database, empty if there is none of them."""
-    versions = [v or _("unknown") for v in (zip_version, xml_version) if v is not None]
+    databases = (("ECU", zip_version), ("DDT2000data", xml_version))
+    versions = [name + " " + (v or _("unknown")) for name, v in databases if v is not None]
     if not versions:
         return ""
-    return _("ECU database version: %s") % " + ".join(versions)
+    return _("Database version: %s") % " + ".join(versions)
 
 
 def get_window_title(database_info):

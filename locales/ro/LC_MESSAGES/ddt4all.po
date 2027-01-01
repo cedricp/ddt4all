@@ -1790,8 +1790,8 @@ msgid "%d loaded ECUs in database."
 msgstr "%d ECU-uri încărcate în baza de date."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "Versiunea bazei de date ECU: %s"
+msgid "Database version: %s"
+msgstr "Versiunea bazei de date: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"

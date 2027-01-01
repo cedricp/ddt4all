@@ -1612,7 +1612,7 @@ msgid "%d loaded ECUs in database."
 msgstr ""
 
 #, python-format
-msgid "ECU database version: %s"
+msgid "Database version: %s"
 msgstr ""
 
 #, python-format

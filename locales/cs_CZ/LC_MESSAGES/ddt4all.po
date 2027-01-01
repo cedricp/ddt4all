@@ -1788,8 +1788,8 @@ msgid "%d loaded ECUs in database."
 msgstr "%d načtených řídicích jednotek (ECU) v databázi."
 
 #, python-format
-msgid "ECU database version: %s"
-msgstr "Verze databáze ECU: %s"
+msgid "Database version: %s"
+msgstr "Verze databáze: %s"
 
 #, python-format
 msgid "New version of the ECU database (current one: %s):"
