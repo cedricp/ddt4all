@@ -60,6 +60,18 @@ def test_repeated_request_always_reaches_the_ecu(use_elm):
     assert device.sent == ["3B05", "3B05"]
 
 
+@pytest.mark.parametrize("value", ["300", "-1", "abc", "nan"])
+def test_refused_value_is_never_replaced_by_the_default_bytes(use_elm, value):
+    device = use_elm("7B 01")
+    data = {"X": EcuData({"bitscount": 8, "scaled": True}, "X")}
+    request = make_request("3B0112", data, sendbyte_dataitems={"X": {"firstbyte": 3}})
+    with pytest.raises(ValueError):
+        request.send_request({"X": value})
+    assert device.sent == []
+    assert request.send_request({"X": "150"}) == {}
+    assert device.sent == ["3B0196"]
+
+
 def test_ascii_data_keeps_leading_zeros():
     data = EcuData({"bitscount": 16, "bytescount": 2, "bytesascii": True, "byte": True}, "CRC")
     item = SimpleNamespace(firstbyte=3, bitoffset=0, endian="")

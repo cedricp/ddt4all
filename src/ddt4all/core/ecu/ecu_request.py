@@ -177,7 +177,9 @@ class EcuRequest:
             if v in data.items:
                 v = hex(data.items[v])[2:].upper()
 
-            data.setValue(v, data_stream, datatitem, self.ecu_file.endianness)
+            # Never send the default bytes of the request in place of a refused value
+            if data.setValue(v, data_stream, datatitem, self.ecu_file.endianness) is None:
+                raise ValueError(_("Invalid value %(value)s for %(name)s") % {"value": v, "name": k})
 
         return data_stream
 
