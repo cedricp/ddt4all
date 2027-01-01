@@ -262,7 +262,10 @@ class EcuList(widgets.QWidget):
             if ecu.addr in self.ecuscan.ecu_database.addr_group_mapping:
                 grp = self.ecuscan.ecu_database.addr_group_mapping[ecu.addr]
                 if ecu.addr in self.ecuscan.ecu_database.addr_group_mapping_long:
-                    longgroupnames[grp] = self.ecuscan.ecu_database.addr_group_mapping_long[ecu.addr]
+                    # Some short names are used by several addresses, with different full names
+                    full = self.ecuscan.ecu_database.addr_group_mapping_long[ecu.addr].strip()
+                    if full:
+                        longgroupnames.setdefault(grp, set()).add(full)
             else:
                 grp = "?"
 
@@ -292,14 +295,29 @@ class EcuList(widgets.QWidget):
             keys.sort()
         for e in keys:
             item = widgets.QTreeWidgetItem(self.list, [e])
-            if e in longgroupnames:
-                item.setToolTip(0, longgroupnames[e])
-            elif e in self.ecuscan.ecu_database.addr_group_mapping:
-                item.setToolTip(0, self.ecuscan.ecu_database.addr_group_mapping[e])
+            item.setData(0, core.Qt.UserRole, (e, " / ".join(sorted(longgroupnames.get(e, ())))))
             for t in stored_ecus[e]:
                 widgets.QTreeWidgetItem(item, t)
 
+        self.update_group_names()
+
+    def update_group_names(self):
+        """Short or full names of the groups, the other one is in the tooltip"""
+        full_names = options.get_eculist_sort_mode() == "full"
+        self.list.setSortingEnabled(False)
+        for i in range(self.list.topLevelItemCount()):
+            item = self.list.topLevelItem(i)
+            short, full = item.data(0, core.Qt.UserRole)
+            if full_names and full and full != short.strip():
+                item.setText(0, f"{full} - [{short.strip()}]")
+                item.setToolTip(0, short)
+            else:
+                item.setText(0, short)
+                item.setToolTip(0, full)
+        self.list.setSortingEnabled(True)
         self.list.resizeColumnToContents(0)
+        if self.list.currentItem():
+            self.list.scrollToItem(self.list.currentItem())
 
     def filterProject(self):
         # Check if vehicles database is available AND has ECUs

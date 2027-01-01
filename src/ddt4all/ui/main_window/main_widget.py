@@ -390,6 +390,15 @@ class MainWidget(widgets.QMainWindow):
         self.carlist_order_group.addAction(self.carlist_order_by_code)
         self.carlist_order_group.addAction(self.carlist_order_by_name)
 
+        eculist_order_menu = view_menu.addMenu(_("ECU List Order"))
+        self.eculist_order_group = widgets.QActionGroup(self)
+        for mode, text in (("short", _("By Short Name")), ("full", _("By Full Name"))):
+            action = self.eculist_order_group.addAction(text)
+            action.setCheckable(True)
+            action.setChecked(options.get_eculist_sort_mode() == mode)
+            action.triggered.connect(lambda _checked, mode=mode: self.setEcuListOrder(mode))
+            eculist_order_menu.addAction(action)
+
         # Theme menu (moved under View menu) with explicit Dark/Light selection
         theme_menu = view_menu.addMenu(_("Theme"))
         theme_system_action = widgets.QAction(_("System Theme"), theme_menu)
@@ -514,6 +523,11 @@ class MainWidget(widgets.QMainWindow):
         self.carlist_order_by_code.setChecked(False)
         # Refresh the vehicle combo box
         self.eculistwidget.refreshVehicleList()
+
+    def setEcuListOrder(self, mode):
+        """Short or full names in the ECU list, which is sorted by them"""
+        options.set_eculist_sort_mode(mode)
+        self.eculistwidget.update_group_names()
 
     def clearHistory(self):
         """Clear last selected vehicle and last opened ECU history"""

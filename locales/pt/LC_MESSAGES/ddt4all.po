@@ -1117,9 +1117,6 @@ msgstr "Pasta de macros:"
 msgid "Log ELM traffic to file"
 msgstr "Registar tráfego do ELM em ficheiro"
 
-msgid "Log file name:"
-msgstr "Nome do ficheiro de registo:"
-
 msgid ".cmd files (by ECU)"
 msgstr "Ficheiros .cmd (por ECU)"
 
@@ -2062,6 +2059,15 @@ msgstr "A ECU devolveu um erro (ver o registo)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Não é possível escrever na pasta %s"
+
+msgid "ECU List Order"
+msgstr "Ordem da lista de ECU"
+
+msgid "By Short Name"
+msgstr "Por nome curto"
+
+msgid "By Full Name"
+msgstr "Por nome completo"
 
 msgid "System Theme"
 msgstr "Tema do sistema"

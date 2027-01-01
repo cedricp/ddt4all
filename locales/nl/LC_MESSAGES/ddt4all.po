@@ -1106,9 +1106,6 @@ msgstr "Macromap:"
 msgid "Log ELM traffic to file"
 msgstr "ELM-verkeer registreren in bestand"
 
-msgid "Log file name:"
-msgstr "Naam logbestand:"
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd-bestanden (per ECU)"
 
@@ -2046,6 +2043,15 @@ msgstr "ECU gaf een fout terug (zie logboek)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Kan niet schrijven naar map %s"
+
+msgid "ECU List Order"
+msgstr "Volgorde ECU-lijst"
+
+msgid "By Short Name"
+msgstr "Op korte naam"
+
+msgid "By Full Name"
+msgstr "Op volledige naam"
 
 msgid "System Theme"
 msgstr "Systeemthema"

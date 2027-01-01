@@ -1107,9 +1107,6 @@ msgstr "Složka maker:"
 msgid "Log ELM traffic to file"
 msgstr "Zaznamenávat provoz ELM do souboru"
 
-msgid "Log file name:"
-msgstr "Název souboru protokolu:"
-
 msgid ".cmd files (by ECU)"
 msgstr "Soubory .cmd (podle ECU)"
 
@@ -2046,6 +2043,15 @@ msgstr "ECU vrátila chybu (viz protokol)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Nelze zapisovat do složky %s"
+
+msgid "ECU List Order"
+msgstr "Pořadí seznamu ECU"
+
+msgid "By Short Name"
+msgstr "Podle krátkého názvu"
+
+msgid "By Full Name"
+msgstr "Podle úplného názvu"
 
 msgid "System Theme"
 msgstr "Motiv systému"

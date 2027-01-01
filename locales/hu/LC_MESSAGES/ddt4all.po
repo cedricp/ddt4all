@@ -1113,9 +1113,6 @@ msgstr "Makrómappa:"
 msgid "Log ELM traffic to file"
 msgstr "ELM forgalom fájlba naplózása"
 
-msgid "Log file name:"
-msgstr "Naplófájl neve:"
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd fájlok (ECU szerint)"
 
@@ -2054,6 +2051,15 @@ msgstr "Az ECU hibát adott vissza (lásd a naplót)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Nem lehet írni a következő mappába: %s"
+
+msgid "ECU List Order"
+msgstr "ECU-lista sorrendje"
+
+msgid "By Short Name"
+msgstr "Rövid név szerint"
+
+msgid "By Full Name"
+msgstr "Teljes név szerint"
 
 msgid "System Theme"
 msgstr "Rendszertéma"

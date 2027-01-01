@@ -1079,9 +1079,6 @@ msgstr "宏文件夹："
 msgid "Log ELM traffic to file"
 msgstr "将 ELM 通信记录到文件"
 
-msgid "Log file name:"
-msgstr "日志文件名："
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd 文件（按 ECU 分类）"
 
@@ -2008,6 +2005,15 @@ msgstr "ECU 返回错误（请查看日志）"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "无法写入文件夹 %s"
+
+msgid "ECU List Order"
+msgstr "ECU列表排序"
+
+msgid "By Short Name"
+msgstr "按简称"
+
+msgid "By Full Name"
+msgstr "按全称"
 
 msgid "System Theme"
 msgstr "系统主题"

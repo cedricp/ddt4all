@@ -1114,9 +1114,6 @@ msgstr "Folder makr:"
 msgid "Log ELM traffic to file"
 msgstr "Rejestruj ruch ELM do pliku"
 
-msgid "Log file name:"
-msgstr "Nazwa pliku dziennika:"
-
 msgid ".cmd files (by ECU)"
 msgstr "Pliki .cmd (według ECU)"
 
@@ -2055,6 +2052,15 @@ msgstr "ECU zwróciło błąd (sprawdź dziennik)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Nie można zapisać w folderze %s"
+
+msgid "ECU List Order"
+msgstr "Kolejność listy ECU"
+
+msgid "By Short Name"
+msgstr "Według krótkiej nazwy"
+
+msgid "By Full Name"
+msgstr "Według pełnej nazwy"
 
 msgid "System Theme"
 msgstr "Motyw systemowy"

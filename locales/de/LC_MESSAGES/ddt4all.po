@@ -1116,9 +1116,6 @@ msgstr "Makroordner:"
 msgid "Log ELM traffic to file"
 msgstr "ELM-Datenverkehr in Datei protokollieren"
 
-msgid "Log file name:"
-msgstr "Name der Protokolldatei:"
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd-Dateien (nach ECU)"
 
@@ -2067,6 +2064,15 @@ msgstr "ECU hat einen Fehler gemeldet (siehe Protokoll)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "In den Ordner %s kann nicht geschrieben werden"
+
+msgid "ECU List Order"
+msgstr "Steuergeräteliste-Reihenfolge"
+
+msgid "By Short Name"
+msgstr "Nach Kurzname"
+
+msgid "By Full Name"
+msgstr "Nach vollständigem Namen"
 
 msgid "System Theme"
 msgstr "Systemdesign"

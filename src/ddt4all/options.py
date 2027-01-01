@@ -96,7 +96,8 @@ configuration = {
     "max_reconnect_attempts": 3,
     "preferred_device_order": ["vlinker", "vgate", "derlek_usb_diag2", "derlek_usb_diag3", "obdlink", "obdlink_ex", "elm327", "els27"],
     "enable_device_validation": True,
-    "carlist_sort_mode": "code",
+    "carlist_sort_mode": "name",
+    "eculist_sort_mode": "full",
     "doip_target_ip": "192.168.0.12",
     "doip_target_port": 13400,
     "doip_timeout": 5,
@@ -148,7 +149,9 @@ def create_new_config():
     configuration["max_reconnect_attempts"] = 3
     configuration["preferred_device_order"] = ["vlinker", "vgate", "derlek_usb_diag2", "derlek_usb_diag3", "obdlink", "obdlink_ex", "els27", "elm327"]
     configuration["enable_device_validation"] = True
-    configuration["carlist_sort_mode"] = "code"
+    # The names are easier to find than the codes
+    configuration["carlist_sort_mode"] = "name"
+    configuration["eculist_sort_mode"] = "full"
     configuration["doip_scan"] = False
     configuration["last_selected_vehicle"] = None
     configuration["last_opened_ecu"] = None
@@ -176,7 +179,9 @@ def load_configuration():
         configuration["preferred_device_order"] = config.get("preferred_device_order", 
                                                            ["vlinker", "vgate", "derlek_usb_diag2", "derlek_usb_diag3", "obdlink", "obdlink_ex", "els27", "elm327"])
         configuration["enable_device_validation"] = config.get("enable_device_validation", True)
+        # Without them in an existing file, the lists stay as they were
         configuration["carlist_sort_mode"] = config.get("carlist_sort_mode", "code")
+        configuration["eculist_sort_mode"] = config.get("eculist_sort_mode", "short")
         
         # Load DoIP configuration
         global doip_target_ip, doip_target_port, doip_timeout, doip_vehicle_announcement, doip_auto_reconnect, doip_preset, doip_scan
@@ -293,6 +298,17 @@ def get_carlist_sort_mode():
 def set_carlist_sort_mode(mode):
     """Set carlist sort mode and save configuration"""
     configuration["carlist_sort_mode"] = mode
+    save_config()
+
+
+def get_eculist_sort_mode():
+    """Names of the groups in the ECU list: "short" (4WD) or "full" (4 wheels Drive)"""
+    return configuration.get("eculist_sort_mode", "short")
+
+
+def set_eculist_sort_mode(mode):
+    """Set ECU list sort mode and save configuration"""
+    configuration["eculist_sort_mode"] = mode
     save_config()
 
 

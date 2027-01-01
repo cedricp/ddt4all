@@ -1005,9 +1005,6 @@ msgstr ""
 msgid "Log ELM traffic to file"
 msgstr ""
 
-msgid "Log file name:"
-msgstr ""
-
 msgid ".cmd files (by ECU)"
 msgstr ""
 
@@ -1855,6 +1852,15 @@ msgstr ""
 
 #, python-format
 msgid "Cannot write to directory %s"
+msgstr ""
+
+msgid "ECU List Order"
+msgstr ""
+
+msgid "By Short Name"
+msgstr ""
+
+msgid "By Full Name"
 msgstr ""
 
 msgid "System Theme"

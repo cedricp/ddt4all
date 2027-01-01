@@ -1105,9 +1105,6 @@ msgstr "Fascikla makroa:"
 msgid "Log ELM traffic to file"
 msgstr "Zabeleži ELM saobraćaj u datoteku"
 
-msgid "Log file name:"
-msgstr "Naziv datoteke dnevnika:"
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd datoteke (po ECU)"
 
@@ -2044,6 +2041,15 @@ msgstr "ECU je vratio grešku (pogledajte dnevnik)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Nije moguće pisati u fasciklu %s"
+
+msgid "ECU List Order"
+msgstr "Redosled liste ECU"
+
+msgid "By Short Name"
+msgstr "Po kratkom nazivu"
+
+msgid "By Full Name"
+msgstr "Po punom nazivu"
 
 msgid "System Theme"
 msgstr "Sistemska tema"

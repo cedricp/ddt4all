@@ -79,3 +79,15 @@ def test_nothing_is_sent_when_an_included_file_is_missing(dialog, tmp_path, qtbo
     (tmp_path / "main.cmd").write_text("10C0\ninclude missing.cmd\n")
     assert run(dialog, qtbot) == []
     assert "missing.cmd" in dialog.log_view.toPlainText()
+
+
+def test_the_traffic_goes_to_the_log_of_ddt4all(dialog, tmp_path, qtbot, monkeypatch):
+    monkeypatch.setattr("ddt4all.file_manager.get_logs_dir", lambda: tmp_path / "logs")
+    monkeypatch.setattr(options, "log", "mylog")
+    (tmp_path / "main.cmd").write_text("10C0\nexit\n")
+    for logged in (False, True):
+        dialog.log_check.setChecked(logged)
+        run(dialog, qtbot)
+        found = sorted(path.name for path in (tmp_path / "logs").glob("*"))
+        assert found == (["ecu_mylog.txt", "elm_mylog.txt"] if logged else [])
+    assert all(name in dialog.log_tooltip() for name in found)

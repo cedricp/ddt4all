@@ -1105,9 +1105,6 @@ msgstr "Makro klasörü:"
 msgid "Log ELM traffic to file"
 msgstr "ELM trafiğini dosyaya kaydet"
 
-msgid "Log file name:"
-msgstr "Günlük dosyası adı:"
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd dosyaları (ECU'ya göre)"
 
@@ -2042,6 +2039,15 @@ msgstr "ECU hata döndürdü (günlüğe bakın)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "%s klasörüne yazılamıyor"
+
+msgid "ECU List Order"
+msgstr "ECU Listesi Sırası"
+
+msgid "By Short Name"
+msgstr "Kısa Ada Göre"
+
+msgid "By Full Name"
+msgstr "Tam Ada Göre"
 
 msgid "System Theme"
 msgstr "Sistem Teması"

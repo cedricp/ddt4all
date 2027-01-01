@@ -1108,9 +1108,6 @@ msgstr "Dosar macrocomenzi:"
 msgid "Log ELM traffic to file"
 msgstr "Înregistrează traficul ELM în fișier"
 
-msgid "Log file name:"
-msgstr "Nume fișier jurnal:"
-
 msgid ".cmd files (by ECU)"
 msgstr "Fișiere .cmd (după ECU)"
 
@@ -2048,6 +2045,15 @@ msgstr "ECU a returnat o eroare (vezi jurnalul)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Nu se poate scrie în folderul %s"
+
+msgid "ECU List Order"
+msgstr "Ordinea listei ECU"
+
+msgid "By Short Name"
+msgstr "După numele scurt"
+
+msgid "By Full Name"
+msgstr "După numele complet"
 
 msgid "System Theme"
 msgstr "Tema sistemului"

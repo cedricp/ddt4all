@@ -1110,9 +1110,6 @@ msgstr "Папка макросів:"
 msgid "Log ELM traffic to file"
 msgstr "Записувати трафік ELM у файл"
 
-msgid "Log file name:"
-msgstr "Назва файлу журналу:"
-
 msgid ".cmd files (by ECU)"
 msgstr "Файли .cmd (за ECU)"
 
@@ -2054,6 +2051,15 @@ msgstr "ЕБУ повернув помилку (див. журнал)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Неможливо записати в папку %s"
+
+msgid "ECU List Order"
+msgstr "Порядок списку ЕБК"
+
+msgid "By Short Name"
+msgstr "За короткою назвою"
+
+msgid "By Full Name"
+msgstr "За повною назвою"
 
 msgid "System Theme"
 msgstr "Системна тема"

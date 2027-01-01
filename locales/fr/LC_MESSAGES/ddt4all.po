@@ -1118,9 +1118,6 @@ msgstr "Dossier des macros :"
 msgid "Log ELM traffic to file"
 msgstr "Enregistrer le trafic ELM dans un fichier"
 
-msgid "Log file name:"
-msgstr "Nom du fichier journal :"
-
 msgid ".cmd files (by ECU)"
 msgstr "Fichiers .cmd (par ECU)"
 
@@ -2068,6 +2065,15 @@ msgstr "L'ECU a renvoyé une erreur (voir le journal)"
 #, python-format
 msgid "Cannot write to directory %s"
 msgstr "Impossible d'écrire dans le dossier %s"
+
+msgid "ECU List Order"
+msgstr "Ordre de la liste d'ECU"
+
+msgid "By Short Name"
+msgstr "Par nom court"
+
+msgid "By Full Name"
+msgstr "Par nom complet"
 
 msgid "System Theme"
 msgstr "Thème du système"

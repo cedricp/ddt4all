@@ -47,7 +47,7 @@ from .cmd_engine import MacroEngine, MacroError, MacroExit
 from .ddt4all_adapter import (Ddt4allContext, describe_macro_dir,
                               installed_macro_dir, macro_dir_origin,
                               scan_macro_dir)
-from .elm_log import default_log_name, logs_folder, safe_name
+from .elm_log import default_log_name, logs_folder
 
 
 # --------------------------------------------------------------------------- #
@@ -253,15 +253,10 @@ class MacroRunnerDialog(gui.QDialog):
         # the traffic in its own format and its own folder.
         self.log_check = gui.QCheckBox(_("Log ELM traffic to file"))
         self.log_check.setChecked(True)
-        self.log_edit = gui.QLineEdit(default_log_name(self.ctx.options))
-        self.log_edit.setMaximumWidth(120)
-        self.log_edit.setToolTip(self.log_tooltip())
-        self.log_edit.textChanged.connect(self.update_log_tooltip)
+        self.log_check.setToolTip(self.log_tooltip())
 
         log_row = gui.QHBoxLayout()
         log_row.addWidget(self.log_check)
-        log_row.addWidget(gui.QLabel(_("Log file name:")))
-        log_row.addWidget(self.log_edit)
         log_row.addStretch(1)
 
         # --- trees: .cmd per ECU + named macros per *.txt ---------------
@@ -514,25 +509,21 @@ class MacroRunnerDialog(gui.QDialog):
                            "named": macros, "txt": mgroups})
         self.update_status(groups, leaves, macros)
 
-    def log_files(self, name=None):
+    def log_files(self):
         """The two ddt4all journal files: ``(elm, ecu)``.
 
         Same folder and same names as ``ELM.__init__`` (``get_logs_dir()`` and
         ``elm_<options.log>.txt``).
         """
-        base = safe_name(name if name is not None
-                         else self.log_edit.text().strip())
+        base = default_log_name(self.ctx.options)
         folder = logs_folder(self.ctx.options)
         return (os.path.join(folder, 'elm_%s.txt' % base),
                 os.path.join(folder, 'ecu_%s.txt' % base))
 
-    def log_tooltip(self, name=None):
-        """Tooltip of the journal field: the two files really written."""
-        elm, ecu = self.log_files(name)
+    def log_tooltip(self):
+        """Tooltip of the journal check box: the two files really written."""
+        elm, ecu = self.log_files()
         return _("Journal files: %(elm)s and %(ecu)s") % {"elm": elm, "ecu": ecu}
-
-    def update_log_tooltip(self, _text=''):
-        self.log_edit.setToolTip(self.log_tooltip())
 
     def open_elm_log(self):
         """Opens the ddt4all journal for the run (None if off/ELM/impossible).
@@ -544,7 +535,7 @@ class MacroRunnerDialog(gui.QDialog):
         """
         if not self.log_check.isChecked():
             return None
-        journal = self.ctx.elm_log(self.log_edit.text().strip())
+        journal = self.ctx.elm_log()
         if journal is None:
             self.append_log(_("No ELM connection: the journal is not written."))
             return None
