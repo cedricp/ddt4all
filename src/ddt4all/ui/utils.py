@@ -51,7 +51,8 @@ def getFontXML(xml):
     font = getChildNodesByName(xml, "Font")[0]
     f['name'] = font.getAttribute("Name")
     f['size'] = float(font.getAttribute("Size").replace(',', '.'))
-    f['bold'] = font.getAttribute("Bold")
+    # Some files have it in lower case
+    f['bold'] = font.getAttribute("Bold") or font.getAttribute("bold")
     f['italic'] = font.getAttribute("Italic")
     return f
 
@@ -63,7 +64,7 @@ def getXMLFont(xml, scale=1):
     if sys.platform[:3] == "dar":
         font_name = "Arial"
         font_size = 11
-    font_bold = font.getAttribute("Bold")
+    font_bold = font.getAttribute("Bold") or font.getAttribute("bold")
     font_italic = font.getAttribute("Italic")
 
     if font_bold == '1':

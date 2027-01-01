@@ -11,7 +11,7 @@ import PyQt5.QtWidgets as widgets
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.elm.elm import reconnect_elm
-from ddt4all.core.parameters.helpers import dumpXML
+from ddt4all.core.parameters.helpers import dumpXML, getScreens
 import ddt4all.options as options
 from ddt4all.ui.displaymod.button_request import ButtonRequest
 from ddt4all.ui.displaymod.display_widget import DisplayWidget
@@ -641,18 +641,8 @@ class ParamWidget(widgets.QWidget):
                 self.logview.append(_("Invalid DDT file"))
                 return
 
-            categories = self.getChildNodesByName(target, u"Categories")
-
-            for cats in categories:
-                xml_cats = self.getChildNodesByName(cats, u"Category")
-                for category in xml_cats:
-                    category_name = category.getAttribute(u"Name")
-                    self.categories[category_name] = []
-                    screens_name = self.getChildNodesByName(category, u"Screen")
-                    for screen in screens_name:
-                        screen_name = screen.getAttribute(u"Name")
-                        self.xmlscreen[screen_name] = screen
-                        self.categories[category_name].append(screen_name)
+            self.categories, screens = getScreens(target)
+            self.xmlscreen = {name: node for name, (node, _js_screen) in screens.items()}
 
         if self.ecurequestsparser.funcaddr == '00':
             self.tester_presend_command = ""

@@ -5,6 +5,8 @@ class DataItem:
         self.ref = False
         self.endian = ''
         self.req_endian = req_endian
+        # Other positions of the same data in the same frame (rare, not used)
+        self.others = []
 
         if isinstance(item, dict):
             self.name = name
@@ -16,6 +18,8 @@ class DataItem:
                 self.ref = item['ref']
             if 'endian' in item:
                 self.endian = item['endian']
+            if 'others' in item:
+                self.others = item['others']
         else:
             self.name = item.getAttribute("Name")
 
@@ -45,4 +49,6 @@ class DataItem:
             js['ref'] = self.ref
         if self.endian != '':
             js['endian'] = self.endian
+        if self.others:
+            js['others'] = self.others
         return js

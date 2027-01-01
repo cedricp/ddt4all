@@ -8,6 +8,7 @@ import json
 
 from ddt4all.core.ecu.utils import (
     getChildNodesByName,
+    xmlToDict,
 )
 from ddt4all.core.ecu.ecu_device import EcuDevice
 from ddt4all.core.ecu.ecu_request import EcuRequest
@@ -16,6 +17,10 @@ import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
+
+# Parts of the XML file with their own place in the JSON file, all the others go to "header"
+CONVERTED_TAGS = ("AutoIdents", "Categories", "Datas", "Devices", "Requests")
+
 
 class EcuFile:
     def __init__(self, data, isfile=False):
@@ -35,6 +40,8 @@ class EcuFile:
         self.projects = []
         self.autoidents = []
         self.baudrate = 0
+        # Everything else of the XML file (versions, K-line timings, DoIP addresses...)
+        self.header = {}
 
         if not data:
             return
@@ -101,6 +108,9 @@ class EcuFile:
             if 'ecuname' in ecudict:
                 self.ecuname = ecudict['ecuname']
 
+            self.autoidents = ecudict.get('autoidents', [])
+            self.header = ecudict.get('header', {})
+
             devices = ecudict['devices']
             for device in devices:
                 ecu_dev = EcuDevice(device)
@@ -119,12 +129,15 @@ class EcuFile:
                 if not os.path.exists(data):
                     print(_("Cannot load ECU file"), data)
                     return
-            xdom = xml.dom.minidom.parse(data)
+            # An already parsed document is accepted too
+            xdom = data if isinstance(data, xml.dom.minidom.Document) else xml.dom.minidom.parse(data)
             self.xmldoc = xdom.documentElement
 
             if not self.xmldoc:
                 print(_("XML not found"))
                 return
+
+            self.header = xmlToDict(self.xmldoc, CONVERTED_TAGS)
 
             target = getChildNodesByName(self.xmldoc, u"Target")
 
@@ -140,12 +153,15 @@ class EcuFile:
                         autoident_dict['supplier'] = ai.getAttribute("Supplier")
                         autoident_dict['soft'] = ai.getAttribute("Soft")
                         autoident_dict['version'] = ai.getAttribute("Version")
+                        if ai.getAttribute("SoftNumber"):
+                            autoident_dict['softnumber'] = ai.getAttribute("SoftNumber")
                         self.autoidents.append(autoident_dict)
 
                 projects = getChildNodesByName(target[0], u"Projects")
                 if projects:
                     for project in projects[0].childNodes:
-                        self.projects.append(project.nodeName)
+                        if project.nodeType == project.ELEMENT_NODE:
+                            self.projects.append(project.nodeName)
 
                 functions = getChildNodesByName(target[0], u"Function")
                 if functions:
@@ -350,6 +366,8 @@ class EcuFile:
         js = {}
         js['autoidents'] = self.autoidents
         js['ecuname'] = self.ecuname
+        if self.header:
+            js['header'] = self.header
         js['obd'] = {}
         js['obd']['protocol'] = self.ecu_protocol
         if self.ecu_protocol.upper() == "CAN":

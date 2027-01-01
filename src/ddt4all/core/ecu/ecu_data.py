@@ -3,6 +3,7 @@ import string
 
 from ddt4all.core.ecu.utils import (
     cleanhtml,
+    getChildText,
     hex16_tosigned,
     hex8_tosigned
 )
@@ -28,6 +29,9 @@ class EcuData:
         self.description = ''
         self.unit = ""
         self.comment = ''
+        # Comment of the XML file, with its HTML tags
+        self.rawcomment = ''
+        self.mnemonic = ''
         self.name = name
 
         if data:
@@ -62,6 +66,12 @@ class EcuData:
                 self.unit = data['unit']
             if 'comment' in data:
                 self.comment = data['comment']
+            if 'rawcomment' in data:
+                self.rawcomment = data['rawcomment']
+            if 'description' in data:
+                self.description = data['description']
+            if 'mnemonic' in data:
+                self.mnemonic = data['mnemonic']
 
             if 'lists' in data:
                 for k, v in data['lists'].items():
@@ -70,13 +80,10 @@ class EcuData:
         else:
             self.xmldoc = data
             self.name = self.xmldoc.getAttribute("Name")
-            description = self.xmldoc.getElementsByTagName("Description")
-            if description:
-                self.description = description.item(0).firstChild.nodeValue.replace('<![CDATA[', '').replace(']]>', '')
-
-            comment = self.xmldoc.getElementsByTagName("Comment")
-            if comment:
-                self.comment = comment.item(0).firstChild.nodeValue.replace('<![CDATA[', '').replace(']]>', '')
+            self.description = getChildText(self.xmldoc, "Description").replace('<![CDATA[', '').replace(']]>', '')
+            self.comment = getChildText(self.xmldoc, "Comment").replace('<![CDATA[', '').replace(']]>', '')
+            self.rawcomment = self.comment
+            self.mnemonic = getChildText(self.xmldoc, "Mnemonic")
 
             lists = self.xmldoc.getElementsByTagName("List")
             if lists:
@@ -111,7 +118,8 @@ class EcuData:
                     self.bytescount = int(math.ceil(float(bitscount) / 8.0))
 
                 signed = bits.item(0).getAttribute("signed")
-                if signed:
+                # signed="0" exists too
+                if signed == '1':
                     self.signed = True
 
                 binary = bits.item(0).getElementsByTagName("Binary")
@@ -139,7 +147,8 @@ class EcuData:
                     if format:
                         self.format = format
 
-                    unit = sc.getAttribute("Unit")
+                    # Some files have it in lower case
+                    unit = sc.getAttribute("Unit") or sc.getAttribute("unit")
                     if unit:
                         self.unit = unit
 
@@ -174,8 +183,15 @@ class EcuData:
             js['lists'] = lst
         if self.unit != '':
             js['unit'] = self.unit
-        if self.comment != '':
+        if cleanhtml(self.comment) != '':
             js['comment'] = cleanhtml(self.comment)
+        # Unless the comment was edited since
+        if self.rawcomment != js.get('comment', '') == cleanhtml(self.rawcomment):
+            js['rawcomment'] = self.rawcomment
+        if self.description != '':
+            js['description'] = self.description
+        if self.mnemonic != '':
+            js['mnemonic'] = self.mnemonic
         return self.name, js
 
     def setValue(self, value, bytes_list, dataitem, ecu_endian, test_mode=False):
