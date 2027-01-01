@@ -1,5 +1,6 @@
 import glob
 import os
+import re
 import xml.dom.minidom
 import zipfile
 
@@ -31,6 +32,21 @@ def getZipVersion(filename="ecu.zip"):
         return ""
 
 
+def getXmlVersion():
+    """Version of the original XML database, the date of its eculist.xml (without the time).
+
+    None without an eculist.xml, "" if it has no date.
+    """
+    try:
+        with open(os.path.join(options.ecus_dir, "eculist.xml"), "rb") as f:
+            # It is at the beginning, and the file is big
+            header = f.read(4096)
+    except OSError:
+        return None
+    date = re.search(rb"<Date>\s*([^<T\s]+)", header)
+    return date.group(1).decode("utf-8", "replace") if date else ""
+
+
 class EcuDatabase:
 
     def __init__(self, forceXML=False):
@@ -40,6 +56,8 @@ class EcuDatabase:
         self.numecu = 0
         # None if there is no ecu.zip, "" if it has no version
         self.zip_version = None
+        # The same for eculist.xml, which is used along with ecu.zip if both are there
+        self.xml_version = getXmlVersion()
         self.available_addr_kwp = []
         self.available_addr_can = []
         self.available_addr_doip = []  # Add DoIP address support

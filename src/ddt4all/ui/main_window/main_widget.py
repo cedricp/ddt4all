@@ -11,7 +11,7 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 import ddt4all.plugins as plugins_package
-from ddt4all.core.ecu.ecu_database import getZipVersion
+from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.ecu.ecu_scanner import EcuScanner
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
@@ -492,11 +492,12 @@ class MainWidget(widgets.QMainWindow):
         self.showMaximized()
 
     def get_database_info(self):
-        """Version of ecu.zip, empty if the database is not zipped."""
-        zip_version = self.ecu_scan.ecu_database.zip_version
-        if zip_version is None:
+        """Version of ecu.zip and date of the XML database, empty if there is none of them."""
+        database = self.ecu_scan.ecu_database
+        versions = [v or _("unknown") for v in (database.zip_version, database.xml_version) if v is not None]
+        if not versions:
             return ""
-        return _("ECU database version: %s") % (zip_version or _("unknown"))
+        return _("ECU database version: %s") % " + ".join(versions)
 
     def about_content_msg(self):
         msgbox = widgets.QMessageBox()
@@ -745,7 +746,8 @@ class MainWidget(widgets.QMainWindow):
 
         current = getZipVersion(filename) or _("unknown")
         dbversion, accepted = widgets.QInputDialog.getText(
-            self, _("Zip database"), _("New version of the ECU database (current one: %s):") % current)
+            self, _("Zip database"), _("New version of the ECU database (current one: %s):") % current,
+            text=getXmlVersion() or "")
         dbversion = dbversion.strip()
         if not accepted or not dbversion:
             self.logview.append(_("No version given, the database was not created"))

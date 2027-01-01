@@ -1,6 +1,6 @@
 import argparse
 
-from ddt4all.core.ecu.ecu_database import getZipVersion
+from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 from ddt4all.core.parameters.helpers import (
     zipConvertXML,
     convertXML,
@@ -13,8 +13,13 @@ _ = options.translator('ddt4all')
 
 def ask_zip_version() -> str:
     current = getZipVersion() or _("unknown")
+    # Date of the XML database, used if the answer is empty
+    default = getXmlVersion() or ""
+    question = _("New version of the ECU database (current one: %s):") % current + " "
+    if default:
+        question += "[%s] " % default
     try:
-        return input(_("New version of the ECU database (current one: %s):") % current + " ").strip()
+        return input(question).strip() or default
     except EOFError:
         return ""
 

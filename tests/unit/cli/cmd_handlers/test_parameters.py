@@ -132,8 +132,12 @@ def test_cmd_parameters_all_flags(mocker):
     mock_dump.assert_called_once_with()
 
 
-@pytest.mark.parametrize("answer, version", [(" v6 ", "v6"), ("", None), (EOFError, None)])
-def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, version):
+@pytest.mark.parametrize("answer, date, version", [
+    (" v6 ", None, "v6"), ("", None, None), (EOFError, None, None),
+    ("v6", "2026-01-27", "v6"), ("", "2026-01-27", "2026-01-27"), (EOFError, "2026-01-27", None),
+])
+def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, date, version):
+    mocker.patch("ddt4all.cli.cmd_handlers.parameters.getXmlVersion", return_value=date)
     mock_zip = mocker.patch("ddt4all.cli.cmd_handlers.parameters.zipConvertXML")
     mocker.patch("builtins.input", side_effect=[answer])
 
