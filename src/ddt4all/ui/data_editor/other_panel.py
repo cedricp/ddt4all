@@ -1,6 +1,7 @@
 import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import use_available_width
 
 _ = options.translator('ddt4all')
 
@@ -22,6 +23,7 @@ class OtherPanel(widgets.QFrame):
         self.inputnob = widgets.QSpinBox()
         self.inputnob.setRange(1, 10240)
         self.inputtype = widgets.QComboBox()
+        use_available_width(self.inputtype)
         self.inputtype.addItem("ASCII")
         self.inputtype.addItem("BCD/HEX")
 

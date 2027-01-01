@@ -1999,6 +1999,9 @@ msgstr ""
 msgid "Restart DDT4ALL to use this database."
 msgstr "Перезапустите DDT4ALL, чтобы использовать эту базу данных."
 
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "База данных XML доступна только для чтения. Чтобы изменить этот ЭБУ, сохраните его в файл JSON (меню «Файл»)."
+
 msgid "System Theme"
 msgstr "Системная тема"
 

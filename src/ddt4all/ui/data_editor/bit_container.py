@@ -12,7 +12,7 @@ class BitContainer(widgets.QFrame):
         self.data = data
         self.setFrameStyle(widgets.QFrame.Sunken)
         self.setFrameShape(widgets.QFrame.Box)
-        self.setFixedWidth(140)
+        self.setMinimumWidth(140)
 
         self.layout = widgets.QVBoxLayout()
         cblayout = widgets.QHBoxLayout()

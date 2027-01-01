@@ -1990,6 +1990,9 @@ msgstr ""
 msgid "Restart DDT4ALL to use this database."
 msgstr "Ponovo pokrenite DDT4ALL da biste koristili ovu bazu podataka."
 
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "XML baza podataka je samo za čitanje. Da biste uredili ovaj ECU, sačuvajte ga kao JSON datoteku (meni Datoteka)."
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

@@ -3,6 +3,7 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 from ddt4all.ui.data_editor.button_data import ButtonData
+from ddt4all.ui.data_editor.view_helpers import ReadOnlyLabel, init_table
 
 _ = options.translator('ddt4all')
 
@@ -19,19 +20,18 @@ class ButtonEditor(widgets.QWidget):
         self.buttontable = widgets.QTableWidget()
         self.layoutv = widgets.QVBoxLayout()
 
-        self.layouth.addWidget(self.buttontable)
-        self.layouth.addLayout(self.layoutv)
+        self.layouth.addWidget(self.buttontable, 1)
+        self.layouth.addLayout(self.layoutv, 2)
+        self.readonlylabel = ReadOnlyLabel()
+        self.layoutv.addWidget(self.readonlylabel)
 
         self.buttondata = ButtonData()
         self.layoutv.addWidget(self.buttondata)
 
         self.setLayout(self.layouth)
 
-        self.buttontable.setFixedWidth(250)
-        self.buttontable.setColumnCount(2)
-        self.buttontable.verticalHeader().hide()
-        self.buttontable.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.buttontable.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        self.buttontable.setMinimumWidth(350)
+        init_table(self.buttontable, _("Button name;Unique name").split(";"), 0, 1)
         # self.buttontable.setShowGrid(False)
         self.buttontable.itemSelectionChanged.connect(self.selection_changed)
         self.enable_view(False)

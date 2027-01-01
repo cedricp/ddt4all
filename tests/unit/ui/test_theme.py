@@ -185,3 +185,13 @@ def test_text_is_readable_on_colored_items(background):
     item = QListWidgetItem("device")
     theme.set_item_background(item, *background)
     assert contrast(item.foreground().color(), item.background().color()) >= 4.5
+
+
+@pytest.mark.parametrize("dark", [False, True])
+def test_selected_tab_is_readable_when_disabled(dark):
+    """It had the gray text of the disabled tabs on the color of the selected one."""
+    rules = dict(read_rules(dark))
+    selectors = list(rules)
+    tab = rules["QTabBar::tab:selected:disabled"]
+    assert selectors.index("QTabBar::tab:selected:disabled") > selectors.index("QTabBar::tab:disabled")
+    assert contrast(tab["color"], tab["background-color"]) >= 4.5

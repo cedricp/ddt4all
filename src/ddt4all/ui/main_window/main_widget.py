@@ -1244,10 +1244,15 @@ class MainWidget(widgets.QMainWindow):
             self.ecuparameditor.set_ecu(self.paramview.ecurequestsparser)
             self.ecuparameditor.set_targets(self.paramview.targetsdata)
             if isxml:
-                self.requesteditor.enable_view(False)
-                self.dataitemeditor.enable_view(False)
+                self.requesteditor.set_read_only(True)
+                self.dataitemeditor.set_read_only(True)
+                # They only know the contents of the JSON files
                 self.buttonEditor.enable_view(False)
                 self.ecuparameditor.enable_view(False)
+            self.buttonEditor.readonlylabel.setVisible(isxml)
+            self.ecuparameditor.readonlylabel.setVisible(isxml)
+            self.buttonEditor.readonlylabel.setEnabled(True)
+            self.ecuparameditor.readonlylabel.setEnabled(True)
 
         self.paramview.uiscale = uiscale_mem
 

@@ -61,6 +61,7 @@ QMenu::separator {
 QAbstractItemView,
 QTextEdit,
 QPlainTextEdit {
+  outline: none;
   background-color: #ffffff;
   alternate-background-color: #eef2f6;
   border: 1px solid #6b6b6b;
@@ -263,6 +264,11 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:disabled {
   color: #5c5c5c;
+}
+
+QTabBar::tab:selected:disabled {
+  color: #ffffff;
+  background-color: #5c5c5c;
 }
 
 /* Windows and bars */

@@ -1988,6 +1988,9 @@ msgstr ""
 msgid "Restart DDT4ALL to use this database."
 msgstr "Bu veritabanını kullanmak için DDT4ALL'ı yeniden başlatın."
 
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "XML veritabanı salt okunurdur. Bu ECU'yu düzenlemek için JSON dosyası olarak kaydedin (Dosya menüsü)."
+
 msgid "System Theme"
 msgstr "Sistem Teması"
 

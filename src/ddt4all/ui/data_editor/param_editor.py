@@ -8,6 +8,7 @@ from ddt4all.core.ecu.data_item import DataItem
 import ddt4all.options as options
 from ddt4all.ui.data_editor.data_table import DataTable
 from ddt4all.ui.data_editor.bit_viewer import BitViewer
+from ddt4all.ui.data_editor.view_helpers import init_table, set_read_only, use_available_width
 
 
 _ = options.translator('ddt4all')
@@ -19,14 +20,13 @@ class ParamEditor(widgets.QFrame):
         super(ParamEditor, self).__init__(parent)
         self.send = issend
         self.currentdataitem = None
-        self.setFrameStyle(widgets.QFrame.Sunken)
-        self.setFrameShape(widgets.QFrame.Box)
+        self.read_only = False
         self.layoutv = widgets.QVBoxLayout()
 
         add_layout = widgets.QHBoxLayout()
         self.data_list = widgets.QComboBox()
         self.button_add = widgets.QPushButton(_("Add"))
-        self.button_add.setFixedWidth(50)
+        use_available_width(self.data_list)
 
         add_layout.addWidget(self.data_list)
         add_layout.addWidget(self.button_add)
@@ -47,12 +47,16 @@ class ParamEditor(widgets.QFrame):
             rcv_lay = widgets.QHBoxLayout()
             self.label_data_len = widgets.QLabel(_("Data length"))
             self.spin_data_len = widgets.QSpinBox()
+            # Otherwise, a longer request would be changed when it is selected
+            self.spin_data_len.setRange(0, 100000)
             self.label_shift_bytes = widgets.QLabel(_("Shift byte count"))
             self.spin_shift_byte = widgets.QSpinBox()
+            self.spin_shift_byte.setRange(0, 100000)
             rcv_lay.addWidget(self.label_data_len)
             rcv_lay.addWidget(self.spin_data_len)
             rcv_lay.addWidget(self.label_shift_bytes)
             rcv_lay.addWidget(self.spin_shift_byte)
+            rcv_lay.addStretch()
             self.layoutv.addLayout(rcv_lay)
 
             self.spin_shift_byte.valueChanged.connect(self.shift_bytes_change)
@@ -63,11 +67,7 @@ class ParamEditor(widgets.QFrame):
         self.table = DataTable()
         self.table.gotoitem.connect(self.gotoitem)
         self.table.removeitem.connect(self.removeitem)
-        self.table.setRowCount(50)
-        self.table.setColumnCount(5)
-        self.table.verticalHeader().hide()
-        self.table.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.table.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        init_table(self.table, _("Data name;Start byte;Bit offset;Bit count;Endianess").split(";"))
         # self.table.setShowGrid(False)
         self.layoutv.addWidget(self.table)
         self.ecufile = None
@@ -75,7 +75,6 @@ class ParamEditor(widgets.QFrame):
         self.table.itemSelectionChanged.connect(self.cell_clicked)
 
         self.bitviewer = BitViewer()
-        self.bitviewer.setFixedHeight(110)
         self.layoutv.addWidget(self.bitviewer)
 
     def refresh_combo(self):
@@ -152,7 +151,7 @@ class ParamEditor(widgets.QFrame):
     def set_ecufile(self, ef):
         self.current_request = None
         self.ecufile = ef
-        self.table.clear()
+        self.table.setRowCount(0)
         self.inputreq.clear()
 
     def set_request(self, req):
@@ -223,6 +222,7 @@ class ParamEditor(widgets.QFrame):
             item_boff.setValue(dataitem.bitoffset)
             item_bc = widgets.QTableWidgetItem(str(ecudata.bitscount))
             item_name = widgets.QTableWidgetItem(dataitem.name)
+            item_name.setToolTip(dataitem.name)
             item_name.setFlags(item_name.flags() ^ core.Qt.ItemIsEditable)
             item_bc.setFlags(item_bc.flags() ^ core.Qt.ItemIsEditable)
 
@@ -245,9 +245,12 @@ class ParamEditor(widgets.QFrame):
             count += 1
 
         self.table.resizeColumnsToContents()
+        self.table.fit_name_column()
         self.table.resizeRowsToContents()
         self.table.sortItems(1)
         self.bitviewer.init(int(bytescount) + 2)
+        if self.read_only:
+            set_read_only(self, True)
 
     def shift_bytes_change(self):
         if not self.current_request:

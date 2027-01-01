@@ -2000,6 +2000,9 @@ msgstr ""
 msgid "Restart DDT4ALL to use this database."
 msgstr "Az adatbázis használatához indítsa újra a DDT4ALL programot."
 
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "Az XML adatbázis csak olvasható. Az ECU szerkesztéséhez mentse JSON fájlként (Fájl menü)."
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

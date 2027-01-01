@@ -10,7 +10,8 @@ class HexSpinBox(widgets.QSpinBox):
 
     def set_can(self, iscan):
         if iscan:
-            self.setRange(0, 0x7FF)
+            # Some ECUs have an extended address (29 bits)
+            self.setRange(0, 0x1FFFFFFF)
             self.can = True
         else:
             self.setRange(0, 0xFF)

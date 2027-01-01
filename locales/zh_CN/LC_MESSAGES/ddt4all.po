@@ -1954,6 +1954,9 @@ msgstr ""
 msgid "Restart DDT4ALL to use this database."
 msgstr "请重新启动 DDT4ALL 以使用此数据库。"
 
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "XML 数据库为只读。要编辑此 ECU，请将其保存为 JSON 文件（文件菜单）。"
+
 msgid "System Theme"
 msgstr "系统主题"
 
