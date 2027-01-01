@@ -430,7 +430,17 @@ def dumpProtocols(protocols):
                     dictionary[name_doip] = add_doip
     return dictionary
 
-def dumpVehicles(file=os.path.join("vehicles", "projects.xml")):
+def find_vehicles_folder():
+    """The "vehicles" folder of DDT2000: in the current directory, or in the database chosen in the options."""
+    chosen = options.configuration.get("database_path", "")
+    if not os.path.exists(os.path.join("vehicles", "projects.xml")) and os.path.isdir(chosen):
+        return os.path.join(chosen, "vehicles")
+    return "vehicles"
+
+
+def dumpVehicles(folder=None):
+    folder = folder or find_vehicles_folder()
+    file = os.path.join(folder, "projects.xml")
     if not os.path.exists(file):
         print(_("DataItem not found"), file)
         exit(1)
@@ -442,7 +452,7 @@ def dumpVehicles(file=os.path.join("vehicles", "projects.xml")):
     dictionary["projects"] = {}
     dictionary["projects"]["All"] = {}
     dictionary["projects"]["All"]["code"] = "ALL"
-    generic = dumpAddressingMaps(os.path.join("vehicles", "GenericAddressing.xml"))
+    generic = dumpAddressingMaps(os.path.join(folder, "GenericAddressing.xml"))
     # "All" gathers the addresses of every vehicle, see below
     every = {key: dict(values) for key, values in generic.items()}
     every["DoIP"] = {}
@@ -461,20 +471,20 @@ def dumpVehicles(file=os.path.join("vehicles", "projects.xml")):
             except Exception:
                 pass
             if len(parts) == 0:
-                addressing = os.path.join("vehicles", "GenericAddressing.xml")
+                addressing = os.path.join(folder, "GenericAddressing.xml")
             elif len(parts) == 2:
-                addressing = os.path.join("vehicles", parts[0], parts[1])
+                addressing = os.path.join(folder, parts[0], parts[1])
             elif len(parts) == 3:
-                addressing = os.path.join("vehicles", parts[0], parts[1], parts[2])
+                addressing = os.path.join(folder, parts[0], parts[1], parts[2])
             elif len(parts) == 4:
-                addressing = os.path.join("vehicles", parts[0], parts[1], parts[2], parts[3])
+                addressing = os.path.join(folder, parts[0], parts[1], parts[2], parts[3])
             elif len(parts) > 4:
                 print(_("parts as: ") + len(parts) + _(" please review dumpVehicles def."))
-                addressing = os.path.join("vehicles", "GenericAddressing.xml")
+                addressing = os.path.join(folder, "GenericAddressing.xml")
             else:
                 raise "Error in dumpVehicles def."
             if not os.path.isfile(addressing):
-                addressing = os.path.join("vehicles", "GenericAddressing.xml")
+                addressing = os.path.join(folder, "GenericAddressing.xml")
 
             project_name = "[%s] - %s %s" % (str(code).upper(), name, p_name)
 

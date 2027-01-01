@@ -96,3 +96,18 @@ def test_all_uses_29_bits_when_a_vehicle_requires_it(projects):
     assert "2D" not in projects["ALL"]["dnat"] and "2D" not in projects["ALL"]["snat"]
     assert projects["ALL"]["dnat_ext"]["2D"] == "18DA2DF1"
     assert projects["ALL"]["dnat"]["7A"] == "7E0"
+
+
+def test_vehicles_folder_of_the_chosen_database(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(helpers.options.configuration, "database_path", "")
+    assert helpers.find_vehicles_folder() == "vehicles"
+
+    database = tmp_path / "ddt2000"
+    database.mkdir()
+    monkeypatch.setitem(helpers.options.configuration, "database_path", str(database))
+    (tmp_path / "vehicles").mkdir()  # Only with the lists of the user
+    assert helpers.find_vehicles_folder() == str(database / "vehicles")
+
+    (tmp_path / "vehicles" / "projects.xml").write_text("")
+    assert helpers.find_vehicles_folder() == "vehicles"

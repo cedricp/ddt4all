@@ -327,11 +327,9 @@ class MainWidget(widgets.QMainWindow):
             self.toolbar.addWidget(self.ui_edit_button)
             self.ui_edit_button.clicked.connect(self.toggle_edit)
 
-        if not os.path.exists(get_vehicles_dir()):
-            os.mkdir(get_vehicles_dir())
-
+        # Lists of ECUs saved by the user, the folder is created along with the first one
         ecu_files = []
-        for filename in os.listdir(get_vehicles_dir()):
+        for filename in os.listdir(get_vehicles_dir()) if os.path.isdir(get_vehicles_dir()) else []:
             basename, ext = os.path.splitext(filename)
             if ext == '.ecu':
                 ecu_files.append(basename)
@@ -1003,8 +1001,9 @@ class MainWidget(widgets.QMainWindow):
             self.connectedstatus.setText(_("DISCONNECTED"))
 
     def saveEcus(self):
+        Path(get_vehicles_dir()).mkdir(parents=True, exist_ok=True)
         filename_tuple = widgets.QFileDialog.getSaveFileName(self, _("Save vehicule (keep '.ecu' extension)"),
-                                                             "./vehicles/mycar.ecu", "*.ecu")
+                                                             os.path.join(get_vehicles_dir(), "mycar.ecu"), "*.ecu")
 
         filename = str(filename_tuple[0])
 
@@ -1080,7 +1079,7 @@ class MainWidget(widgets.QMainWindow):
         self.set_param_file(filename, "", "", True)
 
     def loadEcu(self, name):
-        vehicle_file = "vehicles/" + name + ".ecu"
+        vehicle_file = os.path.join(get_vehicles_dir(), name + ".ecu")
         jsonfile = open(vehicle_file, "r")
         eculist = json.loads(jsonfile.read())
         
