@@ -5,6 +5,7 @@ import zipfile
 
 import pytest
 
+from ddt4all.core.ecu.ecu_database import EcuDatabase, getZipVersion
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.parameters.helpers import convertEcuXML, zipConvertXML
 import ddt4all.options as options
@@ -136,6 +137,29 @@ def test_zip_holds_every_file(monkeypatch, tmp_path):
     (tmp_path / "ecus" / "one.xml").write_text(XML, encoding="utf-8")
     (tmp_path / "ecus" / "broken.xml").write_text("<DDT>", encoding="utf-8")
     zipConvertXML("out.zip")
+    assert getZipVersion("out.zip") == ""
     with zipfile.ZipFile("out.zip") as zf:
         assert sorted(zf.namelist()) == ["db.json", "one.json", "one.json.layout"]
         assert list(json.loads(zf.read("db.json"))) == ["one.json"]
+
+
+def test_zip_version(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(options, "ecus_dir", "./ecus")
+    (tmp_path / "ecus").mkdir()
+    (tmp_path / "ecus" / "one.xml").write_text(XML, encoding="utf-8")
+    assert EcuDatabase().zip_version is None
+    zipConvertXML(dbversion="v6")
+    database = EcuDatabase()
+    assert (database.zip_version, database.numecu) == ("v6", 1)
+    # Older versions of DDT4ALL take every key of db.json for an ECU
+    with zipfile.ZipFile("ecu.zip") as zf:
+        assert list(json.loads(zf.read("db.json"))) == ["one.json"]
+
+
+def test_version_in_db_json_is_not_an_ecu(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    with zipfile.ZipFile("ecu.zip", "w") as zf:
+        zf.writestr("db.json", '{"version": "v7"}')
+    database = EcuDatabase()
+    assert (database.zip_version, database.numecu) == ("v7", 0)

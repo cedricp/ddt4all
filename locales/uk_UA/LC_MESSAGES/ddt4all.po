@@ -1798,6 +1798,20 @@ msgstr "Драйвери J2534 не знайдено. Встановіть др�
 msgid "%d loaded ECUs in database."
 msgstr "%d завантажених ECU в базі даних."
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "Версія бази даних ЕБК: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Нова версія бази даних ЕБК (поточна: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Версію не вказано, базу даних не створено"
+
+msgid "unknown"
+msgstr "невідома"
+
 msgid "No ECU database is installed"
 msgstr "Базу даних ECU не встановлено"
 

@@ -1810,6 +1810,20 @@ msgstr ""
 msgid "%d loaded ECUs in database."
 msgstr "%d ECUs in der Datenbank geladen."
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "Version der ECU-Datenbank: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Neue Version der ECU-Datenbank (aktuell: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Keine Version angegeben, die Datenbank wurde nicht erstellt"
+
+msgid "unknown"
+msgstr "unbekannt"
+
 msgid "No ECU database is installed"
 msgstr "Es ist keine ECU-Datenbank installiert"
 

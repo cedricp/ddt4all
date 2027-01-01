@@ -13,6 +13,24 @@ addressing = {}
 doip_addressing = {}
 
 
+ZIP_VERSION_FILE = "version.json"
+
+
+def getZipVersion(filename="ecu.zip"):
+    """Version of a zipped database: None without a zip file, "" if it has no version.
+
+    It has its own file in the archive: the released versions of DDT4ALL and EcuTweaker
+    take every key of db.json for an ECU, and cannot open a db.json with a "version".
+    """
+    if not os.path.exists(filename):
+        return None
+    try:
+        with zipfile.ZipFile(filename, mode='r') as zf:
+            return str(json.loads(zf.read(ZIP_VERSION_FILE))["version"])
+    except (KeyError, TypeError, ValueError, OSError, zipfile.BadZipFile):
+        return ""
+
+
 class EcuDatabase:
 
     def __init__(self, forceXML=False):
@@ -20,6 +38,8 @@ class EcuDatabase:
         self.targets = []
         self.vehiclemap = {}
         self.numecu = 0
+        # None if there is no ecu.zip, "" if it has no version
+        self.zip_version = None
         self.available_addr_kwp = []
         self.available_addr_can = []
         self.available_addr_doip = []  # Add DoIP address support
@@ -88,7 +108,11 @@ class EcuDatabase:
                 return
 
             dbdict = json.loads(jsdb)
+            self.zip_version = getZipVersion() or str(dbdict.get("version", ""))
             for href, targetv in dbdict.items():
+                if not isinstance(targetv, dict):
+                    # Not an ECU
+                    continue
                 self.numecu += 1
                 ecugroup = targetv['group']
                 ecuprotocol = targetv['protocol'] or "Unknown" # this is empty for doip in ecu.zip

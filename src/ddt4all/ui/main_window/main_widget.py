@@ -11,6 +11,7 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 import ddt4all.plugins as plugins_package
+from ddt4all.core.ecu.ecu_database import getZipVersion
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.ecu.ecu_scanner import EcuScanner
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
@@ -79,6 +80,10 @@ class MainWidget(widgets.QMainWindow):
         options.socket_timeout = False
         options.ecu_scanner = self.ecu_scan
         print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
+        self.database_info = self.get_database_info()
+        if self.database_info:
+            print(self.database_info)
+            self.setWindowTitle(self.windowTitle() + " - " + self.database_info)
         if self.ecu_scan.getNumEcuDb() == 0:
             msgbox = widgets.QMessageBox()
             appIcon = gui.QIcon(ICON_OBD)
@@ -213,6 +218,8 @@ class MainWidget(widgets.QMainWindow):
         self.treedock_logs.setWindowTitle(_("Logs Window"))
         self.logview = widgets.QTextEdit()
         self.logview.setReadOnly(True)
+        if self.database_info:
+            self.logview.append(self.database_info)
         self.treedock_logs.setWidget(self.logview)
 
         self.treedock_ecu = widgets.QDockWidget(self)
@@ -484,6 +491,13 @@ class MainWidget(widgets.QMainWindow):
         self.tabbedview.setCurrentIndex(1)
         self.showMaximized()
 
+    def get_database_info(self):
+        """Version of ecu.zip, empty if the database is not zipped."""
+        zip_version = self.ecu_scan.ecu_database.zip_version
+        if zip_version is None:
+            return ""
+        return _("ECU database version: %s") % (zip_version or _("unknown"))
+
     def about_content_msg(self):
         msgbox = widgets.QMessageBox()
         appIcon = gui.QIcon(ICON_OBD)
@@ -491,6 +505,8 @@ class MainWidget(widgets.QMainWindow):
         msgbox.setIcon(widgets.QMessageBox.Information)
         msgbox.setWindowTitle(_("About DDT4ALL"))
         text_about = version.__appname__ + _(" version:") + " %s" % version.__version__
+        if self.database_info:
+            text_about += "\n" + self.database_info
         msgbox.setText(text_about)
         html = '<h2>' + _("Created by:") + " %s" % (version.__author__) + '</h2><table>'
         for name, role in version.__contributors__.items():
@@ -727,9 +743,17 @@ class MainWidget(widgets.QMainWindow):
             mbox.exec_()
             return
 
+        current = getZipVersion(filename) or _("unknown")
+        dbversion, accepted = widgets.QInputDialog.getText(
+            self, _("Zip database"), _("New version of the ECU database (current one: %s):") % current)
+        dbversion = dbversion.strip()
+        if not accepted or not dbversion:
+            self.logview.append(_("No version given, the database was not created"))
+            return
+
         self.logview.append(_("Zipping XML database... (this can take a few minutes)"))
         core.QCoreApplication.processEvents()
-        zipConvertXML(filename)
+        zipConvertXML(filename, dbversion)
         self.logview.append(_("Zip job finished"))
 
     def launchPlugin(self, pim):

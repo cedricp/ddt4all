@@ -47,13 +47,14 @@ def test_cmd_parameters_zipconvert_only(mocker):
 
     args = argparse.Namespace(
         zipconvert=True,
+        zipversion="v6",
         convert=False,
         dumpprojects=False,
     )
 
     cmd_parameters(args)
 
-    mock_zip.assert_called_once_with()
+    mock_zip.assert_called_once_with(dbversion="v6")
     mock_convert.assert_not_called()
     mock_dump.assert_not_called()
 
@@ -119,12 +120,27 @@ def test_cmd_parameters_all_flags(mocker):
 
     args = argparse.Namespace(
         zipconvert=True,
+        zipversion="v6",
         convert=True,
         dumpprojects=True,
     )
 
     cmd_parameters(args)
 
-    mock_zip.assert_called_once_with()
+    mock_zip.assert_called_once_with(dbversion="v6")
     mock_convert.assert_called_once_with()
     mock_dump.assert_called_once_with()
+
+
+@pytest.mark.parametrize("answer, version", [(" v6 ", "v6"), ("", None), (EOFError, None)])
+def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, version):
+    mock_zip = mocker.patch("ddt4all.cli.cmd_handlers.parameters.zipConvertXML")
+    mocker.patch("builtins.input", side_effect=[answer])
+
+    result = cmd_parameters(build_parser().parse_args(["parameters", "-z"]))
+
+    if version is None:
+        assert result == 1
+        mock_zip.assert_not_called()
+    else:
+        mock_zip.assert_called_once_with(dbversion=version)

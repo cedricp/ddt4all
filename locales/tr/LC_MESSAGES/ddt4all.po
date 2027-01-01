@@ -1788,6 +1788,20 @@ msgstr "J2534 sürücüsü bulunamadı. Arayüzünüzün sürücüsünü yükley
 msgid "%d loaded ECUs in database."
 msgstr "Veritabanına %d adet ECU yüklendi."
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "ECU veritabanı sürümü: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "ECU veritabanının yeni sürümü (mevcut: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Sürüm belirtilmedi, veritabanı oluşturulmadı"
+
+msgid "unknown"
+msgstr "bilinmiyor"
+
 msgid "No ECU database is installed"
 msgstr "ECU veritabanı yüklü değil"
 

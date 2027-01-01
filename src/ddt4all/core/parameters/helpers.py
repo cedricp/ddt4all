@@ -5,7 +5,7 @@ import os
 import xml.dom.minidom
 import zipfile
 
-from ddt4all.core.ecu.ecu_database import EcuDatabase
+from ddt4all.core.ecu.ecu_database import EcuDatabase, ZIP_VERSION_FILE
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.file_manager import get_dir
 import ddt4all.options as options
@@ -25,7 +25,7 @@ _ = options.translator('ddt4all')
 # what the only D5 ECU file uses (a rear inverter; the real eCALL ID is unknown).
 CAN_ID_FIXES = {"27C4A31": "18DAE5F1"}
 
-def zipConvertXML(dbfilename="ecu.zip"):
+def zipConvertXML(dbfilename="ecu.zip", dbversion=""):
     zipoutput = BytesIO()
     options.ecus_dir = "./ecus"
 
@@ -90,6 +90,8 @@ def zipConvertXML(dbfilename="ecu.zip"):
 
         print(_("Writing database"))
         zf.writestr("db.json", str(json.dumps(targetsdict, indent=1)))
+        if dbversion:
+            zf.writestr(ZIP_VERSION_FILE, json.dumps({"version": dbversion}))
 
     print(_("Writing archive"))
     with open(dbfilename, "wb") as f:

@@ -1792,6 +1792,20 @@ msgstr "Nu s-au găsit drivere J2534. Instalați driverul interfeței dvs."
 msgid "%d loaded ECUs in database."
 msgstr "%d ECU-uri încărcate în baza de date."
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "Versiunea bazei de date ECU: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Noua versiune a bazei de date ECU (actuală: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Nu a fost indicată nicio versiune, baza de date nu a fost creată"
+
+msgid "unknown"
+msgstr "necunoscută"
+
 msgid "No ECU database is installed"
 msgstr "Nu este instalată nicio bază de date ECU"
 

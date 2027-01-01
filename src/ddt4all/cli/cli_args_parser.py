@@ -42,6 +42,10 @@ COMMANDS: list[CommandSpec] = [
                 {"action": "store_true", "help": "Convert all XML to JSON in a Zip archive"}
             ),
             ArgumentSpec(
+                ("--zipversion",),
+                {"help": "Version of the Zip archive, asked if it is not given"}
+            ),
+            ArgumentSpec(
                 ("-d", "--dumpprojects"),
                 {"action": "store_true", "help": "Dump Vehicles"}
             ),

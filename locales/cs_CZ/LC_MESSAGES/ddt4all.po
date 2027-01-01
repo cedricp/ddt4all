@@ -1790,6 +1790,20 @@ msgstr "Nenalezeny žádné ovladače J2534. Nainstalujte ovladač svého rozhra
 msgid "%d loaded ECUs in database."
 msgstr "%d načtených řídicích jednotek (ECU) v databázi."
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "Verze databáze ECU: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Nová verze databáze ECU (aktuální: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Verze nebyla zadána, databáze nebyla vytvořena"
+
+msgid "unknown"
+msgstr "neznámá"
+
 msgid "No ECU database is installed"
 msgstr "Není nainstalována žádná databáze ECU"
 

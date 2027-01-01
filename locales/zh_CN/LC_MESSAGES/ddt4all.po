@@ -1756,6 +1756,20 @@ msgstr "未找到 J2534 驱动程序。请安装您的接口的驱动程序。"
 msgid "%d loaded ECUs in database."
 msgstr "数据库已加载 %d 个 ECU。"
 
+#, python-format
+msgid "ECU database version: %s"
+msgstr "ECU 数据库版本：%s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "ECU 数据库的新版本（当前：%s）："
+
+msgid "No version given, the database was not created"
+msgstr "未指定版本，未创建数据库"
+
+msgid "unknown"
+msgstr "未知"
+
 msgid "No ECU database is installed"
 msgstr "未安装 ECU 数据库"
 

@@ -1,15 +1,32 @@
 import argparse
 
+from ddt4all.core.ecu.ecu_database import getZipVersion
 from ddt4all.core.parameters.helpers import (
     zipConvertXML,
     convertXML,
     dumpVehicles
 )
+import ddt4all.options as options
+
+_ = options.translator('ddt4all')
+
+
+def ask_zip_version() -> str:
+    current = getZipVersion() or _("unknown")
+    try:
+        return input(_("New version of the ECU database (current one: %s):") % current + " ").strip()
+    except EOFError:
+        return ""
+
 
 def cmd_parameters(args: argparse.Namespace) -> int:
 
     if args.zipconvert:
-        zipConvertXML()
+        dbversion = (getattr(args, "zipversion", None) or "").strip() or ask_zip_version()
+        if not dbversion:
+            print(_("No version given, the database was not created"))
+            return 1
+        zipConvertXML(dbversion=dbversion)
 
     if args.convert:
         convertXML()
