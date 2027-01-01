@@ -42,6 +42,7 @@ from ddt4all.ui.main_window.icons_paths import (
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
     isWritable,
+    scan_color,
     set_theme_style
 )
 from ddt4all.ui.parameters.param_widget import ParamWidget
@@ -656,7 +657,7 @@ class MainWidget(widgets.QMainWindow):
     def toggle_theme(self):
         """Toggle theme between light and dark"""
         new_theme = not options.dark_mode
-        set_theme_style(app=self, onoff=2 if new_theme else 0)
+        set_theme_style(app=self.app, onoff=2 if new_theme else 0)
         
     def show_options_dialog(self):
         """Show options dialog for device settings"""
@@ -906,15 +907,15 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(core.Qt.yellow)
+                item.setForeground(scan_color("xml"))
             else:
-                item.setForeground(core.Qt.green)
+                item.setForeground(scan_color("json"))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(core.Qt.blue)
+            item.setForeground(scan_color("approximate"))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)
@@ -984,15 +985,15 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(core.Qt.yellow)
+                item.setForeground(scan_color("xml"))
             else:
-                item.setForeground(core.Qt.green)
+                item.setForeground(scan_color("json"))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(core.Qt.blue)
+            item.setForeground(scan_color("approximate"))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)

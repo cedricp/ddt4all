@@ -1,7 +1,7 @@
-import sys
-
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
+
+from ddt4all.ui.fonts import screen_font
 
 PATH_PNG_ODB = ":/icons/odb.png"
 
@@ -87,14 +87,8 @@ def fontStyle(qfnt):
 
 
 def jsonFont(fnt, scale):
-    font_name = fnt['name']
-    font_size = fnt['size']
-    if sys.platform[:3] == "dar":
-        font_name = "Arial"
-        font_size = 8
-    elif font_name.lower() == "ms sans serif":
-        # Bitmap font, which has only a few sizes: use the scalable one, with the same widths
-        font_name = "Microsoft Sans Serif"
+    font_name, factor = screen_font(fnt['name'])
+    font_size = fnt['size'] * factor
     if 'bold' in fnt:
         font_bold = fnt['bold']
     else:

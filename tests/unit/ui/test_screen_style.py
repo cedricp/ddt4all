@@ -12,6 +12,7 @@ from ddt4all.ui.displaymod.display_widget import DisplayWidget
 from ddt4all.ui.displaymod.input_widget import InputWidget
 from ddt4all.ui.displaymod.label_widget import LabelWidget
 from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
+from ddt4all.ui.fonts import screen_font
 from ddt4all.ui.parameters.param_widget import ParamWidget
 from ddt4all.ui.utils import fitFont, jsonFont
 
@@ -48,6 +49,9 @@ def draw(name):
 
 @pytest.mark.parametrize("name", ["label", "button", "display", "Text", "List"])
 def test_theme_does_not_change_the_screens(qapp, name):
+    # Arial, or the font used instead of it
+    arial = jsonFont({"name": "Arial", "size": 10.0}, 10)
+    expected = (arial.family(), arial.pixelSize(), True, True)
     previous = qapp.styleSheet()
     try:
         images = []
@@ -60,7 +64,7 @@ def test_theme_does_not_change_the_screens(qapp, name):
                     continue
                 child.ensurePolished()
                 font = child.font()
-                assert (font.family(), font.pixelSize(), font.bold(), font.italic()) == ("Arial", 20, True, True)
+                assert (font.family(), font.pixelSize(), font.bold(), font.italic()) == expected
         assert images[0] == images[1]
     finally:
         qapp.setStyleSheet(previous)
@@ -68,15 +72,19 @@ def test_theme_does_not_change_the_screens(qapp, name):
 
 @pytest.mark.parametrize("scale, size", [(8, 20), (12, 13), (20, 8)])
 def test_font_follows_the_zoom(qapp, scale, size):
+    family, factor = screen_font("Ms Sans Serif")
     font = jsonFont({"name": "Ms Sans Serif", "size": 8.0}, scale)
-    assert (font.family(), font.pixelSize()) == ("Microsoft Sans Serif", size)
+    assert font.family() == family
+    assert font.pixelSize() == pytest.approx(size * factor, abs=1)
 
 
 def test_font_is_reduced_in_low_boxes(qapp):
     font = jsonFont({"name": "Arial", "size": 10.0}, 10)
-    assert fitFont(font, 100).pixelSize() == 20
-    assert 14 <= fitFont(font, 18).pixelSize() < 20
-    assert fitFont(font, 1).pixelSize() == 14
+    size = font.pixelSize()
+    smallest = int(size * 0.7)
+    assert fitFont(font, 100).pixelSize() == size
+    assert smallest <= fitFont(font, size - 2).pixelSize() < size
+    assert fitFont(font, 1).pixelSize() == smallest
 
 
 def test_screens_do_not_become_wider(qapp):
