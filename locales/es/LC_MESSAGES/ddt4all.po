@@ -489,9 +489,6 @@ msgstr "Error de escritura serie: %s"
 msgid "*       Write error: %s"
 msgstr "*       Error de escritura: %s"
 
-msgid "TIMEOUT"
-msgstr "TIEMPO AGOTADO"
-
 msgid "Checking port speed:"
 msgstr "Verificando velocidad de puerto:"
 

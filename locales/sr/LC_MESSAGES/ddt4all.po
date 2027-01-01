@@ -487,9 +487,6 @@ msgstr "Serijska greška pisanja: %s"
 msgid "*       Write error: %s"
 msgstr "*       Greška pisanja: %s"
 
-msgid "TIMEOUT"
-msgstr "ISTEK VREMENA"
-
 msgid "Checking port speed:"
 msgstr "Provera brzine porta:"
 

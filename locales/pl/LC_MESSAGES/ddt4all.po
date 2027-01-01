@@ -491,9 +491,6 @@ msgstr "Błąd zapisu portu szeregowego: %s"
 msgid "*       Write error: %s"
 msgstr "*       Błąd zapisu: %s"
 
-msgid "TIMEOUT"
-msgstr "TIMEOUT"
-
 msgid "Checking port speed:"
 msgstr "Sprawdzanie prędkości portu:"
 

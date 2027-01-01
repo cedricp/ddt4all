@@ -486,9 +486,6 @@ msgstr "Seri yazma hatası: %s"
 msgid "*       Write error: %s"
 msgstr "*       Yazma hatası: %s"
 
-msgid "TIMEOUT"
-msgstr "ZAMAN AŞIMI"
-
 msgid "Checking port speed:"
 msgstr "Port hızı kontrol ediliyor:"
 

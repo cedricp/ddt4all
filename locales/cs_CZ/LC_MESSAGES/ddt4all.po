@@ -489,9 +489,6 @@ msgstr "Sériová chyba při zápisu: %s"
 msgid "*       Write error: %s"
 msgstr "*       Chyba při zápisu: %s"
 
-msgid "TIMEOUT"
-msgstr "ČASOVÝ LIMIT"
-
 msgid "Checking port speed:"
 msgstr "Kontrola rychlosti portu:"
 

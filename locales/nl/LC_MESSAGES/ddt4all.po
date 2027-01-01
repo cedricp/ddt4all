@@ -485,9 +485,6 @@ msgstr "Seriële schrijffout: %s"
 msgid "*       Write error: %s"
 msgstr "*       Schrijffout: %s"
 
-msgid "TIMEOUT"
-msgstr "TIME-OUT"
-
 msgid "Checking port speed:"
 msgstr "Poortsnelheid controleren:"
 

@@ -491,9 +491,6 @@ msgstr "Помилка запису послідовного порту: %s"
 msgid "*       Write error: %s"
 msgstr "*       Помилка запису: %s"
 
-msgid "TIMEOUT"
-msgstr "ТАЙМАУТ"
-
 msgid "Checking port speed:"
 msgstr "Перевірка швидкості порта:"
 

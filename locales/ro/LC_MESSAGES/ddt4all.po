@@ -486,9 +486,6 @@ msgstr "Eroare de scriere serială: %s"
 msgid "*       Write error: %s"
 msgstr "*       Eroare de scriere: %s"
 
-msgid "TIMEOUT"
-msgstr "EXPIRAT"
-
 msgid "Checking port speed:"
 msgstr "Verificarea vitezei portului:"
 

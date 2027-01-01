@@ -489,9 +489,6 @@ msgstr "Ошибка записи последовательного порта:
 msgid "*       Write error: %s"
 msgstr "*       Ошибка записи: %s"
 
-msgid "TIMEOUT"
-msgstr "ТАЙМАУТ"
-
 msgid "Checking port speed:"
 msgstr "Проверка скорости порта:"
 

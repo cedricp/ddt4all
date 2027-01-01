@@ -475,9 +475,6 @@ msgstr "串口写入错误：%s"
 msgid "*       Write error: %s"
 msgstr "*       写入错误：%s"
 
-msgid "TIMEOUT"
-msgstr "超时"
-
 msgid "Checking port speed:"
 msgstr "正在检查端口速度："
 

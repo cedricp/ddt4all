@@ -492,9 +492,6 @@ msgstr "Serieller Schreibfehler: %s"
 msgid "*       Write error: %s"
 msgstr "*       Schreibfehler: %s"
 
-msgid "TIMEOUT"
-msgstr "ZEITÜBERSCHREITUNG"
-
 msgid "Checking port speed:"
 msgstr "Portgeschwindigkeit prüfen:"
 

@@ -694,6 +694,9 @@ class ELM:
             raise Exception((_("Not supported baudrate %s") % str(baudrate)))
 
     def __del__(self):
+        if getattr(getattr(self, 'port', None), 'hdr', True) is None:
+            # Already closed
+            return
         try:
             print(_("ELM reset..."))
             # Check if port exists and is valid before attempting reset
@@ -1961,6 +1964,14 @@ class ELM:
         self.cmd("81")                              # start session
         return True
 
+def clean_answer(command, answer):
+    """Lines of an answer, without the echo of the command, the prompt and the empty lines."""
+    lines = [line.strip() for line in re.split(r"[\r\n>]+", answer.replace("\0", "").replace("TIMEOUT", ""))]
+    if command in lines:
+        lines = lines[lines.index(command) + 1:]
+    return [line for line in lines if line]
+
+
 def elm_checker(port, speed, adapter, logview, app):
     """Enhanced ELM327 checker with better error handling and device detection"""
     good = 0
@@ -2025,7 +2036,7 @@ def elm_checker(port, speed, adapter, logview, app):
         # Get version information
         version_response = options.elm.send_raw("ATI")
         if version_response:
-            vers = version_response.strip()
+            vers = " ".join(clean_answer("ATI", version_response))
             logview.append(_("Device version: ") + vers)
 
     except Exception as e:
@@ -2044,31 +2055,39 @@ def elm_checker(port, speed, adapter, logview, app):
                 continue
 
             if len(cmd2) > 1:
-                rslt = options.elm.send_raw(cmd2)
-                resp = rslt.upper().strip()
+                # The commands without "A" listen to the bus until they are interrupted
+                options.elm.portTimeout = 5 if 'A' in cmd1 else 2
+                resp = options.elm.send_raw(cmd2).upper()
+                if 'TIMEOUT' in resp:
+                    # Interrupt it. Otherwise, the next command does it: it is lost, and every
+                    # following answer is taken for the one of another command.
+                    options.elm.port.write(" ")
+                    options.elm.port.expect('>', 1)
 
                 if 'H' in cmd1:
                     continue
 
                 total += 1
-                # Debug log
-                print(cmd2 + " " + resp)
-
                 if '?' in resp:
-                    chre = '<font color=red>[' + _('FAIL') + ']</font>'
+                    status, color = _('FAIL'), 'red'
                     if 'P' in cmd1:
                         pycom += 1
                 # Timeout is not an error
                 elif 'TIMEOUT' in resp:
-                    chre = '<font color=green>[' + _('OK/TIMEOUT') + ']</font>'
+                    status, color = _('OK/TIMEOUT'), 'green'
                     good += 1
                     vers = cmd0
                 else:
-                    chre = '<font color=green>[' + _('OK') + ']</font>'
+                    status, color = _('OK'), 'green'
                     good += 1
                     vers = cmd0
 
-                logview.append("%5s %10s %s" % (cmd0, cmd2, chre))
+                # One line for each command, and one more for each other line of its answer
+                answer = [line for line in clean_answer(cmd2, resp) if line not in ('OK', '?')]
+                start = "%-6s%-18s%-14s" % (cmd0, cmd2, '[' + status + ']')
+                print((start + ("\n" + " " * len(start)).join(answer)).rstrip())
+
+                logview.append("%5s %10s <font color=%s>[%s]</font>" % (cmd0, cmd2, color, status))
                 app.processEvents()
 
     options.elm.__del__()

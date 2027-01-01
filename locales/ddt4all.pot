@@ -466,9 +466,6 @@ msgstr ""
 msgid "*       Write error: %s"
 msgstr ""
 
-msgid "TIMEOUT"
-msgstr ""
-
 msgid "Checking port speed:"
 msgstr ""
 

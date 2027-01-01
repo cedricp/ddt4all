@@ -489,9 +489,6 @@ msgstr "Errore scrittura seriale: %s"
 msgid "*       Write error: %s"
 msgstr "*       Errore scrittura: %s"
 
-msgid "TIMEOUT"
-msgstr "TEMPO SCADUTO"
-
 msgid "Checking port speed:"
 msgstr "Controllo velocità porta:"
 
