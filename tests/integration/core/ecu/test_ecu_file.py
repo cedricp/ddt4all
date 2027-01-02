@@ -441,6 +441,21 @@ def test_ecu_file_connect_to_hardware_kline_init_failure_returns_false(dummy_ecu
     mocker.patch.object(options, "opt_si", None)
 
     assert ecu.connect_to_hardware() is False
+    assert ecu.connection_error == ""
+    mock_elm.kline_error = "no answer"
+    assert ecu.connect_to_hardware() is False
+    assert ecu.connection_error == "no answer"
+
+
+def test_kline_times_of_the_file():
+    ecu = EcuFile("")
+    assert ecu.kline_timing() == {}
+    ecu.header = {"tag": "Target", "children": [{"tag": "K", "attributes": {"BaudRate": "10400"}, "children": [
+        {"tag": "InterByte", "attributes": {"Delay": "10"}},
+        {"tag": "ReplyToRequest", "attributes": {"Delay": "300"}},
+        {"tag": "RequestToReply", "attributes": {"Timeout": "x"}},
+    ]}]}
+    assert ecu.kline_timing() == {"byteDelay": 10, "requestDelay": 300}
 
 
 @pytest.mark.parametrize(

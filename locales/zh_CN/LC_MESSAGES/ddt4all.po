@@ -435,8 +435,17 @@ msgstr "J2534 通道：%(baud)d bps，29 位=%(ext)s，填充=%(pad)s %(timing)s
 msgid "J2534 channel setup failed: "
 msgstr "J2534 通道设置失败： "
 
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
-msgstr "J2534 模块暂不支持 K 线（KWP2000 / ISO8）ECU"
+msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
+msgstr "此适配器无法在 K-line 上发送超过 8 个字节：请使用 OBDLink（STN）或 J2534 适配器"
+
+msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
+msgstr "J2534 适配器只能访问 K-line 上的 KWP2000 ECU，不能访问 ISO8 ECU"
+
+msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
+msgstr "ECU 在 K-line（插座第 7 针）上没有响应：请检查点火开关是否已打开"
+
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "车辆尚未准备好诊断：请打开点火开关"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "J2534 嗅探器设置失败： "

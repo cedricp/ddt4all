@@ -31,7 +31,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 
 - **Diagnostics**: Read / Clear DTC, manual ECU requests, auto-scan ECUs, live parameter monitoring.
 - **Screens**: Custom ECU parameter screens designer, screen recorder, data editor.
-- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000, J2534 PassThru (CAN only).
+- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000, J2534 PassThru (CAN and KWP2000).
 - **Database**: XML + ZIP (auto `ecu.zip`), JSON internal conversion, graphics extraction.
 - **Automation**: Plugin system (vehicle-specific procedures) and extensible Python CLI.
 - **Internationalization**: gettext/polib catalogs in 15 languages, real-time switch, HTML-aware strings.
@@ -61,7 +61,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 > \* DERLEK USB-DIAG2/3 status: not checked on real hardware yet.
 >
 > \*\* J2534 interfaces and the native USB-DIAG3 have no serial baud rate: the CAN speed comes from the ECU file
-> or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows-can-only).
+> or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows).
 
 ### Connection methods
 
@@ -74,7 +74,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 > Most adapters appear as a standard serial port. Dedicated USB-CAN / USB-ELM327
 > devices are handled natively with an automatic fallback.
 
-### J2534 PassThru (Windows, CAN only)
+### J2534 PassThru (Windows)
 
 DDT4All can use any interface that provides a **SAE J2534-1 v04.04** ("PassThru")
 driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101**
@@ -98,13 +98,13 @@ driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101
 
 **Limitations**
 
-- **CAN (ISO15765) only**, 11-bit and 29-bit IDs. K-line ECUs (KWP2000 / ISO8) are
-  not supported.
+- **CAN (ISO15765)**, 11-bit and 29-bit IDs, and **KWP2000 on the K-line** (ISO14230, fast
+  or 5 baud init) when the driver of the interface supports it. The ISO8 ECUs are not supported.
 - 500 kbps is used unless the ECU file or the "CAN line" selector asks for 250 kbps;
   there is no automatic speed detection.
 - CAN line 2 is not supported: the "CAN Line 2" entries still use CAN line 1.
 - Raw ELM commands (`AT...`, `ST...`, and `_xxx` lines in DDT2000 macros) are ignored.
-- **Not tested on hardware yet**: writing to ECUs (expert mode, macros), the CAN
+- **Not tested on hardware yet**: the K-line, writing to ECUs (expert mode, macros), the CAN
   sniffer and automatic reconnection.
 
 **Advanced settings** (environment variables, read at start-up)
@@ -149,7 +149,7 @@ cable on the diagnostic socket of the vehicle. No VCI is needed.
 
 ECU matching uses identifiers returned by the ECU (UDS DIDs, with the legacy
 `0x2180` identification request as a fallback) and the existing DDT database.
-DoIP is distinct from [J2534](#j2534-passthru-windows-can-only) and does not
+DoIP is distinct from [J2534](#j2534-passthru-windows) and does not
 provide Bosch MTS J2534 support.
 
 ---

@@ -22,6 +22,8 @@ MISSING_AUTHENTICATION = 0x04
 UNSUPPORTED_ACTIVATION = 0x06
 ROUTING_ACTIVATED = 0x10
 
+POWER_MODE_NOT_READY = 0x00
+
 # Names of the standard, not translated, like the ones of the negative responses of the ECUs
 ROUTING_CODES = {
     0x00: "unknown source address",
@@ -144,6 +146,14 @@ class DoIPConnection:
                     connection.close()
                     continue
                 sockets.append(connection)
+            if broadcast and sockets:
+                # The vehicles also announce themselves there when the cable is plugged in
+                connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                try:
+                    connection.bind(("", int(target_port)))
+                    sockets.append(connection)
+                except OSError:
+                    connection.close()  # used by another program
             if not sockets and error is not None:
                 raise error
 
@@ -174,6 +184,24 @@ class DoIPConnection:
         return self.discover(
             self.target_ip, self.target_port, self.timeout if timeout is None else timeout
         )
+
+    def power_mode(self, timeout=0.5):
+        """Diagnostic power mode of the vehicle: 0 not ready, 1 ready, 2 not supported, None without answer."""
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as connection:
+            deadline = time.monotonic() + timeout
+            try:
+                connection.sendto(self._encode_message(DoIPMessageType.DIAGNOSTIC_POWER_MODE_REQUEST),
+                                  (self.target_ip, self.target_port))
+                while True:
+                    connection.settimeout(max(deadline - time.monotonic(), 0.001))
+                    packet = connection.recv(65535)
+                    message_type, _length = self._decode_header(packet[:self.HEADER_SIZE])
+                    if message_type == DoIPMessageType.DIAGNOSTIC_POWER_MODE_RESPONSE:
+                        return packet[self.HEADER_SIZE]
+                    if time.monotonic() >= deadline:
+                        return None
+            except (OSError, struct.error, IndexError, DoIPProtocolError):
+                return None
 
     # ---- connection (TCP) ----------------------------------------------------
     def connect(self):
@@ -319,6 +347,11 @@ class DoIPConnection:
             message_type, payload = message
             if message_type == DoIPMessageType.GENERIC_HEADER_NACK:
                 raise DoIPProtocolError("DoIP generic header negative acknowledgement")
+            if message_type in (DoIPMessageType.DIAGNOSTIC_MESSAGE_ACK, DoIPMessageType.DIAGNOSTIC_MESSAGE_NACK):
+                # The ones of a previous request to another ECU can be late
+                if len(payload) < 5 or payload[2:4] != struct.pack(">H", self.source_address) or \
+                        struct.unpack(">H", payload[:2])[0] not in (self.target_address, self.entity_address):
+                    continue
             if message_type == DoIPMessageType.DIAGNOSTIC_MESSAGE_NACK:
                 raise DoIPProtocolError(
                     _("DoIP message to the ECU %(address)04X refused with code %(code)s") % {

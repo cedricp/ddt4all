@@ -2,7 +2,7 @@ import threading
 
 import ddt4all.options as options
 from ddt4all.core.doip.doip_connection import (
-    DEFAULT_PORT, DEFAULT_TESTER_ADDRESS, DoIPConnection,
+    DEFAULT_PORT, DEFAULT_TESTER_ADDRESS, POWER_MODE_NOT_READY, DoIPConnection,
 )
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
 from ddt4all.core.ecu import ecu_database
@@ -21,6 +21,7 @@ class DoIPDevice(J2534Device):
 
     is_j2534_device = False
     is_doip_device = True
+    has_kline = False
     kline_message = options.N_("K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP")
     errors = (DoIPProtocolError, OSError)
 
@@ -83,8 +84,18 @@ class DoIPDevice(J2534Device):
             self.target_ip, self.target_port, self.doip.source_address, self.doip.entity_address))
         self.connectionStatus = True
         self.last_error = ""
+        if self.vehicle_info and self.doip.power_mode() == POWER_MODE_NOT_READY:
+            self._warn(_("The vehicle is not ready for the diagnostic: switch the ignition on"))
         self._reconnect = bool(options.configuration.get("doip_auto_reconnect", False))
         return True
+
+    def _warn(self, message):
+        self._write_lf("# " + message + "\n")
+        print(message)
+        try:
+            options.main_window.logview.append("<font color=red>" + message + "</font>")
+        except AttributeError:
+            pass  # no window yet
 
     def disconnect(self):
         self.doip.disconnect()

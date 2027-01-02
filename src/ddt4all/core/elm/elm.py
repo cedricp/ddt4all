@@ -453,6 +453,29 @@ def is_negative(response):
     return response[:2] == "7F" and response[4:6] in negrsp
 
 
+def is_pending(response):
+    """The ECU needs more time: its real response comes later."""
+    response = response.replace(" ", "")
+    return len(response) == 6 and response.startswith("7F") and response.endswith("78")
+
+
+# ---- times of the ECU file on the K-line, see EcuFile.kline_timing() ----
+KLINE_MAX_BYTES = 8  # longest request of an ELM327
+KLINE_REQUEST_DELAY = 55  # ms between a response and the next request, which the adapters already wait
+ELM_TIMEOUT = 1000  # ms, AT ST FF
+
+
+def kline_delay(ecu):
+    """Seconds to wait before a request, for the ECUs which need more than the standard."""
+    delay = ecu.get('requestDelay', 0)
+    return delay / 1000.0 if delay > KLINE_REQUEST_DELAY else 0
+
+
+def is_slow_ecu(ecu):
+    """The adaptive timing would shorten the wait, already too short for this ECU."""
+    return ecu.get('replyTimeout', 0) > ELM_TIMEOUT
+
+
 class ELM:
     '''ELM327 class'''
 
@@ -488,7 +511,6 @@ class ELM:
     screenRefreshTime = 0
 
     buff = ""
-    previous_protocol = ""
     currentprotocol = ""
     currentsubprotocol = ""
     currentaddress = ""
@@ -855,10 +877,11 @@ class ELM:
         res = ""
         if self.currentprotocol != "can":
             # Trivially reject first line (echo)
-            rsp_split = rsp.split('\n')[1:]
-            for s in rsp_split:
-                if '>' not in s and len(s.strip()):
-                    res += s.strip() + ' '
+            lines = [s.strip() for s in rsp.split('\n')[1:] if '>' not in s and len(s.strip())]
+            # "Response pending": the real response follows
+            lines = [s for i, s in enumerate(lines) if i == len(lines) - 1 or not is_pending(s)]
+            for s in lines:
+                res += s + ' '
         else:
             for s in rsp.split('\n'):
                 if ':' in s:
@@ -948,8 +971,10 @@ class ELM:
         if not options.opt_stpx_full and len(command) == 6 and command[:4] == '1902':
             command = '1902AF'
 
-        if command.upper()[:2] in ["AT", "ST"] or self.currentprotocol != "can":
+        if command.upper()[:2] in ["AT", "ST"]:
             return self.send_raw(command)
+        if self.currentprotocol != "can":
+            return self.send_kline(command)
 
         if self.ATCFC0:
             return self.send_can_cfc0(command)
@@ -966,6 +991,36 @@ class ELM:
                 self.cmd("AT CFC0")
                 rsp = self.send_can_cfc0(command)
             return rsp
+
+    def send_kline(self, command):
+        """Send a request on the K-line, the reply begins with its echo.
+
+        An ELM327 only sends 8 bytes there, "?" is its reply to a longer request.
+        The STN adapters send it with STPX.
+        """
+        request = command.replace(' ', '')
+        if len(request) <= 2 * KLINE_MAX_BYTES:
+            return self.send_raw(command)
+
+        if options.opt_stn_basic:
+            # Without the number of replies: "response pending" can come before the real one
+            line = "STPX D:" + request
+            if len(line) <= options.elm_uart_buffer_size:
+                rsp = self.send_raw(line)
+            else:
+                rsp = self.send_raw("STPX L:%i" % (len(request) // 2))
+                if "DATA" in rsp:
+                    rsp = self.send_raw(request)
+            lines = [s.strip() for s in rsp.split('\n')]
+            rsp = '\n'.join([request] + [s for s in lines if s and not s.startswith("STPX")
+                                         and s.replace(' ', '') != request])
+        else:
+            rsp = self.send_raw(command)
+
+        if '?' in rsp:
+            options.last_error = _("This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter")
+            return "WRONG RESPONSE: " + options.last_error
+        return rsp
 
     # Can be used only with OBDLink based ELM
     def send_can_cfc(self, command):
@@ -1745,6 +1800,7 @@ class ELM:
 
     def init_can(self):
         self.currentprotocol = "can"
+        self.busLoad = 0
         self.currentaddress = "7e0"  # init add not change this
         self.startSession = ""
         self.lastCMDtime = 0
@@ -1946,12 +2002,14 @@ class ELM:
 
         if len(self.startSession) > 0:
             self.lastinitrsp = self.cmd(self.startSession)
-            if self.lastinitrsp.startswith('50'):
-                return True
-            return False
+            # The first line is the echo of the request
+            return any(s.strip().startswith('50') for s in self.lastinitrsp.split('\n')[1:])
 
     def init_iso(self):
-        self.previous_protocol = self.currentprotocol
+        if self.currentprotocol == "iso":
+            # Close the previous session, before the adapter forgets its ECU
+            self.cmd("82")
+        self.busLoad = 0
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
@@ -2000,6 +2058,7 @@ class ELM:
         self.cmd("AT H0")                        # headers off
         self.cmd("AT AL")                        # Allow Long (>7 byte) messages
         self.cmd("AT KW0")                       # disables Key Bytes verification
+        self.busLoad = kline_delay(ecu)
         slowinit_addr = ecu.get("slowInit") or addr
         self.cmd("AT IIA " + slowinit_addr)
         self.lastinitrsp = self.cmd("AT SI")     # ISO8 needs slow init
@@ -2008,7 +2067,8 @@ class ELM:
             self.cmd("AT AT 1")                  # leave if fail enable adaptive timing
             return False
 
-        self.cmd("AT AT 1")                      # enable adaptive timing
+        if not is_slow_ecu(ecu):
+            self.cmd("AT AT 1")                  # enable adaptive timing
 
         # Commit session state only after successful initialization
         self.currentprotocol = "iso8"
@@ -2026,9 +2086,6 @@ class ELM:
                 ecu['protocol'] + "\n" + '#' * 60 + "\n")
             self.lf.flush()
 
-        if self.previous_protocol == "iso":
-            self.cmd("82")                          # close previous session
-
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
@@ -2045,6 +2102,8 @@ class ELM:
         self.cmd("AT AT 0")                         # disable adaptive timing
         self.cmd("AT H0")                           # headers off
         self.cmd("AT AL")                           # Allow Long (>7 byte) messages
+        self.cmd("AT KW0")                          # the key bytes of some ECUs are not the ones of the standard
+        self.busLoad = kline_delay(ecu)
 
         if options.opt_si:
             self.cmd("AT SP 4")                     # slow init mode 4
@@ -2077,7 +2136,8 @@ class ELM:
             self.cmd("AT AT 1")                     # leave if fail enable adaptive timing
             return False
 
-        self.cmd("AT AT 1")  # enable adaptive timing
+        if not is_slow_ecu(ecu):
+            self.cmd("AT AT 1")  # enable adaptive timing
 
         # Commit session state only after successful initialization
         self.currentprotocol = "iso"

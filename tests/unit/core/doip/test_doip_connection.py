@@ -6,11 +6,12 @@ import time
 
 import pytest
 
-from ddt4all.core.doip import doip_connection
+from ddt4all.core.doip import doip_connection, doip_devices
 from ddt4all.core.doip.doip_connection import DoIPConnection
 from ddt4all.core.doip.doip_devices import DoIPDevice
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
 from ddt4all.core.ecu import ecu_database
+from ddt4all.core.usbdiag import usbdiag_device  # noqa: F401  its first import reads config.json again
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 
@@ -220,6 +221,16 @@ def test_message_without_acknowledgement(vehicle, device):
     assert device.cmd("3E00") == "7E 00"
 
 
+def test_late_acknowledgements_of_another_ecu_are_ignored(vehicle, device):
+    back = struct.pack(">HH", OTHER, 0x0E80)
+    vehicle.answers["3E00"] = [message(0x8003, back + b"\x06"), message(0x8002, back + b"\x00"), response("7E00")]
+    assert device.cmd("3E00") == "7E 00"
+    # Refused by the gateway itself
+    vehicle.answers["3E00"] = [message(0x8003, struct.pack(">HH", GATEWAY, 0x0E80) + b"\x06")]
+    assert device.cmd("3E00") == "WRONG RESPONSE"
+    assert "target unreachable" in options.last_error
+
+
 def test_long_response_in_small_pieces(vehicle, device):
     data = "622000" + "AB" * 5000
     frame = response(data)
@@ -321,6 +332,54 @@ def test_discovery_gives_the_vin_and_the_gateway():
     assert received == [b"\xFF\x00\x00\x01\0\0\0\0"]
     assert vehicles == [{"vin": "VF1TEST0000000000", "logical_address": GATEWAY, "address": "127.0.0.1",
                          "eid": "000102030405", "gid": "060708090A0B"}]
+
+
+def test_vehicle_which_announces_itself(monkeypatch):
+    monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: ["127.0.0.1"]))
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as free:
+        free.bind(("127.0.0.1", 0))
+        port = free.getsockname()[1]
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as vehicle:
+
+        def announce():
+            for _ in range(5):
+                time.sleep(0.1)
+                vehicle.sendto(message(0x0004, b"VF1TEST0000000000" + struct.pack(">H", GATEWAY)
+                                       + bytes(range(12)) + b"\x10"), ("127.0.0.1", port))
+
+        sender = threading.Thread(target=announce, daemon=True)
+        sender.start()
+        vehicles = DoIPConnection.discover("255.255.255.255", port, timeout=0.8)
+        sender.join()
+    assert [found["vin"] for found in vehicles] == ["VF1TEST0000000000"]
+
+
+@pytest.mark.parametrize("mode, warned", [(0, True), (1, False), (2, False), (None, False)])
+def test_ignition_off_is_told(vehicle, monkeypatch, capsys, mode, warned):
+    monkeypatch.setitem(options.configuration, "doip_vehicle_announcement", True)
+    monkeypatch.setattr(doip_devices, "_", lambda text: text)
+    udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    udp.bind(("127.0.0.1", vehicle.port))
+
+    def serve():
+        while True:
+            try:
+                request, address = udp.recvfrom(100)
+            except OSError:
+                return
+            if request[2:4] == b"\x00\x01":
+                udp.sendto(message(0x0004, b"VF1TEST0000000000" + bytes(15)), address)
+            elif request[2:4] == b"\x40\x03" and mode is not None:
+                udp.sendto(message(0x4004, bytes([mode])), address)
+
+    threading.Thread(target=serve, daemon=True).start()
+    device = DoIPDevice("127.0.0.1", vehicle.port)
+    try:
+        assert device.connect()
+        assert ("ignition" in capsys.readouterr().out) is warned
+    finally:
+        device.disconnect()
+        udp.close()
 
 
 def test_vehicles_of_the_network_are_in_the_list_of_ports(monkeypatch):

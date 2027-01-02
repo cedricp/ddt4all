@@ -448,8 +448,17 @@ msgstr ""
 msgid "J2534 channel setup failed: "
 msgstr "A J2534 csatorna beállítása sikertelen: "
 
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
-msgstr "A K-vonalas (KWP2000 / ISO8) ECU-kat a J2534 modul még nem támogatja"
+msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
+msgstr "Ez az adapter legfeljebb 8 bájtot tud küldeni a K-line-on: használjon OBDLink (STN) vagy J2534 adaptert"
+
+msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
+msgstr "A J2534 adapterek a K-line-on csak a KWP2000 ECU-kat érik el, az ISO8 ECU-kat nem"
+
+msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
+msgstr "Az ECU nem válaszol a K-line-on (az aljzat 7-es érintkezője): ellenőrizze, hogy a gyújtás be van-e kapcsolva"
+
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "A jármű nem áll készen a diagnosztikára: kapcsolja be a gyújtást"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "A J2534 sniffer beállítása sikertelen: "

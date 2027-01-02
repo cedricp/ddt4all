@@ -505,6 +505,7 @@ class UsbDiag3Lib:
 class UsbDiag3Device(J2534Device):
     """Drop-in replacement for ELM, for a USB-DIAG3 (`portName` and `rate` are ignored)."""
 
+    has_kline = False
     kline_message = N_("K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet")
 
     @staticmethod

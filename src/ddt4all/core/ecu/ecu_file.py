@@ -270,6 +270,28 @@ class EcuFile:
             function.get("attributes", {}).get("LogicalAddress"),
         )
 
+    def kline_timing(self):
+        """Times of the file, in milliseconds, which an adapter on the K-line must respect."""
+        kline = find_node(self.header, "K") or {}
+        timing = {}
+        for name, tag, attribute in (("byteDelay", "InterByte", "Delay"),
+                                     ("requestDelay", "ReplyToRequest", "Delay"),
+                                     ("replyTimeout", "RequestToReply", "Timeout")):
+            node = find_node(kline, tag) or {}
+            try:
+                timing[name] = int(node.get("attributes", {})[attribute])
+            except (KeyError, ValueError):
+                pass
+        return timing
+
+    def connect_kline(self, set_addr, ecu_conf):
+        ecu_conf.update(self.kline_timing())
+        if set_addr(self.funcaddr, ecu_conf):
+            return True
+        error = getattr(options.elm, "kline_error", "")
+        self.connection_error = error if isinstance(error, str) else ""
+        return False
+
     def get_request(self, name):
         if name in self.requests:
             return self.requests[name]
@@ -334,7 +356,7 @@ class EcuFile:
             options.opt_si = not self.fastinit
             if not options.simulation_mode:
                 options.elm.init_iso()
-                return options.elm.set_iso_addr(self.funcaddr, ecu_conf)
+                return self.connect_kline(options.elm.set_iso_addr, ecu_conf)
 
         # # ISO handling
         # elif self.ecu_protocol.upper() == 'ISO':
@@ -348,7 +370,7 @@ class EcuFile:
             ecu_conf = {'idTx': '', 'idRx': '', 'ecuname': str(ecuname), 'protocol': 'ISO8'}
             if not options.simulation_mode:
                 options.elm.init_iso()
-                return options.elm.set_iso8_addr(self.funcaddr, ecu_conf)
+                return self.connect_kline(options.elm.set_iso8_addr, ecu_conf)
 
         else:
             return False

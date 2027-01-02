@@ -48,6 +48,10 @@ class FakeDll:
         self.sent = []          # (CAN id, payload, flags)
         self.replies = {}       # request payload -> [(RxStatus, data) or delay in seconds]
         self.queue = []
+        self.kline_sent = []    # messages on the K-line, without checksum
+        self.kline_replies = {}
+        self.inits = []         # initialisations asked for
+        self.init_results = {}  # kind -> code
 
     @staticmethod
     def _split(ref):
@@ -86,6 +90,13 @@ class FakeDll:
             data_out._obj.value = self.vbatt_mv
         elif ioctl == j2534.CLEAR_RX_BUFFER:
             self.queue = []
+        elif ioctl == j2534.FAST_INIT:
+            self.inits.append(("fast", bytes(data_in._obj.Data[:data_in._obj.DataSize]).hex()))
+            return self.init_results.get("fast", 0)
+        elif ioctl == j2534.FIVE_BAUD_INIT:
+            assert (data_in._obj.NumOfBytes, data_out._obj.NumOfBytes) == (1, 2)
+            self.inits.append(("slow", "%02x" % data_in._obj.BytePtr[0]))
+            return self.init_results.get("slow", 0)
         return 0
 
     def PassThruStartMsgFilter(self, channel, kind, mask, pattern, flow, filter_id):
@@ -99,7 +110,11 @@ class FakeDll:
         return 0
 
     def PassThruWriteMsgs(self, channel, msg, count, timeout):
-        if self.write_result == 0:
+        if self.write_result == 0 and msg._obj.ProtocolID == j2534.ISO14230:
+            data = bytes(msg._obj.Data[:msg._obj.DataSize])
+            self.kline_sent.append(data.hex())
+            self.queue.extend(self.kline_replies.get(data.hex(), []))
+        elif self.write_result == 0:
             can_id, payload = self._split(msg)
             self.sent.append((can_id, payload, msg._obj.TxFlags))
             self.queue.extend(self.replies.get(payload, []))
@@ -116,7 +131,7 @@ class FakeDll:
             count._obj.value = 0
             return j2534.ERR_BUFFER_EMPTY
         status, data = item
-        raw = (0x763).to_bytes(4, "big") + data
+        raw = data if self.connections[-1][0] == j2534.ISO14230 else (0x763).to_bytes(4, "big") + data
         msg._obj.RxStatus = status
         msg._obj.DataSize = len(raw)
         msg._obj.Data[:len(raw)] = raw
@@ -517,12 +532,104 @@ def test_elm_commands_are_ignored(dll, connected, command):
     assert dll.sent == []
 
 
-def test_kline_is_refused(dll, device):
+def test_iso8_is_refused(dll, device):
     device.init_iso()
-    assert device.set_iso_addr("26", ECU) is False
     assert device.set_iso8_addr("26", ECU) is False
+    assert "ISO8" in device.kline_error
     assert device.send_cmd("2180") == "WRONG RESPONSE"
-    assert dll.sent == []
+    assert dll.sent == [] and dll.kline_sent == []
+
+
+# ---- K-line (KWP2000) ------------------------------------------------------------
+
+def frames(*messages):
+    return [(0, bytes.fromhex(m)) if isinstance(m, str) else m for m in messages]
+
+
+@pytest.fixture
+def kline(dll, device, monkeypatch):
+    monkeypatch.setattr(options, "opt_si", False)
+    device.init_iso()
+    assert device.set_iso_addr("7A", {"ecuname": "S2000", "protocol": "KWP2000"}) is True
+    return device
+
+
+def test_kline_fast_init(dll, kline):
+    assert dll.connections == [(j2534.ISO14230, 0, 10400)]
+    assert dll.filters == [(j2534.PASS_FILTER, 0, 0, None, 0)]
+    assert dll.inits == [("fast", "817af181")]
+
+
+@pytest.mark.parametrize("slow, results, inits, success", [
+    (True, {}, ["slow"], True),
+    (True, {"slow": j2534.ERR_FAILED}, ["slow", "fast"], True),
+    (False, {"fast": j2534.ERR_TIMEOUT}, ["fast", "slow"], True),
+    (False, {"fast": j2534.ERR_FAILED, "slow": j2534.ERR_FAILED}, ["fast", "slow"], False),
+    (False, {"fast": 0x01}, ["fast"], False),  # not supported by this driver
+])
+def test_kline_init_of_the_file_then_the_other_one(dll, device, monkeypatch, slow, results, inits, success):
+    monkeypatch.setattr(options, "opt_si", slow)
+    dll.init_results = results
+    device.init_iso()
+    assert device.set_iso_addr("7A", ECU) is success
+    assert [kind for kind, _data in dll.inits] == inits
+    assert all(data == "7a" for kind, data in dll.inits if kind == "slow")
+    assert bool(device.kline_error) is not success
+    assert (dll.disconnected == []) is success
+    assert device.connectionStat()
+
+
+def test_kline_responses(dll, kline):
+    dll.kline_replies = {
+        "827af12180": frames("827af12180",          # echo of the adapter
+                             "83f10d61800c",        # another ECU
+                             (j2534.START_OF_MESSAGE, b""),
+                             "83f17a7f2178", "83f17a61800155"),  # the last byte is the checksum
+        "827af12181": frames("80f17a0361810266"),   # length in its own byte
+        "827af12182": frames("0361820377"),         # without addresses
+        "827af12183": frames("83f17a7f2112"),
+        "827af12184": frames("8af17a6184"),         # incomplete
+    }
+    assert kline.request("2180", cache=False).strip() == "61 80 01"
+    assert kline.request("21 81", cache=False).strip() == "61 81 02"
+    assert kline.request("2182", cache=False).strip() == "61 82 03"
+    assert kline.request("2183", cache=False).strip() == "7F 21 12"
+    assert kline.request("2184", cache=False).strip() == "NO DATA"
+
+
+def test_kline_long_request(dll, kline):
+    kline.send_cmd("3B80" + "00" * 61)
+    kline.send_cmd("3B80" + "00" * 62)
+    assert dll.kline_sent[0].startswith("bf7af13b80")
+    assert dll.kline_sent[1].startswith("807af1403b80")
+    assert kline.send_cmd("3B80" + "00" * 254) == "WRONG RESPONSE"
+
+
+def test_kline_times_of_the_ecu_file(dll, device):
+    device.init_iso()
+    assert device.set_iso_addr("7A", dict(ECU, byteDelay=10, requestDelay=300, replyTimeout=1500))
+    assert dll.config == {j2534.P4_MIN: 20}
+    assert device.busLoad == 0.3
+    dll.kline_replies["827af12180"] = [1.4] + frames("82f17a6180")
+    assert device.request("2180", cache=False).strip() == "61 80"
+    device.init_can()
+    assert device.busLoad == 0
+
+
+def test_kline_is_released(dll, kline):
+    kline.init_can()
+    assert dll.kline_sent == ["817af182"]
+    assert dll.disconnected == [1]
+    kline.set_can_addr("51", ECU)
+    assert dll.connections[-1][0] == j2534.ISO15765
+    dll.reply("2180", "6180")
+    assert kline.send_can("2180") == "61 80"
+
+
+def test_unplugged_device_on_the_kline(dll, kline):
+    dll.write_result = j2534.ERR_DEVICE_NOT_CONNECTED
+    assert kline.send_cmd("2180") == "WRONG RESPONSE"
+    assert not kline.connectionStat()
 
 
 def test_write_error_keeps_the_connection(dll, connected):
