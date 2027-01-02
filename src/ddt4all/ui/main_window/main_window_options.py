@@ -551,8 +551,10 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             )
         if firmware_missing:
             self.firmwareinput.setText(_("No firmware found"))
+            self.firmwareinput.setStyleSheet("color: red;")
         else:
             self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
+            self.firmwareinput.setStyleSheet("")
         self.firmwareinput.setCursorPosition(0)
         self.firmwareinput.setToolTip(self.firmwareinput.text())
         self.firmwareerror.setVisible(False)
