@@ -466,14 +466,11 @@ def test_ecu_file_is_responding_can(mocker, responses, expected):
     assert mock_elm.cmd.call_count == len(responses)
 
 
-@pytest.mark.parametrize(
-    "protocol, simulation, doip",
-    [("KWP2000", False, False), ("CAN", True, False), ("CAN", False, True)],
-)
-def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation, doip):
+@pytest.mark.parametrize("protocol, simulation", [("KWP2000", False), ("CAN", True)])
+def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation):
     ecu = EcuFile(None)
     ecu.ecu_protocol = protocol
-    mock_elm = mocker.Mock(is_doip_device=doip)
+    mock_elm = mocker.Mock(is_doip_device=False)
     mocker.patch.object(options, "simulation_mode", simulation)
     mocker.patch.object(options, "elm", mock_elm)
 

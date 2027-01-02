@@ -113,6 +113,16 @@ def get_database_info(zip_version, xml_version):
     return _("Database version: %s") % " + ".join(versions)
 
 
+def get_vehicles_warning(vehicles, zip_version, xml_version):
+    """Text if projects.json is not the one of the database, empty if it is or if nobody knows."""
+    ours = {vehicles.get("version"), vehicles.get("date")}
+    others = [v for v in (zip_version, xml_version) if v and v not in ours]
+    if not others:
+        return ""
+    return _("The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s") % {
+        "vehicles": vehicles.get("version") or _("unknown"), "database": " + ".join(others)}
+
+
 def get_window_title(database_info):
     title = version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__
     return title + " - " + database_info if database_info else title

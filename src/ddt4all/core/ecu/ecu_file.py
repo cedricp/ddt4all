@@ -13,10 +13,22 @@ from ddt4all.core.ecu.utils import (
 from ddt4all.core.ecu.ecu_device import EcuDevice
 from ddt4all.core.ecu.ecu_request import EcuRequest
 from ddt4all.core.ecu.ecu_data import EcuData
+from ddt4all.core.ecu.ecu_database import get_logical_address
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
+
+def find_node(node, tag):
+    """First node with this tag in a converted header, see EcuFile.header."""
+    if node.get("tag") == tag:
+        return node
+    for child in node.get("children", []):
+        found = find_node(child, tag)
+        if found:
+            return found
+    return None
+
 
 # Parts of the XML file with their own place in the JSON file, all the others go to "header"
 CONVERTED_TAGS = ("AutoIdents", "Categories", "Datas", "Devices", "Requests")
@@ -42,6 +54,8 @@ class EcuFile:
         self.baudrate = 0
         # Everything else of the XML file (versions, K-line timings, DoIP addresses...)
         self.header = {}
+        # Why connect_to_hardware() failed, when it is known
+        self.connection_error = ""
 
         if not data:
             return
@@ -241,6 +255,21 @@ class EcuFile:
                         ecu_data = EcuData(f)
                         self.data[ecu_data.name] = ecu_data
 
+        # Neither CAN nor K-line: the database has no protocol for the Ethernet ECUs
+        if not self.ecu_protocol and self.funcaddr != "00":
+            self.ecu_protocol = "DOIP"
+
+    def database_protocol(self):
+        return "" if self.ecu_protocol == "DOIP" else self.ecu_protocol
+
+    def logical_address(self):
+        """Address of this ECU over DoIP, None if it has none."""
+        function = find_node(self.header, "Function") or {}
+        return get_logical_address(
+            self.ecu_protocol, self.funcaddr,
+            function.get("attributes", {}).get("LogicalAddress"),
+        )
+
     def get_request(self, name):
         if name in self.requests:
             return self.requests[name]
@@ -254,16 +283,19 @@ class EcuFile:
         ecuname = self.ecuname.encode('ascii', errors='ignore')
         short_addr = None
         # print("Connecting to ECU > " + self.ecu_protocol + " > " + ecuname )
-        if (
-            getattr(options.elm, "is_doip_device", False) is True
-            and self.ecu_protocol.upper() in ("CAN", "DOIP")
-        ):
-            if (
-                self.ecu_protocol.upper() == "DOIP"
-                and options.elm.target_address is None
-                and self.funcaddr
-            ):
-                options.elm.set_target_address(self.funcaddr)
+        self.connection_error = ""
+        doip = getattr(options.elm, "is_doip_device", False) is True
+        if self.ecu_protocol.upper() == "DOIP" and not doip:
+            if options.simulation_mode:
+                return True
+            self.connection_error = _("This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter")
+            return False
+        if doip and self.ecu_protocol.upper() in ("CAN", "DOIP"):
+            address = self.logical_address()
+            options.elm.set_target_address(address)
+            if address is None:
+                self.connection_error = _("The selected vehicle has no DoIP address for this ECU")
+                return False
             return options.elm.init_can()
 
         if self.ecu_protocol.upper() == 'CAN':
@@ -318,7 +350,6 @@ class EcuFile:
                 options.elm.init_iso()
                 return options.elm.set_iso8_addr(self.funcaddr, ecu_conf)
 
-        # DoIP sessions are routed by logical address, not CAN identifiers.
         else:
             return False
 
@@ -327,15 +358,11 @@ class EcuFile:
     def is_responding(self):
         """Check that the ECU really answers, after connect_to_hardware().
 
-        On CAN, connect_to_hardware() only configures the adapter, so a session
-        request is sent here. Any answer, even a negative one, proves that the
-        ECU is there. K-line and DoIP already fail in connect_to_hardware().
+        On CAN and DoIP, connect_to_hardware() only configures the adapter, so a
+        session request is sent here. Any answer, even a negative one, proves that
+        the ECU is there. K-line already fails in connect_to_hardware().
         """
-        if (
-            options.simulation_mode
-            or self.ecu_protocol.upper() != 'CAN'
-            or getattr(options.elm, "is_doip_device", False) is True
-        ):
+        if options.simulation_mode or self.ecu_protocol.upper() not in ('CAN', 'DOIP'):
             return True
 
         for _attempt in range(2):
@@ -349,7 +376,7 @@ class EcuFile:
         idents = {}
         idents["address"] = self.funcaddr
         idents["group"] = self.funcname
-        idents["protocol"] = self.ecu_protocol
+        idents["protocol"] = self.database_protocol()
         idents["projects"] = self.projects
         idents["ecuname"] = self.ecuname
         idents["autoidents"] = []
@@ -370,7 +397,7 @@ class EcuFile:
         if self.header:
             js['header'] = self.header
         js['obd'] = {}
-        js['obd']['protocol'] = self.ecu_protocol
+        js['obd']['protocol'] = self.database_protocol()
         if self.ecu_protocol.upper() == "CAN":
             js['obd']['send_id'] = self.ecu_send_id
             js['obd']['recv_id'] = self.ecu_recv_id

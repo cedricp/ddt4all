@@ -34,24 +34,8 @@ msgstr "车辆 VIN=%(vin)s 逻辑地址=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "DoIP 连接失败：%s"
 
-msgid "Not connected to DoIP device"
-msgstr "未连接到 DoIP 设备"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "未选择 DoIP ECU 逻辑地址"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "无效的十六进制请求格式：%s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "DoIP 不支持 ELM AT 命令"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "DoIP 不支持 K-line 初始化"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "DoIP 不支持 K-line 寻址"
 
 msgid "Warning, cannot get signed value for"
 msgstr "警告，无法获取有符号值："
@@ -146,10 +130,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "正在初始化与 %(ip)s:%(port)s 的 DoIP 连接"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "DoIP 连接已建立：%(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "发现 DoIP 车辆：VIN=%(vin)s 地址=%(addr)04X"
 
@@ -167,38 +147,6 @@ msgstr "正在扫描 DoIP 地址 %(addr)s ECU：%(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "模拟模式：DoIP 地址 %s 未被查询"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "跳过无效的 DoIP 地址 %(addr)s：%(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "DoIP 扫描在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 启动 DoIP UDS 会话：%(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "DoIP UDS 识别在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 关闭 DoIP 诊断会话：%(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 启动 DoIP 旧版会话：%(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "DoIP 旧版识别在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 关闭 DoIP 旧版会话：%(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -366,9 +314,6 @@ msgstr "正在使用最佳设置用于"
 msgid "Using settings for"
 msgstr "正在使用设置用于"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 不支持 DoIP，正在回退至串口模式"
-
 msgid "Serial port opened"
 msgstr "串口已打开"
 
@@ -394,14 +339,6 @@ msgstr "串口连接已建立：%(port)s @ %(baud)s 波特率"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "蓝牙连接失败：%s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "DoIP 连接失败：%(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "DoIP 初始化失败：%s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -2110,10 +2047,6 @@ msgstr "未连接到 DoIP 设备"
 msgid "DoIP connection closed by peer"
 msgstr "DoIP 连接已被对方关闭"
 
-#, python-format
-msgid "DoIP routing activation rejected with code 0x%02X"
-msgstr "DoIP 路由激活被拒绝，代码 0x%02X"
-
 msgid "Default"
 msgstr "默认"
 
@@ -2142,6 +2075,42 @@ msgstr "USB-DIAG3 一次只能接收一个 CAN 地址：请选择要监视的地
 
 msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
 msgstr "USB-DIAG3 暂不支持 K 线（KWP2000 / ISO8）ECU"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "发送到 ECU %(address)04X 的 DoIP 消息被拒绝，代码 %(code)s"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "DoIP 路由激活被拒绝，代码 %s"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "DoIP 测试仪逻辑地址（0E00 至 0FFF）： "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "无法通过 DoIP 访问 K-line（KWP2000 / ISO8）ECU"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "所选车辆没有此 ECU 的 DoIP 地址"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "车辆未确认 DoIP 消息"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "车辆未响应 DoIP 路由激活"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "此 ECU 位于车辆的以太网接口：请选择 DoIP 适配器"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "这些车辆的 ECU 数据库版本："
+
+msgid "No version given, projects.json was not created"
+msgstr "未指定版本，未创建 projects.json"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "车辆（projects.json）版本为 %(vehicles)s，ECU 数据库版本为 %(database)s"
 
 msgid "System Theme"
 msgstr "系统主题"
@@ -2299,10 +2268,6 @@ msgstr "已记录 "
 
 msgid " entries"
 msgstr " 条记录"
-
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "无效的 DoIP ECU 地址：%s"
 
 msgid "No"
 msgstr "否"
@@ -2519,21 +2484,6 @@ msgstr "  配置已保存，设备列表已重新加载"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "强制 DoIP 更新出错：%s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "延迟 DoIP 更新出错：%s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP 设备已更新：%(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP 设备已从列表中移除（扫描已禁用）"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "定向 DoIP 更新出错：%s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "已选择 DoIP (基于 IP 的诊断)"

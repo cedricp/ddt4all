@@ -1,10 +1,7 @@
-from ddt4all.core.ecu.ecu_database import (
-    EcuDatabase,
-    doip_addressing
-)
+from ddt4all.core.ecu import ecu_database
+from ddt4all.core.ecu.ecu_database import EcuDatabase
 from ddt4all.core.ecu.ecu_ident import EcuIdent
 from ddt4all.core.doip.doip_devices import DoIPDevice
-from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 
@@ -43,9 +40,10 @@ class EcuScanner:
         self.num_ecu_found = 0
         self.report_data = []
 
-    def identify_old(self, addr, label, force=False):
+    def identify_old(self, addr, label, force=False, device=None, protocol="CAN"):
+        device = device or options.elm
         if not options.simulation_mode:
-            if not options.elm.start_session_can('10C0'):
+            if not device.start_session_can('10C0'):
                 return
 
         if options.simulation_mode and not force:
@@ -60,15 +58,15 @@ class EcuScanner:
             else:
                 can_response = "7F 80"
         else:
-            can_response = options.elm.request(req='2180', positive='61', cache=False)
+            can_response = device.request(req='2180', positive='61', cache=False)
 
-        self.check_ecu(can_response, label, addr, "CAN")
+        self.check_ecu(can_response, label, addr, protocol)
 
         # Return ECU to default session so it stops broadcasting and doesn't
         # corrupt the next diagnostic connection (e.g. opening a screen after scan).
         if not options.simulation_mode:
             try:
-                options.elm.cmd('1081')
+                device.cmd('1081')
             except Exception:
                 pass
 
@@ -115,8 +113,7 @@ class EcuScanner:
                     if same_addr:
                         break
                 elif collect_approximate and target.checkApproximate(
-                        diagversion, supplier, soft, addr, ignore_case,
-                        check_addr=protocol.upper() != "DOIP"):
+                        diagversion, supplier, soft, addr, ignore_case):
                     approximate_ecu.append(target)
                     found_approximate = True
 
@@ -194,14 +191,15 @@ class EcuScanner:
             options.main_window.logview.append(line)
         return found_exact or found_approximate
 
-    def _close_uds_session(self):
+    def _close_uds_session(self, device):
         """Send ECU back to default session after scanning (prevents broadcast bleed)."""
         try:
-            options.elm.cmd('1001')
+            device.cmd('1001')
         except Exception:
             pass
 
-    def identify_new(self, addr, label):
+    def identify_new(self, addr, label, device=None, protocol="CAN"):
+        device = device or options.elm
         diagversion = ""
         supplier = ""
         soft_version = ''
@@ -210,7 +208,7 @@ class EcuScanner:
 
         # Check diag version
         if not options.simulation_mode:
-            if not options.elm.start_session_can('1003'):
+            if not device.start_session_can('1003'):
                 # Bad response of SDS, no need check old method (10C0)
                 return False
             # From here the ECU has a 1003 session open; close it before returning.
@@ -230,9 +228,9 @@ class EcuScanner:
             elif addr == '04':
                 can_response = "62 F1 A0 04"
         else:
-            can_response = options.elm.request(req='22F1A0', positive='', cache=False)
+            can_response = device.request(req='22F1A0', positive='', cache=False)
             if 'WRONG' in can_response:
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
 
         # Check diagversion
@@ -242,7 +240,7 @@ class EcuScanner:
             diagversion = str(int(value_diag, 16))
         except ValueError:
             # 22F1A0 refused ("NR: ...") or empty: this ECU may only answer the old method (2180)
-            self._close_uds_session()
+            self._close_uds_session(device)
             return False
 
         # Check supplier ident
@@ -267,24 +265,24 @@ class EcuScanner:
                                "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20" \
                                "20 20 20 20 20 20 20 20 20 20 20 20 20"
         else:
-            can_response = options.elm.request(req='22F18A', positive='', cache=False)      
+            can_response = device.request(req='22F18A', positive='', cache=False)
             if not can_response:
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
             resp = can_response.upper().replace(" ", "")
             if 'WRONG' in can_response.upper() or resp.startswith("7F"):
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
             clean = "".join(ch for ch in resp if ch in "0123456789ABCDEF")
             if len(clean) < 12:
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
         try:
             # Whole field (64 bytes), one character per byte as in the database: some
             # suppliers contain or are padded with DE / FF bytes, which are not valid UTF-8
             supplier = bytes.fromhex(can_response.replace(' ', '')[6:]).decode("latin-1")
         except ValueError:
-            self._close_uds_session()
+            self._close_uds_session(device)
             return False
 
         # Check soft number
@@ -307,16 +305,16 @@ class EcuScanner:
             elif addr == '04':
                 can_response = "62 F1 94 56 30 36 30 32 F1 94 56 30 36"
         else:
-            can_response = options.elm.request(req='22F194', positive='', cache=False)
+            can_response = device.request(req='22F194', positive='', cache=False)
             if 'WRONG' in can_response:
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
 
         try:
             soft = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
         except ValueError:
             # Negative response ("NR: ...") or corrupted frame
-            self._close_uds_session()
+            self._close_uds_session(device)
             return False
         # Check soft version
         if options.simulation_mode:
@@ -336,9 +334,9 @@ class EcuScanner:
             elif addr == '04':
                 can_response = "62 F1 95 56 30 36 30 32 F1 95 56 30 36"
         else:
-            can_response = options.elm.request(req='22F195', positive='', cache=False)
+            can_response = device.request(req='22F195', positive='', cache=False)
             if 'WRONG' in can_response:
-                self._close_uds_session()
+                self._close_uds_session(device)
                 return False
 
         # Keep the whole version (it can exceed 16 characters), without its 00/FF/space padding
@@ -346,11 +344,11 @@ class EcuScanner:
             soft_version = bytes.fromhex(can_response.replace(' ', '')[6:]).rstrip(b'\x00\xff ').decode("utf8", "ignore")
         except ValueError:
             # Negative response ("NR: ...") or corrupted frame
-            self._close_uds_session()
+            self._close_uds_session(device)
             return False
-        self.check_ecu2(diagversion, supplier, soft, soft_version, label, addr, "CAN")
+        self.check_ecu2(diagversion, supplier, soft, soft_version, label, addr, protocol)
         # Close the 1003 session before moving to the next ECU
-        self._close_uds_session()
+        self._close_uds_session(device)
         return True
 
     def scan(self, progress=None, label=None, vehiclefilter=None, canline=0):
@@ -524,203 +522,71 @@ class EcuScanner:
         self.check_ecu2(diagversion, supplier, soft, version, label, addr, protocol)
 
     def scan_doip(self, progress=None, label=None, vehiclefilter=None):
-        """Discover DoIP entities and identify their ECU logical addresses."""
+        """Identify the ECUs of the Ethernet socket. The ones on CAN are for scan()."""
         if not options.configuration.get('doip_scan', False):
             return
 
-        project_doip_addresses = []
+        # Hexadecimal, like the ones of the database
+        addresses = ["%02X" % addr for addr in ecu_database.doip_addressing.values()]
         if vehiclefilter:
-            for proto, addr in self.ecu_database.vehiclemap.get(vehiclefilter.upper(), []):
-                if proto.upper() == "DOIP":
-                    project_doip_addresses.append(str(addr))
-            if not project_doip_addresses:
-                project_doip_addresses.extend(str(addr) for addr in doip_addressing)
-        project_doip_addresses.extend(
-            str(addr) for addr in self.ecu_database.available_addr_doip
-        )
-        if not vehiclefilter:
-            project_doip_addresses.extend(str(addr) for addr in doip_addressing)
-        project_doip_addresses = list(dict.fromkeys(project_doip_addresses))
+            addresses += [addr for proto, addr in self.ecu_database.vehiclemap.get(vehiclefilter.upper(), [])
+                          if proto == "DOIP"]
+        else:
+            addresses += self.ecu_database.available_addr_doip
+        addresses = list(dict.fromkeys(addresses))
 
-        if not project_doip_addresses:
+        if not addresses:
             print(_("No DoIP addresses available for scanning"))
             return
 
-        doip_device = None
-        owns_doip_device = False
+        device = None
         if not options.simulation_mode:
-            active_device = options.elm
-            if (
-                getattr(active_device, "is_doip_device", False) is True
-                and active_device.connectionStat()
-            ):
-                doip_device = active_device
+            if getattr(options.elm, "is_doip_device", False) is True:
+                device = options.elm
             else:
-                target_ip = options.configuration.get(
-                    "doip_target_ip", getattr(options, "doip_target_ip", "192.168.0.12")
+                device = DoIPDevice(
+                    options.configuration.get("doip_target_ip", options.doip_target_ip),
+                    options.configuration.get("doip_target_port", options.doip_target_port),
                 )
-                target_port = options.configuration.get(
-                    "doip_target_port", getattr(options, "doip_target_port", 13400)
-                )
-                timeout = options.configuration.get(
-                    "doip_timeout", getattr(options, "doip_timeout", 5)
-                )
-                doip_device = DoIPDevice(target_ip, target_port)
-                doip_device.timeout = float(timeout)
-                owns_doip_device = True
-            self.current_doip_device = doip_device
-            if owns_doip_device:
+            if not device.connectionStat():
                 print(_("Initializing DoIP connection to %(ip)s:%(port)s") % {
-                    "ip": target_ip, "port": target_port
+                    "ip": device.target_ip, "port": device.target_port
                 })
-                if not doip_device.connect():
-                    print(_("DoIP connection failed: %s") % doip_device.last_error)
-                    self.current_doip_device = None
+                if not device.connect():
+                    options.main_window.logview.append(_("DoIP connection failed: %s") % device.last_error)
                     return
-                print(_("DoIP connection established: %(ip)s:%(port)s") % {
-                    "ip": target_ip, "port": target_port
-                })
-            for vehicle in doip_device.vehicle_info:
+            for vehicle in device.vehicle_info:
                 print(_("DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X") % {
                     "vin": vehicle["vin"],
                     "addr": vehicle["logical_address"],
                 })
 
         if progress:
-            progress.setRange(0, len(project_doip_addresses))
+            progress.setRange(0, len(addresses))
             progress.setValue(0)
 
         try:
-            for index, addr in enumerate(project_doip_addresses, 1):
+            for index, addr in enumerate(addresses, 1):
                 if progress:
                     progress.setValue(index)
                     if self.qapp:
                         self.qapp.processEvents()
 
-                if (
-                    not options.simulation_mode
-                    and not doip_device.connectionStat()
-                ):
-                    if not doip_device.connect():
-                        print(_("DoIP reconnection failed: %s") % doip_device.last_error)
-                        break
+                name = self.ecu_database.addr_group_mapping_long.get(
+                    addr, self.ecu_database.addr_group_mapping.get(addr, _("unmapped ECU")))
+                print(_("Scanning DoIP address %(addr)s ECU: %(name)s") % {"addr": addr, "name": name})
 
-                ecu_name = self.ecu_database.addr_group_mapping_long.get(
-                    addr,
-                    self.ecu_database.addr_group_mapping.get(
-                        addr, doip_addressing.get(addr, _("unmapped ECU"))
-                    ),
-                )
-                print(_("Scanning DoIP address %(addr)s ECU: %(name)s") % {
-                    "addr": addr, "name": ecu_name
-                })
-
-                if options.simulation_mode:
+                if device is None:
                     print(_("Simulation mode: DoIP address %s was not queried") % addr)
                     continue
 
-                try:
-                    doip_device.set_target_address(addr)
-                except DoIPProtocolError as exc:
-                    print(_("Skipping invalid DoIP address %(addr)s: %(error)s") % {
-                        "addr": addr, "error": exc
-                    })
-                    continue
+                if not device.connectionStat() and not device.connect():
+                    print(_("DoIP reconnection failed: %s") % device.last_error)
+                    break
 
-                try:
-                    self._identify_doip_ecu(doip_device, addr, label)
-                except (DoIPProtocolError, OSError) as exc:
-                    print(_("DoIP scan failed at %(addr)s: %(error)s") % {
-                        "addr": addr, "error": exc
-                    })
+                device.set_target_address(ecu_database.get_logical_address("DOIP", addr))
+                if not self.identify_new(addr, label, device, "DoIP"):
+                    self.identify_old(addr, label, False, device, "DoIP")
         finally:
-            if doip_device is not None and owns_doip_device:
-                doip_device.disconnect()
-            self.current_doip_device = None
-
-    def _identify_doip_ecu(self, doip_device, addr, label):
-        """Use ECU-reported identifiers, first UDS DIDs then the legacy 0x2180 record."""
-        try:
-            uds_session_open = doip_device.start_session_can("1003")
-        except (DoIPProtocolError, OSError) as exc:
-            print(_("Could not start DoIP UDS session at %(addr)s: %(error)s") % {
-                "addr": addr, "error": exc
-            })
-            return
-
-        if uds_session_open:
-            try:
-                diagnostic = self._read_doip_did(doip_device, "F1A0")
-                supplier_data = self._read_doip_did(doip_device, "F18A")
-                soft_data = self._read_doip_did(doip_device, "F194")
-                version_data = self._read_doip_did(doip_device, "F195")
-                if diagnostic and supplier_data and soft_data and version_data:
-                    supplier = supplier_data.rstrip(b"\x00\xFF ").decode(
-                        "utf-8", errors="ignore"
-                    )
-                    soft = soft_data.rstrip(b"\x00\xFF ").decode(
-                        "utf-8", errors="ignore"
-                    )
-                    version = version_data.rstrip(b"\x00\xFF ").decode(
-                        "utf-8", errors="ignore"
-                    )
-                    if supplier and soft and version:
-                        identified = self.check_ecu2(
-                            str(diagnostic[0]), supplier, soft, version,
-                            label, str(addr), "DoIP"
-                        )
-                        if identified:
-                            return
-            except (DoIPProtocolError, OSError, ValueError) as exc:
-                print(_("DoIP UDS identification failed at %(addr)s: %(error)s") % {
-                    "addr": addr, "error": exc
-                })
-            finally:
-                try:
-                    doip_device.request("1001", cache=False)
-                except (DoIPProtocolError, OSError) as exc:
-                    print(_("Could not close DoIP diagnostic session at %(addr)s: %(error)s") % {
-                        "addr": addr, "error": exc
-                    })
-
-        if not doip_device.connectionStat():
-            return
-        try:
-            legacy_session_open = doip_device.start_session_can("10C0")
-        except (DoIPProtocolError, OSError) as exc:
-            print(_("Could not start DoIP legacy session at %(addr)s: %(error)s") % {
-                "addr": addr, "error": exc
-            })
-            return
-        if not legacy_session_open:
-            return
-        try:
-            response = doip_device.request("2180", cache=False)
-            if response:
-                self.check_ecu(response, label, str(addr), "DoIP")
-        except (DoIPProtocolError, OSError, ValueError) as exc:
-            print(_("DoIP legacy identification failed at %(addr)s: %(error)s") % {
-                "addr": addr, "error": exc
-            })
-        finally:
-            try:
-                doip_device.request("1081", cache=False)
-            except (DoIPProtocolError, OSError) as exc:
-                print(_("Could not close DoIP legacy session at %(addr)s: %(error)s") % {
-                    "addr": addr, "error": exc
-                })
-
-    @staticmethod
-    def _read_doip_did(doip_device, did):
-        response = doip_device.request("22" + did, cache=False)
-        try:
-            response_data = bytes.fromhex(response)
-        except ValueError:
-            return b""
-        if (
-            len(response_data) < 3
-            or response_data[0] != 0x62
-            or response_data[1:3] != bytes.fromhex(did)
-        ):
-            return b""
-        return response_data[3:]
+            if device is not None and device is not options.elm:
+                device.disconnect()

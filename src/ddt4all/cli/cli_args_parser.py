@@ -43,11 +43,11 @@ COMMANDS: list[CommandSpec] = [
             ),
             ArgumentSpec(
                 ("--zipversion",),
-                {"help": "Version of the Zip archive, asked if it is not given"}
+                {"help": "Version of the database, for the Zip archive and projects.json, asked if it is not given"}
             ),
             ArgumentSpec(
                 ("-d", "--dumpprojects"),
-                {"action": "store_true", "help": "Dump Vehicles"}
+                {"action": "store_true", "help": "Create projects.json from the DDT2000 vehicles"}
             ),
         ],
     ),

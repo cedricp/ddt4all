@@ -15,7 +15,6 @@ import ddt4all.plugins as plugins_package
 from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.ecu.ecu_scanner import EcuScanner
-from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
 from ddt4all.core.parameters.helpers import zipConvertXML
 from ddt4all.file_manager import (
     get_dir,
@@ -46,6 +45,7 @@ from ddt4all.ui.main_window.utils import (
     is_configured_language,
     languages,
     get_database_info,
+    get_vehicles_warning,
     get_window_title,
     isWritable,
     set_theme_style
@@ -236,6 +236,9 @@ class MainWidget(widgets.QMainWindow):
         self.logview.setReadOnly(True)
         if self.database_info:
             self.logview.append(self.database_info)
+            warning = get_vehicles_warning(vehicles, database.zip_version, database.xml_version)
+            if warning:
+                self.logview.append(warning)
         self.treedock_logs.setWidget(self.logview)
 
         self.treedock_ecu = widgets.QDockWidget(self)
@@ -1366,12 +1369,6 @@ class MainWidget(widgets.QMainWindow):
                 isxml = False
             ecu_file = options.ecus_dir + ecu.href
             ecu_addr = ecu.addr
-            if getattr(options.elm, "is_doip_device", False) is True:
-                try:
-                    options.elm.set_target_address(ecu_addr)
-                except DoIPProtocolError as exc:
-                    self.logview.append(_("Invalid DoIP ECU address: %s") % exc)
-                    return
 
         if self.snifferview.set_file(ecu_file):
             self.tabbedview.setCurrentIndex(2)

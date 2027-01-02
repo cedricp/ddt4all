@@ -18,4 +18,4 @@ def test_refused_diagversion_falls_back_to_the_old_method(mocker, monkeypatch, d
 
     assert EcuScanner.identify_new(scanner, "EE", None) is False
     scanner.check_ecu2.assert_not_called()
-    scanner._close_uds_session.assert_called_once_with()
+    scanner._close_uds_session.assert_called_once_with(device)

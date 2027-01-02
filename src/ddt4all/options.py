@@ -47,7 +47,6 @@ refreshrate = 5
 mode_edit = False
 safe_commands = ['10','12','14','17','19','1A','21','22','23','33','3E']
 
-# TODO: Review DoIP configuration defaults and runtime flags.
 # DoIP Configuration
 doip_target_ip = "192.168.0.12"
 doip_target_port = 13400
@@ -56,6 +55,7 @@ doip_vehicle_announcement = True
 doip_auto_reconnect = False
 doip_preset = "Custom"
 doip_scan = True  # Enable DoIP scanning
+doip_tester_address = "0E80"  # logical address of DDT4ALL (hexadecimal), the one of DDT2000
 
 # STN/STPX Configuration
 opt_stpx_full = False  # Full STPX support detected
@@ -107,6 +107,7 @@ configuration = {
     "doip_auto_reconnect": False,
     "doip_preset": "Custom",
     "doip_scan": False,
+    "doip_tester_address": "0E80",
     "last_selected_vehicle": None,
     "last_opened_ecu": None
 }
@@ -203,6 +204,7 @@ def load_configuration():
         configuration["doip_auto_reconnect"] = doip_auto_reconnect
         configuration["doip_preset"] = doip_preset
         configuration["doip_scan"] = doip_scan
+        configuration["doip_tester_address"] = config.get("doip_tester_address", doip_tester_address)
         
         # Load last selected vehicle and ECU
         configuration["last_selected_vehicle"] = config.get("last_selected_vehicle", None)

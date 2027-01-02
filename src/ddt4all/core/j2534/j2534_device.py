@@ -345,6 +345,7 @@ class J2534Device(elm_mod.ELM):
     is_j2534_device = True
     kline_message = options.N_("K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet")
     open_lib = J2534Lib
+    errors = J2534Error  # the ones of _exchange()
 
     def __init__(self, portName, rate, adapter_type="J2534", maxspeed="No"):
         # Deliberately NOT calling ELM.__init__ (serial port + AT handshake).
@@ -650,6 +651,21 @@ class J2534Device(elm_mod.ELM):
             # anything else (e.g. periodic broadcasts on the ECU's TX id) is ignored
         return None
 
+    def _is_ready(self):
+        if self.channel is None and self._last_setup is not None and not self._sniffing:
+            self._restore_channel()  # e.g. after the CAN sniffer released the bus
+        return self.channel is not None and self.filter_id is not None
+
+    def _exchange(self, payload):
+        """Send a request, return the bytes of its response or None."""
+        self.lib.clear_rx(self.channel)
+        start = options.dtt4all_time()
+        self.lib.write(self.channel, self._tx_id, payload, self._tx_flags)
+        return self._wait_response(payload[0], (payload[0] + 0x40) & 0xFF, start)
+
+    def _is_lost(self, exc):
+        return exc.code == ERR_DEVICE_NOT_CONNECTED
+
     def _send_can(self, command):
         """Send one UDS request, return the same string formats as ELM.send_can():
         'XX XX XX' (positive), 'NR:xx:text', 'WRONG RESPONSE' or '' (no data)."""
@@ -662,25 +678,21 @@ class J2534Device(elm_mod.ELM):
             return "HEX ERROR"
         if options.simulation_mode:
             return ""
-        if self.channel is None and self._last_setup is not None and not self._sniffing:
-            self._restore_channel()  # e.g. after the CAN sniffer released the bus
-        if self.channel is None or self.filter_id is None:
+        if not self._is_ready():
             return ""
 
         payload = bytes.fromhex(command)
-        expected_pos = (payload[0] + 0x40) & 0xFF
         tb = options.dtt4all_time()
         tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
         self._write_lf("> [" + tmstr + "] Request: " + command + "\n")
 
         try:
-            self.lib.clear_rx(self.channel)
-            self.lib.write(self.channel, self._tx_id, payload, self._tx_flags)
-            result = self._wait_response(payload[0], expected_pos, tb)
-        except J2534Error as exc:
+            result = self._exchange(payload)
+        except self.errors as exc:
             options.last_error = str(exc)
+            self._write_lf("< Error: " + str(exc) + "\n")
             self.error_can += 1
-            if exc.code == ERR_DEVICE_NOT_CONNECTED:
+            if self._is_lost(exc):
                 # makes ParamWidget.sendElm() notice the loss and call reconnect_elm()
                 self.connectionStatus = False
             return "WRONG RESPONSE"

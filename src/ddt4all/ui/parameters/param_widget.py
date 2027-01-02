@@ -85,7 +85,8 @@ class ParamWidget(widgets.QWidget):
         self.main_protocol_status = window.protocolstatus
         self.infobox = window.infostatus
         # Name of the default session in the language of the window
-        old_name, self.default_session = self.default_session, _("After sales (default)") + " [10C0]"
+        old_name = self.default_session
+        self.default_session = _("After sales (default)") + " [%s]" % self.sds.get(old_name, "10C0")
         self.sds = {self.default_session if name == old_name else name: request
                     for name, request in self.sds.items()}
         window.scrollview.setWidget(self)
@@ -583,7 +584,9 @@ class ParamWidget(widgets.QWidget):
         self.currentsession = ""
         connection_status = self.ecurequestsparser.connect_to_hardware(self.canline)
         if not connection_status:
-            if self.ecurequestsparser.ecu_protocol.upper() in ("KWP2000", "ISO8"):
+            if self.ecurequestsparser.connection_error:
+                message = self.ecurequestsparser.connection_error
+            elif self.ecurequestsparser.ecu_protocol.upper() in ("KWP2000", "ISO8"):
                 message = _("Cannot connect to ECU")
             else:
                 message = _("Protocol not supported")
@@ -690,11 +693,12 @@ class ParamWidget(widgets.QWidget):
             self.tester_presend_command = ""
             return
 
-        self.defaultdiagsessioncommand = "10C0"
+        # The ECUs on Ethernet only speak UDS
+        self.defaultdiagsessioncommand = "1003" if self.ecurequestsparser.ecu_protocol == "DOIP" else "10C0"
 
-        self.default_session = _("After sales (default)") + " [10C0]"
+        self.default_session = _("After sales (default)") + " [%s]" % self.defaultdiagsessioncommand
         options.main_window.sdscombo.addItem(self.default_session)
-        self.sds[self.default_session] = "10C0"
+        self.sds[self.default_session] = self.defaultdiagsessioncommand
 
         # Init startDiagnosticSession combo
         for reqname, request in self.ecurequestsparser.requests.items():
@@ -731,8 +735,9 @@ class ParamWidget(widgets.QWidget):
 
         reqk = self.ecurequestsparser.requests.keys()
         # KWP2000 (K-line) sessions time out after ~5 s idle too, so keep them alive as well
-        if self.ecurequestsparser.ecu_protocol in ('CAN', 'KWP2000'):
-            self.tester_presend_command = '3E01' if self.ecurequestsparser.ecu_protocol == 'CAN' else '3E'
+        if self.ecurequestsparser.ecu_protocol in ('CAN', 'KWP2000', 'DOIP'):
+            self.tester_presend_command = {'CAN': '3E01', 'DOIP': '3E00'}.get(
+                self.ecurequestsparser.ecu_protocol, '3E')
             for k in reqk:
                 if "tester" in k.lower() and "present" in k.lower():
                     self.tester_presend_command = self.ecurequestsparser.requests[k].sentbytes
@@ -1145,7 +1150,7 @@ class ParamWidget(widgets.QWidget):
 
         self.logview.append('<font color=blue>' + _('ECU uses SDS ') + '</font> <font color=orange>%s</font>' % sds)
 
-        if self.ecurequestsparser.ecu_protocol == "CAN":
+        if self.ecurequestsparser.ecu_protocol in ("CAN", "DOIP"):
             if not options.simulation_mode:
                 options.elm.start_session_can(sds)
             self.currentsession = sds
@@ -1377,6 +1382,8 @@ class ParamWidget(widgets.QWidget):
         if not options.simulation_mode:
             if self.ecurequestsparser.ecu_protocol == "CAN":
                 options.elm.start_session_can('10C0')
+            elif self.ecurequestsparser.ecu_protocol == "DOIP":
+                options.elm.start_session_can(self.defaultdiagsessioncommand)
             elif self.ecurequestsparser.ecu_protocol == "KWP2000":
                 options.elm.start_session_iso('10C0')
 

@@ -38,24 +38,8 @@ msgstr "Vehicul VIN=%(vin)s adresă logică=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "Conexiune DoIP eșuată: %s"
 
-msgid "Not connected to DoIP device"
-msgstr "Neconectat la dispozitivul DoIP"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nicio adresă logică ECU DoIP nu este selectată"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "Format cerere hex invalid: %s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "Comenzile AT ELM nu sunt acceptate prin DoIP"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "Inițializarea K-line nu este acceptată prin DoIP"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "Adresarea K-line nu este acceptată prin DoIP"
 
 msgid "Warning, cannot get signed value for"
 msgstr "Avertisment, nu se poate obține valoare cu semn pentru"
@@ -152,10 +136,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "Inițializare conexiune DoIP la %(ip)s:%(port)s"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "Conexiune DoIP stabilită: %(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "Vehicul DoIP detectat: VIN=%(vin)s adresă=%(addr)04X"
 
@@ -173,39 +153,6 @@ msgstr "Se scanează adresa DoIP %(addr)s ECU: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Mod simulare: adresa DoIP %s nu a fost interogată"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "Se omite adresa DoIP invalidă %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "Scanarea DoIP a eșuat la %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "Nu s-a putut porni sesiunea UDS DoIP la %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "Identificarea UDS DoIP a eșuat la %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr ""
-"Nu s-a putut închide sesiunea de diagnosticare DoIP la %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "Nu s-a putut porni sesiunea veche DoIP la %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "Identificarea veche DoIP a eșuat la %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "Nu s-a putut închide sesiunea veche DoIP la %(addr)s: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -377,9 +324,6 @@ msgstr "Utilizare setări optime pentru"
 msgid "Using settings for"
 msgstr "Utilizare setări pentru"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 nu suportă DoIP, revenire la modul serial"
-
 msgid "Serial port opened"
 msgstr "Port serial deschis"
 
@@ -405,14 +349,6 @@ msgstr "Conexiune serială stabilită: %(port)s @ %(baud)s baud"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "Conexiune Bluetooth eșuată: %s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "Conexiune DoIP eșuată: %(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "Inițializare DoIP eșuată: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -2150,10 +2086,6 @@ msgstr "Neconectat la un dispozitiv DoIP"
 msgid "DoIP connection closed by peer"
 msgstr "Conexiunea DoIP a fost închisă de celălalt dispozitiv"
 
-#, python-format
-msgid "DoIP routing activation rejected with code 0x%02X"
-msgstr "Activarea rutării DoIP a fost respinsă cu codul 0x%02X"
-
 msgid "Default"
 msgstr "Implicită"
 
@@ -2182,6 +2114,42 @@ msgstr "USB-DIAG3 primește o singură adresă CAN odată: alegeți-o pe cea de 
 
 msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
 msgstr "ECU-urile pe linia K (KWP2000 / ISO8) nu sunt încă acceptate cu USB-DIAG3"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "Mesajul DoIP către ECU %(address)04X a fost refuzat cu codul %(code)s"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "Activarea rutării DoIP a fost refuzată cu codul %s"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "Adresa logică a testerului DoIP (0E00 - 0FFF) : "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "ECU-urile pe linia K (KWP2000 / ISO8) nu pot fi accesate prin DoIP"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Vehiculul selectat nu are adresă DoIP pentru acest ECU"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Vehiculul nu confirmă mesajele DoIP"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Vehiculul nu răspunde la activarea rutării DoIP"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Acest ECU este pe priza Ethernet a vehiculului: selectați adaptorul DoIP"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Versiunea bazei de date ECU a acestor vehicule:"
+
+msgid "No version given, projects.json was not created"
+msgstr "Nu a fost indicată nicio versiune, projects.json nu a fost creat"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "Vehiculele (projects.json) au versiunea %(vehicles)s, baza de date ECU este %(database)s"
 
 msgid "System Theme"
 msgstr "Tema sistemului"
@@ -2339,10 +2307,6 @@ msgstr "Înregistrate "
 
 msgid " entries"
 msgstr " intrări"
-
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "Adresă ECU DoIP invalidă: %s"
 
 msgid "No"
 msgstr "Nu"
@@ -2559,21 +2523,6 @@ msgstr "  Configurația a fost salvată și lista de dispozitive reîncărcată"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "Eroare la actualizarea DoIP forțată: %s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "Eroare la actualizarea DoIP întârziată: %s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "Dispozitiv DoIP actualizat: %(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "Dispozitiv DoIP eliminat din listă (scanare dezactivată)"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "Eroare la actualizarea DoIP țintită: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnostică prin IP) selectat"

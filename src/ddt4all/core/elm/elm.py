@@ -41,6 +41,11 @@ dnat_ext = {}
 # USB port info cached by detect_usb_device() which must run on the main thread.
 # libusb_init() (called by get_backend()) is not safe to call from a non-main thread
 # on macOS due to IOKit restrictions and causes a SIGBUS.
+# Search of the DoIP vehicles, see get_available_ports()
+_doip_vehicles = {}
+_doip_search_time = None
+_doip_checked = {}
+
 _usb_port_cache = None      # (port_path, descriptor, "USB", "online") or None
 _usb_serial_cache = set()   # /dev paths claimed by USB detection, used to suppress duplicates
 _usb_diag3_cache = False    # a USB-DIAG3 is plugged in
@@ -154,31 +159,14 @@ def get_available_ports():
         usb_serial_ports.add(_usb_port_cache[0])
 
 
-    # Check for DoIP devices with optimized connectivity checking (only for DoIP-capable devices)
-    # DoIP devices - Use configured IP address instead of hardcoded values
-    doip_target_ip = getattr(options, 'doip_target_ip', '192.168.0.12')
-    doip_target_port = getattr(options, 'doip_target_port', 13400)
-    doip_scan_enabled = options.configuration.get('doip_scan', True)
-
-    # Only add DoIP devices if scan is enabled
-    if doip_scan_enabled:
-        doip_devices = [
-            (doip_target_ip, f"DoIP Device - {doip_target_ip}:{doip_target_port}"),
-        ]
-
-        # Only check DoIP status if not in simulation mode and not checking too frequently
-        if not getattr(options, 'simulation_mode', False) and not hasattr(get_available_ports, '_last_check_time'):
-            get_available_ports._last_check_time = time.time()
-            for ip, desc in doip_devices:
-                status = check_doip_status(ip, doip_target_port, timeout=0.5)  # Use configured port
-                port_entry = (f"{ip}:{doip_target_port}", desc, "DoIP", status)
-                ports.append(port_entry)
-                print(f"DoIP device {status}: {desc} at {ip}")
-        else:
-            # Use cached status or assume offline
-            for ip, desc in doip_devices:
-                port_entry = (f"{ip}:{doip_target_port}", desc, "DoIP", "offline")
-                ports.append(port_entry)
+    # The configured DoIP vehicle, and the ones that answer on the network
+    if options.configuration.get('doip_scan', True):
+        target = (options.doip_target_ip, options.doip_target_port)
+        found = find_doip_vehicles()
+        for ip, port in dict.fromkeys([target, *found]):
+            desc = f"DoIP Device - {found.get((ip, port)) or f'{ip}:{port}'}"
+            status = "online" if (ip, port) in found or doip_status(ip, port) == "online" else "offline"
+            ports.append((f"{ip}:{port}", desc, "DoIP", status))
 
     # Then check for serial ports
     try:
@@ -251,6 +239,32 @@ def get_available_ports():
     return ports
 
 
+def find_doip_vehicles():
+    """VIN of the DoIP vehicles of the network, by (ip, port). It lasts one second: asked every 10 s."""
+    from ddt4all.core.doip.doip_connection import DEFAULT_PORT, DoIPConnection
+
+    global _doip_vehicles, _doip_search_time
+    if options.simulation_mode or not options.configuration.get("doip_vehicle_announcement", True):
+        return {}
+    if _doip_search_time is None or time.monotonic() - _doip_search_time > 10:
+        try:
+            found = DoIPConnection.discover()
+        except OSError:  # no network
+            found = []
+        _doip_vehicles = {(vehicle["address"], DEFAULT_PORT): vehicle["vin"] for vehicle in found}
+        _doip_search_time = time.monotonic()
+    return _doip_vehicles
+
+
+def doip_status(ip, port):
+    """Status of the configured vehicle, only checked once: it opens a connection."""
+    if options.simulation_mode:
+        return "offline"
+    if (ip, port) not in _doip_checked:
+        _doip_checked[ip, port] = check_doip_status(ip, port, timeout=0.5)
+    return _doip_checked[ip, port]
+
+
 def check_doip_status(ip, port, timeout=1):
     """Check if DoIP device is online with optimized timeout"""
     try:
@@ -308,12 +322,12 @@ def reconnect_elm():
 
         try:
             target_address = options.elm.target_address
+            # A gateway refuses a tester address that is already active on another connection
+            options.elm.disconnect()
             target_ip, target_port = options.port.rsplit(":", 1)
-            device = DoIPDevice(target_ip, int(target_port))
-            device.timeout = float(options.configuration.get("doip_timeout", 5))
+            device = DoIPDevice(target_ip, target_port)
             if device.connect():
-                if target_address is not None:
-                    device.set_target_address(target_address)
+                device.set_target_address(target_address)
                 options.elm = device
                 return True
             options.last_error = device.last_error

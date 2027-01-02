@@ -53,8 +53,7 @@ def load_this():
     try:
         with open(get_projects_path(), "r", encoding="UTF-8") as f:
             vehicles_loc = json.loads(f.read())
-        ecu_db.addressing = vehicles_loc["projects"]["All"]["addressing"]
-        ecu_db.doip_addressing = vehicles_loc["projects"]["All"]["DoIP"]
+        ecu_db.set_vehicle_addressing(vehicles_loc["projects"]["All"])
         elm.snat = vehicles_loc["projects"]["All"]["snat"]
         elm.snat_ext = vehicles_loc["projects"]["All"]["snat_ext"]
         elm.dnat = vehicles_loc["projects"]["All"]["dnat"]
@@ -166,7 +165,7 @@ def main(argv=None) -> int:
         elif pc.adapter.upper() == "DOIP":
             try:
                 target_ip, target_port = options.port.rsplit(":", 1)
-                options.elm = DoIPDevice(target_ip, int(target_port))
+                options.elm = DoIPDevice(target_ip, target_port)
                 options.elm_failed = not options.elm.connect()
                 if options.elm_failed:
                     options.last_error = options.elm.last_error

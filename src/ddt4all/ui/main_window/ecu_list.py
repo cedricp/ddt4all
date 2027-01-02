@@ -208,8 +208,7 @@ class EcuList(widgets.QWidget):
             return
         
         project = str(self.vehicles["projects"][project_key]["code"])
-        ecudb.addressing = self.vehicles["projects"][project_key]["addressing"]
-        ecudb.doip_addressing = self.vehicles["projects"][project_key]["DoIP"]
+        ecudb.set_vehicle_addressing(self.vehicles["projects"][project_key])
         elm.snat = self.vehicles["projects"][project_key]["snat"]
         elm.snat_ext = self.vehicles["projects"][project_key]["snat_ext"]
         elm.dnat = self.vehicles["projects"][project_key]["dnat"]
@@ -334,8 +333,7 @@ class EcuList(widgets.QWidget):
         options.set_last_selected_vehicle(project_key)
         
         project = str(self.vehicles["projects"][project_key]["code"])
-        ecudb.addressing = self.vehicles["projects"][project_key]["addressing"]
-        ecudb.doip_addressing = self.vehicles["projects"][project_key]["DoIP"]
+        ecudb.set_vehicle_addressing(self.vehicles["projects"][project_key])
         elm.snat = self.vehicles["projects"][project_key]["snat"]
         elm.snat_ext = self.vehicles["projects"][project_key]["snat_ext"]
         elm.dnat = self.vehicles["projects"][project_key]["dnat"]

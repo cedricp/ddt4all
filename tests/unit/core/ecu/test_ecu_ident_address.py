@@ -69,7 +69,7 @@ def test_exact_match_at_other_address_is_only_a_fallback(make_scanner):
     assert scanner.ecu_database.targets[0].hasAddress("D3")
 
 
-def test_doip_approximate_match_ignores_address(make_scanner):
-    scanner = make_scanner([make_ident("11b", "D3")])
-    assert identify(scanner, "211", "DoIP") is True
-    assert found(scanner.approximate_ecus) == {"11b": "211"}
+def test_doip_approximate_match_has_the_address_too(make_scanner):
+    scanner = make_scanner([make_ident("11b", "D3"), make_ident("other", "58")])
+    assert identify(scanner, "D3", "DoIP") is True
+    assert found(scanner.approximate_ecus) == {"11b": "D3"}

@@ -98,13 +98,14 @@ def test_cmd_parameters_dumpprojects_only(mocker):
         zipconvert=False,
         convert=False,
         dumpprojects=True,
+        zipversion="v6",
     )
 
     cmd_parameters(args)
 
     mock_zip.assert_not_called()
     mock_convert.assert_not_called()
-    mock_dump.assert_called_once_with()
+    mock_dump.assert_called_once_with("v6")
 
 
 def test_cmd_parameters_all_flags(mocker):
@@ -129,7 +130,7 @@ def test_cmd_parameters_all_flags(mocker):
 
     mock_zip.assert_called_once_with(dbversion="v6")
     mock_convert.assert_called_once_with()
-    mock_dump.assert_called_once_with()
+    mock_dump.assert_called_once_with("v6")
 
 
 @pytest.mark.parametrize("answer, date, version", [
@@ -148,3 +149,34 @@ def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, date, versio
         mock_zip.assert_not_called()
     else:
         mock_zip.assert_called_once_with(dbversion=version)
+
+
+@pytest.mark.parametrize("answer, zipped, date, version", [
+    ("", "v6", "2026-01-27", "v6"), ("", None, "2026-01-27", "2026-01-27"), ("v7", "v6", None, "v7"),
+    ("", None, None, None), (EOFError, "v6", None, None),
+])
+def test_vehicles_have_the_version_of_the_database(mocker, answer, zipped, date, version):
+    module = "ddt4all.cli.cmd_handlers.parameters."
+    mocker.patch(module + "getZipVersion", return_value=zipped)
+    mocker.patch(module + "getXmlVersion", return_value=date)
+    mock_dump = mocker.patch(module + "dumpVehicles")
+    mocker.patch("builtins.input", side_effect=[answer])
+
+    result = cmd_parameters(build_parser().parse_args(["parameters", "-d"]))
+
+    if version is None:
+        assert result == 1
+        mock_dump.assert_not_called()
+    else:
+        mock_dump.assert_called_once_with(version)
+
+
+def test_version_is_asked_once_for_both(mocker):
+    module = "ddt4all.cli.cmd_handlers.parameters."
+    mock_zip = mocker.patch(module + "zipConvertXML")
+    mock_dump = mocker.patch(module + "dumpVehicles")
+    asked = mocker.patch("builtins.input", side_effect=["v7"])
+    cmd_parameters(build_parser().parse_args(["parameters", "-z", "-d"]))
+    assert asked.call_count == 1
+    mock_zip.assert_called_once_with(dbversion="v7")
+    mock_dump.assert_called_once_with("v7")

@@ -37,24 +37,8 @@ msgstr "Araç VIN=%(vin)s mantıksal adres=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "DoIP bağlantısı başarısız: %s"
 
-msgid "Not connected to DoIP device"
-msgstr "DoIP cihazına bağlı değil"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "DoIP ECU mantıksal adresi seçilmedi"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "Geçersiz hex istek formatı: %s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "ELM AT komutları DoIP üzerinden desteklenmiyor"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "K-line başlatma DoIP üzerinden desteklenmiyor"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "K-line adresleme DoIP üzerinden desteklenmiyor"
 
 msgid "Warning, cannot get signed value for"
 msgstr "Uyarı, işaretli değer alınamıyor:"
@@ -151,10 +135,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "%(ip)s:%(port)s adresine DoIP bağlantısı başlatılıyor"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "DoIP bağlantısı kuruldu: %(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "DoIP aracı algılandı: VIN=%(vin)s adres=%(addr)04X"
 
@@ -172,38 +152,6 @@ msgstr "DoIP adresi %(addr)s ECU taranıyor: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Simülasyon modu: DoIP adresi %s sorgulanmadı"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "Geçersiz DoIP adresi %(addr)s atlanıyor: %(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "DoIP taraması %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "DoIP UDS oturumu %(addr)s konumunda başlatılamadı: %(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "DoIP UDS tanımlaması %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr "DoIP tanılama oturumu %(addr)s konumunda kapatılamadı: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "DoIP eski oturum %(addr)s konumunda başlatılamadı: %(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "DoIP eski tanımlama %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "DoIP eski oturum %(addr)s konumunda kapatılamadı: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -375,9 +323,6 @@ msgstr "Optimal ayarlar kullanılıyor:"
 msgid "Using settings for"
 msgstr "Ayarlar kullanılıyor:"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 DoIP desteklemiyor, seri moda geçiliyor"
-
 msgid "Serial port opened"
 msgstr "Seri port açıldı"
 
@@ -403,14 +348,6 @@ msgstr "Seri bağlantı kuruldu: %(port)s @ %(baud)s baud"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "Bluetooth bağlantısı başarısız: %s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "DoIP bağlantısı başarısız: %(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "DoIP başlatma başarısız: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -2144,10 +2081,6 @@ msgstr "Bir DoIP cihazına bağlı değil"
 msgid "DoIP connection closed by peer"
 msgstr "DoIP bağlantısı karşı tarafça kapatıldı"
 
-#, python-format
-msgid "DoIP routing activation rejected with code 0x%02X"
-msgstr "DoIP yönlendirme etkinleştirmesi 0x%02X koduyla reddedildi"
-
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -2176,6 +2109,42 @@ msgstr "USB-DIAG3 aynı anda yalnızca bir CAN adresi alır: izlenecek olanı se
 
 msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
 msgstr "K hattı (KWP2000 / ISO8) ECU'ları USB-DIAG3 ile henüz desteklenmiyor"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "%(address)04X ECU'suna gönderilen DoIP mesajı %(code)s koduyla reddedildi"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "DoIP yönlendirme etkinleştirmesi %s koduyla reddedildi"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "DoIP test cihazının mantıksal adresi (0E00 - 0FFF) : "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "K-line (KWP2000 / ISO8) ECU'larına DoIP üzerinden erişilemez"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Seçili aracın bu ECU için DoIP adresi yok"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Araç DoIP mesajlarını onaylamıyor"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Araç DoIP yönlendirme etkinleştirmesine yanıt vermiyor"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Bu ECU aracın Ethernet soketinde: DoIP adaptörünü seçin"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Bu araçların ECU veritabanı sürümü:"
+
+msgid "No version given, projects.json was not created"
+msgstr "Sürüm belirtilmedi, projects.json oluşturulmadı"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "Araçlar (projects.json) %(vehicles)s sürümünde, ECU veritabanı %(database)s"
 
 msgid "System Theme"
 msgstr "Sistem Teması"
@@ -2333,10 +2302,6 @@ msgstr "Kaydedildi "
 
 msgid " entries"
 msgstr " kayıt"
-
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "Geçersiz DoIP ECU adresi: %s"
 
 msgid "No"
 msgstr "Hayır"
@@ -2553,21 +2518,6 @@ msgstr "  Yapılandırma kaydedildi ve cihaz listesi yeniden yüklendi"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "Zorunlu DoIP güncelleme hatası: %s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "Gecikmeli DoIP güncelleme hatası: %s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP cihazı güncellendi: %(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP cihazı listeden kaldırıldı (tarama devre dışı)"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "Hedefli DoIP güncelleme hatası: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (IP Üzerinden Tanılama) seçildi"

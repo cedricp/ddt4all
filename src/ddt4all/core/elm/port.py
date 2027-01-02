@@ -8,7 +8,6 @@ import threading
 import time
 
 from ddt4all.core.elm.device_manager import DeviceManager
-import ddt4all.core.doip.doip_devices as doip_devices
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
@@ -85,21 +84,6 @@ class Port:
             translate_arg = _("Using settings for")
             print(f"{translate_arg} {self.adapter_type}: {self.settings}")
 
-            # Check if this is a DoIP connection (only for non-ELM327 devices)
-            if ":" in self.portName and self.portName.count(":") == 1:
-                ip, port = self.portName.split(":")
-                try:
-                    port_num = int(port)
-                    if port_num == 13400:  # DoIP port
-                        # ELM327 doesn't support DoIP, only modern adapters
-                        if self.adapter_type.upper() not in ['ELM327', 'STD_USB', 'STD_BT', 'STD_WIFI']:
-                            self.init_doip(ip, port_num)
-                            return
-                        else:
-                            print(_("ELM327 doesn't support DoIP, falling back to serial mode"))
-                except ValueError:
-                    pass  # Not a valid port number, continue with serial
-
             # Platform-specific serial port configuration
             current_platform = platform.system().lower()
 
@@ -165,26 +149,6 @@ class Port:
             print(_("Bluetooth connection failed: %s") % e)
             options.elm_failed = True
             self.connectionStatus = False
-
-    # TODO: Review DoIP initialization entry point from ELM port.
-    def init_doip(self, ip, port):
-        """Initialize DoIP connection"""
-        try:
-            print(_("Initializing DoIP connection to %(ip)s:%(port)s") % {"ip": ip, "port": port})
-            self.doip_device = doip_devices.DoIPDevice(ip, port)
-            
-            if self.doip_device.connect():
-                self.connectionStatus = True
-                self.portType = 3  # DoIP connection type
-                print(_("DoIP connection established: %(ip)s:%(port)s") % {"ip": ip, "port": port})
-            else:
-                print(_("DoIP connection failed: %(ip)s:%(port)s") % {"ip": ip, "port": port})
-                self.connectionStatus = False
-                
-        except Exception as e:
-            print(_("DoIP initialization failed: %s") % e)
-            self.connectionStatus = False
-            options.elm_failed = True
 
     def close(self):
         """Enhanced close method with proper cleanup"""

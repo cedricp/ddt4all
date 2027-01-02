@@ -36,23 +36,7 @@ msgstr ""
 msgid "DoIP connection failed: %s"
 msgstr ""
 
-msgid "Not connected to DoIP device"
-msgstr ""
-
 msgid "No DoIP ECU logical address is selected"
-msgstr ""
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr ""
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr ""
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr ""
-
-msgid "K-line addressing is not supported over DoIP"
 msgstr ""
 
 msgid "Warning, cannot get signed value for"
@@ -142,10 +126,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr ""
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr ""
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr ""
 
@@ -162,38 +142,6 @@ msgstr ""
 
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
-msgstr ""
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr ""
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
 msgstr ""
 
 #, python-format
@@ -357,9 +305,6 @@ msgstr ""
 msgid "Using settings for"
 msgstr ""
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr ""
-
 msgid "Serial port opened"
 msgstr ""
 
@@ -384,14 +329,6 @@ msgstr ""
 
 #, python-format
 msgid "Bluetooth connection failed: %s"
-msgstr ""
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr ""
-
-#, python-format
-msgid "DoIP initialization failed: %s"
 msgstr ""
 
 #, python-format
@@ -1958,10 +1895,6 @@ msgstr ""
 msgid "DoIP connection closed by peer"
 msgstr ""
 
-#, python-format
-msgid "DoIP routing activation rejected with code 0x%02X"
-msgstr ""
-
 msgid "Default"
 msgstr ""
 
@@ -1989,6 +1922,42 @@ msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to 
 msgstr ""
 
 msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr ""
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr ""
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr ""
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr ""
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr ""
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr ""
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr ""
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr ""
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr ""
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr ""
+
+msgid "No version given, projects.json was not created"
+msgstr ""
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
 msgstr ""
 
 msgid "System Theme"
@@ -2146,10 +2115,6 @@ msgid "Recorded "
 msgstr ""
 
 msgid " entries"
-msgstr ""
-
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
 msgstr ""
 
 msgid "No"
@@ -2366,21 +2331,6 @@ msgstr ""
 
 #, python-format
 msgid "Error in force DoIP update: %s"
-msgstr ""
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr ""
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr ""
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr ""
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
 msgstr ""
 
 msgid "DoIP (Diagnostics over IP) selected"

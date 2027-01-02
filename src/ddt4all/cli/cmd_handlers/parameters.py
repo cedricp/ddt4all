@@ -24,10 +24,23 @@ def ask_zip_version() -> str:
         return ""
 
 
+def ask_projects_version() -> str:
+    # The vehicles go with the database in use
+    default = getZipVersion() or getXmlVersion() or ""
+    question = _("Version of the ECU database of these vehicles:") + " "
+    if default:
+        question += "[%s] " % default
+    try:
+        return input(question).strip() or default
+    except EOFError:
+        return ""
+
+
 def cmd_parameters(args: argparse.Namespace) -> int:
+    dbversion = (getattr(args, "zipversion", None) or "").strip()
 
     if args.zipconvert:
-        dbversion = (getattr(args, "zipversion", None) or "").strip() or ask_zip_version()
+        dbversion = dbversion or ask_zip_version()
         if not dbversion:
             print(_("No version given, the database was not created"))
             return 1
@@ -37,4 +50,8 @@ def cmd_parameters(args: argparse.Namespace) -> int:
         convertXML()
 
     if args.dumpprojects:
-        dumpVehicles()
+        dbversion = dbversion or ask_projects_version()
+        if not dbversion:
+            print(_("No version given, projects.json was not created"))
+            return 1
+        dumpVehicles(dbversion)

@@ -1,213 +1,348 @@
-import pickle
+"""The DoIP adapter against a vehicle on this computer, through its real sockets."""
 import socket
 import struct
+import threading
+import time
 
 import pytest
 
+from ddt4all.core.doip import doip_connection
 from ddt4all.core.doip.doip_connection import DoIPConnection
 from ddt4all.core.doip.doip_devices import DoIPDevice
-from ddt4all.core.doip.doip_message_type import DoIPMessageType
 from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
+from ddt4all.core.ecu import ecu_database
+import ddt4all.core.elm.elm as elm
+import ddt4all.options as options
+
+TESTER, GATEWAY, ECU, OTHER = 0x0E80, 0x0E01, 0x0058, 0x0077
 
 
-class FakeSocket:
-    def __init__(self, incoming=b"", max_chunk=None):
-        self.incoming = bytearray(incoming)
-        self.max_chunk = max_chunk
-        self.sent = []
-        self.closed = False
-        self.address = None
+def message(kind, payload=b""):
+    return struct.pack(">BBHI", 2, 0xFD, kind, len(payload)) + payload
 
-    def settimeout(self, timeout):
-        self.timeout = timeout
 
-    def connect(self, address):
-        self.address = address
+def response(data, source=ECU):
+    return message(0x8001, struct.pack(">HH", source, TESTER) + bytes.fromhex(data))
 
-    def sendall(self, data):
-        self.sent.append(data)
 
-    def recv(self, size):
-        if not self.incoming:
-            raise socket.timeout()
-        if self.max_chunk is not None:
-            size = min(size, self.max_chunk)
-        size = min(size, len(self.incoming))
-        data = bytes(self.incoming[:size])
-        del self.incoming[:size]
-        return data
+class Vehicle:
+    """ISO 13400-2 entity: `routing` gives the code for each activation type."""
+
+    def __init__(self):
+        self.routing = {0xE0: 0x10, 0x00: 0x10}
+        self.close_after_refusal = False
+        self.answers = {"3E00": [response("7E00")]}
+        self.acknowledge = True
+        self.activations = []
+        self.requests = []
+        self.alive = []
+        self.client = None
+        self.connections = 0
+        self.server = socket.create_server(("127.0.0.1", 0))
+        self.port = self.server.getsockname()[1]
+        threading.Thread(target=self.serve, daemon=True).start()
+
+    def serve(self):
+        while True:
+            try:
+                client = self.server.accept()[0]
+            except OSError:
+                return
+            self.client = client
+            self.connections += 1
+            try:
+                with client, client.makefile("rb") as stream:
+                    while self.handle(client, stream):
+                        pass
+            except OSError:
+                pass
+
+    def handle(self, client, stream):
+        header = stream.read(8)
+        if len(header) < 8:
+            return False
+        version, inverse, kind, length = struct.unpack(">BBHI", header)
+        assert (version, inverse) == (2, 0xFD)
+        payload = stream.read(length)
+        if kind == 0x0005:
+            tester, activation = struct.unpack(">HB", payload[:3])
+            assert length == 7
+            self.activations.append((tester, activation))
+            code = self.routing[activation]
+            client.sendall(message(0x0006, struct.pack(">HHBI", tester, GATEWAY, code, 0)))
+            return code == 0x10 or not self.close_after_refusal
+        if kind == 0x0008:
+            self.alive.append(payload)
+        if kind == 0x8001:
+            source, target = struct.unpack(">HH", payload[:4])
+            request = payload[4:].hex().upper()
+            self.requests.append((target, request))
+            back = struct.pack(">HH", target, source)
+            if target != ECU:
+                client.sendall(message(0x8003, back + b"\x03"))
+            else:
+                if self.acknowledge:
+                    client.sendall(message(0x8002, back + b"\x00" + payload[4:]))
+                for answer in self.answers.get(request, []):
+                    time.sleep(answer) if isinstance(answer, float) else client.sendall(answer)
+        return True
 
     def close(self):
-        self.closed = True
+        self.server.close()
+        if self.client is not None:
+            try:
+                self.client.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
 
 
-def frame(message_type, payload=b"", version=2):
-    return DoIPConnection._encode_message(message_type, payload, version)
+@pytest.fixture
+def vehicle():
+    vehicle = Vehicle()
+    yield vehicle
+    vehicle.close()
 
 
-def test_header_uses_iso13400_byte_layout():
-    encoded = DoIPConnection._encode_message(
-        DoIPMessageType.DIAGNOSTIC_MESSAGE, b"abc"
-    )
-    assert encoded == bytes.fromhex("02 FD 80 01 00 00 00 03") + b"abc"
+@pytest.fixture(autouse=True)
+def settings(monkeypatch):
+    for name in ("simulation_mode", "log", "cantimeout", "last_error"):
+        monkeypatch.setattr(options, name, {"log": "", "cantimeout": 0}.get(name, False))
+    monkeypatch.setitem(options.configuration, "doip_vehicle_announcement", False)
+    monkeypatch.setitem(options.configuration, "doip_auto_reconnect", False)
+    monkeypatch.setitem(options.configuration, "doip_tester_address", "0E80")
+    monkeypatch.setitem(options.configuration, "doip_timeout", 2)
+    monkeypatch.setattr(DoIPConnection, "ACK_TIMEOUT", 0.3)
+    monkeypatch.setattr(DoIPConnection, "RESPONSE_TIMEOUT", 0.3)
 
 
-def test_receive_message_reads_fragmented_tcp_frames():
-    payload = b"identification"
-    fake = FakeSocket(frame(DoIPMessageType.VEHICLE_IDENTIFICATION_RESPONSE, payload), 2)
-    connection = DoIPConnection()
-    connection.socket = fake
-    connection.connection_status = True
-
-    message_type, actual_payload = connection.receive_message()
-
-    assert message_type is DoIPMessageType.VEHICLE_IDENTIFICATION_RESPONSE
-    assert actual_payload == payload
+@pytest.fixture
+def device(vehicle):
+    device = DoIPDevice("127.0.0.1", vehicle.port)
+    assert device.connect(), device.last_error
+    device.set_target_address(ECU)
+    yield device
+    device.disconnect()
 
 
-def test_receive_timeout_closes_and_invalidates_connection():
-    fake = FakeSocket()
-    connection = DoIPConnection()
-    connection.socket = fake
-    connection.connection_status = True
-    connection.routing_activated = True
-
-    with pytest.raises(socket.timeout):
-        connection.receive_message()
-
-    assert fake.closed
-    assert connection.socket is None
-    assert not connection.connection_status
-    assert not connection.routing_activated
+def wait_for(condition):
+    end = time.monotonic() + 2
+    while not condition() and time.monotonic() < end:
+        time.sleep(0.01)
+    assert condition()
 
 
-def test_routing_activation_and_diagnostic_exchange(monkeypatch):
-    tester_address = 0x0E00
-    ecu_address = 0x0077
-    routing_response = struct.pack(">HB", tester_address, 0) + b"\x00" * 4
-    acknowledgement = struct.pack(">HHB", ecu_address, tester_address, 0)
-    response = struct.pack(">HH", ecu_address, tester_address) + b"\x62\xF1\x90"
-    incoming = (
-        frame(DoIPMessageType.ROUTING_ACTIVATION_RESPONSE, routing_response)
-        + frame(DoIPMessageType.DIAGNOSTIC_MESSAGE_ACK, acknowledgement)
-        + frame(DoIPMessageType.ALIVE_CHECK_REQUEST)
-        + frame(DoIPMessageType.DIAGNOSTIC_MESSAGE, response)
-    )
-    fake = FakeSocket(incoming, max_chunk=3)
-    monkeypatch.setattr(
-        "ddt4all.core.doip.doip_connection.socket.socket",
-        lambda *_args, **_kwargs: fake,
-    )
-    connection = DoIPConnection("127.0.0.1")
+# ---- routing activation
 
-    assert connection.connect()
-    connection.routing_activation()
-    connection.target_address = ecu_address
-    actual = connection.send_diagnostic_message(bytes.fromhex("22 F1 90"))
-
-    assert actual == bytes.fromhex("62 F1 90")
-    assert connection.routing_activated
-    assert fake.address == ("127.0.0.1", 13400)
-    assert fake.sent[0][8:] == struct.pack(">HB", tester_address, 0) + b"\x00" * 4
-    assert fake.sent[1][8:] == struct.pack(">HH", tester_address, ecu_address) + bytes.fromhex("22 F1 90")
-    assert fake.sent[2] == frame(
-        DoIPMessageType.ALIVE_CHECK_RESPONSE, struct.pack(">H", tester_address)
-    )
-
-    connection.disconnect()
-    assert fake.closed
-    assert not connection.connection_status
-    assert not connection.routing_activated
+def test_routing_is_activated_as_ddt2000_does(vehicle, device):
+    assert vehicle.activations == [(TESTER, 0xE0)]
+    assert device.connectionStat()
+    # The address of the gateway comes before the code, in the response
+    assert device.doip.entity_address == GATEWAY
 
 
-def test_rejected_routing_activation_is_an_explicit_error(monkeypatch):
-    response = struct.pack(">HB", 0x0E00, 0x01) + b"\x00" * 4
-    fake = FakeSocket(frame(DoIPMessageType.ROUTING_ACTIVATION_RESPONSE, response))
-    monkeypatch.setattr(
-        "ddt4all.core.doip.doip_connection.socket.socket",
-        lambda *_args, **_kwargs: fake,
-    )
-    connection = DoIPConnection()
-    connection.connect()
-
-    with pytest.raises(DoIPProtocolError, match="0x01"):
-        connection.routing_activation()
-
-    connection.disconnect()
+@pytest.mark.parametrize("refusal", [0x04, 0x06])
+@pytest.mark.parametrize("closed", [False, True])
+def test_default_activation_when_central_security_is_refused(vehicle, refusal, closed):
+    vehicle.routing[0xE0] = refusal
+    vehicle.close_after_refusal = closed
+    device = DoIPDevice("127.0.0.1", vehicle.port)
+    assert device.connect(), device.last_error
+    assert (vehicle.activations[0][1], vehicle.activations[-1][1]) == (0xE0, 0x00)
+    device.disconnect()
 
 
-def test_discovery_parses_vehicle_identification_and_closes_udp_socket(monkeypatch):
-    vin = b"1HGCM82633A004352"
-    payload = (
-        vin
-        + struct.pack(">H", 0x0E00)
-        + bytes.fromhex("010203040506")
-        + bytes.fromhex("A1A2A3A4A5A6")
-        + b"\x00\x01"
-    )
-
-    class FakeDatagramSocket:
-        def __init__(self):
-            self.closed = False
-            self.sent = None
-            self.replies = [(
-                frame(DoIPMessageType.VEHICLE_IDENTIFICATION_RESPONSE, payload),
-                ("192.168.0.12", 13400),
-            )]
-
-        def setsockopt(self, *_args):
-            pass
-
-        def settimeout(self, timeout):
-            self.timeout = timeout
-
-        def sendto(self, data, address):
-            self.sent = data, address
-
-        def recvfrom(self, _size):
-            if self.replies:
-                return self.replies.pop(0)
-            raise socket.timeout()
-
-        def close(self):
-            self.closed = True
-
-    fake = FakeDatagramSocket()
-    monkeypatch.setattr(
-        "ddt4all.core.doip.doip_connection.socket.socket",
-        lambda *_args, **_kwargs: fake,
-    )
-
-    vehicles = DoIPConnection.discover("192.168.0.12", timeout=0.01)
-
-    assert len(vehicles) == 1
-    assert vehicles[0]["vin"] == vin.decode("ascii")
-    assert vehicles[0]["logical_address"] == 0x0E00
-    assert vehicles[0]["eid"] == "010203040506"
-    assert vehicles[0]["gid"] == "A1A2A3A4A5A6"
-    assert vehicles[0]["further_action"] == 0
-    assert vehicles[0]["synchronization_status"] == 1
-    assert fake.sent[0][:2] == b"\xFF\x00"
-    assert fake.sent[1] == ("192.168.0.12", 13400)
-    assert fake.closed
+@pytest.mark.parametrize("code", [0x00, 0x01, 0x07, 0x11])
+def test_refused_routing_is_an_error_with_its_reason(vehicle, code):
+    vehicle.routing = {0xE0: code, 0x00: 0x10}
+    device = DoIPDevice("127.0.0.1", vehicle.port)
+    assert device.connect() is False
+    assert not device.connectionStat()
+    assert "0x%02X (%s)" % (code, doip_connection.ROUTING_CODES[code]) in device.last_error
 
 
-def test_device_request_uses_selected_logical_address_and_elm_response_format():
-    device = DoIPDevice()
-    device.connectionStatus = True
-    device.doip.connection_status = True
-    device.doip.routing_activated = True
-    device.doip.send_diagnostic_message = lambda request: b"\x62\xF1\x90"
-    device.set_target_address("119")
-
-    assert device.target_address == 119
-    assert device.request("22 F1 90") == "62 F1 90"
-
-    with pytest.raises(DoIPProtocolError, match="out of range"):
-        device.set_target_address(0x10000)
+def test_tester_address_of_the_options(vehicle, monkeypatch):
+    monkeypatch.setitem(options.configuration, "doip_tester_address", "0E81")
+    device = DoIPDevice("127.0.0.1", vehicle.port)
+    assert device.connect()
+    assert vehicle.activations == [(0x0E81, 0xE0)]
+    device.disconnect()
+    monkeypatch.setitem(options.configuration, "doip_tester_address", "")
+    assert DoIPDevice("127.0.0.1").doip.source_address == TESTER
 
 
-def test_unconnected_doip_device_is_safe_to_pickle_for_process_startup():
-    device = pickle.loads(pickle.dumps(DoIPDevice("127.0.0.1")))
-    assert device.target_ip == "127.0.0.1"
-    assert not device.connectionStatus
+# ---- diagnostic messages, in the format of the other adapters
+
+def test_responses_have_the_format_of_the_elm(vehicle, device):
+    vehicle.answers.update({"22F190": [response("62F190414243")], "222001": [response("7F2231")]})
+    assert device.request("22 F1 90", cache=False).strip() == "62 F1 90 41 42 43"
+    assert device.cmd("222001").startswith("NR:31:")
+    assert device.request("222001", cache=False).startswith(":31:")
+    assert vehicle.requests[0] == (ECU, "22F190")
+
+
+def test_response_pending_gives_more_time_to_the_ecu(vehicle, device):
+    vehicle.answers["222000"] = [response("7F2278"), 0.5, response("62200001")]
+    assert device.cmd("222000") == "62 20 00 01"
+
+
+def test_messages_of_others_are_ignored(vehicle, device):
+    vehicle.answers["22F190"] = [
+        response("62F19001", OTHER),  # another ECU
+        response("7E00"),  # late response to another request
+        message(0x4004, b"\x01"), message(0x7000, b"oem"),  # not expected, not in the standard
+        response("62F19002"),
+    ]
+    assert device.cmd("22F190") == "62 F1 90 02"
+
+
+def test_late_response_is_not_the_one_of_the_next_request(vehicle, device):
+    vehicle.answers["222000"] = [0.45, response("62200001")]
+    assert device.cmd("222000") == ""
+    time.sleep(0.3)
+    vehicle.answers["222000"] = [response("62200002")]
+    assert device.cmd("222000") == "62 20 00 02"
+
+
+def test_silent_or_absent_ecu_keeps_the_connection(vehicle, device):
+    assert device.cmd("1003") == ""
+    device.set_target_address(OTHER)
+    assert device.cmd("1003") == "WRONG RESPONSE"
+    assert "0077" in options.last_error and "unknown target address" in options.last_error
+    device.set_target_address(ECU)
+    assert device.cmd("3E00") == "7E 00"
+    assert vehicle.connections == 1
+
+
+def test_message_without_acknowledgement(vehicle, device):
+    vehicle.acknowledge = False
+    assert device.cmd("1003") == "WRONG RESPONSE"
+    # Some gateways only send the response
+    assert device.cmd("3E00") == "7E 00"
+
+
+def test_long_response_in_small_pieces(vehicle, device):
+    data = "622000" + "AB" * 5000
+    frame = response(data)
+    vehicle.answers["222000"] = [frame[:3], 0.05, frame[3:20], 0.05, frame[20:]]
+    assert device.cmd("222000").replace(" ", "") == data
+
+
+def test_alive_check_is_answered_while_nothing_is_asked(vehicle, device):
+    vehicle.client.sendall(message(0x0007))
+    wait_for(lambda: vehicle.alive == [struct.pack(">H", TESTER)])
+
+
+def test_can_ecu_is_reached_through_the_gateway(vehicle, device, monkeypatch):
+    monkeypatch.setattr(ecu_database, "logical_addressing", {"CAN": {"26": 0x1026}})
+    device.init_iso()  # a K-line scan before
+    device.set_can_addr("26", {"ecuname": "SCAN"})
+    device.cmd("1003")
+    assert vehicle.requests == [(0x1026, "1003")]
+    # Not an ECU of this vehicle: nothing is sent, above all not to the previous one
+    device.set_can_addr("7A", {"ecuname": "SCAN"})
+    assert device.cmd("1003") == ""
+    assert len(vehicle.requests) == 1
+
+
+def test_kline_is_refused_without_exception(device):
+    device.init_iso()
+    assert device.set_iso_addr("7A", {}) is False
+    assert device.set_iso8_addr("7A", {}) is False
+
+
+def test_can_timeout_never_shortens_the_time_of_the_gateway(device):
+    device.set_can_timeout(50)
+    assert device.response_timeout == DoIPConnection.RESPONSE_TIMEOUT
+    device.set_can_timeout(1500)
+    assert device.response_timeout == 1.5
+
+
+# ---- loss of the connection
+
+@pytest.mark.parametrize("auto", [False, True])
+def test_lost_connection(vehicle, device, monkeypatch, auto):
+    device._reconnect = auto
+    vehicle.answers["1003"] = [response("5003")]
+    assert device.start_session_can("1003")
+    vehicle.client.shutdown(socket.SHUT_RDWR)
+    wait_for(lambda: not device.connectionStat())
+    assert device.cmd("3E00") == ("7E 00" if auto else "")
+    assert device.connectionStat() is auto
+    if auto:
+        # The session ends with the connection
+        assert vehicle.requests == [(ECU, "1003"), (ECU, "1003"), (ECU, "3E00")]
+
+
+def test_reconnect_elm_releases_the_tester_address_first(vehicle, device, monkeypatch):
+    monkeypatch.setattr(options, "elm", device, raising=False)
+    monkeypatch.setattr(options, "port", "127.0.0.1:%d" % vehicle.port, raising=False)
+    assert elm.reconnect_elm() is True
+    assert not device.connectionStat()
+    assert options.elm is not device
+    assert options.elm.cmd("3E00") == "7E 00"
+    options.elm.disconnect()
+
+
+def test_nobody_at_this_address():
+    server = socket.create_server(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    server.close()
+    device = DoIPDevice("127.0.0.1", port)
+    device.timeout = 0.5
+    assert device.connect() is False
+    assert device.last_error
+
+
+@pytest.mark.parametrize("data", [b"\x02\x02\x80\x01\0\0\0\0", b"\x02\xFD\x80\x01\xFF\0\0\0"])
+def test_invalid_header_closes_the_connection(vehicle, device, data):
+    vehicle.client.sendall(data)
+    wait_for(lambda: not device.connectionStat())
+
+
+# ---- search of the vehicles
+
+def test_discovery_gives_the_vin_and_the_gateway():
+    server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    server.bind(("127.0.0.1", 0))
+    received = []
+
+    def serve():
+        request, address = server.recvfrom(100)
+        received.append(request)
+        server.sendto(b"not DoIP", address)
+        server.sendto(message(0x0004, b"VF1TEST0000000000" + struct.pack(">H", GATEWAY)
+                              + bytes(range(12)) + b"\0"), address)
+
+    threading.Thread(target=serve, daemon=True).start()
+    start = time.monotonic()
+    vehicles = DoIPConnection.discover("127.0.0.1", server.getsockname()[1], timeout=5)
+    server.close()
+    assert time.monotonic() - start < 2  # only one vehicle can answer
+    assert received == [b"\xFF\x00\x00\x01\0\0\0\0"]
+    assert vehicles == [{"vin": "VF1TEST0000000000", "logical_address": GATEWAY, "address": "127.0.0.1",
+                         "eid": "000102030405", "gid": "060708090A0B"}]
+
+
+def test_vehicles_of_the_network_are_in_the_list_of_ports(monkeypatch):
+    searches = []
+
+    def discover(*_args):
+        searches.append(1)
+        return [{"address": "169.254.1.7", "vin": "VF1TEST0000000000"}]
+
+    monkeypatch.setattr(DoIPConnection, "discover", discover)
+    monkeypatch.setattr(elm, "check_doip_status", lambda *_args, **_kwargs: "offline")
+    monkeypatch.setattr(elm.list_ports, "comports", lambda: [])
+    for name, value in (("_usb_port_cache", None), ("_doip_search_time", None), ("_doip_checked", {})):
+        monkeypatch.setattr(elm, name, value)
+    monkeypatch.setattr(options, "doip_target_ip", "192.168.0.12")
+    monkeypatch.setitem(options.configuration, "doip_scan", True)
+    monkeypatch.setitem(options.configuration, "doip_vehicle_announcement", True)
+
+    for _ in range(2):
+        ports = [port for port in elm.get_available_ports() if port[2] == "DoIP"]
+    assert ports == [
+        ("192.168.0.12:13400", "DoIP Device - 192.168.0.12:13400", "DoIP", "offline"),
+        ("169.254.1.7:13400", "DoIP Device - VF1TEST0000000000", "DoIP", "online"),
+    ]
+    assert len(searches) == 1

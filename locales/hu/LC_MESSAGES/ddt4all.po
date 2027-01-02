@@ -38,24 +38,8 @@ msgstr "Jármű VIN=%(vin)s logikai cím=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "DoIP kapcsolat sikertelen: %s"
 
-msgid "Not connected to DoIP device"
-msgstr "Nincs csatlakozva a DoIP eszközhöz"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nincs kiválasztva DoIP ECU logikai cím"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "Érvénytelen hex kérés formátum: %s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "Az ELM AT parancsok nem támogatottak DoIP-en keresztül"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "A K-line inicializálás nem támogatott DoIP-en keresztül"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "A K-line címzés nem támogatott DoIP-en keresztül"
 
 msgid "Warning, cannot get signed value for"
 msgstr "Figyelmeztetés, nem lehet előjeles értéket kapni ehhez"
@@ -152,10 +136,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "DoIP kapcsolat inicializálása %(ip)s:%(port)s"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "DoIP kapcsolat létrejött: %(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "DoIP jármű észlelve: VIN=%(vin)s cím=%(addr)04X"
 
@@ -173,42 +153,6 @@ msgstr "DoIP cím %(addr)s ECU vizsgálata: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Szimulációs mód: a %s DoIP címet nem kérdezték le"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "Érvénytelen DoIP cím %(addr)s kihagyva: %(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "DoIP vizsgálat sikertelen a következőnél: %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr ""
-"Nem sikerült elindítani a DoIP UDS munkamenetet itt: %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "DoIP UDS azonosítás sikertelen itt: %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr ""
-"Nem sikerült bezárni a DoIP diagnosztikai munkamenetet itt: %(addr)s: "
-"%(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr ""
-"Nem sikerült elindítani a DoIP régi munkamenetet itt: %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "DoIP régi azonosítás sikertelen itt: %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "Nem sikerült bezárni a DoIP régi munkamenetet itt: %(addr)s: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -380,9 +324,6 @@ msgstr "Optimális beállítások használata ehhez"
 msgid "Using settings for"
 msgstr "Beállítások használata ehhez"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 nem támogatja a DoIP-et, visszatérés a soros módba"
-
 msgid "Serial port opened"
 msgstr "Soros port megnyitva"
 
@@ -408,14 +349,6 @@ msgstr "Soros kapcsolat létrejött: %(port)s @ %(baud)s baud"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "Bluetooth kapcsolat sikertelen: %s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "DoIP kapcsolat sikertelen: %(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "DoIP inicializálás sikertelen: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -2156,10 +2089,6 @@ msgstr "Nincs csatlakozva DoIP-eszközhöz"
 msgid "DoIP connection closed by peer"
 msgstr "A DoIP-kapcsolatot a másik fél lezárta"
 
-#, python-format
-msgid "DoIP routing activation rejected with code 0x%02X"
-msgstr "A DoIP útválasztás aktiválása elutasítva, kód: 0x%02X"
-
 msgid "Default"
 msgstr "Alapértelmezett"
 
@@ -2188,6 +2117,42 @@ msgstr "Az USB-DIAG3 egyszerre csak egy CAN-címet fogad: válassza ki a figyele
 
 msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
 msgstr "A K-vonalas (KWP2000 / ISO8) ECU-kat az USB-DIAG3 még nem támogatja"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "A(z) %(address)04X ECU-nak küldött DoIP üzenet elutasítva, kód: %(code)s"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "A DoIP útválasztás aktiválása elutasítva, kód: %s"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "A DoIP teszter logikai címe (0E00–0FFF) : "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "A K-line (KWP2000 / ISO8) ECU-k DoIP-on keresztül nem érhetők el"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "A kiválasztott járműnek nincs DoIP címe ehhez az ECU-hoz"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "A jármű nem nyugtázza a DoIP üzeneteket"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "A jármű nem válaszol a DoIP útválasztás aktiválására"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Ez az ECU a jármű Ethernet csatlakozóján van: válassza a DoIP adaptert"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "E járművek ECU adatbázisának verziója:"
+
+msgid "No version given, projects.json was not created"
+msgstr "Nincs megadva verzió, a projects.json nem jött létre"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "A járművek (projects.json) verziója %(vehicles)s, az ECU adatbázisé %(database)s"
 
 msgid "System Theme"
 msgstr "Rendszertéma"
@@ -2345,10 +2310,6 @@ msgstr "Rögzített "
 
 msgid " entries"
 msgstr " bejegyzés"
-
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "Érvénytelen DoIP ECU cím: %s"
 
 msgid "No"
 msgstr "Nem"
@@ -2569,21 +2530,6 @@ msgstr "  Konfiguráció mentve és eszközlista újratöltve"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "Hiba a kényszerített DoIP frissítés során: %s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "Hiba a késleltetett DoIP frissítés során: %s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP eszköz frissítve: %(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP eszköz eltávolítva a listából (vizsgálat letiltva)"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "Hiba a célzott DoIP frissítés során: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnosztika IP-n keresztül) kiválasztva"

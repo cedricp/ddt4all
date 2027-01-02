@@ -5,9 +5,9 @@ import os
 import xml.dom.minidom
 import zipfile
 
-from ddt4all.core.ecu.ecu_database import EcuDatabase, ZIP_VERSION_FILE
+from ddt4all.core.ecu.ecu_database import EcuDatabase, getXmlVersion, ZIP_VERSION_FILE
 from ddt4all.core.ecu.ecu_file import EcuFile
-from ddt4all.file_manager import get_dir
+from ddt4all.file_manager import get_new_projects_path
 import ddt4all.options as options
 from ddt4all.ui.utils import (
     colorConvert,
@@ -328,6 +328,54 @@ def dumpDNAT_ext(file):
     return _dumpCanIds(file, u"Xid", "1")
 
 
+def readLogicalAddresses(nodes, attribute, names):
+    """Logical addresses (numbers) in these nodes for one of these protocols, the first ones win."""
+    found = {name.lower(): {} for name in names}
+    for node, protocol in nodes:
+        addresses = found.get(protocol.getAttribute(u"Name").lower())
+        for logical in getChildNodesByName(node, u"LogicalAddress"):
+            if addresses is not None and logical.firstChild:
+                address = "%0.2X" % int(node.getAttribute(attribute), 16)
+                addresses[address] = int(logical.firstChild.nodeValue, 16)
+    merged = {}
+    for name in reversed(names):
+        merged.update(found[name.lower()])
+    return merged
+
+
+def dumpLogicalAddresses(file, project=None):
+    """Logical addresses over DoIP of the ECUs on CAN (behind the gateway) and on Ethernet.
+
+    projects.xml and the addressing file (None: the vehicle has none) of a vehicle complete
+    each other. Never the generic addresses: the vehicle would get ECUs it does not have.
+    """
+    in_project, in_file = [], []
+    if project:
+        for protocols in getChildNodesByName(project, u"ProtocolList"):
+            for protocol in getChildNodesByName(protocols, u"Protocol"):
+                in_project += [(fct, protocol) for fct in getChildNodesByName(protocol, u"Fct")]
+    if file:
+        for func in getChildNodesByName(xml.dom.minidom.parse(file).documentElement, u"Function"):
+            for protocols in getChildNodesByName(func, u"ProtocolList"):
+                for protocol in getChildNodesByName(protocols, u"Protocol"):
+                    # In decimal there, in hexadecimal in projects.xml
+                    protocol.setAttribute(u"Function", "%X" % int(func.getAttribute(u"Address")))
+                    in_file.append((protocol, protocol))
+
+    def read(names):
+        return readLogicalAddresses(in_project, u"Value", names), readLogicalAddresses(in_file, u"Function", names)
+
+    first, second = read(["DiagOnCAN", "DiagOnCANFD"])
+    on_can = {}
+    for address in {**second, **first}:
+        # Many files only repeat the address of the ECU (0E): the gateway knows it as 100E
+        plain = int(address, 16)
+        known = [found[address] for found in (first, second) if found.get(address, plain) != plain]
+        on_can[address] = known[0] if known else 0x1000 + plain
+    first, second = read(["DoIP"])
+    return {"logical_can": on_can, "logical_doip": {**second, **first}}
+
+
 def dumpAddressingMaps(file):
     return {
         "addressing": dumpAddressing(file),
@@ -438,7 +486,8 @@ def find_vehicles_folder():
     return "vehicles"
 
 
-def dumpVehicles(folder=None):
+def dumpVehicles(dbversion="", folder=None):
+    """Write projects.json for this version of the ECU database."""
     folder = folder or find_vehicles_folder()
     file = os.path.join(folder, "projects.xml")
     if not os.path.exists(file):
@@ -455,6 +504,8 @@ def dumpVehicles(folder=None):
     generic = dumpAddressingMaps(os.path.join(folder, "GenericAddressing.xml"))
     # "All" gathers the addresses of every vehicle, see below
     every = {key: dict(values) for key, values in generic.items()}
+    every.update(dumpLogicalAddresses(os.path.join(folder, "GenericAddressing.xml")))
+    every["logical_doip"] = {}
     every["DoIP"] = {}
     every_29bit = set()
     dictionary["projects"]["All"].update(every)
@@ -479,19 +530,25 @@ def dumpVehicles(folder=None):
             elif len(parts) == 4:
                 addressing = os.path.join(folder, parts[0], parts[1], parts[2], parts[3])
             elif len(parts) > 4:
-                print(_("parts as: ") + len(parts) + _(" please review dumpVehicles def."))
+                print(_("parts as: ") + str(len(parts)) + _(" please review dumpVehicles def."))
                 addressing = os.path.join(folder, "GenericAddressing.xml")
             else:
                 raise "Error in dumpVehicles def."
+            generic_file = os.path.join(folder, "GenericAddressing.xml")
             if not os.path.isfile(addressing):
-                addressing = os.path.join(folder, "GenericAddressing.xml")
+                addressing = generic_file
 
             project_name = "[%s] - %s %s" % (str(code).upper(), name, p_name)
 
             dictionary["projects"][project_name] = {}
             dictionary["projects"][project_name]["code"] = str(code).upper()
             vehicle = dumpAddressingMaps(addressing)
+            vehicle.update(dumpLogicalAddresses(None if addressing == generic_file else addressing, project))
             vehicle["DoIP"] = dumpProtocols(getChildNodesByName(project, u"ProtocolList"))
+            for addr in vehicle["logical_doip"]:
+                # Some vehicles only have them in their addressing file
+                if int(addr, 16) not in vehicle["DoIP"].values():
+                    vehicle["DoIP"][vehicle["addressing"][addr][0]] = int(addr, 16)
             for key, values in vehicle.items():
                 for addr, value in values.items():
                     every[key].setdefault(addr, value)
@@ -512,15 +569,18 @@ def dumpVehicles(folder=None):
     prefer29Bit(every, every_29bit)
 
     sd = sorted(dictionary["projects"].items())
-    new_dict = {"projects": {}}
+    # The database can be used zipped (its version) or as the DDT2000 files (their date)
+    date = getXmlVersion(os.path.join(folder, "..", "ecus"))
+    new_dict = {"version": dbversion, "date": date or "", "projects": {}}
     for k, v in sd:
         new_dict["projects"][k] = v
     # js = json.dumps(new_dict, ensure_ascii=False, indent=True)
     js = json.dumps(new_dict, ensure_ascii=False)
-    f = open(os.path.join(get_dir("src"), "ddt4all", "resources", "projects.json"), "w", encoding="UTF-8")
-    f.write(js)
-    f.close()
+    path = get_new_projects_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(js, encoding="UTF-8")
     for p in sorted(projects_list, key=str.casefold):
         projects_str += f'<{p}/>'
     projects_str += "</Projects>"
     print(projects_str)
+    print(path)

@@ -8,6 +8,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
+from ddt4all.core.doip.doip_devices import DoIPDevice
 from ddt4all.core.ecu.ecu_database import findDatabase, getXmlVersion, getZipVersion
 from ddt4all.core.elm.device_manager import DeviceManager
 import ddt4all.core.elm.elm as elm
@@ -48,6 +49,26 @@ except ImportError:
     print(_("Warning: PyQtWebEngine not available. Some features may be limited."))
     webkitwidgets = None
     HAS_WEBENGINE = False
+
+
+def doip_checker(port, speed, adapter, logview, app):
+    """Same signature as elm.elm_checker(), for the vehicle of this "ip:port"."""
+    device = DoIPDevice(*port.rsplit(":", 1))
+    try:
+        if not device.connect():
+            return False
+        for vehicle in device.vehicle_info:
+            logview.append(_("Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s") % {
+                "vin": vehicle["vin"],
+                "address": vehicle["logical_address"],
+                "eid": vehicle["eid"],
+            })
+        logview.append(_("DoIP routing activated for %(ip)s:%(port)s") % {
+            "ip": device.target_ip, "port": device.target_port
+        })
+        return True
+    finally:
+        device.disconnect()
 
 
 class PortScanWorker(core.QThread):
@@ -371,6 +392,16 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         doip_timeoutlayout.addStretch()
         doip_grouplayout.addLayout(doip_timeoutlayout)
         
+        # DoIP logical address of the tester
+        doip_testerlayout = widgets.QHBoxLayout()
+        doip_testerlabel = widgets.QLabel(_("DoIP tester logical address (0E00 to 0FFF) : "))
+        self.doip_testerinput = widgets.QLineEdit()
+        self.doip_testerinput.setValidator(gui.QRegExpValidator(core.QRegExp("0?[eEfF][0-9a-fA-F]{2}"), self))
+        self.doip_testerinput.setText(options.configuration.get("doip_tester_address", options.doip_tester_address))
+        doip_testerlayout.addWidget(doip_testerlabel)
+        doip_testerlayout.addWidget(self.doip_testerinput)
+        doip_grouplayout.addLayout(doip_testerlayout)
+
         # DoIP Vehicle Announcement
         doip_announcelayout = widgets.QHBoxLayout()
         self.doip_announcecheck = widgets.QCheckBox()
@@ -391,6 +422,9 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         doip_reconnectlayout.addStretch()
         doip_grouplayout.addLayout(doip_reconnectlayout)
         
+
+        for field in (self.doip_ipinput, self.doip_portinput):
+            field.editingFinished.connect(self.doip_address_edited)
 
         layout.addWidget(self.doip_groupbox)
         self.doip_groupbox.setVisible(bool(options.configuration.get('doip_scan', False)))
@@ -451,7 +485,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             combo.blockSignals(True)
             combo.setCurrentIndex(getattr(previous, name).currentIndex())
             combo.blockSignals(False)
-        for name in ("wifiinput", "doip_ipinput"):
+        for name in ("wifiinput", "doip_ipinput", "doip_testerinput"):
             getattr(self, name).setText(getattr(previous, name).text())
         for name in ("doip_portinput", "doip_timeoutinput"):
             getattr(self, name).setValue(getattr(previous, name).value())
@@ -499,17 +533,35 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         # Save configuration (language is already saved by real-time switching)
         options.configuration["socket_timeout"] = options.socket_timeout
 
-        # Save DoIP configuration
-        options.configuration["doip_target_ip"] = self.doip_ipinput.text()
-        options.configuration["doip_target_port"] = self.doip_portinput.value()
-        options.configuration["doip_timeout"] = self.doip_timeoutinput.value()
-        options.configuration["doip_vehicle_announcement"] = self.doip_announcecheck.isChecked()
-        options.configuration["doip_auto_reconnect"] = self.doip_reconnectcheck.isChecked()
-        options.configuration["doip_preset"] = self.doip_presetcombo.currentText()
+        self.apply_doip_config()
         options.configuration["doip_scan"] = self.doip_scancheck.isChecked()
 
         options.save_config()
         self.close()  # Just close dialog, don't exit app
+
+    def apply_doip_config(self):
+        """Use the DoIP values of the window."""
+        values = {
+            "doip_target_ip": self.doip_ipinput.text().strip(),
+            "doip_target_port": self.doip_portinput.value(),
+            "doip_timeout": self.doip_timeoutinput.value(),
+            "doip_vehicle_announcement": self.doip_announcecheck.isChecked(),
+            "doip_auto_reconnect": self.doip_reconnectcheck.isChecked(),
+            "doip_preset": self.doip_presetcombo.currentText(),
+        }
+        if self.doip_testerinput.hasAcceptableInput():
+            values["doip_tester_address"] = self.doip_testerinput.text().upper().zfill(4)
+        for name, value in values.items():
+            setattr(options, name, value)
+            options.configuration[name] = value
+
+    def doip_address_edited(self):
+        """Show the vehicle of this address in the list of the ports."""
+        if (options.doip_target_ip, options.doip_target_port) != (
+                self.doip_ipinput.text().strip(), self.doip_portinput.value()):
+            self.apply_doip_config()
+            if not self._j2534_active():
+                self._force_doip_update()
 
     def change_language_realtime(self, index):
         """Handle real-time language change from combo box"""
@@ -647,7 +699,13 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             # Process events to update UI
             core.QCoreApplication.processEvents()
             
-            checker = j2534_checker if self._j2534_active() or port == USB_DIAG3 else elm.elm_checker
+            if self._j2534_active() or port == USB_DIAG3:
+                checker = j2534_checker
+            elif self.adapter == "DOIP":
+                self.apply_doip_config()
+                checker = doip_checker
+            else:
+                checker = elm.elm_checker
             res = checker(port, speed, self.adapter, self.logview, core.QCoreApplication)
             if not res:
                 error_msg = options.get_last_error()
@@ -667,7 +725,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             else:
                 self.logview.append("")
                 self.logview.append(_("Connection test successful!"))
-                self.logview.append(_("Checking port speed:") + " " + str(options.port_speed))
+                if self.adapter != "DOIP":
+                    self.logview.append(_("Checking port speed:") + " " + str(options.port_speed))
                 
         except Exception as e:
             self.logview.append(_("Error during connection test: ") + str(e))
@@ -695,9 +754,13 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 self.portcount = 0
                 return
 
-            if len(ports) == self.portcount:
+            # Not only their number: a DoIP vehicle found later has its VIN
+            if len(ports) == self.portcount and (
+                    {tuple(p[:3]) for p in ports} == {p[:3] for p in self.ports.values()}):
                 return
 
+            selected = self.listview.currentItem()
+            selected = self.ports.get(selected.text(), (None,))[0] if selected else None
             self.listview.clear()
             self.ports = {}
             self.portcount = len(ports)
@@ -721,6 +784,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                     itemname = f"{port}[{desc}]"
                 item.setText(itemname)
                 self.ports[itemname] = (port, desc, hwid, status)
+                if port == selected:
+                    self.listview.setCurrentItem(item)
 
                 # Highlight potential OBD devices based on description first
                 desc_lower = desc.lower()
@@ -1194,63 +1259,6 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         except Exception as e:
             print(_("Error in force DoIP update: %s") % e)
 
-    def _delayed_doip_update(self):
-        """Delayed DoIP device list update to prevent crashes"""
-        try:
-            # Check if we're still in a valid state
-            if not hasattr(self, 'listview') or self.listview is None:
-                return
-                
-            # Force DoIP update - bypass all problematic operations
-            self._force_doip_update()
-                
-        except Exception as e:
-            print(_("Error in delayed DoIP update: %s") % e)
-            # Try force update as last resort
-            try:
-                self._force_doip_update()
-            except:
-                pass
-
-    def _update_doip_device_only(self):
-        """Update only the DoIP device in the list without full rescan"""
-        try:
-            # Get current DoIP configuration
-            doip_ip = getattr(options, 'doip_target_ip', '192.168.0.12')
-            doip_port = getattr(options, 'doip_target_port', 13400)
-            doip_scan_enabled = options.configuration.get('doip_scan', True)
-            
-            # Find and remove existing DoIP device
-            items_to_remove = []
-            for i in range(self.listview.count()):
-                item = self.listview.item(i)
-                item_text = item.text()
-                if 'DoIP Device' in item_text and doip_ip in item_text:
-                    items_to_remove.append(item)
-            
-            # Remove old DoIP devices
-            for item in items_to_remove:
-                row = self.listview.row(item)
-                itemname = item.text()
-                if itemname in self.ports:
-                    del self.ports[itemname]
-                self.listview.takeItem(row)
-                
-            # Add new DoIP device only if scan is enabled
-            if doip_scan_enabled:
-                item = widgets.QListWidgetItem(self.listview)
-                itemname = f"{doip_ip}:{doip_port}[DoIP Device - {doip_ip}:{doip_port}]"
-                item.setText(itemname)
-                set_item_background(item, 150, 50, 50)  # Dark red for offline
-                self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
-                print(_("DoIP device updated: %(ip)s:%(port)s") % {"ip": doip_ip, "port": doip_port})
-            else:
-                print(_("DoIP device removed from list (scan disabled)"))
-            
-        except Exception as e:
-            print(_("Error in targeted DoIP update: %s") % e)
-            raise
-
     def doip(self):
         self.adapter = "DOIP"
         self.obdlinkspeedcombo.clear()
@@ -1303,6 +1311,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         super().done(result)
 
     def connectedMode(self):
+        self.apply_doip_config()
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
         if not self.securitycheck:

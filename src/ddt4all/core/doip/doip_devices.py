@@ -1,57 +1,95 @@
-from ddt4all.core.doip.doip_connection import DoIPConnection
-from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
+import threading
+
 import ddt4all.options as options
+from ddt4all.core.doip.doip_connection import (
+    DEFAULT_PORT, DEFAULT_TESTER_ADDRESS, DoIPConnection,
+)
+from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
+from ddt4all.core.ecu import ecu_database
+from ddt4all.core.j2534.j2534_device import J2534Device
 
 _ = options.translator("ddt4all")
 
 
-class DoIPDevice:
-    """DDT4All diagnostic-device interface backed by ISO 13400."""
+class DoIPDevice(J2534Device):
+    """The Ethernet socket of a vehicle (ISO 13400), used in place of an ELM.
 
+    As with J2534, whole messages are exchanged: only the way to send them differs, see
+    _is_ready(), _exchange() and _is_lost(). The ECUs are reached by their logical address,
+    the ones on CAN too: the gateway routes their messages.
+    """
+
+    is_j2534_device = False
     is_doip_device = True
-    adapter_type = "DOIP"
+    kline_message = options.N_("K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP")
+    errors = (DoIPProtocolError, OSError)
 
-    def __init__(self, target_ip="192.168.0.12", target_port=13400):
+    def __init__(self, target_ip="192.168.0.12", target_port=DEFAULT_PORT, adapter_type="DOIP"):
+        # Deliberately not calling J2534Device.__init__: connect() opens the connection
+        self._lock = threading.RLock()
+        self.adapter_type = adapter_type
+        self.port = None
+        self.lib = self.channel = self.filter_id = None
+        self._sniff_channel = None
+        self._kline_warned = False
+        self.rsp_cache = {}
+        self.l1_cache = {}
+        self.connectionStatus = False
+        self.response_timeout = DoIPConnection.RESPONSE_TIMEOUT
+
         self.target_ip = target_ip
         self.target_port = int(target_port)
         self.doip = DoIPConnection(target_ip, self.target_port)
-        self.connectionStatus = False
-        self.currentaddress = None
+        self.doip.source_address = self.tester_address()
+        self.timeout = float(options.configuration.get("doip_timeout", 5))
         self.target_address = None
-        self.source_address = self.doip.source_address
-        self.startSession = ""
-        self.rsp_cache = {}
         self.vehicle_info = []
         self.last_error = ""
-        self.timeout = float(options.get_device_settings("doip_device").get("timeout", 4.0))
-        self.doip.timeout = self.timeout
+        self._reconnect = False
+
+    def __del__(self):
+        try:
+            self.disconnect()
+        except Exception:
+            pass
 
     @staticmethod
-    def discover_vehicles(target_ip="255.255.255.255", target_port=13400, timeout=1.0):
-        return DoIPConnection.discover(target_ip, target_port, timeout)
+    def tester_address():
+        try:
+            return int(options.configuration.get("doip_tester_address", ""), 16)
+        except ValueError:
+            return DEFAULT_TESTER_ADDRESS
 
     def connect(self):
         self.disconnect()
         self.doip.timeout = self.timeout
+        self.vehicle_info = []
+        if options.configuration.get("doip_vehicle_announcement", True):
+            try:
+                self.vehicle_info = self.doip.vehicle_identification_request(min(self.timeout, 1.0))
+            except OSError:
+                pass  # only informative: the connection tells whether the vehicle is there
         try:
-            self.vehicle_info = self.doip.vehicle_identification_request(
-                timeout=min(self.timeout, 1.0)
-            )
             self.doip.connect()
             self.doip.routing_activation()
-            self.connectionStatus = True
-            self.last_error = ""
-            return True
-        except (DoIPProtocolError, OSError) as exc:
-            self.last_error = str(exc)
+        except self.errors as exc:
             self.disconnect()
-            options.last_error = self.last_error
+            self.last_error = options.last_error = str(exc)
             print(_("DoIP connection failed: %s") % exc)
             return False
+        if self.lf == 0:
+            self._open_logs()
+        self._write_lf("# DoIP %s:%d, tester %04X, gateway %04X\n" % (
+            self.target_ip, self.target_port, self.doip.source_address, self.doip.entity_address))
+        self.connectionStatus = True
+        self.last_error = ""
+        self._reconnect = bool(options.configuration.get("doip_auto_reconnect", False))
+        return True
 
     def disconnect(self):
         self.doip.disconnect()
         self.connectionStatus = False
+        self._reconnect = False
 
     def close(self):
         self.disconnect()
@@ -59,65 +97,59 @@ class DoIPDevice:
     def connectionStat(self):
         return self.connectionStatus and self.doip.connection_status
 
+    def send_raw(self, command):
+        return "OK (ELM command ignored over DoIP)"
+
+    # ---- addresses -----------------------------------------------------------
     def set_target_address(self, address):
-        if isinstance(address, str):
-            address = address.strip()
-            if not address:
-                raise DoIPProtocolError("Target logical address must not be empty")
-            try:
-                address = int(address, 0) if address.lower().startswith("0x") else int(address, 10)
-            except ValueError as exc:
-                raise DoIPProtocolError("Invalid target logical address: %s" % address) from exc
-        address = int(address)
-        if not 0 <= address <= 0xFFFF:
+        """Logical address (number) of the ECU of the next requests, None if it has none."""
+        if address is not None and not 0 <= address <= 0xFFFF:
             raise DoIPProtocolError("Target logical address is out of range")
-        self.target_address = address
-        self.currentaddress = address
-        self.doip.target_address = address
+        self.target_address = self.doip.target_address = address
+        self.currentaddress = "" if address is None else "%04X" % address
+        self.currentprotocol = "can"  # a K-line scan changes it
+        self.startSession = ""
+        self.lastCMDtime = 0
+        self.rsp_cache = {}
+        self.response_timeout = DoIPConnection.RESPONSE_TIMEOUT
+        if options.cantimeout > 0:
+            self.set_can_timeout(options.cantimeout)
+        self._write_lf("# ECU %s\n" % (self.currentaddress or "-"))
 
-    def request(self, req, positive="", cache=True, serviceDelay="0"):
-        if not self.connectionStat():
-            raise DoIPProtocolError(_("Not connected to DoIP device"))
-        if self.target_address is None:
-            raise DoIPProtocolError(_("No DoIP ECU logical address is selected"))
-        try:
-            req_bytes = bytes.fromhex(str(req).replace(" ", ""))
-        except ValueError as exc:
-            raise DoIPProtocolError(_("Invalid hex request format: %s") % exc) from exc
-        response = self.doip.send_diagnostic_message(req_bytes)
-        return " ".join("%02X" % byte for byte in response)
-
-    def cmd(self, command, *args, **kwargs):
-        command = str(command).strip()
-        if command.upper().startswith("AT"):
-            raise DoIPProtocolError(_("ELM AT commands are not supported over DoIP"))
-        return self.request(command, *args, **kwargs)
-
-    def start_session_can(self, start_session):
-        try:
-            response = self.request(start_session, cache=False)
-        except DoIPProtocolError:
-            raise
-        response_bytes = bytes.fromhex(response) if response else b""
-        if response_bytes and response_bytes[0] == 0x50:
-            self.startSession = str(start_session)
-            return True
-        return False
+    def set_can_addr(self, addr, ecu, canline=0):
+        """An ECU on CAN, through the gateway: `addr` is its address in the database."""
+        self.set_target_address(ecu_database.get_logical_address("CAN", addr))
 
     def init_can(self):
-        if not self.connectionStat():
-            return False
-        return self.doip.routing_activated
+        return self.connectionStat()
 
-    def set_can_addr(self, addr, ecu=None, canline=0):
-        """Retain the selected DoIP logical address; CAN IDs are not DoIP addresses."""
-        self.currentaddress = self.target_address
+    def set_can_timeout(self, value):
+        # The gateway adds its own delays: never less than the default time
+        self.response_timeout = max(value / 1000.0, DoIPConnection.RESPONSE_TIMEOUT)
 
-    def set_doip_addr(self, address, ecu=None):
-        self.set_target_address(address)
+    def log_address(self):
+        return self.currentaddress
 
-    def init_iso(self):
-        raise DoIPProtocolError(_("K-line initialization is not supported over DoIP"))
+    def _log_ecu(self, command, result, errorstr):
+        self.log_request(command, result, errorstr)
 
-    def set_iso_addr(self, addr, ecu=None):
-        raise DoIPProtocolError(_("K-line addressing is not supported over DoIP"))
+    # ---- requests ------------------------------------------------------------
+    def _is_ready(self):
+        if self._reconnect and not self.connectionStat():
+            address, session = self.target_address, self.startSession
+            if self.connect():
+                self.set_target_address(address)
+                if session:
+                    self.startSession = session
+                    self._exchange(bytes.fromhex(session.replace(" ", "")))
+        return self.connectionStat() and self.target_address is not None
+
+    def _exchange(self, payload):
+        return self.doip.send_diagnostic_message(payload, self.response_timeout)
+
+    def _is_lost(self, exc):
+        return not self.doip.connection_status
+
+    # ---- CAN sniffer: there is no bus ------------------------------------------
+    def init_can_sniffer(self, filter_addr, br):
+        pass
