@@ -12,6 +12,7 @@ import serial
 from serial.tools import list_ports
 import socket
 import string
+import sys
 import time
 import re
 
@@ -42,11 +43,14 @@ dnat_ext = {}
 # on macOS due to IOKit restrictions and causes a SIGBUS.
 _usb_port_cache = None      # (port_path, descriptor, "USB", "online") or None
 _usb_serial_cache = set()   # /dev paths claimed by USB detection, used to suppress duplicates
+_usb_diag3_cache = False    # a USB-DIAG3 is plugged in
 
 
 def detect_usb_device():
     """Detect USB OBD device and cache the result. MUST be called from the main thread."""
-    global _usb_port_cache, _usb_serial_cache
+    global _usb_port_cache, _usb_serial_cache, _usb_diag3_cache
+    from ddt4all.core.usbdiag import usbdiag_device  # lazy import: avoids a circular import
+    _usb_diag3_cache = usbdiag_device.is_plugged()
     try:
         import usb.backend.libusb1
         backend = usb.backend.libusb1.get_backend()
@@ -136,6 +140,11 @@ def get_available_ports():
     ports = []
     # Track serial ports already listed via USB detection to avoid duplicates
     usb_serial_ports = set()
+
+    # It has no serial port. Windows is asked again every time: this does not use libusb
+    from ddt4all.core.usbdiag import usbdiag_device  # lazy import: avoids a circular import
+    if usbdiag_device.is_plugged() if sys.platform == "win32" else _usb_diag3_cache:
+        ports.append((usbdiag_device.PORT, usbdiag_device.DESCRIPTION, "USB", "online"))
 
     # Use USB device previously detected on the main thread by detect_usb_device().
     # libusb is not safe to call from background threads on macOS, so detection is
@@ -313,10 +322,8 @@ def reconnect_elm():
         return False
 
     if options.elm and getattr(options.elm, "is_j2534_device", False) is True:
-        from ddt4all.core.j2534.j2534_device import J2534Device  # lazy import: avoids a circular import
-
         options.elm.__del__()  # release the device before reopening it
-        device = J2534Device(options.port, options.port_speed, "J2534")
+        device = type(options.elm)(options.port, options.port_speed, options.elm.adapter_type)
         if device.connectionStatus:
             options.elm = device
             return True

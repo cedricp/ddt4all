@@ -2156,6 +2156,29 @@ msgstr "Podrazumevano"
 msgid "The language will change at the end of the scan."
 msgstr "Jezik će se promeniti na kraju skeniranja."
 
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 nije pronađen: da li je priključen?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3 zahteva WinUSB drajver: instalirajte ga pomoću programa Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "USB-DIAG3 ne može da se otvori, da li ga koristi drugi program?"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "USB-DIAG3 zahteva datoteku %(file)s iz programa DDT2000. Kopirajte je u: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Nema ispravnog firmvera za USB-DIAG3 u: %s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "USB-DIAG3 prima samo jednu CAN adresu istovremeno: izaberite onu koju želite da pratite"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "ECU na K liniji (KWP2000 / ISO8) još nisu podržani sa USB-DIAG3"
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

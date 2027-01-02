@@ -51,7 +51,8 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 | OBDLink EX | 500k / 1M / 2M | 115200 | 2 s | RTS/CTS | Professional | Tested and confirmed |
 | ELS27 | standard | 38400 | 4 s | None | Alternative | Good ELM327 equivalent |
 | ELS27 V5 | standard | 38400 | 4 s | None | Enhanced | CAN pins 12-13, PyRen / Renolink compatible |
-| DERLEK USB-DIAG2/3 | standard | 38400 | 4 s | None | Professional | Auto pin swap, STN/STPX support * |
+| DERLEK USB-DIAG2/3 (serial port) | standard | 38400 | 4 s | None | Professional | Auto pin swap, STN/STPX support * |
+| DERELEK USB-DIAG3 (USB `0DAA:109A`) | CAN 250k / 500k | N/A ** | 1 s | By DDT4All | Native USB | No serial port, CAN only, see [below](#derelek-usb-diag3-native-usb-can-only) * |
 | USB CAN | varies | 38400 | 5 s | None | Special | Automatic detection / fallback |
 | Tactrix OpenPort 2.0 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, 32-bit driver, tested |
 | GODIAG GD101 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, must be in J2534 mode, tested |
@@ -59,7 +60,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 
 > \* DERLEK USB-DIAG2/3 status: not checked on real hardware yet.
 >
-> \*\* J2534 interfaces have no serial baud rate: the CAN speed comes from the ECU file
+> \*\* J2534 interfaces and the native USB-DIAG3 have no serial baud rate: the CAN speed comes from the ECU file
 > or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows-can-only).
 
 ### Connection methods
@@ -113,6 +114,20 @@ driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101
 | `DDT4ALL_J2534_PADDING` | `1` | `0` sends unpadded ISO-TP frames |
 | `DDT4ALL_J2534_SAMPLE_POINT` | driver default | CAN sample point, in percent (ignored if the driver refuses it) |
 | `DDT4ALL_J2534_SJW` | driver default | Synchronization jump width, in percent (ignored if the driver refuses it) |
+
+### DERELEK USB-DIAG3 (native USB, CAN only)
+
+The genuine box (USB id `0DAA:109A`) has no serial port. When it is plugged in, the list of
+ports shows `USB-DIAG3`.
+
+- **Driver (Windows):** WinUSB, the one of DDT2000 or installed with [Zadig](https://zadig.akeo.ie/).
+  Not `libusbK`. On Linux and macOS, `libusb` is used.
+- **Firmware:** the box needs the one of DDT2000, which is not part of DDT4All. `DevDiagFirmware.xml`
+  is found in the DDT2000 folder of *Program Files*, or can be copied to the DDT4All folder. It is
+  loaded at each connection, and nothing is written permanently to the box.
+- K-line (KWP2000 / ISO8) ECUs are not supported, and the CAN sniffer needs an address.
+- The older USB-DIAG and USB-DIAG2 native boxes are not supported.
+- **Not tested on a real box yet**, only with an emulator: reports are welcome.
 
 ### DoIP diagnostics (Experimental not work `//fixme`)
 
@@ -303,6 +318,7 @@ a common interface (`request()`, `set_can_addr()`, `start_session_can()`, ...):
 |---------|---------------|-----------|
 | ELM327, VLinker, VGate, OBDLink, ELS27, DERLEK | `ELM` (`core/elm/elm.py`) | Serial / Bluetooth / WiFi, AT / ST commands |
 | J2534 PassThru | `J2534Device` (`core/j2534/j2534_device.py`), subclass of `ELM` | Vendor DLL through `ctypes`, ISO15765 |
+| DERELEK USB-DIAG3 (native USB) | `UsbDiag3Device` (`core/usbdiag/usbdiag_device.py`), subclass of `J2534Device` | WinUSB / libusb, ISO-TP done by DDT4All |
 | DoIP | `DoIPDevice` (`core/doip/doip_devices.py`) | TCP/IP, ISO 13400 |
 
 - `core/elm/` — ELM327 / adapter communication (`elm.py`, `device_manager.py`,

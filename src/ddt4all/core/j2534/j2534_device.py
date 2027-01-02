@@ -343,6 +343,8 @@ class J2534Device(elm_mod.ELM):
     """
 
     is_j2534_device = True
+    kline_message = options.N_("K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet")
+    open_lib = J2534Lib
 
     def __init__(self, portName, rate, adapter_type="J2534", maxspeed="No"):
         # Deliberately NOT calling ELM.__init__ (serial port + AT handshake).
@@ -369,7 +371,7 @@ class J2534Device(elm_mod.ELM):
         options.port_speed = rate
 
         try:
-            self.lib = J2534Lib(portName)
+            self.lib = self.open_lib(portName)
             self.lib.open()
         except J2534Error as exc:
             options.elm_failed = True
@@ -708,7 +710,7 @@ class J2534Device(elm_mod.ELM):
         if self._kline_warned:
             return
         self._kline_warned = True
-        message = _("K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet")
+        message = _(self.kline_message)
         print(message)
         try:
             options.main_window.logview.append("<font color=red>" + message + "</font>")

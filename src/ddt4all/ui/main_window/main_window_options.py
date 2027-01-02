@@ -13,6 +13,7 @@ from ddt4all.core.elm.device_manager import DeviceManager
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
+from ddt4all.core.usbdiag.usbdiag_device import PORT as USB_DIAG3
 from ddt4all.ui.main_window.j2534_tile import ADAPTER_J2534, J2534TileMixin, j2534_checker
 from ddt4all.ui.main_window.icons_paths import (
     ICON_BT,
@@ -646,7 +647,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             # Process events to update UI
             core.QCoreApplication.processEvents()
             
-            checker = j2534_checker if self._j2534_active() else elm.elm_checker
+            checker = j2534_checker if self._j2534_active() or port == USB_DIAG3 else elm.elm_checker
             res = checker(port, speed, self.adapter, self.logview, core.QCoreApplication)
             if not res:
                 error_msg = options.get_last_error()
@@ -723,7 +724,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
                 # Highlight potential OBD devices based on description first
                 desc_lower = desc.lower()
-                is_obd_device = any(keyword in desc_lower for keyword in ['elm327', 'elm', 'obd', 'vlinker', 'obdlink', 'els27', 'doip'])
+                is_obd_device = any(keyword in desc_lower for keyword in ['elm327', 'elm', 'obd', 'vlinker', 'obdlink', 'els27', 'doip', 'usb-diag'])
                 
                 # Set device type with realistic, distinctive colors
                 if is_obd_device:
@@ -748,7 +749,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 # Prioritize known OBD devices
                 for i in range(self.listview.count()):
                     item = self.listview.item(i)
-                    if any(device in item.text().upper() for device in ['ELM', 'OBD', 'VLINKER', 'OBDLINK']):
+                    if any(device in item.text().upper() for device in ['ELM', 'OBD', 'VLINKER', 'OBDLINK', 'USB-DIAG']):
                         self.listview.setCurrentItem(item)
                         break
                 else:

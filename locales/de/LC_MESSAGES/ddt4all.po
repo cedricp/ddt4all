@@ -2179,6 +2179,29 @@ msgstr "Standard"
 msgid "The language will change at the end of the scan."
 msgstr "Die Sprache wird nach dem Ende des Scans geändert."
 
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 nicht gefunden: Ist es angeschlossen?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "Das USB-DIAG3 benötigt den WinUSB-Treiber: Installieren Sie ihn mit Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "Das USB-DIAG3 kann nicht geöffnet werden. Wird es von einem anderen Programm verwendet?"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "Das USB-DIAG3 benötigt die Datei %(file)s von DDT2000. Kopieren Sie sie nach: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Keine gültige Firmware für das USB-DIAG3 in: %s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "Das USB-DIAG3 empfängt nur eine CAN-Adresse gleichzeitig: Wählen Sie die zu überwachende aus"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "K-Line-Steuergeräte (KWP2000 / ISO8) werden mit dem USB-DIAG3 noch nicht unterstützt"
+
 msgid "System Theme"
 msgstr "Systemdesign"
 

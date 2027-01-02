@@ -2158,6 +2158,29 @@ msgstr "Výchozí"
 msgid "The language will change at the end of the scan."
 msgstr "Jazyk se změní po dokončení skenování."
 
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 nenalezen: je připojen?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3 potřebuje ovladač WinUSB: nainstalujte jej pomocí Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "USB-DIAG3 nelze otevřít, nepoužívá jej jiný program?"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "USB-DIAG3 potřebuje soubor %(file)s z DDT2000. Zkopírujte jej do: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Žádný platný firmware pro USB-DIAG3 v: %s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "USB-DIAG3 přijímá vždy jen jednu adresu CAN: zvolte tu, kterou chcete sledovat"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "ECU na lince K (KWP2000 / ISO8) zatím nejsou u USB-DIAG3 podporovány"
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

@@ -23,6 +23,7 @@ from ddt4all.core.j2534.j2534_device import (
     J2534Lib,
     scan_j2534_devices,
 )
+from ddt4all.core.usbdiag.usbdiag_device import PORT, UsbDiag3Lib
 from ddt4all.ui.theme import set_item_background
 
 try:
@@ -73,11 +74,12 @@ class J2534ScanWorker(core.QThread):
 
 def j2534_checker(port, speed, adapter, logview, app):
     """Same signature as elm.elm_checker(), used by the dialog's check button.
-    `port` is the driver DLL path; speed/adapter are ignored."""
-    logview.append(_("Opening J2534 driver: ") + str(port))
+    `port` is the driver DLL path, or the USB-DIAG3; speed/adapter are ignored."""
+    if port != PORT:
+        logview.append(_("Opening J2534 driver: ") + str(port))
     app.processEvents()
     try:
-        lib = J2534Lib(port)
+        lib = UsbDiag3Lib() if port == PORT else J2534Lib(port)
         lib.open()
     except J2534Error as exc:
         options.last_error = str(exc)

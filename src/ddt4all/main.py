@@ -12,6 +12,7 @@ import ddt4all.core.ecu.ecu_database as ecu_db
 import ddt4all.core.elm.elm as elm
 from ddt4all.core.doip.doip_devices import DoIPDevice
 from ddt4all.core.j2534.j2534_device import J2534Device
+from ddt4all.core.usbdiag import usbdiag_device
 from ddt4all.file_manager import (
     get_config_dir,
     get_json_dir,
@@ -160,7 +161,9 @@ def main(argv=None) -> int:
             msgbox.exec_()
             continue
 
-        if pc.adapter.upper() == "DOIP":
+        if options.port == usbdiag_device.PORT:
+            options.elm = usbdiag_device.UsbDiag3Device(options.port, port_speed, pc.adapter)
+        elif pc.adapter.upper() == "DOIP":
             try:
                 target_ip, target_port = options.port.rsplit(":", 1)
                 options.elm = DoIPDevice(target_ip, int(target_port))
@@ -185,7 +188,9 @@ def main(argv=None) -> int:
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
             msgbox.setIcon(widgets.QMessageBox.Critical)
-            if pc.adapter.upper() == "DOIP":
+            if options.port == usbdiag_device.PORT:
+                msgbox.setText(last_error)
+            elif pc.adapter.upper() == "DOIP":
                 msgbox.setText(_("DoIP connection failed: ") + last_error)
             elif pc.adapter.upper() == "J2534":
                 msgbox.setText(_("J2534 connection failed: ") + last_error)

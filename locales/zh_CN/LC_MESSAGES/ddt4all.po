@@ -2120,6 +2120,29 @@ msgstr "默认"
 msgid "The language will change at the end of the scan."
 msgstr "语言将在扫描结束后更改。"
 
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "未找到 USB-DIAG3：是否已插入？"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3 需要 WinUSB 驱动程序：请使用 Zadig 安装"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "无法打开 USB-DIAG3，是否正被其他程序使用？"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "USB-DIAG3 需要 DDT2000 的文件 %(file)s。请将其复制到：%(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "以下文件中没有适用于 USB-DIAG3 的有效固件：%s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "USB-DIAG3 一次只能接收一个 CAN 地址：请选择要监视的地址"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "USB-DIAG3 暂不支持 K 线（KWP2000 / ISO8）ECU"
+
 msgid "System Theme"
 msgstr "系统主题"
 
