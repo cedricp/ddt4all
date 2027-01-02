@@ -1,4 +1,5 @@
 import argparse
+import os
 
 from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 from ddt4all.core.parameters.helpers import (
@@ -44,7 +45,8 @@ def cmd_parameters(args: argparse.Namespace) -> int:
         if not dbversion:
             print(_("No version given, the database was not created"))
             return 1
-        zipConvertXML(dbversion=dbversion)
+        folder = options.configuration.get("database_path", "") or os.path.dirname(options.ecus_dir) or "."
+        zipConvertXML(dbversion=dbversion, folder=folder)
 
     if args.convert:
         convertXML()

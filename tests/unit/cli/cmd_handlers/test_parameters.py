@@ -1,5 +1,6 @@
 import pytest
 import argparse
+import os
 
 from ddt4all.cli.cli_args_parser import build_parser
 from ddt4all.cli.cmd_handlers.parameters import cmd_parameters
@@ -54,7 +55,8 @@ def test_cmd_parameters_zipconvert_only(mocker):
 
     cmd_parameters(args)
 
-    mock_zip.assert_called_once_with(dbversion="v6")
+    expected_folder = options.configuration.get("database_path", "") or os.path.dirname(options.ecus_dir) or "."
+    mock_zip.assert_called_once_with(dbversion="v6", folder=expected_folder)
     mock_convert.assert_not_called()
     mock_dump.assert_not_called()
 
@@ -128,7 +130,8 @@ def test_cmd_parameters_all_flags(mocker):
 
     cmd_parameters(args)
 
-    mock_zip.assert_called_once_with(dbversion="v6")
+    expected_folder = options.configuration.get("database_path", "") or os.path.dirname(options.ecus_dir) or "."
+    mock_zip.assert_called_once_with(dbversion="v6", folder=expected_folder)
     mock_convert.assert_called_once_with()
     mock_dump.assert_called_once_with("v6")
 
@@ -148,7 +151,8 @@ def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, date, versio
         assert result == 1
         mock_zip.assert_not_called()
     else:
-        mock_zip.assert_called_once_with(dbversion=version)
+        expected_folder = options.configuration.get("database_path", "") or os.path.dirname(options.ecus_dir) or "."
+        mock_zip.assert_called_once_with(dbversion=version, folder=expected_folder)
 
 
 @pytest.mark.parametrize("answer, zipped, date, version", [
@@ -178,5 +182,6 @@ def test_version_is_asked_once_for_both(mocker):
     asked = mocker.patch("builtins.input", side_effect=["v7"])
     cmd_parameters(build_parser().parse_args(["parameters", "-z", "-d"]))
     assert asked.call_count == 1
-    mock_zip.assert_called_once_with(dbversion="v7")
+    expected_folder = options.configuration.get("database_path", "") or os.path.dirname(options.ecus_dir) or "."
+    mock_zip.assert_called_once_with(dbversion="v7", folder=expected_folder)
     mock_dump.assert_called_once_with("v7")
