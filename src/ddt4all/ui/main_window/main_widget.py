@@ -1011,18 +1011,26 @@ class MainWidget(widgets.QMainWindow):
 
     def scan_project(self, project):
         self.scanning = True
+        paramview = self.paramview
+        if paramview:
+            paramview.pause()
+        scanned = True
         try:
-            self.run_scan(project)
+            scanned = self.run_scan(project)
         finally:
             self.scanning = False
+            if paramview and paramview is self.paramview:
+                # Still the same ECU, but the adapter is now on the last scanned address
+                paramview.resume(scanned)
+                if scanned:
+                    self.show_screens()
             action, self.next_language = self.next_language, None
             if action:
                 self.change_language(action)
 
     def run_scan(self, project):
         if project == "ALL":
-            self.scan()
-            return
+            return self.scan()
         self.ecu_scan.clear()
         self.logview.append(_("Scanning CAN") + " -> " + project)
         self.ecu_scan.scan(self.progressstatus, self.infostatus, project)
@@ -1058,6 +1066,7 @@ class MainWidget(widgets.QMainWindow):
         
         # Try to restore last opened ECU after scan is complete
         self.restore_last_ecu()
+        return True
 
     def scan(self):
         msgBox = widgets.QMessageBox()
@@ -1084,7 +1093,7 @@ class MainWidget(widgets.QMainWindow):
         msgBox.exec_()
 
         if msgBox.clickedButton() == cancelbutton:
-            return
+            return False
 
         if msgBox.clickedButton() == canbutton:
             self.logview.append(_("Scanning CAN"))
@@ -1137,6 +1146,7 @@ class MainWidget(widgets.QMainWindow):
         
         # Try to restore last opened ECU after scan is complete
         self.restore_last_ecu()
+        return True
 
     def setConnected(self, on):
         if options.simulation_mode:
@@ -1406,6 +1416,7 @@ class MainWidget(widgets.QMainWindow):
 
         if self.paramview:
             uiscale_mem = self.paramview.uiscale
+            self.paramview.pause()
             self.paramview.setParent(None)
             self.paramview.close()
             self.paramview.destroy()
@@ -1420,6 +1431,10 @@ class MainWidget(widgets.QMainWindow):
 
         self.scrollview.setWidget(self.paramview)
 
+        self.show_screens()
+
+    def show_screens(self):
+        self.treeview_params.clear()
         screens = self.paramview.categories.keys()
         self.screennames = []
         for screen in screens:

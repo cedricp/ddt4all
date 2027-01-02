@@ -92,7 +92,7 @@ def test_language_menu_replaces_the_window_once(config, monkeypatch, qt):
     created = []
 
     class Window:
-        app = vehicles = next_language = None
+        app = vehicles = next_language = paramview = None
         scanning = False
         language_group = qt.QActionGroup(_app)
         replaced = closed = False

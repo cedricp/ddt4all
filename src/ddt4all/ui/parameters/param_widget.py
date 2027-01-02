@@ -65,6 +65,7 @@ class ParamWidget(widgets.QWidget):
         self.tester_timer.timeout.connect(self.tester_send)
         self.tester_timer.start()
         self.tester_presend_command = ""
+        self.tester_refused = []
         self.initXML()
         self.sliding = False
         self.mouseOldX = 0
@@ -101,7 +102,29 @@ class ParamWidget(widgets.QWidget):
         if options.auto_refresh:
             return
 
-        self.sendElm(self.tester_presend_command, True)
+        response = self.sendElm(self.tester_presend_command, True)
+        # Some ECUs refuse the one of their own file ("3E" on Sim32): try the other ones
+        refused = (response or "").replace(" ", "").upper()
+        if refused.startswith(("7F3E12", "7F3E13", "NR:12", "NR:13")):
+            if len(self.tester_refused) < 4:
+                self.tester_refused.append(self.tester_presend_command.replace(" ", "").upper())
+            self.tester_presend_command = next((command for command in ("3E01", "3E00", "3E")
+                                                if command not in self.tester_refused), self.tester_refused[0])
+
+    def pause(self):
+        """Send nothing by itself: the adapter is used for other ECUs."""
+        self.refresh_paused = self.timer.isActive()
+        self.timer.stop()
+        self.tester_timer.stop()
+
+    def resume(self, adapter_used):
+        """Continue after pause(), and connect again to this ECU if the adapter was used for other ones."""
+        if not adapter_used:
+            if self.refresh_paused:
+                self.timer.start(options.refreshrate)
+        elif not options.simulation_mode:
+            self.initELM()
+        self.tester_timer.start()
 
     def saveEcu(self, name=None):
         if not name:
@@ -555,6 +578,8 @@ class ParamWidget(widgets.QWidget):
         self.initELM()
 
     def initELM(self):
+        # The ECU can have left its session since the last connection: open it again
+        self.currentsession = ""
         connection_status = self.ecurequestsparser.connect_to_hardware(self.canline)
         if not connection_status:
             if self.ecurequestsparser.ecu_protocol.upper() in ("KWP2000", "ISO8"):
@@ -706,7 +731,7 @@ class ParamWidget(widgets.QWidget):
         reqk = self.ecurequestsparser.requests.keys()
         # KWP2000 (K-line) sessions time out after ~5 s idle too, so keep them alive as well
         if self.ecurequestsparser.ecu_protocol in ('CAN', 'KWP2000'):
-            self.tester_presend_command = '3E'
+            self.tester_presend_command = '3E01' if self.ecurequestsparser.ecu_protocol == 'CAN' else '3E'
             for k in reqk:
                 if "tester" in k.lower() and "present" in k.lower():
                     self.tester_presend_command = self.ecurequestsparser.requests[k].sentbytes
