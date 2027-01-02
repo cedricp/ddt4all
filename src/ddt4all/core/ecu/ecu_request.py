@@ -168,7 +168,8 @@ class EcuRequest:
         # "NR:33:..."), "WRONG RESPONSE", or the empty string of a silent ECU
         if not options.simulation_mode:
             expected = "%02X" % (int(request_stream[:2], 16) + 0x40)
-            if not elmstream.strip().upper().startswith(expected):
+            if (not elmstream.strip().upper().startswith(expected)
+                    or not self.is_reply_to(request_stream, elmstream)):
                 print(_("Request ECU Error"), elmstream)
                 return None
 
@@ -178,6 +179,14 @@ class EcuRequest:
             print(_("Decoded values"), values)
 
         return values
+
+    @staticmethod
+    def is_reply_to(request, reply):
+        """Reads and writes: the reply repeats the identifier of the request ("22 F1 8A" -> "62 F1 8A")"""
+        request, reply = (stream.replace(" ", "").upper() for stream in (request, reply))
+        digits = {"21": 2, "22": 4, "2E": 4, "3B": 2}.get(request[:2], 0)
+        identifier = reply[2:2 + digits]
+        return request[2:2 + digits].startswith(identifier)
 
     def get_data_inputs(self):
         return self.sendbyte_dataitems.keys()

@@ -449,6 +449,8 @@ class ELM:
     lastCMDtime = 0  # time when last command was sent to bus
     lastIOtime = 0  # time of the last exchange with the adapter (never reset by init_can & co)
     portTimeout = 5  # timeout of port (com or tcp)
+    lateCommands = ()  # commands which timed out, their replies can still arrive
+    waitLateReply = False  # the last command timed out: wait for its reply before the next command
     elmTimeout = 0  # timeout set by ATST
 
     # error counters
@@ -1565,8 +1567,37 @@ class ELM:
             else:
                 return "WRONG RESPONSE"
 
+    def drop_late_reply(self):
+        """The reply of a command which timed out would be taken for the one of the next command"""
+        if not self.waitLateReply or options.simulation_mode:
+            return
+        self.waitLateReply = False
+        reply = self.port.expect('>', self.portTimeout)
+        if '>' in reply:
+            self.lateCommands = ()
+            self.log_late_reply(reply)
+
+    def is_late_reply(self, command, reply):
+        """Recognize the reply of a previous command: it begins with the echo of this command"""
+        if not self.lateCommands or '>' not in reply:
+            return False
+        lines = [line.replace(' ', '').strip('>\r') for line in reply.split('\n')]
+        if command.replace(' ', '') in lines:
+            return False
+        for i, late in enumerate(self.lateCommands):
+            if late.replace(' ', '') in lines:
+                self.lateCommands = self.lateCommands[i + 1:]
+                return True
+        return False
+
+    def log_late_reply(self, reply):
+        if self.lf != 0:
+            self.lf.write("# Late reply ignored: " + format_answer("", reply) + "\n")
+            self.lf.flush()
+
     def send_raw(self, command, until='>'):
         command = command.upper()
+        self.drop_late_reply()
         tb = options.dtt4all_time()  # start time
         # save command to log
         if self.lf != 0:
@@ -1577,17 +1608,29 @@ class ELM:
         if not options.simulation_mode:
             self.port.write(str(command + "\r").encode("utf-8"))  # send command
         # receive and parse responce
+        waiting_since = tb
         while True:
             tc = options.dtt4all_time()
             if options.simulation_mode:
                 break
             self.buff = self.port.expect(until, self.portTimeout)
             tc = options.dtt4all_time()
-            if (tc - tb) > self.portTimeout and "TIMEOUT" not in self.buff:
+            if self.is_late_reply(command, self.buff):
+                self.log_late_reply(self.buff)
+                waiting_since = tc
+                continue
+            if (tc - waiting_since) > self.portTimeout and "TIMEOUT" not in self.buff:
                 self.buff += "TIMEOUT"
             if "TIMEOUT" in self.buff:
                 self.error_timeout += 1
+                if until == '>' and '>' not in self.buff:
+                    # Wait only once, not before every command of a disconnected adapter
+                    self.waitLateReply = not self.lateCommands
+                    self.lateCommands = (*self.lateCommands, command)[-20:]
                 break
+            if self.lateCommands and '>' in self.buff:
+                # The replies arrive in order: only the one of the same command can still be late
+                self.lateCommands = (command,) if command in self.lateCommands else ()
             if command in self.buff:
                 break
             # ELM prompt received — adapter is done responding even if echo was off
