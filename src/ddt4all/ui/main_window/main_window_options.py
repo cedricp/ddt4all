@@ -521,10 +521,23 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
     def show_database(self):
         path = options.configuration.get("database_path", "")
-        self.databaseinput.setText(os.path.normpath(path) if path else _("Automatic"))
+        if path:
+            database_missing = findDatabase(path) is None
+            if database_missing:
+                options.configuration["database_path"] = ""
+                options.save_config()
+                path = ""
+        else:
+            database_missing = False
+        if database_missing:
+            self.databaseinput.setText(_("No database found"))
+            self.databaseinput.setStyleSheet("color: red;")
+        else:
+            self.databaseinput.setText(os.path.normpath(path) if path else _("Automatic"))
+            self.databaseinput.setStyleSheet("")
         self.databaseinput.setCursorPosition(0)
         self.databaseinput.setToolTip(self.databaseinput.text())
-        self.databaseerror.setVisible(bool(path) and findDatabase(path) is None)
+        self.databaseerror.setVisible(False)
         # The database is not loaded yet, only its version is read
         self.setWindowTitle(get_window_title(get_database_info(getZipVersion(), getXmlVersion())))
 
