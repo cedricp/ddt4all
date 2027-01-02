@@ -146,8 +146,10 @@ class DoIPConnection:
                     connection.close()
                     continue
                 sockets.append(connection)
-            if broadcast and sockets:
-                # The vehicles also announce themselves there when the cable is plugged in
+            asked = bool(sockets)
+            if broadcast:
+                # The vehicles also announce themselves there when the cable is plugged in, even if
+                # the system refuses to send the request
                 connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
                 try:
                     connection.bind(("", int(target_port)))
@@ -175,6 +177,8 @@ class DoIPConnection:
                         continue
                     # The same one can answer from several addresses
                     vehicles.setdefault(payload[:31], vehicle)
+            if not vehicles and not asked and error is not None:
+                raise error
         finally:
             for connection in sockets:
                 connection.close()

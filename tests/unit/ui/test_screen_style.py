@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFontMetrics
 import PyQt5.QtWidgets as widgets
 import pytest
@@ -112,7 +113,9 @@ def test_labels_with_several_lines_are_not_cut(qapp):
     text = "Tires real circumference"
     metrics = QFontMetrics(font)
     width, line = metrics.width("circumference") + 4, metrics.height()
-    two_lines = line + metrics.lineSpacing()  # some fonts have a space between the lines
+    # Some fonts have a space between the lines, or a height which is rounded
+    two_lines = metrics.boundingRect(0, 0, width, 10000, Qt.TextWordWrap, text).height()
+    assert two_lines > line * 1.5
     assert fitLabelFont(font, text, width, two_lines).pixelSize() == font.pixelSize()
     smaller = fitLabelFont(font, text, width, two_lines - 4)
     assert font.pixelSize() * 0.7 - 1 <= smaller.pixelSize() < font.pixelSize()

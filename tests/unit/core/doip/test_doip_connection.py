@@ -1,7 +1,6 @@
 """The DoIP adapter against a vehicle on this computer, through its real sockets."""
 import socket
 import struct
-import sys
 import threading
 import time
 
@@ -347,9 +346,9 @@ def test_discovery_gives_the_vin_and_the_gateway():
                          "eid": "000102030405", "gid": "060708090A0B"}]
 
 
-def test_vehicle_which_announces_itself(monkeypatch):
-    # macOS refuses a broadcast from the loopback address
-    local_address = "" if sys.platform == "darwin" else "127.0.0.1"
+@pytest.mark.parametrize("local_address", ["127.0.0.1", "192.0.2.1"])
+def test_vehicle_which_announces_itself(monkeypatch, local_address):
+    # Not an address of this computer: the request can not be sent
     monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: [local_address]))
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as free:
         free.bind(("127.0.0.1", 0))
@@ -367,6 +366,12 @@ def test_vehicle_which_announces_itself(monkeypatch):
         vehicles = DoIPConnection.discover("255.255.255.255", port, timeout=0.8)
         sender.join()
     assert [found["vin"] for found in vehicles] == ["VF1TEST0000000000"]
+
+
+def test_search_which_can_not_be_sent_is_an_error(monkeypatch):
+    monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: ["192.0.2.1"]))
+    with pytest.raises(OSError):
+        DoIPConnection.discover(timeout=0.1)
 
 
 def test_vehicle_with_several_addresses_is_found_once(monkeypatch):

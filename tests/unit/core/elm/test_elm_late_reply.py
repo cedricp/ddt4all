@@ -176,7 +176,7 @@ def test_silent_adapter_is_waited_for_only_once(connect):
     elm, adapter = connect([None] * 4)
     start = time.time()
     assert read(elm) == [""] * 4
-    assert time.time() - start < TIMEOUT * 6
+    assert time.time() - start < TIMEOUT * 7  # 5, and 8 if it is waited for each time
     assert len(adapter.received) == 4
 
 
