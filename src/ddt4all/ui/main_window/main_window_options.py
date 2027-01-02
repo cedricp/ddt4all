@@ -530,15 +530,25 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
     def show_firmware(self):
         path = options.configuration.get("firmware_path", "")
-        firmware_missing = bool(path) and not os.path.isfile(
-            os.path.join(path, "DevDiagFirmware.xml")
-        )
-        if firmware_missing:
-            # The configured folder does not contain DevDiagFirmware.xml:
-            # fall back to automatic and show the error.
-            options.configuration["firmware_path"] = ""
-            options.save_config()
-            path = ""
+        if path:
+            firmware_missing = not os.path.isfile(
+                os.path.join(path, "DevDiagFirmware.xml")
+            )
+            if firmware_missing:
+                # The configured folder does not contain DevDiagFirmware.xml:
+                # fall back to automatic and show the error.
+                options.configuration["firmware_path"] = ""
+                options.save_config()
+                path = ""
+        else:
+            # Automatic mode: check if the file exists in any of the search locations.
+            from ddt4all.core.usbdiag.usbdiag_device import (
+                FIRMWARE_FILE,
+                firmware_folders,
+            )
+            firmware_missing = not any(
+                (folder / FIRMWARE_FILE).is_file() for folder in firmware_folders()
+            )
         self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
         self.firmwareinput.setCursorPosition(0)
         self.firmwareinput.setToolTip(self.firmwareinput.text())
