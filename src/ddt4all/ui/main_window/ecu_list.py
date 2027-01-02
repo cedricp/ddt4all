@@ -35,6 +35,7 @@ class EcuList(widgets.QWidget):
         self.ecuscan = ecuscan  # Store reference to ecuscan
         self.ecu_map = {}
         self.vehicles = vehicles
+        self.restore_ecu = True  # open the last ECU when the program starts
 
         # Create a proxy model for search/filter functionality
         self.vehicle_proxy_model = QSortFilterProxyModel(self.vehicle_combo)
@@ -395,7 +396,7 @@ class EcuList(widgets.QWidget):
         
         # Auto-select the last opened ECU
         last_ecu = options.get_last_opened_ecu()
-        if not last_ecu:
+        if not last_ecu or not self.restore_ecu:
             return
         
         # Extract ECU name from formatted name like "[ Audio ] ULC_gen4_v1.4"

@@ -30,6 +30,17 @@ def isWritable(path):
     except Exception:
         return False
 
+def languages():
+    """Names and codes of the languages; the default one shows the language of the system."""
+    system = next(name for name, code in options.lang_list.items() if code == options.system_language())
+    return [(_("Default") + " (%s)" % system if code == options.DEFAULT_LANGUAGE else name, code)
+            for name, code in options.lang_list.items()]
+
+
+def is_configured_language(code):
+    return code.split("_")[0] == str(options.configuration["lang"]).split("_")[0]
+
+
 _following_system = False
 _default_dark = None
 

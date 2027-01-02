@@ -27,6 +27,8 @@ from ddt4all.ui.main_window.icons_paths import (
     ICON_WIFI,
 )
 from ddt4all.ui.main_window.utils import (
+    is_configured_language,
+    languages,
     get_database_info,
     get_window_title,
     set_theme_style,
@@ -197,13 +199,9 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         langlabels = widgets.QLabel(_("Interface language"))
         langlayout.addWidget(langlabels)
         langlayout.addWidget(self.langcombo)
-        system = options.system_language()
-        for name, code in options.lang_list.items():
-            if code == options.DEFAULT_LANGUAGE:
-                # Show which one it is
-                name = _("Default") + " (%s)" % next(n for n, c in options.lang_list.items() if c == system)
+        for name, code in languages():
             self.langcombo.addItem(name, code)
-            if code.split("_")[0] == str(options.configuration["lang"]).split("_")[0]:
+            if is_configured_language(code):
                 self.langcombo.setCurrentIndex(self.langcombo.count() - 1)
         
         # Connect to real-time language switching

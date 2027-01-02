@@ -36,6 +36,7 @@ class ParamWidget(widgets.QWidget):
         self.defaultdiagsessioncommand = "10C0"
         self.setFocusPolicy(core.Qt.ClickFocus)
         self.sds = {}
+        self.default_session = ""
         self.canline = canline
         self.currentsession = ""
         self.layoutdict = None
@@ -75,6 +76,18 @@ class ParamWidget(widgets.QWidget):
         self.record_keys = {}
         self.record_time = time.time()
         self.infobox = None
+
+    def move_to(self, window):
+        """Show this ECU in another main window, as it is: nothing is sent to the car."""
+        self.scrollarea = window.scrollview
+        self.logview = window.logview
+        self.main_protocol_status = window.protocolstatus
+        self.infobox = window.infostatus
+        # Name of the default session in the language of the window
+        old_name, self.default_session = self.default_session, _("After sales (default)") + " [10C0]"
+        self.sds = {self.default_session if name == old_name else name: request
+                    for name, request in self.sds.items()}
+        window.scrollview.setWidget(self)
 
     def set_soft_fc(self, b):
         if options.elm is not None:
@@ -528,9 +541,8 @@ class ParamWidget(widgets.QWidget):
     def send_manual_cmd(self):
         diagmode = self.diagsession.currentText()
         if diagmode:
-            sds = diagmode
-            if sds != u'None':
-                rq = self.request_editor_sds[sds]
+            rq = self.request_editor_sds[diagmode]
+            if rq:
                 self.sendElm(rq)
 
         command = self.input.text()
@@ -654,9 +666,9 @@ class ParamWidget(widgets.QWidget):
 
         self.defaultdiagsessioncommand = "10C0"
 
-        default_session = _("After sales (default)") + " [10C0]"
-        options.main_window.sdscombo.addItem(default_session)
-        self.sds[default_session] = "10C0"
+        self.default_session = _("After sales (default)") + " [10C0]"
+        options.main_window.sdscombo.addItem(self.default_session)
+        self.sds[self.default_session] = "10C0"
 
         # Init startDiagnosticSession combo
         for reqname, request in self.ecurequestsparser.requests.items():

@@ -76,18 +76,12 @@ except ImportError:                        # ddt4all legacy (2.x / 3.0.x)
 _ = options.translator('ddt4all') if hasattr(options, 'translator') \
     else (lambda text: text)
 
-#: ELM connection state, as translatable literals (the adapter returns the
-#: technical value, the GUI owns the wording).
-ELM_LABELS = {
-    True: _("ELM connected"),
-    False: _("ELM not connected"),
-}
-
-#: Origin of the macro folder, as translatable literals.
-MACRO_DIR_LABELS = {
-    'installed': _("installed copy (cmd_macros_lib/macros)"),
-    'custom': _("manually chosen folder"),
-}
+def macro_dir_label(origin):
+    """Translated label of a macro folder origin."""
+    return {
+        'installed': _("installed copy (cmd_macros_lib/macros)"),
+        'custom': _("manually chosen folder"),
+    }.get(origin, origin or _("(none)"))
 
 
 def addressing_label(book):
@@ -549,12 +543,12 @@ class MacroRunnerDialog(gui.QDialog):
         return journal
 
     def origin_label(self, origin):
-        """Translated label of a macro folder origin (see MACRO_DIR_LABELS)."""
-        return MACRO_DIR_LABELS.get(origin, origin or _("(none)"))
+        """Translated label of a macro folder origin ."""
+        return macro_dir_label(origin)
 
     def elm_label(self):
-        """Translated ELM connection label (see ELM_LABELS)."""
-        return ELM_LABELS[self.ctx.elm is not None]
+        """Translated ELM connection label."""
+        return _("ELM connected") if self.ctx.elm is not None else _("ELM not connected")
 
     def addressing_label(self):
         """Translated **effective** addressing source (see module function)."""

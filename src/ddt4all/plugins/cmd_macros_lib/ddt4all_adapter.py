@@ -174,7 +174,7 @@ class Ddt4allContext(object):
 
 
 #: Readable label of each possible origin. The **translatable** wording lives
-#: in ``cmd_ui.MACRO_DIR_LABELS`` (only literals can be extracted by gettext);
+#: in ``cmd_ui.macro_dir_label`` (only literals can be extracted by gettext);
 #: this mapping is the plain English fallback for non-GUI callers.
 MACRO_DIR_ORIGINS = {
     'installed': 'installed copy (cmd_macros_lib/macros)',
