@@ -41,7 +41,8 @@ def test_an_installed_font_is_used(installed, system, name, expected):
     installed(system)
     family, factor = fonts.screen_font(name)
     assert family == expected
-    assert 0.5 < factor <= 1
+    # Small without a screen: the characters of its only font are very wide
+    assert 0.4 < factor <= 1
 
 
 def test_without_any_known_font(installed):

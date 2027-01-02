@@ -1,6 +1,7 @@
 """The DoIP adapter against a vehicle on this computer, through its real sockets."""
 import socket
 import struct
+import sys
 import threading
 import time
 
@@ -347,7 +348,9 @@ def test_discovery_gives_the_vin_and_the_gateway():
 
 
 def test_vehicle_which_announces_itself(monkeypatch):
-    monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: ["127.0.0.1"]))
+    # macOS refuses a broadcast from the loopback address
+    local_address = "" if sys.platform == "darwin" else "127.0.0.1"
+    monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: [local_address]))
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as free:
         free.bind(("127.0.0.1", 0))
         port = free.getsockname()[1]

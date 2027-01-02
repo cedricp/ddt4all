@@ -1,5 +1,6 @@
 import gettext
 import re
+import time
 from pathlib import Path
 
 import PyQt5.QtWidgets as widgets
@@ -44,6 +45,10 @@ def test_text_stays_in_the_middle_of_a_wide_window(qapp):
 
     view.resize(500, 500)
     assert view.viewport().x() < 10
+    # Qt finishes the layout of a long text a few milliseconds later
+    deadline = time.monotonic() + 5
+    while view.horizontalScrollBar().maximum() and time.monotonic() < deadline:
+        qapp.processEvents()
     assert view.horizontalScrollBar().maximum() == 0
 
 

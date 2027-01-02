@@ -112,8 +112,9 @@ def test_labels_with_several_lines_are_not_cut(qapp):
     text = "Tires real circumference"
     metrics = QFontMetrics(font)
     width, line = metrics.width("circumference") + 4, metrics.height()
-    assert fitLabelFont(font, text, width, line * 2).pixelSize() == font.pixelSize()
-    smaller = fitLabelFont(font, text, width, line * 2 - 4)
+    two_lines = line + metrics.lineSpacing()  # some fonts have a space between the lines
+    assert fitLabelFont(font, text, width, two_lines).pixelSize() == font.pixelSize()
+    smaller = fitLabelFont(font, text, width, two_lines - 4)
     assert font.pixelSize() * 0.7 - 1 <= smaller.pixelSize() < font.pixelSize()
     # Readable rather than small and cut anyway
     assert fitLabelFont(font, text * 20, width, line).pixelSize() == font.pixelSize()
