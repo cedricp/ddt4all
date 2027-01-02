@@ -142,6 +142,7 @@ def test_cmd_parameters_all_flags(mocker):
 ])
 def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, date, version):
     mocker.patch("ddt4all.cli.cmd_handlers.parameters.getXmlVersion", return_value=date)
+    mocker.patch("ddt4all.cli.cmd_handlers.parameters.getZipVersion", return_value="v6" if version else None)
     mock_zip = mocker.patch("ddt4all.cli.cmd_handlers.parameters.zipConvertXML")
     mocker.patch("builtins.input", side_effect=[answer])
 
