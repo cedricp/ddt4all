@@ -1,4 +1,5 @@
 import datetime
+import html
 import json
 import os
 import time
@@ -9,6 +10,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
+from ddt4all.core.ecu.device_faults import CLEAR_REQUESTS, device_requests, read_device_faults
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.elm.elm import reconnect_elm
 from ddt4all.core.parameters.helpers import dumpXML, getScreens
@@ -251,7 +253,11 @@ class ParamWidget(widgets.QWidget):
 
         button_dict = {}
         button_dict['text'] = "Newbutton"
-        button_dict['uniquename'] = "Newbutton_0"
+        names = [button['uniquename'] for button in self.layoutdict['screens'][self.current_screen]['buttons']]
+        number = 0
+        while "Newbutton_%i" % number in names:
+            number += 1
+        button_dict['uniquename'] = "Newbutton_%i" % number
         button_dict['color'] = "rgb(200,200,200)"
         button_dict['width'] = 3000
         button_dict['rect'] = {'width': 4000, 'height': 400, 'top': posy, 'left': posx}
@@ -286,73 +292,34 @@ class ParamWidget(widgets.QWidget):
         self.reinitScreen()
 
     def changeLabelColor(self):
-        if self.currentwidget is None:
+        if not isinstance(self.currentwidget, LabelWidget) or not self.currentwidget.jsondata:
             return
 
-        if isinstance(self.currentwidget, LabelWidget):
-            colordialog = widgets.QColorDialog()
-            color = colordialog.getColor()
-            if color.isValid():
-                self.currentwidget.jsondata['color'] = "rgb(%i,%i,%i)" % (color.red(), color.green(), color.blue())
-
-        self.reinitScreen()
+        label = self.currentwidget.jsondata
+        color = widgets.QColorDialog.getColor(self.currentwidget.palette().color(gui.QPalette.Window), self)
+        if color.isValid():
+            label['color'] = "rgb(%i,%i,%i)" % (color.red(), color.green(), color.blue())
+            self.reinitScreen()
 
     def renameLabel(self):
-        if self.currentwidget is None:
+        if not isinstance(self.currentwidget, LabelWidget) or not self.currentwidget.jsondata:
             return
 
-        if isinstance(self.currentwidget, LabelWidget):
-            for label in self.layoutdict['screens'][self.current_screen]['labels']:
-                txt = label['text']
-                if txt == self.currentwidget.text():
-                    nln = widgets.QInputDialog.getText(self, 'DDT4All', _('Enter label name'))
-                    if not nln[1]:
-                        return
-                    newlabelname = nln[0]
-                    label['text'] = newlabelname
-                    break
-
-        self.reinitScreen()
+        label = self.currentwidget.jsondata
+        name, accepted = widgets.QInputDialog.getText(self, 'DDT4All', _('Enter label name'), text=label['text'])
+        if accepted:
+            label['text'] = name
+            self.reinitScreen()
 
     def removeElement(self):
-        if self.currentwidget is None:
+        element = getattr(self.currentwidget, 'jsondata', None)
+        if not element:
             return
 
-        if isinstance(self.currentwidget, LabelWidget):
-            count = 0
-            for label in self.layoutdict['screens'][self.current_screen]['labels']:
-                txt = label['text']
-                if txt == self.currentwidget.text():
-                    self.layoutdict['screens'][self.current_screen]['labels'].pop(count)
-                    break
-                count += 1
-
-        if isinstance(self.currentwidget, InputWidget):
-            count = 0
-            for inp in self.layoutdict['screens'][self.current_screen]['inputs']:
-                txt = inp['text']
-                if txt == self.currentwidget.qlabel.text():
-                    self.layoutdict['screens'][self.current_screen]['inputs'].pop(count)
-                    break
-                count += 1
-
-        if isinstance(self.currentwidget, DisplayWidget):
-            count = 0
-            for display in self.layoutdict['screens'][self.current_screen]['displays']:
-                txt = display['text']
-                if txt == self.currentwidget.qlabel.text():
-                    self.layoutdict['screens'][self.current_screen]['displays'].pop(count)
-                    break
-                count += 1
-
-        if isinstance(self.currentwidget, ButtonRequest):
-            count = 0
-            for button in self.layoutdict['screens'][self.current_screen]['buttons']:
-                txt = button['uniquename']
-                if txt == self.currentwidget.uniquename:
-                    self.layoutdict['screens'][self.current_screen]['buttons'].pop(count)
-                    break
-                count += 1
+        screen = self.layoutdict['screens'][self.current_screen]
+        for section in ('labels', 'inputs', 'displays', 'buttons'):
+            # This one, and not another one with the same text
+            screen[section][:] = [other for other in screen[section] if other is not element]
 
         self.reinitScreen()
 
@@ -360,52 +327,42 @@ class ParamWidget(widgets.QWidget):
         if options.simulation_mode and options.mode_edit:
             self.currentwidget = None
             widget = widgets.QApplication.widgetAt(gui.QCursor.pos())
-
-            found = False
-            while widget.parent():
-                if "ismovable" in dir(widget):
-                    found = True
-                    break
+            # The element of the screen which holds this widget
+            while widget is not None and not getattr(widget, 'ismovable', False):
                 widget = widget.parent()
 
             if event.button() == core.Qt.RightButton:
                 self.currentwidget = widget
                 popmenu = widgets.QMenu(self)
-                addbuttonaction = widgets.QAction(_("Add button"), popmenu)
-                addlabelaction = widgets.QAction(_("Add label"), popmenu)
+                commands = {popmenu.addAction(_("Add button")): self.addButton,
+                            popmenu.addAction(_("Add label")): self.addLabel}
 
-                popmenu.addAction(addbuttonaction)
-                popmenu.addAction(addlabelaction)
-                addbuttonaction.triggered.connect(self.addButton)
-                addlabelaction.triggered.connect(self.addLabel)
+                if self.parser == 'json':
+                    if isinstance(widget, LabelWidget):
+                        commands[popmenu.addAction(_("Rename label"))] = self.renameLabel
+                        commands[popmenu.addAction(_("Change color"))] = self.changeLabelColor
+                    if widget is not None:
+                        popmenu.addSeparator()
+                        commands[popmenu.addAction(_("Remove element"))] = self.removeElement
 
-                if isinstance(widget, LabelWidget):
-                    renamelabelaction = widgets.QAction(_("Rename label"), popmenu)
-                    changecoloraction = widgets.QAction(_("Change color"), popmenu)
-                    popmenu.addAction(renamelabelaction)
-                    popmenu.addAction(changecoloraction)
-                    renamelabelaction.triggered.connect(self.renameLabel)
-                    changecoloraction.triggered.connect(self.changeLabelColor)
-                if found:
-                    removeaction = widgets.QAction(_("Remove element"), popmenu)
-                    popmenu.addSeparator()
-                    popmenu.addAction(removeaction)
-                    removeaction.triggered.connect(self.removeElement)
-
-                popmenu.exec_(gui.QCursor.pos())
+                command = commands.get(popmenu.exec_(gui.QCursor.pos()))
+                popmenu.deleteLater()
+                if command:
+                    # Once this event is finished: the screen which receives it is drawn again
+                    core.QTimer.singleShot(0, command)
 
             if event.button() == core.Qt.LeftButton:
-                if not found or widget == self.panel:
-                    for mv in self.movingwidgets:
-                        mv.toggle_selected(False)
-                    self.movingwidgets = []
-                    return
-
                 self.mouseOldX = event.globalX()
                 self.mouseOldY = event.globalY()
                 if widget not in self.movingwidgets:
-                    self.movingwidgets.append(widget)
-                widget.toggle_selected(True)
+                    # Ctrl to select several elements
+                    if widget is None or not event.modifiers() & core.Qt.ControlModifier:
+                        for mv in self.movingwidgets:
+                            mv.toggle_selected(False)
+                        self.movingwidgets = []
+                    if widget is not None:
+                        self.movingwidgets.append(widget)
+                        widget.toggle_selected(True)
         else:
             if event.button() == core.Qt.LeftButton:
                 self.sliding = True
@@ -423,7 +380,8 @@ class ParamWidget(widgets.QWidget):
 
     def mouseMoveEvent(self, event):
         if options.simulation_mode and options.mode_edit:
-            if len(self.movingwidgets):
+            # Some widgets also receive the moves without any button pressed
+            if len(self.movingwidgets) and event.buttons() & core.Qt.LeftButton:
                 sizemodifier = widgets.QApplication.keyboardModifiers() == core.Qt.ControlModifier
                 ratiomodifier = widgets.QApplication.keyboardModifiers() == core.Qt.ShiftModifier
                 mouseX = event.globalX() - self.mouseOldX
@@ -485,15 +443,19 @@ class ParamWidget(widgets.QWidget):
         self.updatelog = True
         if self.panel:
             self.layout.removeWidget(self.panel)
-            self.panel.setParent(None)
-            self.panel.close()
-            self.panel.destroy()
+            self.panel.hide()
+            # Not now: one of its elements can be receiving the event which changes the screen
+            self.panel.deleteLater()
+            self.panel = None
+        self.movingwidgets = []
+        self.currentwidget = None
 
         if not screen:
             return False
 
         scr_init = self.initScreen(screen)
-        self.layout.addWidget(self.panel)
+        if self.panel:
+            self.layout.addWidget(self.panel)
         return scr_init
 
     def command_editor(self):
@@ -968,11 +930,11 @@ class ParamWidget(widgets.QWidget):
                 # Empty in most of the converted databases
                 messages = [message for message in qbutton.messages if message]
                 if messages:
-                    self.button_messages[qbutton.butname] = messages
+                    self.button_messages[qbutton.uniquename] = messages
 
                 if 'send' in button:
                     sendlist = button['send']
-                    self.button_requests[qbutton.butname] = sendlist
+                    self.button_requests[qbutton.uniquename] = sendlist
 
                 qbutton.clicked.connect(lambda state, btn=qbutton.uniquename: self.buttonClicked(btn))
 
@@ -1395,6 +1357,9 @@ class ParamWidget(widgets.QWidget):
             request = self.ecurequestsparser.requests["ReadDTCInformation.ReportDTC"]
         elif "ReadDTC" in self.ecurequestsparser.requests:
             request = self.ecurequestsparser.requests["ReadDTC"]
+        elif device_requests(self.ecurequestsparser):
+            self.read_device_dtc()
+            return
         else:
             self.logview.append(_("No ReadDTC request for that ECU"))
             return
@@ -1476,26 +1441,11 @@ class ParamWidget(widgets.QWidget):
             # Invalid hexadecimal response or malformed data, treat as no DTC - return silently
             print(_("DTC parsing error - response: ") + str(can_response))
             return
-        self.dtcdialog = widgets.QDialog(None)
-        # Set window icon and title
-        appIcon = gui.QIcon(PATH_PNG_ODB)
-        self.dtcdialog.setWindowIcon(appIcon)
-        self.dtcdialog.setWindowTitle(_("Diagnostic Trouble Codes"))
-        dtc_view = ThemeTextEdit()
-        dtc_view.setReadOnly(True)
-        layout = widgets.QVBoxLayout()
-        self.dtcdialog.setLayout(layout)
-        clearbutton = widgets.QPushButton(_("Clear ALL DTC"))
-        layout.addWidget(clearbutton)
-        layout.addWidget(dtc_view)
-
-        clearbutton.clicked.connect(self.clearDTC)
-
-        html = '<h1 style="color:red">' + _('ECU trouble codes') + '</h1>'
+        content = '<h1 style="color:red">' + _('ECU trouble codes') + '</h1>'
 
         for dn in range(0, numberofdtc):
-            html += '<h2 style="color:orange">DTC #%i' % dn + "</h2>"
-            html += "<p>"
+            content += '<h2 style="color:orange">DTC #%i' % dn + "</h2>"
+            content += "<p>"
             for k in request.dataitems.keys():
                 # Filter out NDTC, not needed
                 if k == "NDTC" or k not in self.ecurequestsparser.data:
@@ -1510,13 +1460,55 @@ class ParamWidget(widgets.QWidget):
                 value = int('0x' + value_hex, 16)
 
                 if len(ecu_data.items) > 0 and value in ecu_data.lists:
-                    html += "<u>" + dataitem.name + "</u> : [" + str(value_hex) + "] " + ecu_data.lists[value] + "<br>"
+                    content += "<u>" + dataitem.name + "</u> : [" + str(value_hex) + "] " + ecu_data.lists[value] + "<br>"
                 else:
-                    html += "<u>" + dataitem.name + "</u> : " + str(value) + " [" + hex(value) + "]<br>"
-            html += "</p>"
+                    content += "<u>" + dataitem.name + "</u> : " + str(value) + " [" + hex(value) + "]<br>"
+            content += "</p>"
             can_response = can_response[shiftbytecount:]
 
-        dtc_view.setHtml(html)
+        self.show_dtc(content)
+
+    def read_device_dtc(self):
+        """ECU without a request for the DTCs: the devices of its file tell which data are faults"""
+        faults, complete = read_device_faults(self.ecurequestsparser, self.sendElm)
+        if not faults:
+            # Never tell that there is no fault if the ECU did not reply
+            msgbox = widgets.QMessageBox()
+            msgbox.setWindowIcon(gui.QIcon(PATH_PNG_ODB))
+            msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Information if complete else widgets.QMessageBox.Critical)
+            msgbox.setText(_("No DTC") if complete else _("Invalid response for ReadDTC command"))
+            msgbox.exec_()
+            return
+
+        content = '<h1 style="color:red">' + _('ECU trouble codes') + '</h1>'
+        for device, lines in faults:
+            content += '<h2 style="color:orange">' + html.escape(device.name)
+            if device.dtc:
+                content += " - DTC %i [%s]" % (device.dtc, hex(device.dtc))
+            content += "</h2><p>"
+            for name, text in lines:
+                content += "<u>" + html.escape(name) + "</u> : " + html.escape(text) + "<br>"
+            content += "</p>"
+        self.show_dtc(content, any(name in self.ecurequestsparser.requests for name in CLEAR_REQUESTS))
+
+    def show_dtc(self, content, can_clear=True):
+        self.dtcdialog = widgets.QDialog(None)
+        # Set window icon and title
+        appIcon = gui.QIcon(PATH_PNG_ODB)
+        self.dtcdialog.setWindowIcon(appIcon)
+        self.dtcdialog.setWindowTitle(_("Diagnostic Trouble Codes"))
+        dtc_view = ThemeTextEdit()
+        dtc_view.setReadOnly(True)
+        layout = widgets.QVBoxLayout()
+        self.dtcdialog.setLayout(layout)
+        if can_clear:
+            clearbutton = widgets.QPushButton(_("Clear ALL DTC"))
+            layout.addWidget(clearbutton)
+            clearbutton.clicked.connect(self.clearDTC)
+        layout.addWidget(dtc_view)
+
+        dtc_view.setHtml(content)
         self.dtcdialog.resize(640, 480)
         self.dtcdialog.exec_()
 

@@ -1,4 +1,5 @@
 import errno
+import gc
 import os
 from pathlib import Path
 import sys
@@ -95,6 +96,8 @@ def set_theme_style(app, name):
         # Windows/Linux: revert to 10pt for proper sizing
         StyleSheet = StyleSheet.replace("font-size: 14pt;", "font-size: 10pt;")
 
+    # Delete the closed screens now: Python could do it while Qt goes through all the widgets, and crash
+    gc.collect()
     widgets.QApplication.setPalette(theme.theme_palette(options.dark_mode))
     app.setStyleSheet(StyleSheet)
     options.configuration["theme"] = name

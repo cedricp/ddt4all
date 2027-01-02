@@ -2,8 +2,10 @@ import codecs
 import json
 import os
 from pathlib import Path
+import signal
 import sys
 
+import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
@@ -64,6 +66,23 @@ def load_this():
         exit(-1) # TODO raise ?
 
 
+def quit_on_ctrl_c(app):
+    """Close the application on Ctrl+C in the terminal: the KeyboardInterrupt in a Qt slot made it crash
+
+    Keep the returned timer: Python only handles the signals when some of its code runs
+    """
+    def close(*args):
+        # A second Ctrl+C stops it at once
+        signal.signal(signal.SIGINT, signal.SIG_DFL)
+        core.QTimer.singleShot(0, app.closeAllWindows)
+
+    signal.signal(signal.SIGINT, close)
+    timer = core.QTimer()
+    timer.timeout.connect(lambda: None)
+    timer.start(250)
+    return timer
+
+
 def main(argv=None) -> int:
 
     parser = build_parser()
@@ -105,6 +124,7 @@ def main(argv=None) -> int:
     app.setWindowIcon(gui.QIcon(":icons/obd.png"))
     button_translator = ButtonTranslator()
     app.installTranslator(button_translator)
+    ctrl_c_timer = quit_on_ctrl_c(app)  # noqa: F841
 
     try:
         with open(get_config_dir() / "config.json", "r", encoding="UTF-8") as f:
