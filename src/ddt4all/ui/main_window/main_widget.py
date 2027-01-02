@@ -77,7 +77,7 @@ class MainWidget(widgets.QMainWindow):
         self.replaced = False
         self.scanning = False
         self.next_language = None  # chosen during a scan, used after it
-        current_tab = previous.tabbedview.currentIndex() if previous else 1
+        current_tab = previous.tabbedview.currentIndex() if previous else 0
         self.setIcon()
         if previous:
             self.screenlogfile = previous.screenlogfile
