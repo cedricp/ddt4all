@@ -536,7 +536,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             )
             if firmware_missing:
                 # The configured folder does not contain DevDiagFirmware.xml:
-                # fall back to automatic and show the error.
+                # fall back to automatic and show the error in the text box.
                 options.configuration["firmware_path"] = ""
                 options.save_config()
                 path = ""
@@ -549,10 +549,13 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             firmware_missing = not any(
                 (folder / FIRMWARE_FILE).is_file() for folder in firmware_folders()
             )
-        self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
+        if firmware_missing:
+            self.firmwareinput.setText(_("No firmware found"))
+        else:
+            self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
         self.firmwareinput.setCursorPosition(0)
         self.firmwareinput.setToolTip(self.firmwareinput.text())
-        self.firmwareerror.setVisible(firmware_missing)
+        self.firmwareerror.setVisible(False)
 
     def _update_firmware_visibility(self):
         """Show the USB-DIAG3 firmware field only when the DERLEK adapter is selected."""
