@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 05:33+0100\n"
+"POT-Creation-Date: 2027-01-02 10:10+0100\n"
 "PO-Revision-Date: 2026-05-28 19:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Portuguese\n"
@@ -2343,15 +2343,6 @@ msgstr "Compressão ZIP concluída"
 msgid "No database found"
 msgstr "Nenhuma base de dados encontrada"
 
-msgid "Folder with DevDiagFirmware.xml"
-msgstr "Pasta com o DevDiagFirmware.xml"
-
-msgid "USB-DIAG3 firmware"
-msgstr "Firmware USB-DIAG3"
-
-msgid "No firmware found"
-msgstr "Nenhum firmware encontrado"
-
 msgid "Check documentation"
 msgstr "Consulte a documentação"
 
@@ -2453,6 +2444,15 @@ msgstr "Automático"
 
 msgid "ECU database"
 msgstr "Base de dados ECU"
+
+msgid "Folder with DevDiagFirmware.xml"
+msgstr "Pasta com o DevDiagFirmware.xml"
+
+msgid "USB-DIAG3 firmware"
+msgstr "Firmware USB-DIAG3"
+
+msgid "No firmware found"
+msgstr "Nenhum firmware encontrado"
 
 msgid "Port speed"
 msgstr "Velocidade da porta"
