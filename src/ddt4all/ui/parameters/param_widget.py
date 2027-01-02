@@ -12,6 +12,7 @@ import PyQt5.QtWidgets as widgets
 
 from ddt4all.core.ecu.device_faults import CLEAR_REQUESTS, device_requests, read_device_faults
 from ddt4all.core.ecu.ecu_file import EcuFile
+from ddt4all.core.ecu.more_dtc import read_more_dtcs
 from ddt4all.core.elm.elm import reconnect_elm
 from ddt4all.core.parameters.helpers import dumpXML, getScreens
 import ddt4all.options as options
@@ -1365,16 +1366,7 @@ class ParamWidget(widgets.QWidget):
             return
 
         shiftbytecount = request.shiftbytescount
-        bytestosend = list(map(''.join, zip(*[iter(request.sentbytes)] * 2)))
-
-        dtcread_command = ''.join(bytestosend)
-        can_response = self.sendElm(dtcread_command)
-
-        moredtcread_command = None
-        if 'MoreDTC' in request.sendbyte_dataitems:
-            moredtcfirstbyte = int(request.sendbyte_dataitems['MoreDTC'].firstbyte)
-            bytestosend[moredtcfirstbyte - 1] = "FF"
-            moredtcread_command = ''.join(str(bytestosend))
+        can_response = self.sendElm(request.sentbytes)
 
         if "RESPONSE" in can_response:
             msgbox = widgets.QMessageBox()
@@ -1411,19 +1403,6 @@ class ParamWidget(widgets.QWidget):
             msgbox.exec_()
             return
 
-        # Ask for more DTCs, allow only 50 iterations in case infinite loop
-        maxcount = 50
-        if moredtcread_command is not None:
-            while maxcount > 0:
-                more_can_response = self.sendElm(moredtcread_command)
-                more_can_response = more_can_response.split(' ')
-
-                if more_can_response[0].upper() == 'WRONG':
-                    break
-                # Append result to build one frame
-                can_response += more_can_response[2:]
-                maxcount -= 1
-
         # Validate that can_response[1] is a valid hexadecimal value
         try:
             # Check if can_response[1] is a valid hex value
@@ -1441,9 +1420,13 @@ class ParamWidget(widgets.QWidget):
             # Invalid hexadecimal response or malformed data, treat as no DTC - return silently
             print(_("DTC parsing error - response: ") + str(can_response))
             return
+        # Each reply has its own number of DTCs
+        replies = [(can_response, numberofdtc)]
+        replies += [(reply, int(reply[1], 16)) for reply in read_more_dtcs(request, can_response, self.sendElm)]
         content = '<h1 style="color:red">' + _('ECU trouble codes') + '</h1>'
 
-        for dn in range(0, numberofdtc):
+        records = [reply[shiftbytecount * index:] for reply, number in replies for index in range(number)]
+        for dn, can_response in enumerate(records):
             content += '<h2 style="color:orange">DTC #%i' % dn + "</h2>"
             content += "<p>"
             for k in request.dataitems.keys():
@@ -1464,7 +1447,6 @@ class ParamWidget(widgets.QWidget):
                 else:
                     content += "<u>" + dataitem.name + "</u> : " + str(value) + " [" + hex(value) + "]<br>"
             content += "</p>"
-            can_response = can_response[shiftbytecount:]
 
         self.show_dtc(content)
 
