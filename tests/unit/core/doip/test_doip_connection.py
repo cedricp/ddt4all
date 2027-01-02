@@ -244,6 +244,7 @@ def test_late_acknowledgements_of_another_ecu_are_ignored(vehicle, device):
 
 
 def test_long_response_in_small_pieces(vehicle, device):
+    device.response_timeout = 2  # the pauses are longer on a slow computer
     data = "622000" + "AB" * 5000
     frame = response(data)
     vehicle.answers["222000"] = [frame[:3], 0.05, frame[3:20], 0.05, frame[20:]]

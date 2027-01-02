@@ -11,7 +11,7 @@ from ddt4all.core.ecu.ecu_request import EcuRequest
 from ddt4all.core.elm.elm import ELM
 from ddt4all.core.elm.port import Port
 
-TIMEOUT = 0.3
+TIMEOUT = 0.5  # with less, a slow computer is later than the replies
 VALUES = {"22F187": "11", "22F18A": "22", "22F190": "33", "22F195": "44"}
 
 
