@@ -25,6 +25,8 @@ from ddt4all.ui.data_editor.button_editor import ButtonEditor
 from ddt4all.ui.data_editor.request_editor import RequestEditor
 from ddt4all.ui.data_editor.ecu_param_editor import EcuParamEditor
 from ddt4all.ui.data_editor.data_editor import DataEditor
+from ddt4all.ui.main_window.about_dialog import AboutDialog
+from ddt4all.ui.main_window.documentation import DocumentationView
 from ddt4all.ui.main_window.ecu_finder import EcuFinder
 from ddt4all.ui.main_window.ecu_list import EcuList
 from ddt4all.ui.main_window.icons_paths import (
@@ -58,14 +60,6 @@ import ddt4all.version as version
 
 _ = options.translator('ddt4all')
 
-# Optional WebEngine import for enhanced features
-try:
-    import PyQt5.QtWebEngineWidgets as webkitwidgets
-    HAS_WEBENGINE = True
-except ImportError:
-    print(_("Warning: PyQtWebEngine not available. Some features may be limited."))
-    webkitwidgets = None
-    HAS_WEBENGINE = False
 
 class ScreenArea(widgets.QScrollArea):
     """Shows the screen of the ECU, which follows its size: window resized, panel moved or closed..."""
@@ -123,33 +117,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.paramview = None
         
-        # Initialize documentation view based on WebEngine availability
-        if HAS_WEBENGINE and previous:
-            self.docview = previous.docview
-        elif HAS_WEBENGINE:
-            self.docview = webkitwidgets.QWebEngineView()
-            self.docview.load(core.QUrl("https://github.com/cedricp/ddt4all/wiki"))
-            
-            # Configure WebEngine settings for optimal GitHub wiki experience
-            settings = self.docview.settings()
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.JavascriptEnabled, False)  # Disabled to prevent compatibility errors
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.AutoLoadImages, True)     # Better visual experience
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.PluginsEnabled, False)    # Security: disable plugins
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.LocalStorageEnabled, False)  # Security: no local storage
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.LocalContentCanAccessRemoteUrls, False)  # Security
-        else:
-            # Fallback to basic text widget for documentation
-            self.docview = widgets.QTextEdit()
-            self.docview.setReadOnly(True)
-            self.docview.setHtml(f"""
-            <h2>{_("DDT4All Documentation")}</h2>
-            <p><strong>{_("WebEngine not available.")}</strong> {_("For full documentation with web browsing capability, install PyQtWebEngine:")}</p>
-            <pre>pip install PyQtWebEngine</pre>
-            <p>{_("Visit the online documentation at:")} <br>
-            <a href="https://github.com/cedricp/ddt4all/wiki">https://github.com/cedricp/ddt4all/wiki</a></p>
-            <p>{_("This basic view will still show ECU documentation when available.")}</p>
-            """)
-
+        self.docview = DocumentationView(self.database_info)
         self.screennames = []
 
         self.statusbar_widget = widgets.QStatusBar()
@@ -619,22 +587,7 @@ class MainWidget(widgets.QMainWindow):
         self.sdsready = previous.sdsready
 
     def about_content_msg(self):
-        msgbox = widgets.QMessageBox()
-        appIcon = gui.QIcon(ICON_OBD)
-        msgbox.setWindowIcon(appIcon)
-        msgbox.setIcon(widgets.QMessageBox.Information)
-        msgbox.setWindowTitle(_("About DDT4ALL"))
-        text_about = version.__appname__ + _(" version:") + " %s" % version.__version__
-        if self.database_info:
-            text_about += "\n" + self.database_info
-        msgbox.setText(text_about)
-        html = '<h2>' + _("Created by:") + " %s" % (version.__author__) + '</h2><table>'
-        roles = {"Collaborator": _("Collaborator"), "Contributor": _("Contributor"), "Translator": _("Translator")}
-        for name, role in version.__contributors__.items():
-            html += f'<tr><td><a href="https://github.com/{name}" style="text-decoration: none; cursor: pointer;" target="_blank">{name}</a>: </td><td>{roles.get(role, role)}</td></tr>'
-        html += '</table>'
-        msgbox.setInformativeText(html)
-        msgbox.exec_()
+        AboutDialog(self.database_info, self).exec_()
 
     def setCarListOrderCode(self):
         """Set CarList sorting to by project code"""

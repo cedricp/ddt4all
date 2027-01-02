@@ -1759,25 +1759,82 @@ msgstr ""
 "\n"
 "Po instalaci nebo aktualizaci databáze restartujte DDT4ALL."
 
+msgid "Getting started"
+msgstr "První kroky"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "V okně připojení vyberte databázi ECU tlačítkem „%s“: soubor ecu.zip nebo složku DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Klikněte na obrázek svého adaptéru a poté ho vyberte v seznamu."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "„%(test)s“ zkontroluje adaptér a „%(connect)s“ otevře program. „%(edit)s“ zobrazí obrazovky bez vozidla."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Vyberte vozidlo nad seznamem ECU a kliknutím na „%s“ najděte jeho ECU, nebo dvakrát klikněte na ECU v seznamu."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Klikněte na ECU v jeho okně a poté na jednu z jeho obrazovek: hodnoty jsou na kartě „%s“."
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Vyberte sériový port adaptéru. Adaptér Bluetooth je nejprve nutné spárovat s počítačem."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Připojte počítač k síti adaptéru a zadejte jeho adresu a port, například 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Pouze Windows: nainstalujte ovladač rozhraní. 32bitový ovladač vyžaduje 32bitovou verzi Pythonu."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Pouze CAN. Vyžaduje ovladač WinUSB ve Windows a soubor DevDiagFirmware.xml z DDT2000."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Připojte vozidlo k ethernetovému portu počítače, povolte vyhledávání DoIP a vyberte vozidlo v seznamu."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Zobrazuje v protokolu také požadavky automatického obnovování."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Umožňuje zápis do ECU a volbu diagnostické relace."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Průběžně čte hodnoty obrazovky a zaznamenává je."
+
+msgid "Reads the values of the screen once."
+msgstr "Jednou načte hodnoty obrazovky."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Načte závady ECU, které lze poté smazat."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Odešle požadavek zadaný hexadecimálně."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Odešle požadavek ze souboru ECU se zadanými hodnotami."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Vyzkoušejte, když jsou dlouhé odpovědi ECU neúplné."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Protokoly jsou ve složce %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Expertní režim zapínejte, jen pokud víte, co děláte: chybné hodnoty mohou poškodit vozidlo."
+
+msgid "More help"
+msgstr "Další pomoc"
+
 msgid "DDT4All Documentation"
 msgstr "Dokumentace DDT4All"
-
-msgid "WebEngine not available."
-msgstr "WebEngine není k dispozici."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Pro kompletní dokumentaci s možností prohlížení webu si nainstalujte "
-"PyQtWebEngine:"
-
-msgid "Visit the online documentation at:"
-msgstr "Navštivte online dokumentaci na adrese:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Toto základní zobrazení bude i nadále zobrazovat dokumentaci ECU, pokud bude "
-"k dispozici."
 
 msgid "Refresh rate (ms):"
 msgstr "Obnovovací frekvence (ms):"
@@ -2020,12 +2077,6 @@ msgstr "Soubory XML"
 msgid "Collaborator"
 msgstr "Spolupracovník"
 
-msgid "Contributor"
-msgstr "Přispěvatel"
-
-msgid "Translator"
-msgstr "Překladatel"
-
 msgid "insufficient data"
 msgstr "nedostatek dat"
 
@@ -2205,6 +2256,12 @@ msgstr "O DDT4ALL"
 
 msgid " version:"
 msgstr " verze:"
+
+msgid "Contributors"
+msgstr "Přispěvatelé"
+
+msgid "Translators"
+msgstr "Překladatelé"
 
 msgid "Created by:"
 msgstr "Vytvořil:"

@@ -39,9 +39,21 @@ class Vehicle:
         self.alive = []
         self.client = None
         self.connections = 0
-        self.server = socket.create_server(("127.0.0.1", 0))
+        self.server = self.create_server()
         self.port = self.server.getsockname()[1]
         threading.Thread(target=self.serve, daemon=True).start()
+
+    @staticmethod
+    def create_server():
+        """On a port which is also free in UDP: Windows reserves some ranges of them."""
+        while True:
+            server = socket.create_server(("127.0.0.1", 0))
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+                try:
+                    udp.bind(server.getsockname())
+                    return server
+                except OSError:
+                    server.close()
 
     def serve(self):
         while True:

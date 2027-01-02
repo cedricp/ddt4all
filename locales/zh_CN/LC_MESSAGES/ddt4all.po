@@ -1726,21 +1726,82 @@ msgstr ""
 "\n"
 "安装或更新数据库后，请重启 DDT4ALL。"
 
+msgid "Getting started"
+msgstr "入门"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "在连接窗口中，用“%s”选择 ECU 数据库：ecu.zip 文件或 DDT2000 文件夹。"
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "点击您的适配器图片，然后在列表中选择它。"
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "“%(test)s”检查适配器，“%(connect)s”打开程序。“%(edit)s”可在没有车辆时查看屏幕。"
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "在 ECU 列表上方选择您的车辆，然后点击“%s”查找其 ECU，或双击列表中的 ECU。"
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "在 ECU 窗口中点击该 ECU，再点击它的一个屏幕：数值显示在“%s”选项卡中。"
+
+msgid "Connections"
+msgstr "连接"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "选择适配器的串口。蓝牙适配器必须先与计算机配对。"
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "将计算机连接到适配器的网络，然后输入其地址和端口，例如 192.168.0.10:35000。"
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "仅限 Windows：安装接口的驱动程序。32 位驱动程序需要 32 位版本的 Python。"
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "仅支持 CAN。在 Windows 上需要 WinUSB 驱动程序，以及 DDT2000 的 DevDiagFirmware.xml 文件。"
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "将车辆连接到计算机的以太网端口，启用 DoIP 扫描，然后在列表中选择车辆。"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "在日志中同时显示自动刷新的请求。"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "允许写入 ECU，并选择诊断会话。"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "连续读取屏幕的数值并记录。"
+
+msgid "Reads the values of the screen once."
+msgstr "读取一次屏幕的数值。"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "读取 ECU 的故障，随后可以清除。"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "发送以十六进制输入的请求。"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "发送 ECU 文件中的请求，并附上您输入的数值。"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "当 ECU 的长响应不完整时可以尝试。"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "日志位于文件夹 %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "仅在您清楚自己在做什么时才启用专家模式：错误的数值可能损坏车辆。"
+
+msgid "More help"
+msgstr "更多帮助"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All 使用文档"
-
-msgid "WebEngine not available."
-msgstr "WebEngine 组件不可用。"
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr "若需体验完整的网页级文档浏览功能，请安装 PyQtWebEngine："
-
-msgid "Visit the online documentation at:"
-msgstr "访问在线文档："
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr "此基础视图仍将在可用时显示 ECU 文档。"
 
 msgid "Refresh rate (ms):"
 msgstr "刷新率 (毫秒):"
@@ -1983,12 +2044,6 @@ msgstr "XML 文件"
 msgid "Collaborator"
 msgstr "协作者"
 
-msgid "Contributor"
-msgstr "贡献者"
-
-msgid "Translator"
-msgstr "翻译者"
-
 msgid "insufficient data"
 msgstr "数据不足"
 
@@ -2168,6 +2223,12 @@ msgstr "关于 DDT4ALL"
 
 msgid " version:"
 msgstr " 版本："
+
+msgid "Contributors"
+msgstr "贡献者"
+
+msgid "Translators"
+msgstr "翻译者"
 
 msgid "Created by:"
 msgstr "开发者："

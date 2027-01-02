@@ -1778,25 +1778,82 @@ msgstr ""
 "Redémarrez DDT4ALL après l'installation ou la mise à jour de la base de "
 "données."
 
+msgid "Getting started"
+msgstr "Premiers pas"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "Dans la fenêtre de connexion, choisissez la base de données ECU avec « %s » : le fichier ecu.zip ou le dossier DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Cliquez sur l'image de votre adaptateur, puis sélectionnez-le dans la liste."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "« %(test)s » vérifie l'adaptateur, et « %(connect)s » ouvre le programme. « %(edit)s » montre les écrans sans véhicule."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Sélectionnez votre véhicule au-dessus de la liste d'ECU, puis cliquez sur « %s » pour trouver ses ECU, ou double-cliquez sur un ECU de la liste."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Cliquez sur l'ECU dans sa fenêtre, puis sur un de ses écrans : les valeurs sont dans l'onglet « %s »."
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Sélectionnez le port série de l'adaptateur. Un adaptateur Bluetooth doit d'abord être associé à l'ordinateur."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Connectez l'ordinateur au réseau de l'adaptateur, puis saisissez son adresse et son port, par exemple 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Windows uniquement : installez le pilote de l'interface. Un pilote 32 bits nécessite la version 32 bits de Python."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "CAN uniquement. Il faut le pilote WinUSB sous Windows, et le fichier DevDiagFirmware.xml de DDT2000."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Reliez le véhicule au port Ethernet de l'ordinateur, activez la recherche DoIP, puis sélectionnez le véhicule dans la liste."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Affiche aussi dans le journal les requêtes du rafraîchissement automatique."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Permet d'écrire dans l'ECU et de choisir la session de diagnostic."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Lit en continu les valeurs de l'écran et les enregistre."
+
+msgid "Reads the values of the screen once."
+msgstr "Lit une fois les valeurs de l'écran."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Lit les défauts de l'ECU, qui peuvent ensuite être effacés."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Envoie une requête saisie en hexadécimal."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Envoie une requête du fichier de l'ECU, avec les valeurs saisies."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "À essayer quand les longues réponses de l'ECU sont incomplètes."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Les journaux sont dans le dossier %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "N'activez le mode expert que si vous savez ce que vous faites : de mauvaises valeurs peuvent endommager le véhicule."
+
+msgid "More help"
+msgstr "Plus d'aide"
+
 msgid "DDT4All Documentation"
 msgstr "Documentation DDT4All"
-
-msgid "WebEngine not available."
-msgstr "WebEngine n'est pas disponible."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Pour une documentation complète avec capacité de navigation Web, installez "
-"PyQtWebEngine :"
-
-msgid "Visit the online documentation at:"
-msgstr "Consultez la documentation en ligne à l'adresse :"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Cette vue de base affichera toujours la documentation de l'ECU lorsqu'elle "
-"sera disponible."
 
 msgid "Refresh rate (ms):"
 msgstr "Taux de rafraîchissement (ms) :"
@@ -2039,12 +2096,6 @@ msgstr "Fichiers XML"
 msgid "Collaborator"
 msgstr "Collaborateur"
 
-msgid "Contributor"
-msgstr "Contributeur"
-
-msgid "Translator"
-msgstr "Traducteur"
-
 msgid "insufficient data"
 msgstr "données insuffisantes"
 
@@ -2224,6 +2275,12 @@ msgstr "À propos de DDT4ALL"
 
 msgid " version:"
 msgstr " version :"
+
+msgid "Contributors"
+msgstr "Contributeurs"
+
+msgid "Translators"
+msgstr "Traducteurs"
 
 msgid "Created by:"
 msgstr "Créé par :"

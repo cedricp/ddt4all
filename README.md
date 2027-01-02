@@ -188,7 +188,7 @@ and no `#, fuzzy` remains), keep valid gettext syntax and preserve the original
 
 - **Python** `>=3.8` (3.10 or newer recommended)
 - **PyQt5** `>=5.15, <5.16` — GUI framework
-- **PyQtWebEngine** `>=5.15, <5.16` — optional, full HTML documentation view
+- **PyQtWebEngine** `>=5.15, <5.16` — optional, the documentation tab does not need it any more
 - **pyserial** `==3.5` — serial port communication
 - **pyusb** `==1.2.1` — USB access
 - **crcmod** `==1.7` — checksums
@@ -418,8 +418,7 @@ Prebuilt installers are published on the [Releases page](https://github.com/cedr
 
 ### Installation
 
-- **PyQtWebEngine missing** — DDT4All still works; only the full web-based
-  documentation view is limited (graceful fallback).
+- **PyQtWebEngine missing** — DDT4All works without it, the documentation tab included.
 - **Windows serial fails** — reinstall `pywin32` and run
   `python -m pywin32_postinstall -install`, ideally with admin rights.
 

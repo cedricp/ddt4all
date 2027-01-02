@@ -1765,24 +1765,82 @@ msgstr ""
 "\n"
 "Indítsa újra a DDT4ALL-t az adatbázis telepítése vagy frissítése után."
 
+msgid "Getting started"
+msgstr "Első lépések"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "A kapcsolódási ablakban válassza ki az ECU-adatbázist a(z) „%s” gombbal: az ecu.zip fájlt vagy a DDT2000 mappát."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Kattintson az adaptere képére, majd válassza ki a listában."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "A(z) „%(test)s” ellenőrzi az adaptert, a(z) „%(connect)s” megnyitja a programot. A(z) „%(edit)s” jármű nélkül mutatja a képernyőket."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Válassza ki a járművet az ECU-lista felett, majd kattintson a(z) „%s” gombra az ECU-k megkereséséhez, vagy kattintson duplán a lista egyik ECU-jára."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Kattintson az ECU-ra a saját ablakában, majd az egyik képernyőjére: az értékek a(z) „%s” lapon vannak."
+
+msgid "Connections"
+msgstr "Kapcsolatok"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Válassza ki az adapter soros portját. A Bluetooth-adaptert először párosítani kell a számítógéppel."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Csatlakoztassa a számítógépet az adapter hálózatához, majd írja be a címét és a portját, például 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Csak Windows: telepítse az interfész illesztőprogramját. A 32 bites illesztőprogramhoz a Python 32 bites változata kell."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Csak CAN. Windowson a WinUSB illesztőprogram, valamint a DDT2000 DevDiagFirmware.xml fájlja szükséges."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Csatlakoztassa a járművet a számítógép Ethernet-portjához, engedélyezze a DoIP-keresést, majd válassza ki a járművet a listában."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "A naplóban az automatikus frissítés kéréseit is megjeleníti."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Lehetővé teszi az ECU írását és a diagnosztikai munkamenet kiválasztását."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Folyamatosan olvassa és rögzíti a képernyő értékeit."
+
+msgid "Reads the values of the screen once."
+msgstr "Egyszer kiolvassa a képernyő értékeit."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Kiolvassa az ECU hibáit, amelyek ezután törölhetők."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Hexadecimálisan beírt kérést küld."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Az ECU-fájl egyik kérését küldi el a beírt értékekkel."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Akkor próbálja ki, ha az ECU hosszú válaszai hiányosak."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "A naplók ebben a mappában vannak: %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Csak akkor kapcsolja be a haladó módot, ha tudja, mit csinál: a hibás értékek károsíthatják a járművet."
+
+msgid "More help"
+msgstr "További segítség"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All Dokumentáció"
-
-msgid "WebEngine not available."
-msgstr "WebEngine nem elérhető."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"A teljes dokumentációhoz webböngészési képességgel, telepítse a "
-"PyQtWebEngine-t:"
-
-msgid "Visit the online documentation at:"
-msgstr "Az online dokumentáció itt érhető el:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Ez az alap nézet továbbra is megjeleníti az ECU dokumentációt, ha elérhető."
 
 msgid "Refresh rate (ms):"
 msgstr "Frissítési gyakoriság (ms):"
@@ -2025,12 +2083,6 @@ msgstr "XML-fájlok"
 msgid "Collaborator"
 msgstr "Munkatárs"
 
-msgid "Contributor"
-msgstr "Közreműködő"
-
-msgid "Translator"
-msgstr "Fordító"
-
 msgid "insufficient data"
 msgstr "nincs elég adat"
 
@@ -2210,6 +2262,12 @@ msgstr "A DDT4ALL névjegye"
 
 msgid " version:"
 msgstr " verzió:"
+
+msgid "Contributors"
+msgstr "Közreműködők"
+
+msgid "Translators"
+msgstr "Fordítók"
 
 msgid "Created by:"
 msgstr "Készítette:"

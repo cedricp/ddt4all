@@ -1766,25 +1766,82 @@ msgstr ""
 "\n"
 "Перезапустіть DDT4ALL після встановлення або оновлення бази даних."
 
+msgid "Getting started"
+msgstr "Перші кроки"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "У вікні підключення виберіть базу даних ЕБК кнопкою «%s»: файл ecu.zip або теку DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Натисніть на зображення вашого адаптера, потім виберіть його у списку."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "«%(test)s» перевіряє адаптер, а «%(connect)s» відкриває програму. «%(edit)s» показує екрани без автомобіля."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Виберіть автомобіль над списком ЕБК, потім натисніть «%s», щоб знайти його ЕБК, або двічі клацніть ЕБК у списку."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Натисніть на ЕБК у його вікні, потім на один з його екранів: значення містяться на вкладці «%s»."
+
+msgid "Connections"
+msgstr "Підключення"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Виберіть послідовний порт адаптера. Адаптер Bluetooth спочатку потрібно спарувати з комп'ютером."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Підключіть комп'ютер до мережі адаптера, потім введіть його адресу та порт, наприклад 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Лише Windows: встановіть драйвер інтерфейсу. Для 32-бітного драйвера потрібна 32-бітна версія Python."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Лише CAN. Потрібен драйвер WinUSB у Windows і файл DevDiagFirmware.xml з DDT2000."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Підключіть автомобіль до порту Ethernet комп'ютера, увімкніть пошук DoIP, потім виберіть автомобіль у списку."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Показує в журналі також запити автоматичного оновлення."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Дозволяє записувати в ЕБК і вибирати сеанс діагностики."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Безперервно зчитує значення екрана та записує їх."
+
+msgid "Reads the values of the screen once."
+msgstr "Зчитує значення екрана один раз."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Зчитує несправності ЕБК, які потім можна стерти."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Надсилає запит, введений у шістнадцятковому вигляді."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Надсилає запит із файлу ЕБК із введеними значеннями."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Спробуйте, якщо довгі відповіді ЕБК надходять не повністю."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Журнали містяться в теці %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Вмикайте режим експерта, лише якщо знаєте, що робите: хибні значення можуть пошкодити автомобіль."
+
+msgid "More help"
+msgstr "Додаткова допомога"
+
 msgid "DDT4All Documentation"
 msgstr "Документація DDT4All"
-
-msgid "WebEngine not available."
-msgstr "WebEngine недоступний."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Для повної документації з можливістю перегляду веб-сторінок встановіть "
-"PyQtWebEngine:"
-
-msgid "Visit the online documentation at:"
-msgstr "Відвідайте онлайн-документацію за адресою:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Цей базовий вигляд усе одно показуватиме документацію ECU, якщо вона "
-"доступна."
 
 msgid "Refresh rate (ms):"
 msgstr "Частота оновлення (мс):"
@@ -2027,12 +2084,6 @@ msgstr "Файли XML"
 msgid "Collaborator"
 msgstr "Співавтор"
 
-msgid "Contributor"
-msgstr "Учасник"
-
-msgid "Translator"
-msgstr "Перекладач"
-
 msgid "insufficient data"
 msgstr "недостатньо даних"
 
@@ -2212,6 +2263,12 @@ msgstr "Про DDT4ALL"
 
 msgid " version:"
 msgstr " версія:"
+
+msgid "Contributors"
+msgstr "Учасники"
+
+msgid "Translators"
+msgstr "Перекладачі"
 
 msgid "Created by:"
 msgstr "Створено:"

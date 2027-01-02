@@ -1757,22 +1757,82 @@ msgstr ""
 "Veritabanını yükledikten veya güncelledikten sonra DDT4ALL'u yeniden "
 "başlatın."
 
+msgid "Getting started"
+msgstr "İlk adımlar"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "Bağlantı penceresinde \"%s\" ile ECU veritabanını seçin: ecu.zip dosyası veya DDT2000 klasörü."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Adaptörünüzün resmine tıklayın, ardından listeden seçin."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "\"%(test)s\" adaptörü denetler, \"%(connect)s\" programı açar. \"%(edit)s\" ekranları araç olmadan gösterir."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "ECU listesinin üstünden aracınızı seçin, ardından ECU'larını bulmak için \"%s\" düğmesine tıklayın veya listedeki bir ECU'ya çift tıklayın."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Kendi penceresinde ECU'ya, ardından ekranlarından birine tıklayın: değerler \"%s\" sekmesindedir."
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Adaptörün seri portunu seçin. Bluetooth adaptörü önce bilgisayarla eşleştirilmelidir."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Bilgisayarı adaptörün ağına bağlayın, ardından adresini ve portunu yazın, örneğin 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Yalnızca Windows: arayüzün sürücüsünü kurun. 32 bit sürücü, Python'un 32 bit sürümünü gerektirir."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Yalnızca CAN. Windows'ta WinUSB sürücüsü ve DDT2000'in DevDiagFirmware.xml dosyası gerekir."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Aracı bilgisayarın Ethernet portuna bağlayın, DoIP taramasını etkinleştirin, ardından listeden aracı seçin."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Otomatik yenilemenin isteklerini de günlükte gösterir."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "ECU'ya yazmaya ve tanılama oturumunu seçmeye izin verir."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Ekrandaki değerleri sürekli okur ve kaydeder."
+
+msgid "Reads the values of the screen once."
+msgstr "Ekrandaki değerleri bir kez okur."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "ECU'nun arızalarını okur; bunlar daha sonra silinebilir."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Onaltılık olarak yazılan bir istek gönderir."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "ECU dosyasındaki bir isteği, yazdığınız değerlerle gönderir."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "ECU'nun uzun yanıtları eksik olduğunda deneyin."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Günlükler şu klasördedir: %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Uzman modunu yalnızca ne yaptığınızı biliyorsanız etkinleştirin: yanlış değerler araca zarar verebilir."
+
+msgid "More help"
+msgstr "Daha fazla yardım"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All Belgeleri"
-
-msgid "WebEngine not available."
-msgstr "WebEngine kullanılamıyor."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr "Web'de gezinme özellikli tam belgeler için PyQtWebEngine kurun:"
-
-msgid "Visit the online documentation at:"
-msgstr "Çevrimiçi belgeleri şu adreste ziyaret edin:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Bu temel görünüm, mevcut olduğunda ECU belgelerini göstermeye devam edecek."
 
 msgid "Refresh rate (ms):"
 msgstr "Yenileme hızı (ms):"
@@ -2015,12 +2075,6 @@ msgstr "XML dosyaları"
 msgid "Collaborator"
 msgstr "Proje ortağı"
 
-msgid "Contributor"
-msgstr "Katkıda bulunan"
-
-msgid "Translator"
-msgstr "Çevirmen"
-
 msgid "insufficient data"
 msgstr "yetersiz veri"
 
@@ -2200,6 +2254,12 @@ msgstr "DDT4ALL Hakkında"
 
 msgid " version:"
 msgstr " sürüm:"
+
+msgid "Contributors"
+msgstr "Katkıda Bulunanlar"
+
+msgid "Translators"
+msgstr "Çevirmenler"
 
 msgid "Created by:"
 msgstr "Oluşturan:"

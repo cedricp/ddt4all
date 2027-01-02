@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 04:41+0100\n"
+"POT-Creation-Date: 2027-01-02 05:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1612,6 +1612,161 @@ msgstr ""
 msgid "No Value"
 msgstr ""
 
+msgid "About DDT4ALL"
+msgstr ""
+
+msgid " version:"
+msgstr ""
+
+msgid "Created by:"
+msgstr ""
+
+msgid "Collaborator"
+msgstr ""
+
+msgid "Contributors"
+msgstr ""
+
+msgid "Translators"
+msgstr ""
+
+msgid "Web Wiki"
+msgstr ""
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr ""
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr ""
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr ""
+
+msgid "ELM benchmark"
+msgstr ""
+
+msgid "Connected mode"
+msgstr ""
+
+msgid "Edition mode"
+msgstr ""
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr ""
+
+msgid "Scan vehicle"
+msgstr ""
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr ""
+
+msgid "Screen"
+msgstr ""
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr ""
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr ""
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr ""
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr ""
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr ""
+
+msgid "Full log"
+msgstr ""
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr ""
+
+msgid "Expert mode (enable writing)"
+msgstr ""
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr ""
+
+msgid "Auto refresh"
+msgstr ""
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr ""
+
+msgid "Refresh (one shot)"
+msgstr ""
+
+msgid "Reads the values of the screen once."
+msgstr ""
+
+msgid "Read DTC"
+msgstr ""
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr ""
+
+msgid "Manual command"
+msgstr ""
+
+msgid "Sends a request typed in hexadecimal."
+msgstr ""
+
+msgid "Manual request"
+msgstr ""
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr ""
+
+msgid "Software flow control"
+msgstr ""
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr ""
+
+msgid "1. Check device is properly connected"
+msgstr ""
+
+msgid "2. Try different baud rates"
+msgstr ""
+
+msgid "3. Ensure device drivers are installed"
+msgstr ""
+
+msgid "4. Check port permissions (Linux/macOS)"
+msgstr ""
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr ""
+
+msgid "DDT4All Documentation"
+msgstr ""
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr ""
+
+msgid "Getting started"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "ToolBar"
+msgstr ""
+
+msgid "Troubleshooting suggestions:"
+msgstr ""
+
+msgid "More help"
+msgstr ""
+
 msgid "<center>This Software is free, but I need money to buy cables/ECUs and make this application more reliable</center>"
 msgstr ""
 
@@ -1634,9 +1789,6 @@ msgid "ID frame :"
 msgstr ""
 
 msgid "Search vehicle"
-msgstr ""
-
-msgid "Scan vehicle"
 msgstr ""
 
 msgid "ECU name"
@@ -1714,21 +1866,6 @@ msgid ""
 "Restart DDT4ALL after installing or updating the database."
 msgstr ""
 
-msgid "DDT4All Documentation"
-msgstr ""
-
-msgid "WebEngine not available."
-msgstr ""
-
-msgid "For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-
-msgid "Visit the online documentation at:"
-msgstr ""
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-
 msgid "Refresh rate (ms):"
 msgstr ""
 
@@ -1736,9 +1873,6 @@ msgid "Can timeout (ms) [0:AUTO] :"
 msgstr ""
 
 msgid "Documentation"
-msgstr ""
-
-msgid "Screen"
 msgstr ""
 
 msgid "CAN Sniffer"
@@ -1769,33 +1903,6 @@ msgid "Ecu Window"
 msgstr ""
 
 msgid "Ecu List Window"
-msgstr ""
-
-msgid "ToolBar"
-msgstr ""
-
-msgid "Read DTC"
-msgstr ""
-
-msgid "Full log"
-msgstr ""
-
-msgid "Expert mode (enable writing)"
-msgstr ""
-
-msgid "Auto refresh"
-msgstr ""
-
-msgid "Refresh (one shot)"
-msgstr ""
-
-msgid "Manual command"
-msgstr ""
-
-msgid "Manual request"
-msgstr ""
-
-msgid "Software flow control"
 msgstr ""
 
 msgid "Zoom In"
@@ -1903,9 +2010,6 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-msgid "Web Wiki"
-msgstr ""
-
 msgid "About Developers"
 msgstr ""
 
@@ -1913,24 +2017,6 @@ msgid "Get Git update"
 msgstr ""
 
 msgid "About"
-msgstr ""
-
-msgid "About DDT4ALL"
-msgstr ""
-
-msgid " version:"
-msgstr ""
-
-msgid "Created by:"
-msgstr ""
-
-msgid "Collaborator"
-msgstr ""
-
-msgid "Contributor"
-msgstr ""
-
-msgid "Translator"
 msgstr ""
 
 msgid "History cleared"
@@ -2100,15 +2186,6 @@ msgstr ""
 msgid "Port speed"
 msgstr ""
 
-msgid "Connected mode"
-msgstr ""
-
-msgid "Edition mode"
-msgstr ""
-
-msgid "ELM benchmark"
-msgstr ""
-
 msgid "WiFi port : "
 msgstr ""
 
@@ -2218,21 +2295,6 @@ msgid "Speed: "
 msgstr ""
 
 msgid "Connection test failed"
-msgstr ""
-
-msgid "Troubleshooting suggestions:"
-msgstr ""
-
-msgid "1. Check device is properly connected"
-msgstr ""
-
-msgid "2. Try different baud rates"
-msgstr ""
-
-msgid "3. Ensure device drivers are installed"
-msgstr ""
-
-msgid "4. Check port permissions (Linux/macOS)"
 msgstr ""
 
 msgid "Connection test successful!"

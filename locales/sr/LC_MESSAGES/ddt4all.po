@@ -1756,25 +1756,82 @@ msgstr ""
 "\n"
 "Ponovo pokrenite DDT4ALL nakon instalacije ili ažuriranja baze podataka."
 
+msgid "Getting started"
+msgstr "Prvi koraci"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "U prozoru za povezivanje izaberite ECU bazu podataka pomoću „%s“: datoteku ecu.zip ili fasciklu DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Kliknite na sliku svog adaptera, a zatim ga izaberite na listi."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "„%(test)s“ proverava adapter, a „%(connect)s“ otvara program. „%(edit)s“ prikazuje ekrane bez vozila."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Izaberite vozilo iznad liste ECU, a zatim kliknite na „%s“ da pronađete njegove ECU, ili dvaput kliknite na ECU sa liste."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Kliknite na ECU u njegovom prozoru, a zatim na jedan od njegovih ekrana: vrednosti su na kartici „%s“."
+
+msgid "Connections"
+msgstr "Veze"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Izaberite serijski port adaptera. Bluetooth adapter se prvo mora upariti sa računarom."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Povežite računar sa mrežom adaptera, a zatim unesite njegovu adresu i port, na primer 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Samo Windows: instalirajte drajver interfejsa. 32-bitni drajver zahteva 32-bitnu verziju Python-a."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Samo CAN. Potrebni su WinUSB drajver na Windows-u i datoteka DevDiagFirmware.xml iz DDT2000."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Povežite vozilo sa Ethernet portom računara, omogućite DoIP pretragu, a zatim izaberite vozilo na listi."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "U dnevniku prikazuje i zahteve automatskog osvežavanja."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Omogućava upis u ECU i izbor dijagnostičke sesije."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Neprekidno čita vrednosti ekrana i snima ih."
+
+msgid "Reads the values of the screen once."
+msgstr "Jednom čita vrednosti ekrana."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Čita greške ECU, koje se zatim mogu obrisati."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Šalje zahtev unet heksadecimalno."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Šalje zahtev iz ECU datoteke, sa unetim vrednostima."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Probajte kada su dugi odgovori ECU nepotpuni."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Dnevnici su u fascikli %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Uključite ekspertski režim samo ako znate šta radite: pogrešne vrednosti mogu oštetiti vozilo."
+
+msgid "More help"
+msgstr "Dodatna pomoć"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All Dokumentacija"
-
-msgid "WebEngine not available."
-msgstr "WebEngine nije dostupan."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Za potpunu dokumentaciju sa mogućnošću pregledanja veba, instalirajte "
-"PyQtWebEngine:"
-
-msgid "Visit the online documentation at:"
-msgstr "Posetite online dokumentaciju na:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Ovaj osnovni prikaz će i dalje prikazivati ECU dokumentaciju kada je "
-"dostupna."
 
 msgid "Refresh rate (ms):"
 msgstr "Brzina osvežavanja (ms):"
@@ -2017,12 +2074,6 @@ msgstr "XML datoteke"
 msgid "Collaborator"
 msgstr "Saradnik"
 
-msgid "Contributor"
-msgstr "Doprinosilac"
-
-msgid "Translator"
-msgstr "Prevodilac"
-
 msgid "insufficient data"
 msgstr "nedovoljno podataka"
 
@@ -2202,6 +2253,12 @@ msgstr "O DDT4ALL-u"
 
 msgid " version:"
 msgstr " verzija:"
+
+msgid "Contributors"
+msgstr "Сарадници"
+
+msgid "Translators"
+msgstr "Преводиоци"
 
 msgid "Created by:"
 msgstr "Kreirao:"
