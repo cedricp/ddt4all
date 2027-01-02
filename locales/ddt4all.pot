@@ -2183,6 +2183,15 @@ msgstr ""
 msgid "ECU database"
 msgstr ""
 
+msgid "Folder with DevDiagFirmware.xml"
+msgstr ""
+
+msgid "USB-DIAG3 firmware"
+msgstr ""
+
+msgid "No firmware found"
+msgstr ""
+
 msgid "Port speed"
 msgstr ""
 

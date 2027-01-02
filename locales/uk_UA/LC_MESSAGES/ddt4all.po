@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 21:05+0100\n"
+"POT-Creation-Date: 2027-01-02 05:33+0100\n"
 "PO-Revision-Date: 2026-05-10 06:30+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -36,18 +36,63 @@ msgid "Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s"
 msgstr ""
 "Транспортний засіб VIN=%(vin)s логічна адреса=0x%(address)04X EID=%(eid)s"
 
+msgid "unknown"
+msgstr "невідома"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Нова версія бази даних ЕБК (поточна: %s):"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Версія бази даних ЕБК цих автомобілів:"
+
+msgid "No version given, the database was not created"
+msgstr "Версію не вказано, базу даних не створено"
+
+msgid "No version given, projects.json was not created"
+msgstr "Версію не вказано, projects.json не створено"
+
+msgid "DoIP connection closed by peer"
+msgstr "З'єднання DoIP закрито віддаленою стороною"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Немає з'єднання з пристроєм DoIP"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "Активацію маршрутизації DoIP відхилено з кодом %s"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Автомобіль не відповідає на активацію маршрутизації DoIP"
+
+msgid "No DoIP ECU logical address is selected"
+msgstr "Логічну адресу ECU DoIP не вибрано"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Автомобіль не підтверджує повідомлення DoIP"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "Повідомлення DoIP для ЕБК %(address)04X відхилено з кодом %(code)s"
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "ЕБК на K-line (KWP2000 / ISO8) недоступні через DoIP"
+
 #, python-format
 msgid "DoIP connection failed: %s"
 msgstr "З'єднання DoIP не вдалося: %s"
 
-msgid "No DoIP ECU logical address is selected"
-msgstr "Логічну адресу ECU DoIP не вибрано"
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "Автомобіль не готовий до діагностики: увімкніть запалювання"
 
 msgid "Division by zero, please check data item: "
 msgstr "Ділення на нуль, будь ласка перевірте елемент даних: "
 
 msgid "Adding group "
 msgstr "Додавання групи "
+
+msgid "Malformed ecu.zip file."
+msgstr "Файл ecu.zip пошкоджено."
 
 msgid "Unable to find eculist"
 msgstr "Не вдається знайти eculist"
@@ -60,6 +105,13 @@ msgstr "Не вдалося завантажити файл ECU"
 
 msgid "XML not found"
 msgstr "XML не знайдено"
+
+msgid ""
+"This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Цей ЕБК на роз'ємі Ethernet автомобіля: виберіть адаптер DoIP"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Вибраний автомобіль не має адреси DoIP для цього ЕБК"
 
 msgid "Cannot retrieve functionnal address of ECU"
 msgstr "Неможливо отримати функціональну адресу ECU"
@@ -138,10 +190,6 @@ msgstr "Ініціалізація підключення DoIP до %(ip)s:%(por
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "Виявлено транспортний засіб DoIP: VIN=%(vin)s адреса=%(addr)04X"
 
-#, python-format
-msgid "DoIP reconnection failed: %s"
-msgstr "Повторне підключення DoIP не вдалося: %s"
-
 msgid "unmapped ECU"
 msgstr "ECU без відповідності"
 
@@ -152,6 +200,10 @@ msgstr "Сканування адреси DoIP %(addr)s ECU: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Режим симуляції: адресу DoIP %s не було опитано"
+
+#, python-format
+msgid "DoIP reconnection failed: %s"
+msgstr "Повторне підключення DoIP не вдалося: %s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -173,6 +225,33 @@ msgid ""
 msgstr ""
 "Примітка: ця помилка не впливає на послідовний зв'язок чи функціональність "
 "обхідного кабелю."
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Помилка виявлення послідовних портів: %s"
+
+msgid "Unknown Device"
+msgstr "Невідомий пристрій"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Спроба повторного підключення до %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Не вдалося повторно підключитися: %s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Перевірка %(adapter)s на %(port)s зі збереженими налаштуваннями"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Перевірка %(adapter)s на %(port)s з оптимальними налаштуваннями"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Не вдалося підключитися до %(port)s: %(error)s"
 
 msgid "Trying to open port "
 msgstr "Спроба відкрити порт "
@@ -226,6 +305,14 @@ msgid "%s switched baudrate OK, changing UART speed now..."
 msgstr "%s: швидкість передачі успішно змінено, змінюється швидкість UART..."
 
 #, python-format
+msgid "%s does not answer anymore"
+msgstr "%s більше не відповідає"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Не вдалося змінити швидкість %(device)s: %(answer)s"
+
+#, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
 msgstr "%s: швидкість передачі успішно змінено, змінюється швидкість UART..."
 
@@ -235,6 +322,13 @@ msgstr "Непідтримувана швидкість передачі %s"
 
 msgid "ELM reset..."
 msgstr "Скидання ELM..."
+
+msgid ""
+"This adapter cannot send more than 8 bytes on the K-line: use an OBDLink "
+"(STN) or J2534 adapter"
+msgstr ""
+"Цей адаптер не може надіслати понад 8 байтів через K-line: використовуйте "
+"адаптер OBDLink (STN) або J2534"
 
 msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
@@ -329,6 +423,9 @@ msgstr "Послідовний порт відкрито"
 #, python-format
 msgid "Serial connection error: %s"
 msgstr "Помилка послідовного з'єднання: %s"
+
+msgid "Error: "
+msgstr "Помилка: "
 
 msgid "ELM not connected or wrong COM port"
 msgstr "ELM не підключено або неправильний COM-порт"
@@ -438,6 +535,25 @@ msgstr "Початкова швидкість COM-порту : "
 msgid "ELM not responding"
 msgstr "ELM не відповідає"
 
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32-бітний драйвер: запустіть DDT4All з 32-бітним Python"
+
+msgid "DLL not found: "
+msgstr "DLL не знайдено: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 доступний лише у Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr ""
+"Не вдалося завантажити %(file)s (потрібен 32-бітний Python?): %(error)s"
+
+msgid ""
+"The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 "
+"ones"
+msgstr "Адаптери J2534 працюють на K-line лише з ЕБК KWP2000, але не ISO8"
+
 #, python-format
 msgid "J2534: driver refused %(name)s: %(error)s"
 msgstr "J2534: драйвер відхилив %(name)s: %(error)s"
@@ -450,17 +566,12 @@ msgstr ""
 msgid "J2534 channel setup failed: "
 msgstr "Не вдалося налаштувати канал J2534: "
 
-msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
-msgstr "Цей адаптер не може надіслати понад 8 байтів через K-line: використовуйте адаптер OBDLink (STN) або J2534"
-
-msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
-msgstr "Адаптери J2534 працюють на K-line лише з ЕБК KWP2000, але не ISO8"
-
-msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
-msgstr "ЕБК не відповідає через K-line (контакт 7 роз'єму): перевірте, що запалювання увімкнено"
-
-msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
-msgstr "Автомобіль не готовий до діагностики: увімкніть запалювання"
+msgid ""
+"The ECU does not answer on the K-line (pin 7 of the socket): check that the "
+"ignition is on"
+msgstr ""
+"ЕБК не відповідає через K-line (контакт 7 роз'єму): перевірте, що "
+"запалювання увімкнено"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "Не вдалося налаштувати сніфер J2534: "
@@ -518,6 +629,36 @@ msgstr "USB OBD пристрій"
 
 msgid "Warning: Vendor request failed:"
 msgstr "Попередження: запит виробника не вдався:"
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 не знайдено: він підключений?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr ""
+"Для USB-DIAG3 потрібен драйвер WinUSB: встановіть його за допомогою Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "Не вдається відкрити USB-DIAG3, його використовує інша програма?"
+
+#, python-format
+msgid ""
+"The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr ""
+"Для USB-DIAG3 потрібен файл %(file)s з DDT2000. Скопіюйте його до: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Немає придатної прошивки для USB-DIAG3 у: %s"
+
+msgid ""
+"The USB-DIAG3 receives only one CAN address at a time: choose the one to "
+"monitor"
+msgstr ""
+"USB-DIAG3 приймає лише одну адресу CAN одночасно: виберіть ту, яку потрібно "
+"відстежувати"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "ECU на K-лінії (KWP2000 / ISO8) поки не підтримуються з USB-DIAG3"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -650,6 +791,9 @@ msgstr "<font color='green'>PIN-КОД OK / НАВЧАННЯ КЛЮЧА</font>"
 
 msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
 msgstr "<font color='green'>PIN-КОД OK / НАВЧАННЯ UCH</font>"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH НЕ ГОТОВИЙ</font>"
 
 msgid "Modus/Clio III EPS Reset"
 msgstr "Скидання EPS Modus/Clio III"
@@ -840,6 +984,10 @@ msgid "%(file)s:%(line)d: unexpected end of macro"
 msgstr "%(file)s:%(line)d: неочікуваний кінець макросу"
 
 #, python-format
+msgid "Parsing error %(file)s: %(error)s"
+msgstr "Помилка синтаксичного аналізу %(file)s: %(error)s"
+
+#, python-format
 msgid "%(file)s: includes are nested too deeply (%(limit)d levels)"
 msgstr ""
 "%(file)s: включення мають занадто глибоку вкладеність (%(limit)d рівнів)"
@@ -982,17 +1130,14 @@ msgstr "ПОМИЛКА: неочікувана позитивна відпові
 msgid "write value: "
 msgstr "записане значення: "
 
-msgid "ELM connected"
-msgstr "ELM підключено"
-
-msgid "ELM not connected"
-msgstr "ELM не підключено"
-
 msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "встановлена копія (cmd_macros_lib/macros)"
 
 msgid "manually chosen folder"
 msgstr "папку вибрано вручну"
+
+msgid "(none)"
+msgstr "(немає)"
 
 #, python-format
 msgid "ddt4all tables (%(count)d addresses)"
@@ -1088,10 +1233,6 @@ msgid "Macro folder"
 msgstr "Папка макросів"
 
 #, python-format
-msgid "Parsing error %(file)s: %(error)s"
-msgstr "Помилка синтаксичного аналізу %(file)s: %(error)s"
-
-#, python-format
 msgid "%(macro)s (defined in %(file)s)"
 msgstr "%(macro)s (визначено у %(file)s)"
 
@@ -1113,9 +1254,6 @@ msgstr ""
 #, python-format
 msgid "Folder: %(folder)s"
 msgstr "Папка: %(folder)s"
-
-msgid "(none)"
-msgstr "(немає)"
 
 #, python-format
 msgid "Source: %(source)s"
@@ -1147,6 +1285,12 @@ msgstr "Журнал: %(elm)s"
 #, python-format
 msgid "Journal: %(ecu)s"
 msgstr "Журнал: %(ecu)s"
+
+msgid "ELM connected"
+msgstr "ELM підключено"
+
+msgid "ELM not connected"
+msgstr "ELM не підключено"
 
 msgid "ddt4all not found (console mode only)"
 msgstr "ddt4all не знайдено (лише режим консолі)"
@@ -1392,6 +1536,13 @@ msgstr ""
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Значення прочитано</font>"
 
+msgid "Not found"
+msgstr "Не знайдено"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Читання %s"
+
 msgid "Reading Low speed"
 msgstr "Читання низької швидкості"
 
@@ -1437,6 +1588,9 @@ msgstr "Перемістити вгору"
 msgid "Check"
 msgstr "Перевірити"
 
+msgid "Delay;Request"
+msgstr "Затримка;Запит"
+
 #, python-format
 msgid "Request %s not found"
 msgstr "Запит %s не знайдено"
@@ -1460,17 +1614,14 @@ msgstr ""
 msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
-msgid "Delay;Request"
-msgstr "Затримка;Запит"
+msgid "Button name;Unique name"
+msgstr "Назва кнопки;Унікальна назва"
 
 msgid "Screen initialization"
 msgstr "Ініціалізація екрану"
 
 msgid "Requests to send before screen drawing"
 msgstr "Запити для відправки перед відображенням екрану"
-
-msgid "Button name;Unique name"
-msgstr "Назва кнопки;Унікальна назва"
 
 msgid "New"
 msgstr "Нове"
@@ -1486,6 +1637,9 @@ msgstr "Перезавантажити"
 
 msgid "Validate changes"
 msgstr "Перевірити зміни"
+
+msgid "Data name;Description"
+msgstr "Назва даних;Опис"
 
 msgid "Description"
 msgstr "Опис"
@@ -1511,9 +1665,6 @@ msgstr "Нові дані"
 
 msgid "Replace me with request description"
 msgstr "Замініть мене описом запиту"
-
-msgid "Data name;Description"
-msgstr "Назва даних;Опис"
 
 msgid "Goto data"
 msgstr "Перейти до даних"
@@ -1560,11 +1711,11 @@ msgstr "Додати елемент"
 msgid "Del item"
 msgstr "Видалити елемент"
 
-msgid "New item"
-msgstr "Новий елемент"
-
 msgid "Value;Text"
 msgstr "Значення;Текст"
+
+msgid "New item"
+msgstr "Новий елемент"
 
 msgid "Number of bit"
 msgstr "Кількість бітів"
@@ -1636,6 +1787,13 @@ msgstr "Отримати байти"
 msgid "Request name;Bytes;Manual"
 msgstr "Назва запиту;Байти;Ручний"
 
+msgid ""
+"The XML database is read only. To edit this ECU, save it as a JSON file "
+"(File menu)."
+msgstr ""
+"База даних XML доступна лише для читання. Щоб змінити цей ЕБУ, збережіть "
+"його у файл JSON (меню «Файл»)."
+
 msgid "No request named"
 msgstr "Немає запиту з назвою"
 
@@ -1653,6 +1811,201 @@ msgstr "Не вдалося відобразити поле введення "
 
 msgid "No Value"
 msgstr "Немає значення"
+
+msgid "About DDT4ALL"
+msgstr "Про DDT4ALL"
+
+msgid " version:"
+msgstr " версія:"
+
+msgid "Created by:"
+msgstr "Створено:"
+
+msgid "Collaborator"
+msgstr "Співавтор"
+
+msgid "Contributors"
+msgstr "Учасники"
+
+msgid "Translators"
+msgstr "Перекладачі"
+
+msgid "Web Wiki"
+msgstr "Веб-вікі"
+
+#, python-format
+msgid ""
+"In the connection window, choose the ECU database with \"%s\": the file "
+"ecu.zip or the DDT2000 folder."
+msgstr ""
+"У вікні підключення виберіть базу даних ЕБК кнопкою «%s»: файл ecu.zip або "
+"теку DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Натисніть на зображення вашого адаптера, потім виберіть його у списку."
+
+#, python-format
+msgid ""
+"\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. "
+"\"%(edit)s\" shows the screens without a vehicle."
+msgstr ""
+"«%(test)s» перевіряє адаптер, а «%(connect)s» відкриває програму. «%(edit)s» "
+"показує екрани без автомобіля."
+
+msgid "ELM benchmark"
+msgstr "Тест продуктивності ELM"
+
+msgid "Connected mode"
+msgstr "Режим підключення"
+
+msgid "Edition mode"
+msgstr "Режим редагування"
+
+#, python-format
+msgid ""
+"Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, "
+"or double click an ECU of the list."
+msgstr ""
+"Виберіть автомобіль над списком ЕБК, потім натисніть «%s», щоб знайти його "
+"ЕБК, або двічі клацніть ЕБК у списку."
+
+msgid "Scan vehicle"
+msgstr "Сканувати автомобіль"
+
+#, python-format
+msgid ""
+"Click the ECU in its window, then one of its screens: the values are in the "
+"tab \"%s\"."
+msgstr ""
+"Натисніть на ЕБК у його вікні, потім на один з його екранів: значення "
+"містяться на вкладці «%s»."
+
+msgid "Screen"
+msgstr "Екран"
+
+msgid ""
+"Select the serial port of the adapter. A Bluetooth adapter must first be "
+"paired with the computer."
+msgstr ""
+"Виберіть послідовний порт адаптера. Адаптер Bluetooth спочатку потрібно "
+"спарувати з комп'ютером."
+
+msgid ""
+"Connect the computer to the network of the adapter, then type its address "
+"and port, for example 192.168.0.10:35000."
+msgstr ""
+"Підключіть комп'ютер до мережі адаптера, потім введіть його адресу та порт, "
+"наприклад 192.168.0.10:35000."
+
+msgid ""
+"Windows only: install the driver of the interface. A 32-bit driver needs the "
+"32-bit version of Python."
+msgstr ""
+"Лише Windows: встановіть драйвер інтерфейсу. Для 32-бітного драйвера "
+"потрібна 32-бітна версія Python."
+
+msgid ""
+"CAN only. It needs the WinUSB driver on Windows, and the file "
+"DevDiagFirmware.xml of DDT2000."
+msgstr ""
+"Лише CAN. Потрібен драйвер WinUSB у Windows і файл DevDiagFirmware.xml з "
+"DDT2000."
+
+msgid ""
+"Connect the vehicle to the Ethernet port of the computer, enable the DoIP "
+"scan, then select the vehicle in the list."
+msgstr ""
+"Підключіть автомобіль до порту Ethernet комп'ютера, увімкніть пошук DoIP, "
+"потім виберіть автомобіль у списку."
+
+msgid "Full log"
+msgstr "Повний журнал"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Показує в журналі також запити автоматичного оновлення."
+
+msgid "Expert mode (enable writing)"
+msgstr "Режим експерта (дозволити запис)"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Дозволяє записувати в ЕБК і вибирати сеанс діагностики."
+
+msgid "Auto refresh"
+msgstr "Автооновлення"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Безперервно зчитує значення екрана та записує їх."
+
+msgid "Refresh (one shot)"
+msgstr "Оновити (разово)"
+
+msgid "Reads the values of the screen once."
+msgstr "Зчитує значення екрана один раз."
+
+msgid "Read DTC"
+msgstr "Читати DTC"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Зчитує несправності ЕБК, які потім можна стерти."
+
+msgid "Manual command"
+msgstr "Ручна команда"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Надсилає запит, введений у шістнадцятковому вигляді."
+
+msgid "Manual request"
+msgstr "Ручний запит"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Надсилає запит із файлу ЕБК із введеними значеннями."
+
+msgid "Software flow control"
+msgstr "Програмне керування потоком"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Спробуйте, якщо довгі відповіді ЕБК надходять не повністю."
+
+msgid "1. Check device is properly connected"
+msgstr "1. Перевірте, чи пристрій правильно підключений"
+
+msgid "2. Try different baud rates"
+msgstr "2. Спробуйте різні швидкості передачі"
+
+msgid "3. Ensure device drivers are installed"
+msgstr "3. Переконайтеся, що драйвери пристроїв встановлені"
+
+msgid "4. Check port permissions (Linux/macOS)"
+msgstr "4. Перевірте права доступу до порту (Linux/macOS)"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Журнали містяться в теці %s"
+
+msgid "DDT4All Documentation"
+msgstr "Документація DDT4All"
+
+msgid ""
+"Only enable the expert mode if you know what you are doing: wrong values can "
+"damage the vehicle."
+msgstr ""
+"Вмикайте режим експерта, лише якщо знаєте, що робите: хибні значення можуть "
+"пошкодити автомобіль."
+
+msgid "Getting started"
+msgstr "Перші кроки"
+
+msgid "Connections"
+msgstr "Підключення"
+
+msgid "ToolBar"
+msgstr "Панель інструментів"
+
+msgid "Troubleshooting suggestions:"
+msgstr "Рекомендації щодо усунення несправностей:"
+
+msgid "More help"
+msgstr "Додаткова допомога"
 
 msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
@@ -1683,8 +2036,21 @@ msgstr "Кадр ID:"
 msgid "Search vehicle"
 msgstr "Пошук автомобіля"
 
+msgid "ECU name"
+msgstr "Назва ЕБУ"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "Projects"
+msgstr "Проєкти"
+
 msgid "No vehicles available"
 msgstr "Немає доступних транспортних засобів"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Помилка фільтрування проєкту: %s"
 
 msgid "connected"
 msgstr "підключено"
@@ -1733,20 +2099,6 @@ msgstr "Драйвери J2534 не знайдено. Встановіть др�
 msgid "%d loaded ECUs in database."
 msgstr "%d завантажених ECU в базі даних."
 
-#, python-format
-msgid "Database version: %s"
-msgstr "Версія бази даних: %s"
-
-#, python-format
-msgid "New version of the ECU database (current one: %s):"
-msgstr "Нова версія бази даних ЕБК (поточна: %s):"
-
-msgid "No version given, the database was not created"
-msgstr "Версію не вказано, базу даних не створено"
-
-msgid "unknown"
-msgstr "невідома"
-
 msgid "No ECU database is installed"
 msgstr "Базу даних ECU не встановлено"
 
@@ -1766,83 +2118,6 @@ msgstr ""
 "\n"
 "Перезапустіть DDT4ALL після встановлення або оновлення бази даних."
 
-msgid "Getting started"
-msgstr "Перші кроки"
-
-#, python-format
-msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
-msgstr "У вікні підключення виберіть базу даних ЕБК кнопкою «%s»: файл ecu.zip або теку DDT2000."
-
-msgid "Click the picture of your adapter, then select it in the list."
-msgstr "Натисніть на зображення вашого адаптера, потім виберіть його у списку."
-
-#, python-format
-msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
-msgstr "«%(test)s» перевіряє адаптер, а «%(connect)s» відкриває програму. «%(edit)s» показує екрани без автомобіля."
-
-#, python-format
-msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
-msgstr "Виберіть автомобіль над списком ЕБК, потім натисніть «%s», щоб знайти його ЕБК, або двічі клацніть ЕБК у списку."
-
-#, python-format
-msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
-msgstr "Натисніть на ЕБК у його вікні, потім на один з його екранів: значення містяться на вкладці «%s»."
-
-msgid "Connections"
-msgstr "Підключення"
-
-msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
-msgstr "Виберіть послідовний порт адаптера. Адаптер Bluetooth спочатку потрібно спарувати з комп'ютером."
-
-msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
-msgstr "Підключіть комп'ютер до мережі адаптера, потім введіть його адресу та порт, наприклад 192.168.0.10:35000."
-
-msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
-msgstr "Лише Windows: встановіть драйвер інтерфейсу. Для 32-бітного драйвера потрібна 32-бітна версія Python."
-
-msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
-msgstr "Лише CAN. Потрібен драйвер WinUSB у Windows і файл DevDiagFirmware.xml з DDT2000."
-
-msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
-msgstr "Підключіть автомобіль до порту Ethernet комп'ютера, увімкніть пошук DoIP, потім виберіть автомобіль у списку."
-
-msgid "Also shows the requests of the automatic refresh in the log."
-msgstr "Показує в журналі також запити автоматичного оновлення."
-
-msgid "Allows writing to the ECU, and choosing the diagnostic session."
-msgstr "Дозволяє записувати в ЕБК і вибирати сеанс діагностики."
-
-msgid "Reads the values of the screen continuously, and records them."
-msgstr "Безперервно зчитує значення екрана та записує їх."
-
-msgid "Reads the values of the screen once."
-msgstr "Зчитує значення екрана один раз."
-
-msgid "Reads the faults of the ECU, which can then be cleared."
-msgstr "Зчитує несправності ЕБК, які потім можна стерти."
-
-msgid "Sends a request typed in hexadecimal."
-msgstr "Надсилає запит, введений у шістнадцятковому вигляді."
-
-msgid "Sends a request of the ECU file, with the values you type."
-msgstr "Надсилає запит із файлу ЕБК із введеними значеннями."
-
-msgid "To try when the long replies of the ECU are incomplete."
-msgstr "Спробуйте, якщо довгі відповіді ЕБК надходять не повністю."
-
-#, python-format
-msgid "The logs are in the folder %s"
-msgstr "Журнали містяться в теці %s"
-
-msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
-msgstr "Вмикайте режим експерта, лише якщо знаєте, що робите: хибні значення можуть пошкодити автомобіль."
-
-msgid "More help"
-msgstr "Додаткова допомога"
-
-msgid "DDT4All Documentation"
-msgstr "Документація DDT4All"
-
 msgid "Refresh rate (ms):"
 msgstr "Частота оновлення (мс):"
 
@@ -1851,9 +2126,6 @@ msgstr "Час очікування CAN (мс) [0:AUTO] :"
 
 msgid "Documentation"
 msgstr "Документація"
-
-msgid "Screen"
-msgstr "Екран"
 
 msgid "CAN Sniffer"
 msgstr "CAN-аналізатор"
@@ -1884,33 +2156,6 @@ msgstr "Вікно ECU"
 
 msgid "Ecu List Window"
 msgstr "Вікно списку ECU"
-
-msgid "ToolBar"
-msgstr "Панель інструментів"
-
-msgid "Read DTC"
-msgstr "Читати DTC"
-
-msgid "Full log"
-msgstr "Повний журнал"
-
-msgid "Expert mode (enable writing)"
-msgstr "Режим експерта (дозволити запис)"
-
-msgid "Auto refresh"
-msgstr "Автооновлення"
-
-msgid "Refresh (one shot)"
-msgstr "Оновити (разово)"
-
-msgid "Manual command"
-msgstr "Ручна команда"
-
-msgid "Manual request"
-msgstr "Ручний запит"
-
-msgid "Software flow control"
-msgstr "Програмне керування потоком"
 
 msgid "Zoom In"
 msgstr "Наблизити"
@@ -1972,87 +2217,6 @@ msgstr "За кодом проекту"
 msgid "By Car Name"
 msgstr "За назвою автомобіля"
 
-msgid "Theme"
-msgstr "Тема"
-
-msgid "ECU database"
-msgstr "База даних ЕБУ"
-
-msgid "Automatic"
-msgstr "Автоматично"
-
-msgid "ZIP file (ecu.zip)"
-msgstr "ZIP-файл (ecu.zip)"
-
-msgid "DDT2000 folder (XML files)"
-msgstr "Папка DDT2000 (файли XML)"
-
-#, python-format
-msgid ""
-"No ECU database in:\n"
-"%s"
-msgstr ""
-"Немає бази даних ЕБУ в:\n"
-"%s"
-
-msgid "Restart DDT4ALL to use this database."
-msgstr "Перезапустіть DDT4ALL, щоб використовувати цю базу даних."
-
-msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
-msgstr "База даних XML доступна лише для читання. Щоб змінити цей ЕБУ, збережіть його у файл JSON (меню «Файл»)."
-
-msgid "ECU name"
-msgstr "Назва ЕБУ"
-
-msgid "Protocol"
-msgstr "Протокол"
-
-msgid "Projects"
-msgstr "Проєкти"
-
-msgid "Key"
-msgstr "Ключ"
-
-msgid "Value"
-msgstr "Значення"
-
-msgid "Numeric decimal"
-msgstr "Десяткове число"
-
-msgid "List"
-msgstr "Список"
-
-msgid "String"
-msgstr "Рядок"
-
-msgid "Hexadecimal"
-msgstr "Шістнадцятковий"
-
-msgid "Not found"
-msgstr "Не знайдено"
-
-msgid "Scan vehicle"
-msgstr "Сканувати автомобіль"
-
-msgid "Yes"
-msgstr "Так"
-
-msgid "Cancel"
-msgstr "Скасувати"
-
-msgid "Abort"
-msgstr "Перервати"
-
-msgid "There was an error clearing DTC"
-msgstr "Сталася помилка під час видалення DTC"
-
-msgid "ECU returned error (check logview)"
-msgstr "ЕБУ повернув помилку (див. журнал)"
-
-#, python-format
-msgid "Cannot write to directory %s"
-msgstr "Неможливо записати в папку %s"
-
 msgid "ECU List Order"
 msgstr "Порядок списку ЕБК"
 
@@ -2062,159 +2226,8 @@ msgstr "За короткою назвою"
 msgid "By Full Name"
 msgstr "За повною назвою"
 
-msgid "<font color='red'>UCH NOT READY</font>"
-msgstr "<font color='red'>UCH НЕ ГОТОВИЙ</font>"
-
-#, python-format
-msgid "Reading %s"
-msgstr "Читання %s"
-
-msgid "None"
-msgstr "Немає"
-
-msgid "After sales (default)"
-msgstr "Післяпродажна (за замовчуванням)"
-
-msgid "Open File"
-msgstr "Відкрити файл"
-
-msgid "XML files"
-msgstr "Файли XML"
-
-msgid "Collaborator"
-msgstr "Співавтор"
-
-msgid "insufficient data"
-msgstr "недостатньо даних"
-
-#, python-format
-msgid "Error filtering project: %s"
-msgstr "Помилка фільтрування проєкту: %s"
-
-msgid "Error: "
-msgstr "Помилка: "
-
-msgid "Malformed ecu.zip file."
-msgstr "Файл ecu.zip пошкоджено."
-
-msgid "Unknown Device"
-msgstr "Невідомий пристрій"
-
-#, python-format
-msgid "Error detecting serial ports: %s"
-msgstr "Помилка виявлення послідовних портів: %s"
-
-#, python-format
-msgid "Attempting reconnection to %s"
-msgstr "Спроба повторного підключення до %s"
-
-#, python-format
-msgid "Reconnection failed: %s"
-msgstr "Не вдалося повторно підключитися: %s"
-
-#, python-format
-msgid "Connection to %(port)s failed: %(error)s"
-msgstr "Не вдалося підключитися до %(port)s: %(error)s"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with saved settings"
-msgstr "Перевірка %(adapter)s на %(port)s зі збереженими налаштуваннями"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with optimal settings"
-msgstr "Перевірка %(adapter)s на %(port)s з оптимальними налаштуваннями"
-
-#, python-format
-msgid "%s does not answer anymore"
-msgstr "%s більше не відповідає"
-
-#, python-format
-msgid "%(device)s speed switch failed: %(answer)s"
-msgstr "Не вдалося змінити швидкість %(device)s: %(answer)s"
-
-msgid "32-bit driver: run DDT4All with 32-bit Python"
-msgstr "32-бітний драйвер: запустіть DDT4All з 32-бітним Python"
-
-msgid "DLL not found: "
-msgstr "DLL не знайдено: "
-
-msgid "J2534 is only available on Windows"
-msgstr "J2534 доступний лише у Windows"
-
-#, python-format
-msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
-msgstr "Не вдалося завантажити %(file)s (потрібен 32-бітний Python?): %(error)s"
-
-msgid "Not connected to a DoIP entity"
-msgstr "Немає з'єднання з пристроєм DoIP"
-
-msgid "DoIP connection closed by peer"
-msgstr "З'єднання DoIP закрито віддаленою стороною"
-
-msgid "Default"
-msgstr "За замовчуванням"
-
-msgid "The language will change at the end of the scan."
-msgstr "Мова зміниться після завершення сканування."
-
-msgid "USB-DIAG3 not found: is it plugged in?"
-msgstr "USB-DIAG3 не знайдено: він підключений?"
-
-msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
-msgstr "Для USB-DIAG3 потрібен драйвер WinUSB: встановіть його за допомогою Zadig"
-
-msgid "The USB-DIAG3 cannot be opened, is another program using it?"
-msgstr "Не вдається відкрити USB-DIAG3, його використовує інша програма?"
-
-#, python-format
-msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
-msgstr "Для USB-DIAG3 потрібен файл %(file)s з DDT2000. Скопіюйте його до: %(folder)s"
-
-#, python-format
-msgid "No valid firmware for the USB-DIAG3 in: %s"
-msgstr "Немає придатної прошивки для USB-DIAG3 у: %s"
-
-msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
-msgstr "USB-DIAG3 приймає лише одну адресу CAN одночасно: виберіть ту, яку потрібно відстежувати"
-
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
-msgstr "ECU на K-лінії (KWP2000 / ISO8) поки не підтримуються з USB-DIAG3"
-
-#, python-format
-msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
-msgstr "Повідомлення DoIP для ЕБК %(address)04X відхилено з кодом %(code)s"
-
-#, python-format
-msgid "DoIP routing activation rejected with code %s"
-msgstr "Активацію маршрутизації DoIP відхилено з кодом %s"
-
-msgid "DoIP tester logical address (0E00 to 0FFF) : "
-msgstr "Логічна адреса тестера DoIP (від 0E00 до 0FFF) : "
-
-msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
-msgstr "ЕБК на K-line (KWP2000 / ISO8) недоступні через DoIP"
-
-msgid "The selected vehicle has no DoIP address for this ECU"
-msgstr "Вибраний автомобіль не має адреси DoIP для цього ЕБК"
-
-msgid "The vehicle does not acknowledge the DoIP messages"
-msgstr "Автомобіль не підтверджує повідомлення DoIP"
-
-msgid "The vehicle does not answer to the DoIP routing activation"
-msgstr "Автомобіль не відповідає на активацію маршрутизації DoIP"
-
-msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
-msgstr "Цей ЕБК на роз'ємі Ethernet автомобіля: виберіть адаптер DoIP"
-
-msgid "Version of the ECU database of these vehicles:"
-msgstr "Версія бази даних ЕБК цих автомобілів:"
-
-msgid "No version given, projects.json was not created"
-msgstr "Версію не вказано, projects.json не створено"
-
-#, python-format
-msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
-msgstr "Автомобілі (projects.json) версії %(vehicles)s, база даних ЕБК — %(database)s"
+msgid "Theme"
+msgstr "Тема"
 
 msgid "System Theme"
 msgstr "Системна тема"
@@ -2224,6 +2237,9 @@ msgstr "Темна тема"
 
 msgid "Light Theme"
 msgstr "Світла тема"
+
+msgid "Interface language"
+msgstr "Мова інтерфейсу"
 
 msgid "Panels"
 msgstr "Панелі"
@@ -2246,9 +2262,6 @@ msgstr "Не вдалось завантажити плагін "
 msgid "Help"
 msgstr "Довідка"
 
-msgid "Web Wiki"
-msgstr "Веб-вікі"
-
 msgid "About Developers"
 msgstr "Про розробників"
 
@@ -2257,21 +2270,6 @@ msgstr "Отримати оновлення Git"
 
 msgid "About"
 msgstr "Про програму"
-
-msgid "About DDT4ALL"
-msgstr "Про DDT4ALL"
-
-msgid " version:"
-msgstr " версія:"
-
-msgid "Contributors"
-msgstr "Учасники"
-
-msgid "Translators"
-msgstr "Перекладачі"
-
-msgid "Created by:"
-msgstr "Створено:"
 
 msgid "History cleared"
 msgstr "Історія очищена"
@@ -2291,6 +2289,9 @@ msgstr "Параметри"
 #, python-format
 msgid "Error updating menu bar: %s"
 msgstr "Помилка оновлення рядка меню: %s"
+
+msgid "The language will change at the end of the scan."
+msgstr "Мова зміниться після завершення сканування."
 
 msgid "CAN Line 1 Auto"
 msgstr "Лінія CAN 1 Авто"
@@ -2318,6 +2319,10 @@ msgstr "Протокол ISO8"
 
 msgid "Save database (keep '.zip' extension)"
 msgstr "Зберегти базу даних (залиште розширення '.zip')"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Неможливо записати в папку %s"
 
 msgid "Zipping XML database... (this can take a few minutes)"
 msgstr "Стиснення бази даних XML... (це може зайняти кілька хвилин)"
@@ -2373,6 +2378,12 @@ msgstr "Зберегти ECU (залиште розширення '.json')"
 msgid "Save record (keep '.txt' extension)"
 msgstr "Зберегти запис (залиште розширення '.txt')"
 
+msgid "Open File"
+msgstr "Відкрити файл"
+
+msgid "XML files"
+msgstr "Файли XML"
+
 msgid "Recorded "
 msgstr "Записано "
 
@@ -2412,20 +2423,29 @@ msgstr "VGate (Висока швидкість)"
 msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Діагностика через IP)"
 
-msgid "Interface language"
-msgstr "Мова інтерфейсу"
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP-файл (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Папка DDT2000 (файли XML)"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "ECU database"
+msgstr "База даних ЕБУ"
+
+msgid "Folder with DevDiagFirmware.xml"
+msgstr ""
+
+msgid "USB-DIAG3 firmware"
+msgstr ""
+
+msgid "No firmware found"
+msgstr ""
 
 msgid "Port speed"
 msgstr "Швидкість порта"
-
-msgid "Connected mode"
-msgstr "Режим підключення"
-
-msgid "Edition mode"
-msgstr "Режим редагування"
-
-msgid "ELM benchmark"
-msgstr "Тест продуктивності ELM"
 
 msgid "WiFi port : "
 msgstr "Порт WiFi : "
@@ -2476,6 +2496,9 @@ msgstr "Порт DoIP: "
 msgid "DoIP Timeout (seconds) : "
 msgstr "Таймаут DoIP (секунди) : "
 
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "Логічна адреса тестера DoIP (від 0E00 до 0FFF) : "
+
 msgid "Enable Vehicle Announcement Discovery"
 msgstr "Увімкнути виявлення оголошень автомобілів"
 
@@ -2484,6 +2507,17 @@ msgstr "Автоматичне перепідключення при втрат�
 
 msgid "Change UART speed"
 msgstr "Змінити швидкість UART"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Немає бази даних ЕБУ в:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Перезапустіть DDT4ALL, щоб використовувати цю базу даних."
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2527,21 +2561,6 @@ msgstr "Швидкість: "
 
 msgid "Connection test failed"
 msgstr "Тест підключення не вдався"
-
-msgid "Troubleshooting suggestions:"
-msgstr "Рекомендації щодо усунення несправностей:"
-
-msgid "1. Check device is properly connected"
-msgstr "1. Перевірте, чи пристрій правильно підключений"
-
-msgid "2. Try different baud rates"
-msgstr "2. Спробуйте різні швидкості передачі"
-
-msgid "3. Ensure device drivers are installed"
-msgstr "3. Переконайтеся, що драйвери пристроїв встановлені"
-
-msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Перевірте права доступу до порту (Linux/macOS)"
 
 msgid "Connection test successful!"
 msgstr "Тест підключення успішний!"
@@ -2612,8 +2631,37 @@ msgstr "Ви повинні позначити рекомендації"
 msgid "Please select a communication port"
 msgstr "Виберіть комунікаційний порт"
 
+msgid "Default"
+msgstr "За замовчуванням"
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Abort"
+msgstr "Перервати"
+
+#, python-format
+msgid "Database version: %s"
+msgstr "Версія бази даних: %s"
+
+#, python-format
+msgid ""
+"The vehicles (projects.json) are of the version %(vehicles)s, the ECU "
+"database is %(database)s"
+msgstr ""
+"Автомобілі (projects.json) версії %(vehicles)s, база даних ЕБК — %(database)s"
+
 msgid "ECU Command"
 msgstr "Команда ECU"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "Value"
+msgstr "Значення"
 
 msgid "Start diagnostic session"
 msgstr "Почати діагностичну сесію"
@@ -2654,6 +2702,27 @@ msgstr "У таблиці відсутні дані"
 #, python-format
 msgid "Invalid data in table: %s"
 msgstr "Неприпустимі дані в таблиці: %s"
+
+msgid "ECU returned error (check logview)"
+msgstr "ЕБУ повернув помилку (див. журнал)"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Numeric decimal"
+msgstr "Десяткове число"
+
+msgid "List"
+msgstr "Список"
+
+msgid "String"
+msgstr "Рядок"
+
+msgid "Hexadecimal"
+msgstr "Шістнадцятковий"
+
+msgid "After sales (default)"
+msgstr "Післяпродажна (за замовчуванням)"
 
 msgid "Err, cannot rename "
 msgstr "Помилка, не вдалося перейменувати "
@@ -2730,14 +2799,14 @@ msgstr "Відповідь ELM: "
 msgid "Button request not found : "
 msgstr "Запит кнопки не знайдено: "
 
-msgid "Sending request :"
-msgstr "Надсилання запиту:"
-
 msgid "Unknown request "
 msgstr "Невідомий запит "
 
 msgid "Command aborted "
 msgstr "Команду перервано "
+
+msgid "Sending request :"
+msgstr "Надсилання запиту:"
 
 msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Помилка значення: можливо, потрібен обхідний шлюз."
@@ -2788,6 +2857,9 @@ msgstr "<center>Ви збираєтеся стерти діагностичні 
 msgid "<center>Ae you sure this is what you want.</center>"
 msgstr "<center>Ви впевнені, що хочете саме цього?</center>"
 
+msgid "There was an error clearing DTC"
+msgstr "Сталася помилка під час видалення DTC"
+
 msgid "Clear DTC failed"
 msgstr "Не вдалося стерти DTC"
 
@@ -2806,20 +2878,23 @@ msgstr "Читання DTC повернуло помилку"
 msgid "No DTC"
 msgstr "Немає DTC"
 
+msgid "insufficient data"
+msgstr "недостатньо даних"
+
 msgid "Invalid DTC response: "
 msgstr "Неправильна відповідь DTC: "
 
 msgid "DTC parsing error - response: "
 msgstr "Помилка розбору DTC - відповідь: "
 
+msgid "ECU trouble codes"
+msgstr "Коди несправностей ECU"
+
 msgid "Diagnostic Trouble Codes"
 msgstr "Діагностичні коди несправностей"
 
 msgid "Clear ALL DTC"
 msgstr "Стерти УСІ DTC"
-
-msgid "ECU trouble codes"
-msgstr "Коди несправностей ECU"
 
 msgid "Parsing screen "
 msgstr "Аналіз екрана "

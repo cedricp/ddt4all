@@ -214,6 +214,10 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.toggled.connect(self.derelek)
         self.vgatebutton.toggled.connect(self.vgate)
         self.doipbutton.toggled.connect(self.doip)
+        for button in (self.btbutton, self.wifibutton, self.usbbutton, self.obdlinkbutton,
+                       self.elsbutton, self.vlinkerbutton, self.derelekbutton, self.vgatebutton,
+                       self.doipbutton):
+            button.toggled.connect(self._update_firmware_visibility)
 
         # languages setting
         langlayout = widgets.QHBoxLayout()
@@ -249,6 +253,27 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         layout.addLayout(databaselayout)
         self.databaseerror = ThemeLabel("<font color='red'>%s</font>" % _("No database found"))
         layout.addWidget(self.databaseerror)
+
+        self.firmware_widget = widgets.QWidget()
+        firmwarelayout = widgets.QHBoxLayout(self.firmware_widget)
+        firmwarelayout.setContentsMargins(0, 0, 0, 0)
+        self.firmwareinput = widgets.QLineEdit()
+        self.firmwareinput.setReadOnly(True)
+        firmwarebutton = widgets.QPushButton(_("Browse"))
+        firmwaremenu = widgets.QMenu(firmwarebutton)
+        firmwaremenu.addAction(_("Folder with DevDiagFirmware.xml")).triggered.connect(
+            lambda: self.choose_firmware_folder())
+        firmwaremenu.addAction(_("Automatic")).triggered.connect(lambda: self.set_firmware(""))
+        firmwarebutton.setMenu(firmwaremenu)
+        firmwarebutton.setMinimumWidth(firmwarebutton.sizeHint().width() + 24)
+        firmwarelayout.addWidget(widgets.QLabel(_("USB-DIAG3 firmware")))
+        firmwarelayout.addWidget(self.firmwareinput)
+        firmwarelayout.addWidget(firmwarebutton)
+        layout.addWidget(self.firmware_widget)
+        self.firmwareerror = ThemeLabel("<font color='red'>%s</font>" % _("No firmware found"))
+        layout.addWidget(self.firmwareerror)
+        self.firmware_widget.setVisible(self.adapter == "DERLEK")
+        self.firmwareerror.setVisible(False)
 
         speedlayout = widgets.QHBoxLayout()
         self.speedcombo = widgets.QComboBox()
@@ -461,6 +486,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         elm.detect_usb_device()  # must run on main thread before any PortScanWorker starts
         self.rescan_ports()
         self.show_database()
+        self.show_firmware()
 
     def continue_from(self, previous):
         """Keep what was chosen in the dialog which this one replaces, in another language."""
@@ -485,7 +511,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             combo.blockSignals(True)
             combo.setCurrentIndex(getattr(previous, name).currentIndex())
             combo.blockSignals(False)
-        for name in ("wifiinput", "doip_ipinput", "doip_testerinput"):
+        for name in ("wifiinput", "doip_ipinput", "doip_testerinput", "firmwareinput"):
             getattr(self, name).setText(getattr(previous, name).text())
         for name in ("doip_portinput", "doip_timeoutinput"):
             getattr(self, name).setValue(getattr(previous, name).value())
@@ -501,6 +527,20 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.databaseerror.setVisible(bool(path) and findDatabase(path) is None)
         # The database is not loaded yet, only its version is read
         self.setWindowTitle(get_window_title(get_database_info(getZipVersion(), getXmlVersion())))
+
+    def show_firmware(self):
+        path = options.configuration.get("firmware_path", "")
+        self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
+        self.firmwareinput.setCursorPosition(0)
+        self.firmwareinput.setToolTip(self.firmwareinput.text())
+        self.firmwareerror.setVisible(
+            bool(path) and not os.path.isfile(os.path.join(path, "DevDiagFirmware.xml"))
+        )
+
+    def _update_firmware_visibility(self):
+        """Show the USB-DIAG3 firmware field only when the DERLEK adapter is selected."""
+        self.firmware_widget.setVisible(self.adapter == "DERLEK")
+        self.firmwareerror.setVisible(False)
 
     def choose_database_file(self):
         path = widgets.QFileDialog.getOpenFileName(
@@ -528,6 +568,18 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             # The current one is already loaded
             widgets.QMessageBox.information(self, version.__appname__, _("Restart DDT4ALL to use this database."))
         self.show_database()
+
+    def choose_firmware_folder(self):
+        path = widgets.QFileDialog.getExistingDirectory(
+            self, _("Folder with DevDiagFirmware.xml"), options.configuration.get("firmware_path", ""))
+        if path:
+            self.set_firmware(path)
+
+    def set_firmware(self, path):
+        """Remember the folder that holds DevDiagFirmware.xml for the USB-DIAG3."""
+        options.configuration["firmware_path"] = path
+        options.save_config()
+        self.show_firmware()
 
     def save_config(self):
         # Save configuration (language is already saved by real-time switching)
@@ -865,6 +917,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.elsbutton.blockSignals(False)
         self.vlinkerbutton.blockSignals(False)
         self.derelekbutton.blockSignals(False)
+        self.firmware_widget.setVisible(self.adapter == "DERLEK")
+        self.firmwareerror.setVisible(False)
         # self.elmchk.setEnabled(True)
 
     def wifi(self):
@@ -895,6 +949,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.elsbutton.blockSignals(False)
         self.vlinkerbutton.blockSignals(False)
         self.derelekbutton.blockSignals(False)
+        self.firmware_widget.setVisible(self.adapter == "DERLEK")
+        self.firmwareerror.setVisible(False)
         # self.elmchk.setEnabled(True)
 
     def usb(self):
@@ -931,6 +987,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.elsbutton.blockSignals(False)
         self.vlinkerbutton.blockSignals(False)
         self.derelekbutton.blockSignals(False)
+        self.firmware_widget.setVisible(self.adapter == "DERLEK")
+        self.firmwareerror.setVisible(False)
         # self.elmchk.setEnabled(True)
 
     def obdlink(self):
@@ -1053,38 +1111,6 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.wifiinput.setEnabled(False)
         self.speedcombo.setEnabled(True)
         self.derelekbutton.setChecked(True)
-
-        self.wifibutton.blockSignals(False)
-        self.btbutton.blockSignals(False)
-        self.usbbutton.blockSignals(False)
-        self.obdlinkbutton.blockSignals(False)
-        self.elsbutton.blockSignals(False)
-        self.obdlinkspeedcombo.addItem("500000")
-        self.obdlinkspeedcombo.addItem("1000000")  # VGate can handle very high speeds
-        
-        # Display STPX support information
-        self.logview.append(_("VGate iCar Pro selected - Enhanced STN/STPX support enabled"))
-        self.logview.append(_("Long command support and high-speed communication available"))
-        
-        self.wifibutton.blockSignals(True)
-        self.btbutton.blockSignals(True)
-        self.usbbutton.blockSignals(True)
-        self.obdlinkbutton.blockSignals(True)
-        self.elsbutton.blockSignals(True)
-        self.vlinkerbutton.blockSignals(True)
-        self.derelekbutton.blockSignals(True)
-
-        self.usbbutton.setChecked(False)
-        self.set_default_speed(115200)
-        self.btbutton.setChecked(False)
-        self.wifibutton.setChecked(False)
-        self.obdlinkbutton.setChecked(False)
-        self.elsbutton.setChecked(False)
-        self.vlinkerbutton.setChecked(False)
-        self.wifiinput.setEnabled(False)
-        self.speedcombo.setEnabled(True)
-        self.vgatebutton.setChecked(True)
-
         self.wifibutton.blockSignals(False)
         self.btbutton.blockSignals(False)
         self.usbbutton.blockSignals(False)
@@ -1092,7 +1118,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.elsbutton.blockSignals(False)
         self.vlinkerbutton.blockSignals(False)
         self.derelekbutton.blockSignals(False)
-        # self.elmchk.setEnabled(False)
+        self.vgatebutton.blockSignals(False)
 
     def vgate(self):
         self.adapter = "VGATE"
@@ -1102,11 +1128,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.obdlinkspeedcombo.addItem("230400")
         self.obdlinkspeedcombo.addItem("500000")
         self.obdlinkspeedcombo.addItem("1000000")  # VGate can handle very high speeds
-        
+
         # Display STPX support information
         self.logview.append(_("VGate iCar Pro selected - Enhanced STN/STPX support enabled"))
         self.logview.append(_("Long command support and high-speed communication available"))
-        
+
         self.wifibutton.blockSignals(True)
         self.btbutton.blockSignals(True)
         self.usbbutton.blockSignals(True)
@@ -1122,6 +1148,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.obdlinkbutton.setChecked(False)
         self.elsbutton.setChecked(False)
         self.vlinkerbutton.setChecked(False)
+        self.derelekbutton.setChecked(False)
         self.wifiinput.setEnabled(False)
         self.speedcombo.setEnabled(True)
         self.vgatebutton.setChecked(True)

@@ -248,8 +248,13 @@ class LibUsbPipes:
 # ---- firmware ---------------------------------------------------------------------
 
 def firmware_folders():
-    """Where the firmware file is looked for, the one to copy it to first."""
-    folders = [Path(get_config_dir()), Path(".")]
+    """Where the firmware file is looked for, the one to copy it to first.
+    The path chosen by the user comes first, then the automatic locations."""
+    folders = []
+    configured = options.configuration.get("firmware_path", "")
+    if configured:
+        folders.append(Path(configured))
+    folders += [Path(get_config_dir()), Path(".")]
     database = options.configuration.get("database_path", "")
     if database:
         folders += [Path(database)] + list(Path(database).parents)[:2]

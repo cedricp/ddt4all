@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 21:05+0100\n"
+"POT-Creation-Date: 2027-01-02 05:33+0100\n"
 "PO-Revision-Date: 2026-05-28 19:27+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Czech\n"
@@ -32,18 +32,63 @@ msgstr "Nebyla přijata žádná odpověď identifikace vozidla"
 msgid "Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s"
 msgstr "Vozidlo VIN=%(vin)s logická adresa=0x%(address)04X EID=%(eid)s"
 
+msgid "unknown"
+msgstr "neznámá"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Nová verze databáze ECU (aktuální: %s):"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Verze databáze ECU těchto vozidel:"
+
+msgid "No version given, the database was not created"
+msgstr "Verze nebyla zadána, databáze nebyla vytvořena"
+
+msgid "No version given, projects.json was not created"
+msgstr "Nebyla zadána verze, projects.json nebyl vytvořen"
+
+msgid "DoIP connection closed by peer"
+msgstr "Připojení DoIP ukončila druhá strana"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nepřipojeno k zařízení DoIP"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "Aktivace směrování DoIP odmítnuta s kódem %s"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Vozidlo neodpovídá na aktivaci směrování DoIP"
+
+msgid "No DoIP ECU logical address is selected"
+msgstr "Není vybrána logická adresa ECU DoIP"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Vozidlo nepotvrzuje zprávy DoIP"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "Zpráva DoIP pro ECU %(address)04X odmítnuta s kódem %(code)s"
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "ECU na K-line (KWP2000 / ISO8) nejsou přes DoIP dostupné"
+
 #, python-format
 msgid "DoIP connection failed: %s"
 msgstr "Připojení DoIP selhalo: %s"
 
-msgid "No DoIP ECU logical address is selected"
-msgstr "Není vybrána logická adresa ECU DoIP"
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "Vozidlo není připraveno k diagnostice: zapněte zapalování"
 
 msgid "Division by zero, please check data item: "
 msgstr "Dělení nulou, prosím zkontrolujte datovou položku: "
 
 msgid "Adding group "
 msgstr "Přidání skupiny "
+
+msgid "Malformed ecu.zip file."
+msgstr "Poškozený soubor ecu.zip."
 
 msgid "Unable to find eculist"
 msgstr "Nelze najít eculist"
@@ -56,6 +101,13 @@ msgstr "Nelze načíst soubor ECU"
 
 msgid "XML not found"
 msgstr "XML nenalezeno"
+
+msgid ""
+"This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Tato ECU je na ethernetové zásuvce vozidla: vyberte adaptér DoIP"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Vybrané vozidlo nemá pro tuto ECU adresu DoIP"
 
 msgid "Cannot retrieve functionnal address of ECU"
 msgstr "Nelze získat funkční adresu ECU"
@@ -134,10 +186,6 @@ msgstr "Inicializace připojení DoIP k %(ip)s:%(port)s"
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "Vozidlo DoIP detekováno: VIN=%(vin)s adresa=%(addr)04X"
 
-#, python-format
-msgid "DoIP reconnection failed: %s"
-msgstr "Opětovné připojení DoIP se nezdařilo: %s"
-
 msgid "unmapped ECU"
 msgstr "Nepřiřazená ECU"
 
@@ -148,6 +196,10 @@ msgstr "Skenování adresy DoIP %(addr)s ECU: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Režim simulace: adresa DoIP %s nebyla dotazována"
+
+#, python-format
+msgid "DoIP reconnection failed: %s"
+msgstr "Opětovné připojení DoIP se nezdařilo: %s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -169,6 +221,33 @@ msgid ""
 msgstr ""
 "Poznámka: Tato chyba neovlivní sériovou komunikaci ani funkčnost "
 "obcházejícího kabelu."
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Chyba při zjišťování sériových portů: %s"
+
+msgid "Unknown Device"
+msgstr "Neznámé zařízení"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Pokus o opětovné připojení k %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Opětovné připojení selhalo: %s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Zkouší se %(adapter)s na %(port)s s uloženým nastavením"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Zkouší se %(adapter)s na %(port)s s optimálním nastavením"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Připojení k %(port)s selhalo: %(error)s"
 
 msgid "Trying to open port "
 msgstr "Pokus o otevření portu "
@@ -224,6 +303,14 @@ msgstr ""
 "UART..."
 
 #, python-format
+msgid "%s does not answer anymore"
+msgstr "%s již neodpovídá"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Změna rychlosti %(device)s selhala: %(answer)s"
+
+#, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
 msgstr ""
 "%s přepnutí přenosové rychlosti proběhlo v pořádku, právě se mění rychlost "
@@ -235,6 +322,13 @@ msgstr "Nepodporovaná přenosová rychlost %s"
 
 msgid "ELM reset..."
 msgstr "Resetování ELM..."
+
+msgid ""
+"This adapter cannot send more than 8 bytes on the K-line: use an OBDLink "
+"(STN) or J2534 adapter"
+msgstr ""
+"Tento adaptér neumí poslat na K-line více než 8 bajtů: použijte adaptér "
+"OBDLink (STN) nebo J2534"
 
 msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
@@ -329,6 +423,9 @@ msgstr "Otevřen sériový port"
 #, python-format
 msgid "Serial connection error: %s"
 msgstr "Chyba sériového připojení: %s"
+
+msgid "Error: "
+msgstr "Chyba: "
 
 msgid "ELM not connected or wrong COM port"
 msgstr "ELM není připojen nebo má špatný COM port"
@@ -438,6 +535,24 @@ msgstr "Počáteční rychlost COM: "
 msgid "ELM not responding"
 msgstr "ELM neodpovídá"
 
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32bitový ovladač: spusťte DDT4All s 32bitovým Pythonem"
+
+msgid "DLL not found: "
+msgstr "DLL nenalezena: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 je k dispozici pouze ve Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nelze načíst %(file)s (je potřeba 32bitový Python?): %(error)s"
+
+msgid ""
+"The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 "
+"ones"
+msgstr "Adaptéry J2534 dosáhnou na K-line jen na ECU KWP2000, ne na ECU ISO8"
+
 #, python-format
 msgid "J2534: driver refused %(name)s: %(error)s"
 msgstr "J2534: ovladač odmítl %(name)s: %(error)s"
@@ -449,17 +564,12 @@ msgstr "Kanál J2534: %(baud)d bps, 29bitový=%(ext)s, výplň=%(pad)s %(timing)
 msgid "J2534 channel setup failed: "
 msgstr "Nastavení kanálu J2534 selhalo: "
 
-msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
-msgstr "Tento adaptér neumí poslat na K-line více než 8 bajtů: použijte adaptér OBDLink (STN) nebo J2534"
-
-msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
-msgstr "Adaptéry J2534 dosáhnou na K-line jen na ECU KWP2000, ne na ECU ISO8"
-
-msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
-msgstr "ECU na K-line (pin 7 zásuvky) neodpovídá: zkontrolujte, zda je zapnuté zapalování"
-
-msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
-msgstr "Vozidlo není připraveno k diagnostice: zapněte zapalování"
+msgid ""
+"The ECU does not answer on the K-line (pin 7 of the socket): check that the "
+"ignition is on"
+msgstr ""
+"ECU na K-line (pin 7 zásuvky) neodpovídá: zkontrolujte, zda je zapnuté "
+"zapalování"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "Nastavení odposlechu J2534 selhalo: "
@@ -517,6 +627,35 @@ msgstr "USB OBD zařízení"
 
 msgid "Warning: Vendor request failed:"
 msgstr "Varování: Požadavek výrobce selhal:"
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 nenalezen: je připojen?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3 potřebuje ovladač WinUSB: nainstalujte jej pomocí Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "USB-DIAG3 nelze otevřít, nepoužívá jej jiný program?"
+
+#, python-format
+msgid ""
+"The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr ""
+"USB-DIAG3 potřebuje soubor %(file)s z DDT2000. Zkopírujte jej do: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Žádný platný firmware pro USB-DIAG3 v: %s"
+
+msgid ""
+"The USB-DIAG3 receives only one CAN address at a time: choose the one to "
+"monitor"
+msgstr ""
+"USB-DIAG3 přijímá vždy jen jednu adresu CAN: zvolte tu, kterou chcete "
+"sledovat"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "ECU na lince K (KWP2000 / ISO8) zatím nejsou u USB-DIAG3 podporovány"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -649,6 +788,9 @@ msgstr "<font color='green'>PIN KÓD OK / NAUČENÍ KLÍČE</font>"
 
 msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
 msgstr "<font color='green'>PIN KÓD OK / UČENÍ UCH</font>"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NENÍ PŘIPRAVENA</font>"
 
 msgid "Modus/Clio III EPS Reset"
 msgstr "Resetování EPS Modus/Clio III"
@@ -839,6 +981,10 @@ msgid "%(file)s:%(line)d: unexpected end of macro"
 msgstr "%(file)s:%(line)d: neočekávaný konec makra"
 
 #, python-format
+msgid "Parsing error %(file)s: %(error)s"
+msgstr "Chyba analýzy v %(file)s: %(error)s"
+
+#, python-format
 msgid "%(file)s: includes are nested too deeply (%(limit)d levels)"
 msgstr "%(file)s: vnoření zahrnutí je příliš hluboké (%(limit)d úrovní)"
 
@@ -980,17 +1126,14 @@ msgstr "CHYBA: neočekávaná kladná odpověď: %(rsp)s"
 msgid "write value: "
 msgstr "zapsaná hodnota: "
 
-msgid "ELM connected"
-msgstr "ELM připojeno"
-
-msgid "ELM not connected"
-msgstr "ELM nepřipojeno"
-
 msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "nainstalovaná kopie (cmd_macros_lib/macros)"
 
 msgid "manually chosen folder"
 msgstr "ručně zvolená složka"
+
+msgid "(none)"
+msgstr "(žádné)"
 
 #, python-format
 msgid "ddt4all tables (%(count)d addresses)"
@@ -1086,10 +1229,6 @@ msgid "Macro folder"
 msgstr "Složka maker"
 
 #, python-format
-msgid "Parsing error %(file)s: %(error)s"
-msgstr "Chyba analýzy v %(file)s: %(error)s"
-
-#, python-format
 msgid "%(macro)s (defined in %(file)s)"
 msgstr "%(macro)s (definováno v %(file)s)"
 
@@ -1111,9 +1250,6 @@ msgstr ""
 #, python-format
 msgid "Folder: %(folder)s"
 msgstr "Složka: %(folder)s"
-
-msgid "(none)"
-msgstr "(žádné)"
 
 #, python-format
 msgid "Source: %(source)s"
@@ -1145,6 +1281,12 @@ msgstr "Deník: %(elm)s"
 #, python-format
 msgid "Journal: %(ecu)s"
 msgstr "Deník: %(ecu)s"
+
+msgid "ELM connected"
+msgstr "ELM připojeno"
+
+msgid "ELM not connected"
+msgstr "ELM nepřipojeno"
 
 msgid "ddt4all not found (console mode only)"
 msgstr "ddt4all nenalezen (pouze konzolový režim)"
@@ -1387,6 +1529,13 @@ msgstr ""
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Hodnoty přečteny</font>"
 
+msgid "Not found"
+msgstr "Nenalezeno"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Čtení %s"
+
 msgid "Reading Low speed"
 msgstr "Čtení nízké rychlosti"
 
@@ -1432,6 +1581,9 @@ msgstr "Posunout nahoru"
 msgid "Check"
 msgstr "Zkontrolovat"
 
+msgid "Delay;Request"
+msgstr "Zpoždění;Požadavek"
+
 #, python-format
 msgid "Request %s not found"
 msgstr "Požadavek %s nebyl nalezen"
@@ -1455,17 +1607,14 @@ msgstr ""
 msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
-msgid "Delay;Request"
-msgstr "Zpoždění;Požadavek"
+msgid "Button name;Unique name"
+msgstr "Název tlačítka;Jedinečný název"
 
 msgid "Screen initialization"
 msgstr "Inicializace obrazovky"
 
 msgid "Requests to send before screen drawing"
 msgstr "Požadavky k odeslání před vykreslením obrazovky"
-
-msgid "Button name;Unique name"
-msgstr "Název tlačítka;Jedinečný název"
 
 msgid "New"
 msgstr "Nový"
@@ -1481,6 +1630,9 @@ msgstr "Znovu načíst"
 
 msgid "Validate changes"
 msgstr "Ověřit změny"
+
+msgid "Data name;Description"
+msgstr "Název dat;Popis"
 
 msgid "Description"
 msgstr "Popis"
@@ -1506,9 +1658,6 @@ msgstr "Nová data"
 
 msgid "Replace me with request description"
 msgstr "Nahraďte mě popisem požadavku"
-
-msgid "Data name;Description"
-msgstr "Název dat;Popis"
 
 msgid "Goto data"
 msgstr "Přejít na data"
@@ -1555,11 +1704,11 @@ msgstr "Přidat položku"
 msgid "Del item"
 msgstr "Smazat položku"
 
-msgid "New item"
-msgstr "Nová položka"
-
 msgid "Value;Text"
 msgstr "Hodnota;Text"
+
+msgid "New item"
+msgstr "Nová položka"
 
 msgid "Number of bit"
 msgstr "Počet bitů"
@@ -1630,6 +1779,13 @@ msgstr "Přijmout bajty"
 msgid "Request name;Bytes;Manual"
 msgstr "Název požadavku;Bajty;Manuální"
 
+msgid ""
+"The XML database is read only. To edit this ECU, save it as a JSON file "
+"(File menu)."
+msgstr ""
+"Databáze XML je pouze pro čtení. Chcete-li tuto ECU upravit, uložte ji jako "
+"soubor JSON (nabídka Soubor)."
+
 msgid "No request named"
 msgstr "Žádný požadavek s názvem"
 
@@ -1647,6 +1803,201 @@ msgstr "Nelze nakreslit vstup "
 
 msgid "No Value"
 msgstr "Žádná hodnota"
+
+msgid "About DDT4ALL"
+msgstr "O DDT4ALL"
+
+msgid " version:"
+msgstr " verze:"
+
+msgid "Created by:"
+msgstr "Vytvořil:"
+
+msgid "Collaborator"
+msgstr "Spolupracovník"
+
+msgid "Contributors"
+msgstr "Přispěvatelé"
+
+msgid "Translators"
+msgstr "Překladatelé"
+
+msgid "Web Wiki"
+msgstr "Webová Wiki"
+
+#, python-format
+msgid ""
+"In the connection window, choose the ECU database with \"%s\": the file "
+"ecu.zip or the DDT2000 folder."
+msgstr ""
+"V okně připojení vyberte databázi ECU tlačítkem „%s“: soubor ecu.zip nebo "
+"složku DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Klikněte na obrázek svého adaptéru a poté ho vyberte v seznamu."
+
+#, python-format
+msgid ""
+"\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. "
+"\"%(edit)s\" shows the screens without a vehicle."
+msgstr ""
+"„%(test)s“ zkontroluje adaptér a „%(connect)s“ otevře program. „%(edit)s“ "
+"zobrazí obrazovky bez vozidla."
+
+msgid "ELM benchmark"
+msgstr "Test výkonu ELM"
+
+msgid "Connected mode"
+msgstr "Režim připojení"
+
+msgid "Edition mode"
+msgstr "Režim úprav"
+
+#, python-format
+msgid ""
+"Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, "
+"or double click an ECU of the list."
+msgstr ""
+"Vyberte vozidlo nad seznamem ECU a kliknutím na „%s“ najděte jeho ECU, nebo "
+"dvakrát klikněte na ECU v seznamu."
+
+msgid "Scan vehicle"
+msgstr "Prohledat vozidlo"
+
+#, python-format
+msgid ""
+"Click the ECU in its window, then one of its screens: the values are in the "
+"tab \"%s\"."
+msgstr ""
+"Klikněte na ECU v jeho okně a poté na jednu z jeho obrazovek: hodnoty jsou "
+"na kartě „%s“."
+
+msgid "Screen"
+msgstr "Obrazovka"
+
+msgid ""
+"Select the serial port of the adapter. A Bluetooth adapter must first be "
+"paired with the computer."
+msgstr ""
+"Vyberte sériový port adaptéru. Adaptér Bluetooth je nejprve nutné spárovat s "
+"počítačem."
+
+msgid ""
+"Connect the computer to the network of the adapter, then type its address "
+"and port, for example 192.168.0.10:35000."
+msgstr ""
+"Připojte počítač k síti adaptéru a zadejte jeho adresu a port, například "
+"192.168.0.10:35000."
+
+msgid ""
+"Windows only: install the driver of the interface. A 32-bit driver needs the "
+"32-bit version of Python."
+msgstr ""
+"Pouze Windows: nainstalujte ovladač rozhraní. 32bitový ovladač vyžaduje "
+"32bitovou verzi Pythonu."
+
+msgid ""
+"CAN only. It needs the WinUSB driver on Windows, and the file "
+"DevDiagFirmware.xml of DDT2000."
+msgstr ""
+"Pouze CAN. Vyžaduje ovladač WinUSB ve Windows a soubor DevDiagFirmware.xml z "
+"DDT2000."
+
+msgid ""
+"Connect the vehicle to the Ethernet port of the computer, enable the DoIP "
+"scan, then select the vehicle in the list."
+msgstr ""
+"Připojte vozidlo k ethernetovému portu počítače, povolte vyhledávání DoIP a "
+"vyberte vozidlo v seznamu."
+
+msgid "Full log"
+msgstr "Celý protokol"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Zobrazuje v protokolu také požadavky automatického obnovování."
+
+msgid "Expert mode (enable writing)"
+msgstr "Expertní režim (povolit zápis)"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Umožňuje zápis do ECU a volbu diagnostické relace."
+
+msgid "Auto refresh"
+msgstr "Automatické obnovení"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Průběžně čte hodnoty obrazovky a zaznamenává je."
+
+msgid "Refresh (one shot)"
+msgstr "Obnovit (jednorázově)"
+
+msgid "Reads the values of the screen once."
+msgstr "Jednou načte hodnoty obrazovky."
+
+msgid "Read DTC"
+msgstr "Přečíst DTC"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Načte závady ECU, které lze poté smazat."
+
+msgid "Manual command"
+msgstr "Ruční příkaz"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Odešle požadavek zadaný hexadecimálně."
+
+msgid "Manual request"
+msgstr "Ruční požadavek"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Odešle požadavek ze souboru ECU se zadanými hodnotami."
+
+msgid "Software flow control"
+msgstr "Softwarové řízení toku"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Vyzkoušejte, když jsou dlouhé odpovědi ECU neúplné."
+
+msgid "1. Check device is properly connected"
+msgstr "1. Zkontrolujte, zda je zařízení správně připojeno"
+
+msgid "2. Try different baud rates"
+msgstr "2. Vyzkoušejte různé přenosové rychlosti"
+
+msgid "3. Ensure device drivers are installed"
+msgstr "3. Ujistěte se, že jsou nainstalovány ovladače zařízení"
+
+msgid "4. Check port permissions (Linux/macOS)"
+msgstr "4. Zkontrolujte oprávnění portu (Linux/macOS)"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Protokoly jsou ve složce %s"
+
+msgid "DDT4All Documentation"
+msgstr "Dokumentace DDT4All"
+
+msgid ""
+"Only enable the expert mode if you know what you are doing: wrong values can "
+"damage the vehicle."
+msgstr ""
+"Expertní režim zapínejte, jen pokud víte, co děláte: chybné hodnoty mohou "
+"poškodit vozidlo."
+
+msgid "Getting started"
+msgstr "První kroky"
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "ToolBar"
+msgstr "Panel nástrojů"
+
+msgid "Troubleshooting suggestions:"
+msgstr "Návrhy na odstraňování problémů:"
+
+msgid "More help"
+msgstr "Další pomoc"
 
 msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
@@ -1676,8 +2027,21 @@ msgstr "ID rámec:"
 msgid "Search vehicle"
 msgstr "Hledat vozidlo"
 
+msgid "ECU name"
+msgstr "Název ECU"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projekty"
+
 msgid "No vehicles available"
 msgstr "Nejsou k dispozici žádná vozidla"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Chyba při filtrování projektu: %s"
 
 msgid "connected"
 msgstr "připojeno"
@@ -1726,20 +2090,6 @@ msgstr "Nenalezeny žádné ovladače J2534. Nainstalujte ovladač svého rozhra
 msgid "%d loaded ECUs in database."
 msgstr "%d načtených řídicích jednotek (ECU) v databázi."
 
-#, python-format
-msgid "Database version: %s"
-msgstr "Verze databáze: %s"
-
-#, python-format
-msgid "New version of the ECU database (current one: %s):"
-msgstr "Nová verze databáze ECU (aktuální: %s):"
-
-msgid "No version given, the database was not created"
-msgstr "Verze nebyla zadána, databáze nebyla vytvořena"
-
-msgid "unknown"
-msgstr "neznámá"
-
 msgid "No ECU database is installed"
 msgstr "Není nainstalována žádná databáze ECU"
 
@@ -1759,83 +2109,6 @@ msgstr ""
 "\n"
 "Po instalaci nebo aktualizaci databáze restartujte DDT4ALL."
 
-msgid "Getting started"
-msgstr "První kroky"
-
-#, python-format
-msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
-msgstr "V okně připojení vyberte databázi ECU tlačítkem „%s“: soubor ecu.zip nebo složku DDT2000."
-
-msgid "Click the picture of your adapter, then select it in the list."
-msgstr "Klikněte na obrázek svého adaptéru a poté ho vyberte v seznamu."
-
-#, python-format
-msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
-msgstr "„%(test)s“ zkontroluje adaptér a „%(connect)s“ otevře program. „%(edit)s“ zobrazí obrazovky bez vozidla."
-
-#, python-format
-msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
-msgstr "Vyberte vozidlo nad seznamem ECU a kliknutím na „%s“ najděte jeho ECU, nebo dvakrát klikněte na ECU v seznamu."
-
-#, python-format
-msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
-msgstr "Klikněte na ECU v jeho okně a poté na jednu z jeho obrazovek: hodnoty jsou na kartě „%s“."
-
-msgid "Connections"
-msgstr "Připojení"
-
-msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
-msgstr "Vyberte sériový port adaptéru. Adaptér Bluetooth je nejprve nutné spárovat s počítačem."
-
-msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
-msgstr "Připojte počítač k síti adaptéru a zadejte jeho adresu a port, například 192.168.0.10:35000."
-
-msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
-msgstr "Pouze Windows: nainstalujte ovladač rozhraní. 32bitový ovladač vyžaduje 32bitovou verzi Pythonu."
-
-msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
-msgstr "Pouze CAN. Vyžaduje ovladač WinUSB ve Windows a soubor DevDiagFirmware.xml z DDT2000."
-
-msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
-msgstr "Připojte vozidlo k ethernetovému portu počítače, povolte vyhledávání DoIP a vyberte vozidlo v seznamu."
-
-msgid "Also shows the requests of the automatic refresh in the log."
-msgstr "Zobrazuje v protokolu také požadavky automatického obnovování."
-
-msgid "Allows writing to the ECU, and choosing the diagnostic session."
-msgstr "Umožňuje zápis do ECU a volbu diagnostické relace."
-
-msgid "Reads the values of the screen continuously, and records them."
-msgstr "Průběžně čte hodnoty obrazovky a zaznamenává je."
-
-msgid "Reads the values of the screen once."
-msgstr "Jednou načte hodnoty obrazovky."
-
-msgid "Reads the faults of the ECU, which can then be cleared."
-msgstr "Načte závady ECU, které lze poté smazat."
-
-msgid "Sends a request typed in hexadecimal."
-msgstr "Odešle požadavek zadaný hexadecimálně."
-
-msgid "Sends a request of the ECU file, with the values you type."
-msgstr "Odešle požadavek ze souboru ECU se zadanými hodnotami."
-
-msgid "To try when the long replies of the ECU are incomplete."
-msgstr "Vyzkoušejte, když jsou dlouhé odpovědi ECU neúplné."
-
-#, python-format
-msgid "The logs are in the folder %s"
-msgstr "Protokoly jsou ve složce %s"
-
-msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
-msgstr "Expertní režim zapínejte, jen pokud víte, co děláte: chybné hodnoty mohou poškodit vozidlo."
-
-msgid "More help"
-msgstr "Další pomoc"
-
-msgid "DDT4All Documentation"
-msgstr "Dokumentace DDT4All"
-
 msgid "Refresh rate (ms):"
 msgstr "Obnovovací frekvence (ms):"
 
@@ -1844,9 +2117,6 @@ msgstr "Časový limit CAN (ms) [0:AUTO]:"
 
 msgid "Documentation"
 msgstr "Dokumentace"
-
-msgid "Screen"
-msgstr "Obrazovka"
 
 msgid "CAN Sniffer"
 msgstr "Analyzátor CAN"
@@ -1877,33 +2147,6 @@ msgstr "Okno ECU"
 
 msgid "Ecu List Window"
 msgstr "Okno seznamu ECU"
-
-msgid "ToolBar"
-msgstr "Panel nástrojů"
-
-msgid "Read DTC"
-msgstr "Přečíst DTC"
-
-msgid "Full log"
-msgstr "Celý protokol"
-
-msgid "Expert mode (enable writing)"
-msgstr "Expertní režim (povolit zápis)"
-
-msgid "Auto refresh"
-msgstr "Automatické obnovení"
-
-msgid "Refresh (one shot)"
-msgstr "Obnovit (jednorázově)"
-
-msgid "Manual command"
-msgstr "Ruční příkaz"
-
-msgid "Manual request"
-msgstr "Ruční požadavek"
-
-msgid "Software flow control"
-msgstr "Softwarové řízení toku"
 
 msgid "Zoom In"
 msgstr "Přiblížit"
@@ -1965,87 +2208,6 @@ msgstr "Podle kódu projektu"
 msgid "By Car Name"
 msgstr "Podle názvu auta"
 
-msgid "Theme"
-msgstr "Téma"
-
-msgid "ECU database"
-msgstr "Databáze ECU"
-
-msgid "Automatic"
-msgstr "Automaticky"
-
-msgid "ZIP file (ecu.zip)"
-msgstr "Soubor ZIP (ecu.zip)"
-
-msgid "DDT2000 folder (XML files)"
-msgstr "Složka DDT2000 (soubory XML)"
-
-#, python-format
-msgid ""
-"No ECU database in:\n"
-"%s"
-msgstr ""
-"Žádná databáze ECU v:\n"
-"%s"
-
-msgid "Restart DDT4ALL to use this database."
-msgstr "Pro použití této databáze restartujte DDT4ALL."
-
-msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
-msgstr "Databáze XML je pouze pro čtení. Chcete-li tuto ECU upravit, uložte ji jako soubor JSON (nabídka Soubor)."
-
-msgid "ECU name"
-msgstr "Název ECU"
-
-msgid "Protocol"
-msgstr "Protokol"
-
-msgid "Projects"
-msgstr "Projekty"
-
-msgid "Key"
-msgstr "Klíč"
-
-msgid "Value"
-msgstr "Hodnota"
-
-msgid "Numeric decimal"
-msgstr "Desetinné číslo"
-
-msgid "List"
-msgstr "Seznam"
-
-msgid "String"
-msgstr "Řetězec"
-
-msgid "Hexadecimal"
-msgstr "Hexadecimální"
-
-msgid "Not found"
-msgstr "Nenalezeno"
-
-msgid "Scan vehicle"
-msgstr "Prohledat vozidlo"
-
-msgid "Yes"
-msgstr "Ano"
-
-msgid "Cancel"
-msgstr "Zrušit"
-
-msgid "Abort"
-msgstr "Přerušit"
-
-msgid "There was an error clearing DTC"
-msgstr "Při mazání DTC došlo k chybě"
-
-msgid "ECU returned error (check logview)"
-msgstr "ECU vrátila chybu (viz protokol)"
-
-#, python-format
-msgid "Cannot write to directory %s"
-msgstr "Nelze zapisovat do složky %s"
-
 msgid "ECU List Order"
 msgstr "Pořadí seznamu ECU"
 
@@ -2055,159 +2217,8 @@ msgstr "Podle krátkého názvu"
 msgid "By Full Name"
 msgstr "Podle úplného názvu"
 
-msgid "<font color='red'>UCH NOT READY</font>"
-msgstr "<font color='red'>UCH NENÍ PŘIPRAVENA</font>"
-
-#, python-format
-msgid "Reading %s"
-msgstr "Čtení %s"
-
-msgid "None"
-msgstr "Žádná"
-
-msgid "After sales (default)"
-msgstr "Poprodejní (výchozí)"
-
-msgid "Open File"
-msgstr "Otevřít soubor"
-
-msgid "XML files"
-msgstr "Soubory XML"
-
-msgid "Collaborator"
-msgstr "Spolupracovník"
-
-msgid "insufficient data"
-msgstr "nedostatek dat"
-
-#, python-format
-msgid "Error filtering project: %s"
-msgstr "Chyba při filtrování projektu: %s"
-
-msgid "Error: "
-msgstr "Chyba: "
-
-msgid "Malformed ecu.zip file."
-msgstr "Poškozený soubor ecu.zip."
-
-msgid "Unknown Device"
-msgstr "Neznámé zařízení"
-
-#, python-format
-msgid "Error detecting serial ports: %s"
-msgstr "Chyba při zjišťování sériových portů: %s"
-
-#, python-format
-msgid "Attempting reconnection to %s"
-msgstr "Pokus o opětovné připojení k %s"
-
-#, python-format
-msgid "Reconnection failed: %s"
-msgstr "Opětovné připojení selhalo: %s"
-
-#, python-format
-msgid "Connection to %(port)s failed: %(error)s"
-msgstr "Připojení k %(port)s selhalo: %(error)s"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with saved settings"
-msgstr "Zkouší se %(adapter)s na %(port)s s uloženým nastavením"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with optimal settings"
-msgstr "Zkouší se %(adapter)s na %(port)s s optimálním nastavením"
-
-#, python-format
-msgid "%s does not answer anymore"
-msgstr "%s již neodpovídá"
-
-#, python-format
-msgid "%(device)s speed switch failed: %(answer)s"
-msgstr "Změna rychlosti %(device)s selhala: %(answer)s"
-
-msgid "32-bit driver: run DDT4All with 32-bit Python"
-msgstr "32bitový ovladač: spusťte DDT4All s 32bitovým Pythonem"
-
-msgid "DLL not found: "
-msgstr "DLL nenalezena: "
-
-msgid "J2534 is only available on Windows"
-msgstr "J2534 je k dispozici pouze ve Windows"
-
-#, python-format
-msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
-msgstr "Nelze načíst %(file)s (je potřeba 32bitový Python?): %(error)s"
-
-msgid "Not connected to a DoIP entity"
-msgstr "Nepřipojeno k zařízení DoIP"
-
-msgid "DoIP connection closed by peer"
-msgstr "Připojení DoIP ukončila druhá strana"
-
-msgid "Default"
-msgstr "Výchozí"
-
-msgid "The language will change at the end of the scan."
-msgstr "Jazyk se změní po dokončení skenování."
-
-msgid "USB-DIAG3 not found: is it plugged in?"
-msgstr "USB-DIAG3 nenalezen: je připojen?"
-
-msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
-msgstr "USB-DIAG3 potřebuje ovladač WinUSB: nainstalujte jej pomocí Zadig"
-
-msgid "The USB-DIAG3 cannot be opened, is another program using it?"
-msgstr "USB-DIAG3 nelze otevřít, nepoužívá jej jiný program?"
-
-#, python-format
-msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
-msgstr "USB-DIAG3 potřebuje soubor %(file)s z DDT2000. Zkopírujte jej do: %(folder)s"
-
-#, python-format
-msgid "No valid firmware for the USB-DIAG3 in: %s"
-msgstr "Žádný platný firmware pro USB-DIAG3 v: %s"
-
-msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
-msgstr "USB-DIAG3 přijímá vždy jen jednu adresu CAN: zvolte tu, kterou chcete sledovat"
-
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
-msgstr "ECU na lince K (KWP2000 / ISO8) zatím nejsou u USB-DIAG3 podporovány"
-
-#, python-format
-msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
-msgstr "Zpráva DoIP pro ECU %(address)04X odmítnuta s kódem %(code)s"
-
-#, python-format
-msgid "DoIP routing activation rejected with code %s"
-msgstr "Aktivace směrování DoIP odmítnuta s kódem %s"
-
-msgid "DoIP tester logical address (0E00 to 0FFF) : "
-msgstr "Logická adresa testeru DoIP (0E00 až 0FFF) : "
-
-msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
-msgstr "ECU na K-line (KWP2000 / ISO8) nejsou přes DoIP dostupné"
-
-msgid "The selected vehicle has no DoIP address for this ECU"
-msgstr "Vybrané vozidlo nemá pro tuto ECU adresu DoIP"
-
-msgid "The vehicle does not acknowledge the DoIP messages"
-msgstr "Vozidlo nepotvrzuje zprávy DoIP"
-
-msgid "The vehicle does not answer to the DoIP routing activation"
-msgstr "Vozidlo neodpovídá na aktivaci směrování DoIP"
-
-msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
-msgstr "Tato ECU je na ethernetové zásuvce vozidla: vyberte adaptér DoIP"
-
-msgid "Version of the ECU database of these vehicles:"
-msgstr "Verze databáze ECU těchto vozidel:"
-
-msgid "No version given, projects.json was not created"
-msgstr "Nebyla zadána verze, projects.json nebyl vytvořen"
-
-#, python-format
-msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
-msgstr "Vozidla (projects.json) jsou verze %(vehicles)s, databáze ECU je %(database)s"
+msgid "Theme"
+msgstr "Téma"
 
 msgid "System Theme"
 msgstr "Motiv systému"
@@ -2217,6 +2228,9 @@ msgstr "Tmavé téma"
 
 msgid "Light Theme"
 msgstr "Světlé téma"
+
+msgid "Interface language"
+msgstr "Jazyk rozhraní"
 
 msgid "Panels"
 msgstr "Panely"
@@ -2239,9 +2253,6 @@ msgstr "Nelze načíst plugin "
 msgid "Help"
 msgstr "Nápověda"
 
-msgid "Web Wiki"
-msgstr "Webová Wiki"
-
 msgid "About Developers"
 msgstr "O vývojářích"
 
@@ -2250,21 +2261,6 @@ msgstr "Získat aktualizaci Git"
 
 msgid "About"
 msgstr "O aplikaci"
-
-msgid "About DDT4ALL"
-msgstr "O DDT4ALL"
-
-msgid " version:"
-msgstr " verze:"
-
-msgid "Contributors"
-msgstr "Přispěvatelé"
-
-msgid "Translators"
-msgstr "Překladatelé"
-
-msgid "Created by:"
-msgstr "Vytvořil:"
 
 msgid "History cleared"
 msgstr "Historie vymazána"
@@ -2284,6 +2280,9 @@ msgstr "Možnosti"
 #, python-format
 msgid "Error updating menu bar: %s"
 msgstr "Chyba při aktualizaci panelu nabídek: %s"
+
+msgid "The language will change at the end of the scan."
+msgstr "Jazyk se změní po dokončení skenování."
 
 msgid "CAN Line 1 Auto"
 msgstr "CAN linka 1 Auto"
@@ -2311,6 +2310,10 @@ msgstr "Protokol ISO8"
 
 msgid "Save database (keep '.zip' extension)"
 msgstr "Uložit databázi (zachovejte příponu '.zip')"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nelze zapisovat do složky %s"
 
 msgid "Zipping XML database... (this can take a few minutes)"
 msgstr "Komprimace XML databáze... (může to trvat několik minut)"
@@ -2366,6 +2369,12 @@ msgstr "Uložit ECU (zachovejte příponu '.json')"
 msgid "Save record (keep '.txt' extension)"
 msgstr "Uložit záznam (zachovejte příponu '.txt')"
 
+msgid "Open File"
+msgstr "Otevřít soubor"
+
+msgid "XML files"
+msgstr "Soubory XML"
+
 msgid "Recorded "
 msgstr "Zaznamenáno "
 
@@ -2405,20 +2414,29 @@ msgstr "VGate (vysokorychlostní)"
 msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Diagnostika přes IP)"
 
-msgid "Interface language"
-msgstr "Jazyk rozhraní"
+msgid "ZIP file (ecu.zip)"
+msgstr "Soubor ZIP (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Složka DDT2000 (soubory XML)"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "ECU database"
+msgstr "Databáze ECU"
+
+msgid "Folder with DevDiagFirmware.xml"
+msgstr ""
+
+msgid "USB-DIAG3 firmware"
+msgstr ""
+
+msgid "No firmware found"
+msgstr ""
 
 msgid "Port speed"
 msgstr "Rychlost portu"
-
-msgid "Connected mode"
-msgstr "Režim připojení"
-
-msgid "Edition mode"
-msgstr "Režim úprav"
-
-msgid "ELM benchmark"
-msgstr "Test výkonu ELM"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
@@ -2468,6 +2486,9 @@ msgstr "Port DoIP: "
 msgid "DoIP Timeout (seconds) : "
 msgstr "Časový limit DoIP (sekundy): "
 
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "Logická adresa testeru DoIP (0E00 až 0FFF) : "
+
 msgid "Enable Vehicle Announcement Discovery"
 msgstr "Povolit zjišťování oznámení vozidel"
 
@@ -2476,6 +2497,17 @@ msgstr "Automatické znovupřipojení při ztrátě spojení"
 
 msgid "Change UART speed"
 msgstr "Změnit rychlost UART"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Žádná databáze ECU v:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Pro použití této databáze restartujte DDT4ALL."
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2518,21 +2550,6 @@ msgstr "Rychlost: "
 
 msgid "Connection test failed"
 msgstr "Test připojení se nezdařil"
-
-msgid "Troubleshooting suggestions:"
-msgstr "Návrhy na odstraňování problémů:"
-
-msgid "1. Check device is properly connected"
-msgstr "1. Zkontrolujte, zda je zařízení správně připojeno"
-
-msgid "2. Try different baud rates"
-msgstr "2. Vyzkoušejte různé přenosové rychlosti"
-
-msgid "3. Ensure device drivers are installed"
-msgstr "3. Ujistěte se, že jsou nainstalovány ovladače zařízení"
-
-msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Zkontrolujte oprávnění portu (Linux/macOS)"
 
 msgid "Connection test successful!"
 msgstr "Test připojení byl úspěšný!"
@@ -2604,8 +2621,37 @@ msgstr "Musíte zaškrtnout doporučení"
 msgid "Please select a communication port"
 msgstr "Vyberte prosím komunikační port"
 
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Abort"
+msgstr "Přerušit"
+
+#, python-format
+msgid "Database version: %s"
+msgstr "Verze databáze: %s"
+
+#, python-format
+msgid ""
+"The vehicles (projects.json) are of the version %(vehicles)s, the ECU "
+"database is %(database)s"
+msgstr ""
+"Vozidla (projects.json) jsou verze %(vehicles)s, databáze ECU je %(database)s"
+
 msgid "ECU Command"
 msgstr "Příkaz ECU"
+
+msgid "Key"
+msgstr "Klíč"
+
+msgid "Value"
+msgstr "Hodnota"
 
 msgid "Start diagnostic session"
 msgstr "Spustit diagnostickou relaci"
@@ -2646,6 +2692,27 @@ msgstr "V tabulce chybí data"
 #, python-format
 msgid "Invalid data in table: %s"
 msgstr "Neplatná data v tabulce: %s"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU vrátila chybu (viz protokol)"
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "Numeric decimal"
+msgstr "Desetinné číslo"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "String"
+msgstr "Řetězec"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimální"
+
+msgid "After sales (default)"
+msgstr "Poprodejní (výchozí)"
 
 msgid "Err, cannot rename "
 msgstr "Chyba, nelze přejmenovat "
@@ -2723,14 +2790,14 @@ msgstr "Odpověď ELM: "
 msgid "Button request not found : "
 msgstr "Požadavek na tlačítko nenalezen: "
 
-msgid "Sending request :"
-msgstr "Odesílání požadavku:"
-
 msgid "Unknown request "
 msgstr "Neznámý požadavek "
 
 msgid "Command aborted "
 msgstr "Příkaz přerušen "
+
+msgid "Sending request :"
+msgstr "Odesílání požadavku:"
 
 msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Chyba hodnoty, možná je potřeba bypass brána."
@@ -2781,6 +2848,9 @@ msgstr "<center>Chystáte se vymazat diagnostické chybové kódy</center>"
 msgid "<center>Ae you sure this is what you want.</center>"
 msgstr "<center>Opravdu to chcete udělat?</center>"
 
+msgid "There was an error clearing DTC"
+msgstr "Při mazání DTC došlo k chybě"
+
 msgid "Clear DTC failed"
 msgstr "Vymazání DTC se nezdařilo"
 
@@ -2799,20 +2869,23 @@ msgstr "Čtení DTC vrátilo chybu"
 msgid "No DTC"
 msgstr "Žádný kód DTC"
 
+msgid "insufficient data"
+msgstr "nedostatek dat"
+
 msgid "Invalid DTC response: "
 msgstr "Neplatná odpověď DTC: "
 
 msgid "DTC parsing error - response: "
 msgstr "Chyba analýzy DTC - odpověď: "
 
+msgid "ECU trouble codes"
+msgstr "Chybové kódy ECU"
+
 msgid "Diagnostic Trouble Codes"
 msgstr "Diagnostické chybové kódy"
 
 msgid "Clear ALL DTC"
 msgstr "Vymazat VŠECHNY DTC"
-
-msgid "ECU trouble codes"
-msgstr "Chybové kódy ECU"
 
 msgid "Parsing screen "
 msgstr "Analýza obrazovky "

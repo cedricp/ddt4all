@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DDT4ALL\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 21:05+0100\n"
+"POT-Creation-Date: 2027-01-02 05:33+0100\n"
 "PO-Revision-Date: 2026-05-28 19:28+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: \n"
@@ -34,18 +34,64 @@ msgstr "Nem érkezett járműazonosító válasz"
 msgid "Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s"
 msgstr "Jármű VIN=%(vin)s logikai cím=0x%(address)04X EID=%(eid)s"
 
+msgid "unknown"
+msgstr "ismeretlen"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Az ECU-adatbázis új verziója (jelenlegi: %s):"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "E járművek ECU adatbázisának verziója:"
+
+msgid "No version given, the database was not created"
+msgstr "Nincs megadva verzió, az adatbázis nem jött létre"
+
+msgid "No version given, projects.json was not created"
+msgstr "Nincs megadva verzió, a projects.json nem jött létre"
+
+msgid "DoIP connection closed by peer"
+msgstr "A DoIP-kapcsolatot a másik fél lezárta"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nincs csatlakozva DoIP-eszközhöz"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "A DoIP útválasztás aktiválása elutasítva, kód: %s"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "A jármű nem válaszol a DoIP útválasztás aktiválására"
+
+msgid "No DoIP ECU logical address is selected"
+msgstr "Nincs kiválasztva DoIP ECU logikai cím"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "A jármű nem nyugtázza a DoIP üzeneteket"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr ""
+"A(z) %(address)04X ECU-nak küldött DoIP üzenet elutasítva, kód: %(code)s"
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "A K-line (KWP2000 / ISO8) ECU-k DoIP-on keresztül nem érhetők el"
+
 #, python-format
 msgid "DoIP connection failed: %s"
 msgstr "DoIP kapcsolat sikertelen: %s"
 
-msgid "No DoIP ECU logical address is selected"
-msgstr "Nincs kiválasztva DoIP ECU logikai cím"
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "A jármű nem áll készen a diagnosztikára: kapcsolja be a gyújtást"
 
 msgid "Division by zero, please check data item: "
 msgstr "Nullával való osztás, kérem ellenőrizze az adatelemet: "
 
 msgid "Adding group "
 msgstr "Csoport hozzáadása "
+
+msgid "Malformed ecu.zip file."
+msgstr "Hibás ecu.zip fájl."
 
 msgid "Unable to find eculist"
 msgstr "Nem található eculist"
@@ -58,6 +104,13 @@ msgstr "ECU fájl nem tölthető be"
 
 msgid "XML not found"
 msgstr "XML nem található"
+
+msgid ""
+"This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Ez az ECU a jármű Ethernet csatlakozóján van: válassza a DoIP adaptert"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "A kiválasztott járműnek nincs DoIP címe ehhez az ECU-hoz"
 
 msgid "Cannot retrieve functionnal address of ECU"
 msgstr "ECU funkcionális címe nem kérhető le"
@@ -136,10 +189,6 @@ msgstr "DoIP kapcsolat inicializálása %(ip)s:%(port)s"
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "DoIP jármű észlelve: VIN=%(vin)s cím=%(addr)04X"
 
-#, python-format
-msgid "DoIP reconnection failed: %s"
-msgstr "DoIP újracsatlakozás sikertelen: %s"
-
 msgid "unmapped ECU"
 msgstr "Nem térképezett ECU"
 
@@ -150,6 +199,10 @@ msgstr "DoIP cím %(addr)s ECU vizsgálata: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Szimulációs mód: a %s DoIP címet nem kérdezték le"
+
+#, python-format
+msgid "DoIP reconnection failed: %s"
+msgstr "DoIP újracsatlakozás sikertelen: %s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -171,6 +224,33 @@ msgid ""
 msgstr ""
 "Megjegyzés: Ez a hiba nem befolyásolja a soros kommunikációt vagy a bypass "
 "kábel funkcionalitását."
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Hiba a soros portok keresésekor: %s"
+
+msgid "Unknown Device"
+msgstr "Ismeretlen eszköz"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Újracsatlakozás ehhez: %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Az újracsatlakozás sikertelen: %s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "%(adapter)s próbája itt: %(port)s, mentett beállításokkal"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "%(adapter)s próbája itt: %(port)s, optimális beállításokkal"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "A csatlakozás sikertelen (%(port)s): %(error)s"
 
 msgid "Trying to open port "
 msgstr "Port megnyitása "
@@ -224,6 +304,14 @@ msgid "%s switched baudrate OK, changing UART speed now..."
 msgstr "%s baudrate váltás sikeres, UART sebesség váltása most..."
 
 #, python-format
+msgid "%s does not answer anymore"
+msgstr "%s már nem válaszol"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "%(device)s sebességváltása sikertelen: %(answer)s"
+
+#, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
 msgstr "%s baudrate váltás sikeres, UART sebesség váltása most..."
 
@@ -233,6 +321,13 @@ msgstr "Nem támogatott baudrate %s"
 
 msgid "ELM reset..."
 msgstr "ELM visszaállítása..."
+
+msgid ""
+"This adapter cannot send more than 8 bytes on the K-line: use an OBDLink "
+"(STN) or J2534 adapter"
+msgstr ""
+"Ez az adapter legfeljebb 8 bájtot tud küldeni a K-line-on: használjon "
+"OBDLink (STN) vagy J2534 adaptert"
 
 msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
@@ -327,6 +422,9 @@ msgstr "Soros port megnyitva"
 #, python-format
 msgid "Serial connection error: %s"
 msgstr "Soros kapcsolat hiba: %s"
+
+msgid "Error: "
+msgstr "Hiba: "
 
 msgid "ELM not connected or wrong COM port"
 msgstr "ELM nincs csatlakoztatva vagy rossz COM port"
@@ -436,6 +534,26 @@ msgstr "Kezdeti COM sebesség: "
 msgid "ELM not responding"
 msgstr "ELM nem válaszol"
 
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32 bites illesztőprogram: futtassa a DDT4All-t 32 bites Pythonnal"
+
+msgid "DLL not found: "
+msgstr "A DLL nem található: "
+
+msgid "J2534 is only available on Windows"
+msgstr "A J2534 csak Windowson érhető el"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nem tölthető be: %(file)s (32 bites Python szükséges?): %(error)s"
+
+msgid ""
+"The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 "
+"ones"
+msgstr ""
+"A J2534 adapterek a K-line-on csak a KWP2000 ECU-kat érik el, az ISO8 ECU-"
+"kat nem"
+
 #, python-format
 msgid "J2534: driver refused %(name)s: %(error)s"
 msgstr "J2534: az illesztőprogram elutasította: %(name)s: %(error)s"
@@ -448,17 +566,12 @@ msgstr ""
 msgid "J2534 channel setup failed: "
 msgstr "A J2534 csatorna beállítása sikertelen: "
 
-msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
-msgstr "Ez az adapter legfeljebb 8 bájtot tud küldeni a K-line-on: használjon OBDLink (STN) vagy J2534 adaptert"
-
-msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
-msgstr "A J2534 adapterek a K-line-on csak a KWP2000 ECU-kat érik el, az ISO8 ECU-kat nem"
-
-msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
-msgstr "Az ECU nem válaszol a K-line-on (az aljzat 7-es érintkezője): ellenőrizze, hogy a gyújtás be van-e kapcsolva"
-
-msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
-msgstr "A jármű nem áll készen a diagnosztikára: kapcsolja be a gyújtást"
+msgid ""
+"The ECU does not answer on the K-line (pin 7 of the socket): check that the "
+"ignition is on"
+msgstr ""
+"Az ECU nem válaszol a K-line-on (az aljzat 7-es érintkezője): ellenőrizze, "
+"hogy a gyújtás be van-e kapcsolva"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "A J2534 sniffer beállítása sikertelen: "
@@ -516,6 +629,36 @@ msgstr "USB OBD eszköz"
 
 msgid "Warning: Vendor request failed:"
 msgstr "Figyelmeztetés: Gyártói kérés sikertelen:"
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "Az USB-DIAG3 nem található: csatlakoztatva van?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr ""
+"Az USB-DIAG3-hoz a WinUSB illesztőprogram szükséges: telepítse a Zadig "
+"segítségével"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "Az USB-DIAG3 nem nyitható meg, másik program használja?"
+
+#, python-format
+msgid ""
+"The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr ""
+"Az USB-DIAG3-hoz a DDT2000 %(file)s fájlja szükséges. Másolja ide: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Nincs érvényes firmware az USB-DIAG3-hoz itt: %s"
+
+msgid ""
+"The USB-DIAG3 receives only one CAN address at a time: choose the one to "
+"monitor"
+msgstr ""
+"Az USB-DIAG3 egyszerre csak egy CAN-címet fogad: válassza ki a figyelendőt"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "A K-vonalas (KWP2000 / ISO8) ECU-kat az USB-DIAG3 még nem támogatja"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -650,6 +793,9 @@ msgstr "<font color='green'>PIN KÓD OK / KULCS TANULÁSA</font>"
 
 msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
 msgstr "<font color='green'>PIN KÓD OK / UCH TANULÁSA</font>"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>AZ UCH NEM KÉSZ</font>"
 
 msgid "Modus/Clio III EPS Reset"
 msgstr "Modus/Clio III EPS visszaállítása"
@@ -842,6 +988,10 @@ msgid "%(file)s:%(line)d: unexpected end of macro"
 msgstr "%(file)s:%(line)d: a makró váratlanul véget ért"
 
 #, python-format
+msgid "Parsing error %(file)s: %(error)s"
+msgstr "Feldolgozási hiba a(z) %(file)s fájlban: %(error)s"
+
+#, python-format
 msgid "%(file)s: includes are nested too deeply (%(limit)d levels)"
 msgstr "%(file)s: a beágyazások túl mélyek (%(limit)d szint)"
 
@@ -983,17 +1133,14 @@ msgstr "HIBA: váratlan pozitív válasz: %(rsp)s"
 msgid "write value: "
 msgstr "beírt érték: "
 
-msgid "ELM connected"
-msgstr "ELM csatlakoztatva"
-
-msgid "ELM not connected"
-msgstr "ELM nincs csatlakoztatva"
-
 msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "telepített másolat (cmd_macros_lib/macros)"
 
 msgid "manually chosen folder"
 msgstr "manuálisan kiválasztott mappa"
+
+msgid "(none)"
+msgstr "(nincs)"
 
 #, python-format
 msgid "ddt4all tables (%(count)d addresses)"
@@ -1089,10 +1236,6 @@ msgid "Macro folder"
 msgstr "Makrómappa"
 
 #, python-format
-msgid "Parsing error %(file)s: %(error)s"
-msgstr "Feldolgozási hiba a(z) %(file)s fájlban: %(error)s"
-
-#, python-format
 msgid "%(macro)s (defined in %(file)s)"
 msgstr "%(macro)s (definiálva itt: %(file)s)"
 
@@ -1114,9 +1257,6 @@ msgstr ""
 #, python-format
 msgid "Folder: %(folder)s"
 msgstr "Mappa: %(folder)s"
-
-msgid "(none)"
-msgstr "(nincs)"
 
 #, python-format
 msgid "Source: %(source)s"
@@ -1148,6 +1288,12 @@ msgstr "Napló: %(elm)s"
 #, python-format
 msgid "Journal: %(ecu)s"
 msgstr "Napló: %(ecu)s"
+
+msgid "ELM connected"
+msgstr "ELM csatlakoztatva"
+
+msgid "ELM not connected"
+msgstr "ELM nincs csatlakoztatva"
 
 msgid "ddt4all not found (console mode only)"
 msgstr "ddt4all nem található (csak konzolos mód)"
@@ -1392,6 +1538,13 @@ msgstr ""
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Értékek beolvasva</font>"
 
+msgid "Not found"
+msgstr "Nem található"
+
+#, python-format
+msgid "Reading %s"
+msgstr "%s olvasása"
+
 msgid "Reading Low speed"
 msgstr "Alacsony sebesség olvasása"
 
@@ -1437,6 +1590,9 @@ msgstr "Feljebb"
 msgid "Check"
 msgstr "Ellenőrzés"
 
+msgid "Delay;Request"
+msgstr "Késleltetés;Kérés"
+
 #, python-format
 msgid "Request %s not found"
 msgstr "A(z) %s kérés nem található"
@@ -1459,17 +1615,14 @@ msgstr ""
 msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
-msgid "Delay;Request"
-msgstr "Késleltetés;Kérés"
+msgid "Button name;Unique name"
+msgstr "Gomb neve;Egyedi név"
 
 msgid "Screen initialization"
 msgstr "Képernyő inicializálása"
 
 msgid "Requests to send before screen drawing"
 msgstr "A képernyő kirajzolása előtt elküldendő kérések"
-
-msgid "Button name;Unique name"
-msgstr "Gomb neve;Egyedi név"
 
 msgid "New"
 msgstr "Új"
@@ -1485,6 +1638,9 @@ msgstr "Újratöltés"
 
 msgid "Validate changes"
 msgstr "Változások ellenőrzése"
+
+msgid "Data name;Description"
+msgstr "Adat neve;Leírás"
 
 msgid "Description"
 msgstr "Leírás"
@@ -1510,9 +1666,6 @@ msgstr "Új adat"
 
 msgid "Replace me with request description"
 msgstr "Ide kerül a kérés leírása"
-
-msgid "Data name;Description"
-msgstr "Adat neve;Leírás"
 
 msgid "Goto data"
 msgstr "Ugrás az adatokhoz"
@@ -1559,11 +1712,11 @@ msgstr "Elem hozzáadása"
 msgid "Del item"
 msgstr "Elem törlése"
 
-msgid "New item"
-msgstr "Új elem"
-
 msgid "Value;Text"
 msgstr "Érték;Szöveg"
+
+msgid "New item"
+msgstr "Új elem"
 
 msgid "Number of bit"
 msgstr "Bitek száma"
@@ -1634,6 +1787,13 @@ msgstr "Bájtok fogadása"
 msgid "Request name;Bytes;Manual"
 msgstr "Kérés neve;Bájtok;Kézi"
 
+msgid ""
+"The XML database is read only. To edit this ECU, save it as a JSON file "
+"(File menu)."
+msgstr ""
+"Az XML adatbázis csak olvasható. Az ECU szerkesztéséhez mentse JSON fájlként "
+"(Fájl menü)."
+
 msgid "No request named"
 msgstr "Nincs ilyen nevű kérés:"
 
@@ -1651,6 +1811,202 @@ msgstr "A bemenet nem jeleníthető meg "
 
 msgid "No Value"
 msgstr "Nincs érték"
+
+msgid "About DDT4ALL"
+msgstr "A DDT4ALL névjegye"
+
+msgid " version:"
+msgstr " verzió:"
+
+msgid "Created by:"
+msgstr "Készítette:"
+
+msgid "Collaborator"
+msgstr "Munkatárs"
+
+msgid "Contributors"
+msgstr "Közreműködők"
+
+msgid "Translators"
+msgstr "Fordítók"
+
+msgid "Web Wiki"
+msgstr "Webes Wiki"
+
+#, python-format
+msgid ""
+"In the connection window, choose the ECU database with \"%s\": the file "
+"ecu.zip or the DDT2000 folder."
+msgstr ""
+"A kapcsolódási ablakban válassza ki az ECU-adatbázist a(z) „%s” gombbal: az "
+"ecu.zip fájlt vagy a DDT2000 mappát."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Kattintson az adaptere képére, majd válassza ki a listában."
+
+#, python-format
+msgid ""
+"\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. "
+"\"%(edit)s\" shows the screens without a vehicle."
+msgstr ""
+"A(z) „%(test)s” ellenőrzi az adaptert, a(z) „%(connect)s” megnyitja a "
+"programot. A(z) „%(edit)s” jármű nélkül mutatja a képernyőket."
+
+msgid "ELM benchmark"
+msgstr "ELM teljesítményteszt"
+
+msgid "Connected mode"
+msgstr "Csatlakoztatott mód"
+
+msgid "Edition mode"
+msgstr "Szerkesztési mód"
+
+#, python-format
+msgid ""
+"Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, "
+"or double click an ECU of the list."
+msgstr ""
+"Válassza ki a járművet az ECU-lista felett, majd kattintson a(z) „%s” gombra "
+"az ECU-k megkereséséhez, vagy kattintson duplán a lista egyik ECU-jára."
+
+msgid "Scan vehicle"
+msgstr "Jármű vizsgálata"
+
+#, python-format
+msgid ""
+"Click the ECU in its window, then one of its screens: the values are in the "
+"tab \"%s\"."
+msgstr ""
+"Kattintson az ECU-ra a saját ablakában, majd az egyik képernyőjére: az "
+"értékek a(z) „%s” lapon vannak."
+
+msgid "Screen"
+msgstr "Képernyő"
+
+msgid ""
+"Select the serial port of the adapter. A Bluetooth adapter must first be "
+"paired with the computer."
+msgstr ""
+"Válassza ki az adapter soros portját. A Bluetooth-adaptert először "
+"párosítani kell a számítógéppel."
+
+msgid ""
+"Connect the computer to the network of the adapter, then type its address "
+"and port, for example 192.168.0.10:35000."
+msgstr ""
+"Csatlakoztassa a számítógépet az adapter hálózatához, majd írja be a címét "
+"és a portját, például 192.168.0.10:35000."
+
+msgid ""
+"Windows only: install the driver of the interface. A 32-bit driver needs the "
+"32-bit version of Python."
+msgstr ""
+"Csak Windows: telepítse az interfész illesztőprogramját. A 32 bites "
+"illesztőprogramhoz a Python 32 bites változata kell."
+
+msgid ""
+"CAN only. It needs the WinUSB driver on Windows, and the file "
+"DevDiagFirmware.xml of DDT2000."
+msgstr ""
+"Csak CAN. Windowson a WinUSB illesztőprogram, valamint a DDT2000 "
+"DevDiagFirmware.xml fájlja szükséges."
+
+msgid ""
+"Connect the vehicle to the Ethernet port of the computer, enable the DoIP "
+"scan, then select the vehicle in the list."
+msgstr ""
+"Csatlakoztassa a járművet a számítógép Ethernet-portjához, engedélyezze a "
+"DoIP-keresést, majd válassza ki a járművet a listában."
+
+msgid "Full log"
+msgstr "Teljes napló"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "A naplóban az automatikus frissítés kéréseit is megjeleníti."
+
+msgid "Expert mode (enable writing)"
+msgstr "Haladó mód (írás engedélyezése)"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr ""
+"Lehetővé teszi az ECU írását és a diagnosztikai munkamenet kiválasztását."
+
+msgid "Auto refresh"
+msgstr "Automatikus frissítés"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Folyamatosan olvassa és rögzíti a képernyő értékeit."
+
+msgid "Refresh (one shot)"
+msgstr "Frissítés (egyszeri)"
+
+msgid "Reads the values of the screen once."
+msgstr "Egyszer kiolvassa a képernyő értékeit."
+
+msgid "Read DTC"
+msgstr "DTC olvasása"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Kiolvassa az ECU hibáit, amelyek ezután törölhetők."
+
+msgid "Manual command"
+msgstr "Manuális parancs"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Hexadecimálisan beírt kérést küld."
+
+msgid "Manual request"
+msgstr "Manuális kérés"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Az ECU-fájl egyik kérését küldi el a beírt értékekkel."
+
+msgid "Software flow control"
+msgstr "Szoftveres áramlásvezérlés"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Akkor próbálja ki, ha az ECU hosszú válaszai hiányosak."
+
+msgid "1. Check device is properly connected"
+msgstr "1. Ellenőrizze, hogy az eszköz megfelelően van-e csatlakoztatva"
+
+msgid "2. Try different baud rates"
+msgstr "2. Próbáljon ki különböző baud sebességeket"
+
+msgid "3. Ensure device drivers are installed"
+msgstr "3. Győződjön meg róla, hogy az eszközillesztők telepítve vannak"
+
+msgid "4. Check port permissions (Linux/macOS)"
+msgstr "4. Ellenőrizze a portjogosultságokat (Linux/macOS)"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "A naplók ebben a mappában vannak: %s"
+
+msgid "DDT4All Documentation"
+msgstr "DDT4All Dokumentáció"
+
+msgid ""
+"Only enable the expert mode if you know what you are doing: wrong values can "
+"damage the vehicle."
+msgstr ""
+"Csak akkor kapcsolja be a haladó módot, ha tudja, mit csinál: a hibás "
+"értékek károsíthatják a járművet."
+
+msgid "Getting started"
+msgstr "Első lépések"
+
+msgid "Connections"
+msgstr "Kapcsolatok"
+
+msgid "ToolBar"
+msgstr "Eszköztár"
+
+msgid "Troubleshooting suggestions:"
+msgstr "Hibaelhárítási javaslatok:"
+
+msgid "More help"
+msgstr "További segítség"
 
 msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
@@ -1680,8 +2036,21 @@ msgstr "ID keret:"
 msgid "Search vehicle"
 msgstr "Jármű keresése"
 
+msgid "ECU name"
+msgstr "ECU neve"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Projects"
+msgstr "Projektek"
+
 msgid "No vehicles available"
 msgstr "Nincs elérhető jármű"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Hiba a projekt szűrésekor: %s"
 
 msgid "connected"
 msgstr "csatlakoztatva"
@@ -1732,20 +2101,6 @@ msgstr ""
 msgid "%d loaded ECUs in database."
 msgstr "%d ECU betöltve az adatbázisban."
 
-#, python-format
-msgid "Database version: %s"
-msgstr "Adatbázis verziója: %s"
-
-#, python-format
-msgid "New version of the ECU database (current one: %s):"
-msgstr "Az ECU-adatbázis új verziója (jelenlegi: %s):"
-
-msgid "No version given, the database was not created"
-msgstr "Nincs megadva verzió, az adatbázis nem jött létre"
-
-msgid "unknown"
-msgstr "ismeretlen"
-
 msgid "No ECU database is installed"
 msgstr "Nincs telepítve ECU adatbázis"
 
@@ -1765,83 +2120,6 @@ msgstr ""
 "\n"
 "Indítsa újra a DDT4ALL-t az adatbázis telepítése vagy frissítése után."
 
-msgid "Getting started"
-msgstr "Első lépések"
-
-#, python-format
-msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
-msgstr "A kapcsolódási ablakban válassza ki az ECU-adatbázist a(z) „%s” gombbal: az ecu.zip fájlt vagy a DDT2000 mappát."
-
-msgid "Click the picture of your adapter, then select it in the list."
-msgstr "Kattintson az adaptere képére, majd válassza ki a listában."
-
-#, python-format
-msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
-msgstr "A(z) „%(test)s” ellenőrzi az adaptert, a(z) „%(connect)s” megnyitja a programot. A(z) „%(edit)s” jármű nélkül mutatja a képernyőket."
-
-#, python-format
-msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
-msgstr "Válassza ki a járművet az ECU-lista felett, majd kattintson a(z) „%s” gombra az ECU-k megkereséséhez, vagy kattintson duplán a lista egyik ECU-jára."
-
-#, python-format
-msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
-msgstr "Kattintson az ECU-ra a saját ablakában, majd az egyik képernyőjére: az értékek a(z) „%s” lapon vannak."
-
-msgid "Connections"
-msgstr "Kapcsolatok"
-
-msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
-msgstr "Válassza ki az adapter soros portját. A Bluetooth-adaptert először párosítani kell a számítógéppel."
-
-msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
-msgstr "Csatlakoztassa a számítógépet az adapter hálózatához, majd írja be a címét és a portját, például 192.168.0.10:35000."
-
-msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
-msgstr "Csak Windows: telepítse az interfész illesztőprogramját. A 32 bites illesztőprogramhoz a Python 32 bites változata kell."
-
-msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
-msgstr "Csak CAN. Windowson a WinUSB illesztőprogram, valamint a DDT2000 DevDiagFirmware.xml fájlja szükséges."
-
-msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
-msgstr "Csatlakoztassa a járművet a számítógép Ethernet-portjához, engedélyezze a DoIP-keresést, majd válassza ki a járművet a listában."
-
-msgid "Also shows the requests of the automatic refresh in the log."
-msgstr "A naplóban az automatikus frissítés kéréseit is megjeleníti."
-
-msgid "Allows writing to the ECU, and choosing the diagnostic session."
-msgstr "Lehetővé teszi az ECU írását és a diagnosztikai munkamenet kiválasztását."
-
-msgid "Reads the values of the screen continuously, and records them."
-msgstr "Folyamatosan olvassa és rögzíti a képernyő értékeit."
-
-msgid "Reads the values of the screen once."
-msgstr "Egyszer kiolvassa a képernyő értékeit."
-
-msgid "Reads the faults of the ECU, which can then be cleared."
-msgstr "Kiolvassa az ECU hibáit, amelyek ezután törölhetők."
-
-msgid "Sends a request typed in hexadecimal."
-msgstr "Hexadecimálisan beírt kérést küld."
-
-msgid "Sends a request of the ECU file, with the values you type."
-msgstr "Az ECU-fájl egyik kérését küldi el a beírt értékekkel."
-
-msgid "To try when the long replies of the ECU are incomplete."
-msgstr "Akkor próbálja ki, ha az ECU hosszú válaszai hiányosak."
-
-#, python-format
-msgid "The logs are in the folder %s"
-msgstr "A naplók ebben a mappában vannak: %s"
-
-msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
-msgstr "Csak akkor kapcsolja be a haladó módot, ha tudja, mit csinál: a hibás értékek károsíthatják a járművet."
-
-msgid "More help"
-msgstr "További segítség"
-
-msgid "DDT4All Documentation"
-msgstr "DDT4All Dokumentáció"
-
 msgid "Refresh rate (ms):"
 msgstr "Frissítési gyakoriság (ms):"
 
@@ -1850,9 +2128,6 @@ msgstr "CAN időtúllépés (ms) [0:AUTO] :"
 
 msgid "Documentation"
 msgstr "Dokumentáció"
-
-msgid "Screen"
-msgstr "Képernyő"
 
 msgid "CAN Sniffer"
 msgstr "CAN elemző"
@@ -1883,33 +2158,6 @@ msgstr "ECU ablak"
 
 msgid "Ecu List Window"
 msgstr "ECU lista ablak"
-
-msgid "ToolBar"
-msgstr "Eszköztár"
-
-msgid "Read DTC"
-msgstr "DTC olvasása"
-
-msgid "Full log"
-msgstr "Teljes napló"
-
-msgid "Expert mode (enable writing)"
-msgstr "Haladó mód (írás engedélyezése)"
-
-msgid "Auto refresh"
-msgstr "Automatikus frissítés"
-
-msgid "Refresh (one shot)"
-msgstr "Frissítés (egyszeri)"
-
-msgid "Manual command"
-msgstr "Manuális parancs"
-
-msgid "Manual request"
-msgstr "Manuális kérés"
-
-msgid "Software flow control"
-msgstr "Szoftveres áramlásvezérlés"
 
 msgid "Zoom In"
 msgstr "Nagyítás"
@@ -1971,87 +2219,6 @@ msgstr "Projekt kód szerint"
 msgid "By Car Name"
 msgstr "Autónév szerint"
 
-msgid "Theme"
-msgstr "Téma"
-
-msgid "ECU database"
-msgstr "ECU adatbázis"
-
-msgid "Automatic"
-msgstr "Automatikus"
-
-msgid "ZIP file (ecu.zip)"
-msgstr "ZIP fájl (ecu.zip)"
-
-msgid "DDT2000 folder (XML files)"
-msgstr "DDT2000 mappa (XML fájlok)"
-
-#, python-format
-msgid ""
-"No ECU database in:\n"
-"%s"
-msgstr ""
-"Nincs ECU adatbázis itt:\n"
-"%s"
-
-msgid "Restart DDT4ALL to use this database."
-msgstr "Az adatbázis használatához indítsa újra a DDT4ALL programot."
-
-msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
-msgstr "Az XML adatbázis csak olvasható. Az ECU szerkesztéséhez mentse JSON fájlként (Fájl menü)."
-
-msgid "ECU name"
-msgstr "ECU neve"
-
-msgid "Protocol"
-msgstr "Protokoll"
-
-msgid "Projects"
-msgstr "Projektek"
-
-msgid "Key"
-msgstr "Kulcs"
-
-msgid "Value"
-msgstr "Érték"
-
-msgid "Numeric decimal"
-msgstr "Decimális szám"
-
-msgid "List"
-msgstr "Lista"
-
-msgid "String"
-msgstr "Karakterlánc"
-
-msgid "Hexadecimal"
-msgstr "Hexadecimális"
-
-msgid "Not found"
-msgstr "Nem található"
-
-msgid "Scan vehicle"
-msgstr "Jármű vizsgálata"
-
-msgid "Yes"
-msgstr "Igen"
-
-msgid "Cancel"
-msgstr "Mégse"
-
-msgid "Abort"
-msgstr "Megszakítás"
-
-msgid "There was an error clearing DTC"
-msgstr "Hiba történt a DTC törlésekor"
-
-msgid "ECU returned error (check logview)"
-msgstr "Az ECU hibát adott vissza (lásd a naplót)"
-
-#, python-format
-msgid "Cannot write to directory %s"
-msgstr "Nem lehet írni a következő mappába: %s"
-
 msgid "ECU List Order"
 msgstr "ECU-lista sorrendje"
 
@@ -2061,159 +2228,8 @@ msgstr "Rövid név szerint"
 msgid "By Full Name"
 msgstr "Teljes név szerint"
 
-msgid "<font color='red'>UCH NOT READY</font>"
-msgstr "<font color='red'>AZ UCH NEM KÉSZ</font>"
-
-#, python-format
-msgid "Reading %s"
-msgstr "%s olvasása"
-
-msgid "None"
-msgstr "Nincs"
-
-msgid "After sales (default)"
-msgstr "Értékesítés utáni (alapértelmezett)"
-
-msgid "Open File"
-msgstr "Fájl megnyitása"
-
-msgid "XML files"
-msgstr "XML-fájlok"
-
-msgid "Collaborator"
-msgstr "Munkatárs"
-
-msgid "insufficient data"
-msgstr "nincs elég adat"
-
-#, python-format
-msgid "Error filtering project: %s"
-msgstr "Hiba a projekt szűrésekor: %s"
-
-msgid "Error: "
-msgstr "Hiba: "
-
-msgid "Malformed ecu.zip file."
-msgstr "Hibás ecu.zip fájl."
-
-msgid "Unknown Device"
-msgstr "Ismeretlen eszköz"
-
-#, python-format
-msgid "Error detecting serial ports: %s"
-msgstr "Hiba a soros portok keresésekor: %s"
-
-#, python-format
-msgid "Attempting reconnection to %s"
-msgstr "Újracsatlakozás ehhez: %s"
-
-#, python-format
-msgid "Reconnection failed: %s"
-msgstr "Az újracsatlakozás sikertelen: %s"
-
-#, python-format
-msgid "Connection to %(port)s failed: %(error)s"
-msgstr "A csatlakozás sikertelen (%(port)s): %(error)s"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with saved settings"
-msgstr "%(adapter)s próbája itt: %(port)s, mentett beállításokkal"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with optimal settings"
-msgstr "%(adapter)s próbája itt: %(port)s, optimális beállításokkal"
-
-#, python-format
-msgid "%s does not answer anymore"
-msgstr "%s már nem válaszol"
-
-#, python-format
-msgid "%(device)s speed switch failed: %(answer)s"
-msgstr "%(device)s sebességváltása sikertelen: %(answer)s"
-
-msgid "32-bit driver: run DDT4All with 32-bit Python"
-msgstr "32 bites illesztőprogram: futtassa a DDT4All-t 32 bites Pythonnal"
-
-msgid "DLL not found: "
-msgstr "A DLL nem található: "
-
-msgid "J2534 is only available on Windows"
-msgstr "A J2534 csak Windowson érhető el"
-
-#, python-format
-msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
-msgstr "Nem tölthető be: %(file)s (32 bites Python szükséges?): %(error)s"
-
-msgid "Not connected to a DoIP entity"
-msgstr "Nincs csatlakozva DoIP-eszközhöz"
-
-msgid "DoIP connection closed by peer"
-msgstr "A DoIP-kapcsolatot a másik fél lezárta"
-
-msgid "Default"
-msgstr "Alapértelmezett"
-
-msgid "The language will change at the end of the scan."
-msgstr "A nyelv a keresés végén változik meg."
-
-msgid "USB-DIAG3 not found: is it plugged in?"
-msgstr "Az USB-DIAG3 nem található: csatlakoztatva van?"
-
-msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
-msgstr "Az USB-DIAG3-hoz a WinUSB illesztőprogram szükséges: telepítse a Zadig segítségével"
-
-msgid "The USB-DIAG3 cannot be opened, is another program using it?"
-msgstr "Az USB-DIAG3 nem nyitható meg, másik program használja?"
-
-#, python-format
-msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
-msgstr "Az USB-DIAG3-hoz a DDT2000 %(file)s fájlja szükséges. Másolja ide: %(folder)s"
-
-#, python-format
-msgid "No valid firmware for the USB-DIAG3 in: %s"
-msgstr "Nincs érvényes firmware az USB-DIAG3-hoz itt: %s"
-
-msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
-msgstr "Az USB-DIAG3 egyszerre csak egy CAN-címet fogad: válassza ki a figyelendőt"
-
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
-msgstr "A K-vonalas (KWP2000 / ISO8) ECU-kat az USB-DIAG3 még nem támogatja"
-
-#, python-format
-msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
-msgstr "A(z) %(address)04X ECU-nak küldött DoIP üzenet elutasítva, kód: %(code)s"
-
-#, python-format
-msgid "DoIP routing activation rejected with code %s"
-msgstr "A DoIP útválasztás aktiválása elutasítva, kód: %s"
-
-msgid "DoIP tester logical address (0E00 to 0FFF) : "
-msgstr "A DoIP teszter logikai címe (0E00–0FFF) : "
-
-msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
-msgstr "A K-line (KWP2000 / ISO8) ECU-k DoIP-on keresztül nem érhetők el"
-
-msgid "The selected vehicle has no DoIP address for this ECU"
-msgstr "A kiválasztott járműnek nincs DoIP címe ehhez az ECU-hoz"
-
-msgid "The vehicle does not acknowledge the DoIP messages"
-msgstr "A jármű nem nyugtázza a DoIP üzeneteket"
-
-msgid "The vehicle does not answer to the DoIP routing activation"
-msgstr "A jármű nem válaszol a DoIP útválasztás aktiválására"
-
-msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
-msgstr "Ez az ECU a jármű Ethernet csatlakozóján van: válassza a DoIP adaptert"
-
-msgid "Version of the ECU database of these vehicles:"
-msgstr "E járművek ECU adatbázisának verziója:"
-
-msgid "No version given, projects.json was not created"
-msgstr "Nincs megadva verzió, a projects.json nem jött létre"
-
-#, python-format
-msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
-msgstr "A járművek (projects.json) verziója %(vehicles)s, az ECU adatbázisé %(database)s"
+msgid "Theme"
+msgstr "Téma"
 
 msgid "System Theme"
 msgstr "Rendszertéma"
@@ -2223,6 +2239,9 @@ msgstr "Sötét téma"
 
 msgid "Light Theme"
 msgstr "Világos téma"
+
+msgid "Interface language"
+msgstr "Felület nyelve"
 
 msgid "Panels"
 msgstr "Panelek"
@@ -2245,9 +2264,6 @@ msgstr "Nem lehet betölteni a bővítményt "
 msgid "Help"
 msgstr "Súgó"
 
-msgid "Web Wiki"
-msgstr "Webes Wiki"
-
 msgid "About Developers"
 msgstr "A fejlesztőkről"
 
@@ -2256,21 +2272,6 @@ msgstr "Git frissítés letöltése"
 
 msgid "About"
 msgstr "Névjegy"
-
-msgid "About DDT4ALL"
-msgstr "A DDT4ALL névjegye"
-
-msgid " version:"
-msgstr " verzió:"
-
-msgid "Contributors"
-msgstr "Közreműködők"
-
-msgid "Translators"
-msgstr "Fordítók"
-
-msgid "Created by:"
-msgstr "Készítette:"
 
 msgid "History cleared"
 msgstr "Előzmények törölve"
@@ -2290,6 +2291,9 @@ msgstr "Beállítások"
 #, python-format
 msgid "Error updating menu bar: %s"
 msgstr "Menüsor frissítési hiba: %s"
+
+msgid "The language will change at the end of the scan."
+msgstr "A nyelv a keresés végén változik meg."
 
 msgid "CAN Line 1 Auto"
 msgstr "CAN 1-es vonal Auto"
@@ -2317,6 +2321,10 @@ msgstr "ISO8 protokoll"
 
 msgid "Save database (keep '.zip' extension)"
 msgstr "Adatbázis mentése (tartsa meg a '.zip' kiterjesztést)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nem lehet írni a következő mappába: %s"
 
 msgid "Zipping XML database... (this can take a few minutes)"
 msgstr "XML adatbázis tömörítése... (ez néhány percig tarthat)"
@@ -2372,6 +2380,12 @@ msgstr "ECU mentése (tartsa meg a '.json' kiterjesztést)"
 msgid "Save record (keep '.txt' extension)"
 msgstr "Felvétel mentése (tartsa meg a '.txt' kiterjesztést)"
 
+msgid "Open File"
+msgstr "Fájl megnyitása"
+
+msgid "XML files"
+msgstr "XML-fájlok"
+
 msgid "Recorded "
 msgstr "Rögzített "
 
@@ -2411,20 +2425,29 @@ msgstr "VGate (Nagy sebességű)"
 msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Diagnosztika IP-n keresztül)"
 
-msgid "Interface language"
-msgstr "Felület nyelve"
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP fájl (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 mappa (XML fájlok)"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "ECU database"
+msgstr "ECU adatbázis"
+
+msgid "Folder with DevDiagFirmware.xml"
+msgstr ""
+
+msgid "USB-DIAG3 firmware"
+msgstr ""
+
+msgid "No firmware found"
+msgstr ""
 
 msgid "Port speed"
 msgstr "Portsebesség"
-
-msgid "Connected mode"
-msgstr "Csatlakoztatott mód"
-
-msgid "Edition mode"
-msgstr "Szerkesztési mód"
-
-msgid "ELM benchmark"
-msgstr "ELM teljesítményteszt"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
@@ -2475,6 +2498,9 @@ msgstr "DoIP port: "
 msgid "DoIP Timeout (seconds) : "
 msgstr "DoIP időtúllépés (másodperc) : "
 
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "A DoIP teszter logikai címe (0E00–0FFF) : "
+
 msgid "Enable Vehicle Announcement Discovery"
 msgstr "Járműbejelentések észlelésének engedélyezése"
 
@@ -2483,6 +2509,17 @@ msgstr "Automatikus újracsatlakozás kapcsolatvesztés esetén"
 
 msgid "Change UART speed"
 msgstr "UART sebesség módosítása"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Nincs ECU adatbázis itt:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Az adatbázis használatához indítsa újra a DDT4ALL programot."
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2527,21 +2564,6 @@ msgstr "Sebesség: "
 
 msgid "Connection test failed"
 msgstr "A kapcsolat tesztelése sikertelen"
-
-msgid "Troubleshooting suggestions:"
-msgstr "Hibaelhárítási javaslatok:"
-
-msgid "1. Check device is properly connected"
-msgstr "1. Ellenőrizze, hogy az eszköz megfelelően van-e csatlakoztatva"
-
-msgid "2. Try different baud rates"
-msgstr "2. Próbáljon ki különböző baud sebességeket"
-
-msgid "3. Ensure device drivers are installed"
-msgstr "3. Győződjön meg róla, hogy az eszközillesztők telepítve vannak"
-
-msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Ellenőrizze a portjogosultságokat (Linux/macOS)"
 
 msgid "Connection test successful!"
 msgstr "A kapcsolat tesztelése sikeres!"
@@ -2613,8 +2635,38 @@ msgstr "Be kell jelölnie a javaslatokat"
 msgid "Please select a communication port"
 msgstr "Válasszon egy kommunikációs portot"
 
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Abort"
+msgstr "Megszakítás"
+
+#, python-format
+msgid "Database version: %s"
+msgstr "Adatbázis verziója: %s"
+
+#, python-format
+msgid ""
+"The vehicles (projects.json) are of the version %(vehicles)s, the ECU "
+"database is %(database)s"
+msgstr ""
+"A járművek (projects.json) verziója %(vehicles)s, az ECU adatbázisé "
+"%(database)s"
+
 msgid "ECU Command"
 msgstr "ECU parancs"
+
+msgid "Key"
+msgstr "Kulcs"
+
+msgid "Value"
+msgstr "Érték"
 
 msgid "Start diagnostic session"
 msgstr "Diagnosztikai munkamenet indítása"
@@ -2655,6 +2707,27 @@ msgstr "Hiányzó adatok a táblázatban"
 #, python-format
 msgid "Invalid data in table: %s"
 msgstr "Érvénytelen adatok a táblázatban: %s"
+
+msgid "ECU returned error (check logview)"
+msgstr "Az ECU hibát adott vissza (lásd a naplót)"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Numeric decimal"
+msgstr "Decimális szám"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Karakterlánc"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimális"
+
+msgid "After sales (default)"
+msgstr "Értékesítés utáni (alapértelmezett)"
 
 msgid "Err, cannot rename "
 msgstr "Hiba, nem lehet átnevezni "
@@ -2731,14 +2804,14 @@ msgstr "ELM válasz: "
 msgid "Button request not found : "
 msgstr "A gombkérés nem található: "
 
-msgid "Sending request :"
-msgstr "Kérés küldése:"
-
 msgid "Unknown request "
 msgstr "Ismeretlen kérés "
 
 msgid "Command aborted "
 msgstr "Parancs megszakítva "
+
+msgid "Sending request :"
+msgstr "Kérés küldése:"
 
 msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Értékhiba: bypass átjáró szükséges lehet."
@@ -2791,6 +2864,9 @@ msgstr "<center>Ön a diagnosztikai hibakódok törlésére készül</center>"
 msgid "<center>Ae you sure this is what you want.</center>"
 msgstr "<center>Biztos benne, hogy ezt szeretné?</center>"
 
+msgid "There was an error clearing DTC"
+msgstr "Hiba történt a DTC törlésekor"
+
 msgid "Clear DTC failed"
 msgstr "A DTC törlése sikertelen"
 
@@ -2809,20 +2885,23 @@ msgstr "A DTC olvasása hibát adott vissza"
 msgid "No DTC"
 msgstr "Nincs DTC"
 
+msgid "insufficient data"
+msgstr "nincs elég adat"
+
 msgid "Invalid DTC response: "
 msgstr "Érvénytelen DTC válasz: "
 
 msgid "DTC parsing error - response: "
 msgstr "DTC elemzési hiba - válasz: "
 
+msgid "ECU trouble codes"
+msgstr "ECU hibakódok"
+
 msgid "Diagnostic Trouble Codes"
 msgstr "Diagnosztikai hibakódok"
 
 msgid "Clear ALL DTC"
 msgstr "ÖSSZES DTC törlése"
-
-msgid "ECU trouble codes"
-msgstr "ECU hibakódok"
 
 msgid "Parsing screen "
 msgstr "Képernyő elemzése "

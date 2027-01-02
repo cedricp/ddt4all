@@ -88,6 +88,7 @@ lang_list = {
 configuration = {
     "lang": lang_list["Default"],
     "database_path": "",
+    "firmware_path": "",
     "theme": "light",
     "dark": False,
     "socket_timeout": False,
@@ -142,7 +143,8 @@ def set_database_path(path):
 def create_new_config():
     configuration["lang"] = DEFAULT_LANGUAGE
     configuration["database_path"] = ""
-    configuration["theme"] = "light"
+    configuration["firmware_path"] = ""
+    configuration["theme"] = "system"
     configuration["dark"] = False
     configuration["socket_timeout"] = False
     configuration["device_settings"] = {}
@@ -169,6 +171,7 @@ def load_configuration():
         # load config as multiplatform (mac fix macOs load conf)
         configuration["lang"] = config.get("lang", DEFAULT_LANGUAGE)
         configuration["database_path"] = config.get("database_path", "")
+        configuration["firmware_path"] = config.get("firmware_path", "")
         configuration["dark"] = config.get("dark", False)
         # Only "dark" in the previous versions
         configuration["theme"] = config.get("theme", "dark" if configuration["dark"] else "light")

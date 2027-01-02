@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ddt4all\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 21:05+0100\n"
+"POT-Creation-Date: 2027-01-02 05:33+0100\n"
 "PO-Revision-Date: 2026-05-10 06:29+0200\n"
 "Last-Translator: Furtif <msntchat@hotmail.fr>\n"
 "Language-Team: Serbian\n"
@@ -34,18 +34,63 @@ msgstr "Nije primljen odgovor identifikacije vozila"
 msgid "Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s"
 msgstr "Vozilo VIN=%(vin)s logička adresa=0x%(address)04X EID=%(eid)s"
 
+msgid "unknown"
+msgstr "nepoznata"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Nova verzija ECU baze podataka (trenutna: %s):"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Верзија ECU базе података ових возила:"
+
+msgid "No version given, the database was not created"
+msgstr "Verzija nije navedena, baza podataka nije napravljena"
+
+msgid "No version given, projects.json was not created"
+msgstr "Верзија није наведена, projects.json није направљен"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP vezu je zatvorila druga strana"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Nije povezano sa DoIP uređajem"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "Активација DoIP рутирања одбијена са кодом %s"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Возило не одговара на активацију DoIP рутирања"
+
+msgid "No DoIP ECU logical address is selected"
+msgstr "Nije izabrana logička adresa DoIP ECU-a"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Возило не потврђује DoIP поруке"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "DoIP порука за ECU %(address)04X одбијена са кодом %(code)s"
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "ECU на K-линији (KWP2000 / ISO8) нису доступни преко DoIP"
+
 #, python-format
 msgid "DoIP connection failed: %s"
 msgstr "DoIP povezivanje nije uspelo: %s"
 
-msgid "No DoIP ECU logical address is selected"
-msgstr "Nije izabrana logička adresa DoIP ECU-a"
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "Возило није спремно за дијагностику: укључите контакт"
 
 msgid "Division by zero, please check data item: "
 msgstr "Deljenje sa nulom, molimo proverite stavku podataka: "
 
 msgid "Adding group "
 msgstr "Dodavanje grupe "
+
+msgid "Malformed ecu.zip file."
+msgstr "Datoteka ecu.zip je neispravna."
 
 msgid "Unable to find eculist"
 msgstr "Ne može se naći eculist"
@@ -58,6 +103,13 @@ msgstr "Ne može se učitati ECU datoteka"
 
 msgid "XML not found"
 msgstr "XML nije pronađen"
+
+msgid ""
+"This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Овај ECU је на Ethernet прикључку возила: изаберите DoIP адаптер"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Изабрано возило нема DoIP адресу за овај ECU"
 
 msgid "Cannot retrieve functionnal address of ECU"
 msgstr "Ne može se dobiti funkcionalna adresa ECU"
@@ -136,10 +188,6 @@ msgstr "Inicijalizacija DoIP veze ka %(ip)s:%(port)s"
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "DoIP vozilo otkriveno: VIN=%(vin)s adresa=%(addr)04X"
 
-#, python-format
-msgid "DoIP reconnection failed: %s"
-msgstr "DoIP ponovno povezivanje nije uspelo: %s"
-
 msgid "unmapped ECU"
 msgstr "ECU bez mapiranja"
 
@@ -150,6 +198,10 @@ msgstr "Skeniranje DoIP adrese %(addr)s ECU: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Režim simulacije: DoIP adresa %s nije bila upitana"
+
+#, python-format
+msgid "DoIP reconnection failed: %s"
+msgstr "DoIP ponovno povezivanje nije uspelo: %s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -171,6 +223,33 @@ msgid ""
 msgstr ""
 "Napomena: Ova greška ne utiče na serijsku komunikaciju ili funkcionalnost "
 "zaobilaznog kabla."
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Greška pri otkrivanju serijskih portova: %s"
+
+msgid "Unknown Device"
+msgstr "Nepoznat uređaj"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "Pokušaj ponovnog povezivanja sa %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Ponovno povezivanje nije uspelo: %s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "Pokušaj %(adapter)s na %(port)s sa sačuvanim podešavanjima"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "Pokušaj %(adapter)s na %(port)s sa optimalnim podešavanjima"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Povezivanje sa %(port)s nije uspelo: %(error)s"
 
 msgid "Trying to open port "
 msgstr "Pokušaj otvaranja porta "
@@ -224,6 +303,14 @@ msgid "%s switched baudrate OK, changing UART speed now..."
 msgstr "%s: baudrate uspešno promenjen, menja se UART brzina..."
 
 #, python-format
+msgid "%s does not answer anymore"
+msgstr "%s više ne odgovara"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Promena brzine %(device)s nije uspela: %(answer)s"
+
+#, python-format
 msgid "%s baudrate switched OK, changing UART speed now..."
 msgstr "%s: baudrate uspešno promenjen, menja se UART brzina..."
 
@@ -233,6 +320,13 @@ msgstr "Nepodržan baudrate %s"
 
 msgid "ELM reset..."
 msgstr "ELM resetovanje..."
+
+msgid ""
+"This adapter cannot send more than 8 bytes on the K-line: use an OBDLink "
+"(STN) or J2534 adapter"
+msgstr ""
+"Овај адаптер не може да пошаље више од 8 бајтова на K-линији: користите "
+"OBDLink (STN) или J2534 адаптер"
 
 msgid ""
 "send_can: received first frame only — AT CAF0 may have been reset by AT SP, "
@@ -327,6 +421,9 @@ msgstr "Serijski port otvoren"
 #, python-format
 msgid "Serial connection error: %s"
 msgstr "Greška serijske veze: %s"
+
+msgid "Error: "
+msgstr "Greška: "
 
 msgid "ELM not connected or wrong COM port"
 msgstr "ELM nije povezan ili je pogrešan COM port"
@@ -435,6 +532,24 @@ msgstr "Početna COM brzina: "
 msgid "ELM not responding"
 msgstr "ELM ne odgovara"
 
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32-bitni drajver: pokrenite DDT4All sa 32-bitnim Python-om"
+
+msgid "DLL not found: "
+msgstr "DLL nije pronađen: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 je dostupan samo na Windows-u"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Nije moguće učitati %(file)s (potreban 32-bitni Python?): %(error)s"
+
+msgid ""
+"The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 "
+"ones"
+msgstr "J2534 адаптери на K-линији приступају само KWP2000 ECU, не и ISO8"
+
 #, python-format
 msgid "J2534: driver refused %(name)s: %(error)s"
 msgstr "J2534: drajver je odbio %(name)s: %(error)s"
@@ -446,17 +561,12 @@ msgstr "J2534 kanal: %(baud)d bps, 29-bitni=%(ext)s, dopuna=%(pad)s %(timing)s"
 msgid "J2534 channel setup failed: "
 msgstr "Podešavanje J2534 kanala nije uspelo: "
 
-msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
-msgstr "Овај адаптер не може да пошаље више од 8 бајтова на K-линији: користите OBDLink (STN) или J2534 адаптер"
-
-msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
-msgstr "J2534 адаптери на K-линији приступају само KWP2000 ECU, не и ISO8"
-
-msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
-msgstr "ECU не одговара на K-линији (пин 7 утичнице): проверите да ли је контакт укључен"
-
-msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
-msgstr "Возило није спремно за дијагностику: укључите контакт"
+msgid ""
+"The ECU does not answer on the K-line (pin 7 of the socket): check that the "
+"ignition is on"
+msgstr ""
+"ECU не одговара на K-линији (пин 7 утичнице): проверите да ли је контакт "
+"укључен"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "Podešavanje J2534 sniffera nije uspelo: "
@@ -514,6 +624,37 @@ msgstr "USB OBD uređaj"
 
 msgid "Warning: Vendor request failed:"
 msgstr "Upozorenje: Zahtev proizvođača nije uspeo:"
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 nije pronađen: da li je priključen?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr ""
+"USB-DIAG3 zahteva WinUSB drajver: instalirajte ga pomoću programa Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "USB-DIAG3 ne može da se otvori, da li ga koristi drugi program?"
+
+#, python-format
+msgid ""
+"The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr ""
+"USB-DIAG3 zahteva datoteku %(file)s iz programa DDT2000. Kopirajte je u: "
+"%(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Nema ispravnog firmvera za USB-DIAG3 u: %s"
+
+msgid ""
+"The USB-DIAG3 receives only one CAN address at a time: choose the one to "
+"monitor"
+msgstr ""
+"USB-DIAG3 prima samo jednu CAN adresu istovremeno: izaberite onu koju želite "
+"da pratite"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "ECU na K liniji (KWP2000 / ISO8) još nisu podržani sa USB-DIAG3"
 
 msgid "Warning: PyQtWebEngine not available. Some features may be limited."
 msgstr ""
@@ -646,6 +787,9 @@ msgstr "<font color='green'>PIN KOD OK / UČENJE KLJUČA</font>"
 
 msgid "<font color='green'>PIN CODE OK / UCH LEARNING</font>"
 msgstr "<font color='green'>PIN KOD OK / UČENJE UCH</font>"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NIJE SPREMAN</font>"
 
 msgid "Modus/Clio III EPS Reset"
 msgstr "Resetovanje EPS-a Modus/Clio III"
@@ -836,6 +980,10 @@ msgid "%(file)s:%(line)d: unexpected end of macro"
 msgstr "%(file)s:%(line)d: neočekivani završetak makroa"
 
 #, python-format
+msgid "Parsing error %(file)s: %(error)s"
+msgstr "Greška parsiranja u %(file)s: %(error)s"
+
+#, python-format
 msgid "%(file)s: includes are nested too deeply (%(limit)d levels)"
 msgstr "%(file)s: uključivanja su previše duboko ugnježdena (%(limit)d nivoa)"
 
@@ -977,17 +1125,14 @@ msgstr "GREŠKA: neočekivan pozitivan odgovor: %(rsp)s"
 msgid "write value: "
 msgstr "upisana vrednost: "
 
-msgid "ELM connected"
-msgstr "ELM povezan"
-
-msgid "ELM not connected"
-msgstr "ELM nije povezan"
-
 msgid "installed copy (cmd_macros_lib/macros)"
 msgstr "instalirana kopija (cmd_macros_lib/macros)"
 
 msgid "manually chosen folder"
 msgstr "ručno izabrana fascikla"
+
+msgid "(none)"
+msgstr "(nijedno)"
 
 #, python-format
 msgid "ddt4all tables (%(count)d addresses)"
@@ -1083,10 +1228,6 @@ msgid "Macro folder"
 msgstr "Fascikla makroa"
 
 #, python-format
-msgid "Parsing error %(file)s: %(error)s"
-msgstr "Greška parsiranja u %(file)s: %(error)s"
-
-#, python-format
 msgid "%(macro)s (defined in %(file)s)"
 msgstr "%(macro)s (definisano u %(file)s)"
 
@@ -1108,9 +1249,6 @@ msgstr ""
 #, python-format
 msgid "Folder: %(folder)s"
 msgstr "Fascikla: %(folder)s"
-
-msgid "(none)"
-msgstr "(nijedno)"
 
 #, python-format
 msgid "Source: %(source)s"
@@ -1142,6 +1280,12 @@ msgstr "Dnevnik: %(elm)s"
 #, python-format
 msgid "Journal: %(ecu)s"
 msgstr "Dnevnik: %(ecu)s"
+
+msgid "ELM connected"
+msgstr "ELM povezan"
+
+msgid "ELM not connected"
+msgstr "ELM nije povezan"
 
 msgid "ddt4all not found (console mode only)"
 msgstr "ddt4all nije pronađen (samo režim konzole)"
@@ -1384,6 +1528,13 @@ msgstr ""
 msgid "<font color='green'>Values read</font>"
 msgstr "<font color='green'>Vrednosti pročitane</font>"
 
+msgid "Not found"
+msgstr "Nije pronađeno"
+
+#, python-format
+msgid "Reading %s"
+msgstr "Čitanje %s"
+
 msgid "Reading Low speed"
 msgstr "Čitanje niske brzine"
 
@@ -1429,6 +1580,9 @@ msgstr "Pomeri gore"
 msgid "Check"
 msgstr "Proveri"
 
+msgid "Delay;Request"
+msgstr "Kašnjenje;Zahtev"
+
 #, python-format
 msgid "Request %s not found"
 msgstr "Zahtev %s nije pronađen"
@@ -1452,17 +1606,14 @@ msgstr ""
 msgid "<font color=orange> - '%s'</font>"
 msgstr "<font color=orange> - '%s'</font>"
 
-msgid "Delay;Request"
-msgstr "Kašnjenje;Zahtev"
+msgid "Button name;Unique name"
+msgstr "Ime dugmeta;Jedinstveno ime"
 
 msgid "Screen initialization"
 msgstr "Inicijalizacija prikaza"
 
 msgid "Requests to send before screen drawing"
 msgstr "Zahtevi za slanje pre iscrtavanja prikaza"
-
-msgid "Button name;Unique name"
-msgstr "Ime dugmeta;Jedinstveno ime"
 
 msgid "New"
 msgstr "Nov"
@@ -1478,6 +1629,9 @@ msgstr "Ponovo učitaj"
 
 msgid "Validate changes"
 msgstr "Proveri promene"
+
+msgid "Data name;Description"
+msgstr "Naziv podataka;Opis"
 
 msgid "Description"
 msgstr "Opis"
@@ -1503,9 +1657,6 @@ msgstr "Novi podaci"
 
 msgid "Replace me with request description"
 msgstr "Zameni me sa opisom zahteva"
-
-msgid "Data name;Description"
-msgstr "Naziv podataka;Opis"
 
 msgid "Goto data"
 msgstr "Idi na podatke"
@@ -1552,11 +1703,11 @@ msgstr "Dodaj stavku"
 msgid "Del item"
 msgstr "Obriši stavku"
 
-msgid "New item"
-msgstr "Nova stavka"
-
 msgid "Value;Text"
 msgstr "Vrednost;Tekst"
+
+msgid "New item"
+msgstr "Nova stavka"
 
 msgid "Number of bit"
 msgstr "Broj bitova"
@@ -1627,6 +1778,13 @@ msgstr "Primi bajtove"
 msgid "Request name;Bytes;Manual"
 msgstr "Naziv zahteva;Bajtovi;Ručno"
 
+msgid ""
+"The XML database is read only. To edit this ECU, save it as a JSON file "
+"(File menu)."
+msgstr ""
+"XML baza podataka je samo za čitanje. Da biste uredili ovaj ECU, sačuvajte "
+"ga kao JSON datoteku (meni Datoteka)."
+
 msgid "No request named"
 msgstr "Nema zahteva sa nazivom"
 
@@ -1644,6 +1802,201 @@ msgstr "Nije moguće prikazati ulaz "
 
 msgid "No Value"
 msgstr "Nema vrednosti"
+
+msgid "About DDT4ALL"
+msgstr "O DDT4ALL-u"
+
+msgid " version:"
+msgstr " verzija:"
+
+msgid "Created by:"
+msgstr "Kreirao:"
+
+msgid "Collaborator"
+msgstr "Saradnik"
+
+msgid "Contributors"
+msgstr "Сарадници"
+
+msgid "Translators"
+msgstr "Преводиоци"
+
+msgid "Web Wiki"
+msgstr "Veb Viki"
+
+#, python-format
+msgid ""
+"In the connection window, choose the ECU database with \"%s\": the file "
+"ecu.zip or the DDT2000 folder."
+msgstr ""
+"U prozoru za povezivanje izaberite ECU bazu podataka pomoću „%s“: datoteku "
+"ecu.zip ili fasciklu DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Kliknite na sliku svog adaptera, a zatim ga izaberite na listi."
+
+#, python-format
+msgid ""
+"\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. "
+"\"%(edit)s\" shows the screens without a vehicle."
+msgstr ""
+"„%(test)s“ proverava adapter, a „%(connect)s“ otvara program. „%(edit)s“ "
+"prikazuje ekrane bez vozila."
+
+msgid "ELM benchmark"
+msgstr "Test performansi ELM"
+
+msgid "Connected mode"
+msgstr "Povezani režim"
+
+msgid "Edition mode"
+msgstr "Režim uređivanja"
+
+#, python-format
+msgid ""
+"Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, "
+"or double click an ECU of the list."
+msgstr ""
+"Izaberite vozilo iznad liste ECU, a zatim kliknite na „%s“ da pronađete "
+"njegove ECU, ili dvaput kliknite na ECU sa liste."
+
+msgid "Scan vehicle"
+msgstr "Skeniraj vozilo"
+
+#, python-format
+msgid ""
+"Click the ECU in its window, then one of its screens: the values are in the "
+"tab \"%s\"."
+msgstr ""
+"Kliknite na ECU u njegovom prozoru, a zatim na jedan od njegovih ekrana: "
+"vrednosti su na kartici „%s“."
+
+msgid "Screen"
+msgstr "Prikaz"
+
+msgid ""
+"Select the serial port of the adapter. A Bluetooth adapter must first be "
+"paired with the computer."
+msgstr ""
+"Izaberite serijski port adaptera. Bluetooth adapter se prvo mora upariti sa "
+"računarom."
+
+msgid ""
+"Connect the computer to the network of the adapter, then type its address "
+"and port, for example 192.168.0.10:35000."
+msgstr ""
+"Povežite računar sa mrežom adaptera, a zatim unesite njegovu adresu i port, "
+"na primer 192.168.0.10:35000."
+
+msgid ""
+"Windows only: install the driver of the interface. A 32-bit driver needs the "
+"32-bit version of Python."
+msgstr ""
+"Samo Windows: instalirajte drajver interfejsa. 32-bitni drajver zahteva 32-"
+"bitnu verziju Python-a."
+
+msgid ""
+"CAN only. It needs the WinUSB driver on Windows, and the file "
+"DevDiagFirmware.xml of DDT2000."
+msgstr ""
+"Samo CAN. Potrebni su WinUSB drajver na Windows-u i datoteka "
+"DevDiagFirmware.xml iz DDT2000."
+
+msgid ""
+"Connect the vehicle to the Ethernet port of the computer, enable the DoIP "
+"scan, then select the vehicle in the list."
+msgstr ""
+"Povežite vozilo sa Ethernet portom računara, omogućite DoIP pretragu, a "
+"zatim izaberite vozilo na listi."
+
+msgid "Full log"
+msgstr "Potpun dnevnik"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "U dnevniku prikazuje i zahteve automatskog osvežavanja."
+
+msgid "Expert mode (enable writing)"
+msgstr "Ekspertski režim (omogući upisivanje)"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Omogućava upis u ECU i izbor dijagnostičke sesije."
+
+msgid "Auto refresh"
+msgstr "Automatsko osvežavanje"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Neprekidno čita vrednosti ekrana i snima ih."
+
+msgid "Refresh (one shot)"
+msgstr "Osveži (jednom)"
+
+msgid "Reads the values of the screen once."
+msgstr "Jednom čita vrednosti ekrana."
+
+msgid "Read DTC"
+msgstr "Čitaj DTC"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Čita greške ECU, koje se zatim mogu obrisati."
+
+msgid "Manual command"
+msgstr "Ručna komanda"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Šalje zahtev unet heksadecimalno."
+
+msgid "Manual request"
+msgstr "Ručni zahtev"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Šalje zahtev iz ECU datoteke, sa unetim vrednostima."
+
+msgid "Software flow control"
+msgstr "Softverska kontrola toka"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "Probajte kada su dugi odgovori ECU nepotpuni."
+
+msgid "1. Check device is properly connected"
+msgstr "1. Proverite da je uređaj pravilno povezan"
+
+msgid "2. Try different baud rates"
+msgstr "2. Pokušajte sa različitim baudrate-ovima"
+
+msgid "3. Ensure device drivers are installed"
+msgstr "3. Uverite se da su drajveri uređaja instalirani"
+
+msgid "4. Check port permissions (Linux/macOS)"
+msgstr "4. Proverite dozvole za port (Linux/macOS)"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Dnevnici su u fascikli %s"
+
+msgid "DDT4All Documentation"
+msgstr "DDT4All Dokumentacija"
+
+msgid ""
+"Only enable the expert mode if you know what you are doing: wrong values can "
+"damage the vehicle."
+msgstr ""
+"Uključite ekspertski režim samo ako znate šta radite: pogrešne vrednosti "
+"mogu oštetiti vozilo."
+
+msgid "Getting started"
+msgstr "Prvi koraci"
+
+msgid "Connections"
+msgstr "Veze"
+
+msgid "ToolBar"
+msgstr "Traka sa alatkama"
+
+msgid "Troubleshooting suggestions:"
+msgstr "Predlozi za rešavanje problema:"
+
+msgid "More help"
+msgstr "Dodatna pomoć"
 
 msgid ""
 "<center>This Software is free, but I need money to buy cables/ECUs and make "
@@ -1673,8 +2026,21 @@ msgstr "Okvir ID-a:"
 msgid "Search vehicle"
 msgstr "Pretraga vozila"
 
+msgid "ECU name"
+msgstr "Naziv ECU"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projekti"
+
 msgid "No vehicles available"
 msgstr "Nema dostupnih vozila"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Greška pri filtriranju projekta: %s"
 
 msgid "connected"
 msgstr "povezano"
@@ -1723,20 +2089,6 @@ msgstr "Nisu pronađeni J2534 drajveri. Instalirajte drajver svog interfejsa."
 msgid "%d loaded ECUs in database."
 msgstr "%d učitanih ECU jedinica u bazi podataka."
 
-#, python-format
-msgid "Database version: %s"
-msgstr "Verzija baze podataka: %s"
-
-#, python-format
-msgid "New version of the ECU database (current one: %s):"
-msgstr "Nova verzija ECU baze podataka (trenutna: %s):"
-
-msgid "No version given, the database was not created"
-msgstr "Verzija nije navedena, baza podataka nije napravljena"
-
-msgid "unknown"
-msgstr "nepoznata"
-
 msgid "No ECU database is installed"
 msgstr "Nije instalirana baza podataka ECU-a"
 
@@ -1756,83 +2108,6 @@ msgstr ""
 "\n"
 "Ponovo pokrenite DDT4ALL nakon instalacije ili ažuriranja baze podataka."
 
-msgid "Getting started"
-msgstr "Prvi koraci"
-
-#, python-format
-msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
-msgstr "U prozoru za povezivanje izaberite ECU bazu podataka pomoću „%s“: datoteku ecu.zip ili fasciklu DDT2000."
-
-msgid "Click the picture of your adapter, then select it in the list."
-msgstr "Kliknite na sliku svog adaptera, a zatim ga izaberite na listi."
-
-#, python-format
-msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
-msgstr "„%(test)s“ proverava adapter, a „%(connect)s“ otvara program. „%(edit)s“ prikazuje ekrane bez vozila."
-
-#, python-format
-msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
-msgstr "Izaberite vozilo iznad liste ECU, a zatim kliknite na „%s“ da pronađete njegove ECU, ili dvaput kliknite na ECU sa liste."
-
-#, python-format
-msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
-msgstr "Kliknite na ECU u njegovom prozoru, a zatim na jedan od njegovih ekrana: vrednosti su na kartici „%s“."
-
-msgid "Connections"
-msgstr "Veze"
-
-msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
-msgstr "Izaberite serijski port adaptera. Bluetooth adapter se prvo mora upariti sa računarom."
-
-msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
-msgstr "Povežite računar sa mrežom adaptera, a zatim unesite njegovu adresu i port, na primer 192.168.0.10:35000."
-
-msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
-msgstr "Samo Windows: instalirajte drajver interfejsa. 32-bitni drajver zahteva 32-bitnu verziju Python-a."
-
-msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
-msgstr "Samo CAN. Potrebni su WinUSB drajver na Windows-u i datoteka DevDiagFirmware.xml iz DDT2000."
-
-msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
-msgstr "Povežite vozilo sa Ethernet portom računara, omogućite DoIP pretragu, a zatim izaberite vozilo na listi."
-
-msgid "Also shows the requests of the automatic refresh in the log."
-msgstr "U dnevniku prikazuje i zahteve automatskog osvežavanja."
-
-msgid "Allows writing to the ECU, and choosing the diagnostic session."
-msgstr "Omogućava upis u ECU i izbor dijagnostičke sesije."
-
-msgid "Reads the values of the screen continuously, and records them."
-msgstr "Neprekidno čita vrednosti ekrana i snima ih."
-
-msgid "Reads the values of the screen once."
-msgstr "Jednom čita vrednosti ekrana."
-
-msgid "Reads the faults of the ECU, which can then be cleared."
-msgstr "Čita greške ECU, koje se zatim mogu obrisati."
-
-msgid "Sends a request typed in hexadecimal."
-msgstr "Šalje zahtev unet heksadecimalno."
-
-msgid "Sends a request of the ECU file, with the values you type."
-msgstr "Šalje zahtev iz ECU datoteke, sa unetim vrednostima."
-
-msgid "To try when the long replies of the ECU are incomplete."
-msgstr "Probajte kada su dugi odgovori ECU nepotpuni."
-
-#, python-format
-msgid "The logs are in the folder %s"
-msgstr "Dnevnici su u fascikli %s"
-
-msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
-msgstr "Uključite ekspertski režim samo ako znate šta radite: pogrešne vrednosti mogu oštetiti vozilo."
-
-msgid "More help"
-msgstr "Dodatna pomoć"
-
-msgid "DDT4All Documentation"
-msgstr "DDT4All Dokumentacija"
-
 msgid "Refresh rate (ms):"
 msgstr "Brzina osvežavanja (ms):"
 
@@ -1841,9 +2116,6 @@ msgstr "CAN timeout (ms) [0:AUTO] :"
 
 msgid "Documentation"
 msgstr "Dokumentacija"
-
-msgid "Screen"
-msgstr "Prikaz"
 
 msgid "CAN Sniffer"
 msgstr "CAN analizator"
@@ -1874,33 +2146,6 @@ msgstr "ECU prozor"
 
 msgid "Ecu List Window"
 msgstr "Prozor sa listom ECU-a"
-
-msgid "ToolBar"
-msgstr "Traka sa alatkama"
-
-msgid "Read DTC"
-msgstr "Čitaj DTC"
-
-msgid "Full log"
-msgstr "Potpun dnevnik"
-
-msgid "Expert mode (enable writing)"
-msgstr "Ekspertski režim (omogući upisivanje)"
-
-msgid "Auto refresh"
-msgstr "Automatsko osvežavanje"
-
-msgid "Refresh (one shot)"
-msgstr "Osveži (jednom)"
-
-msgid "Manual command"
-msgstr "Ručna komanda"
-
-msgid "Manual request"
-msgstr "Ručni zahtev"
-
-msgid "Software flow control"
-msgstr "Softverska kontrola toka"
 
 msgid "Zoom In"
 msgstr "Uvećaj"
@@ -1962,87 +2207,6 @@ msgstr "Po kodu projekta"
 msgid "By Car Name"
 msgstr "Po imenu automobila"
 
-msgid "Theme"
-msgstr "Tema"
-
-msgid "ECU database"
-msgstr "ECU baza podataka"
-
-msgid "Automatic"
-msgstr "Automatski"
-
-msgid "ZIP file (ecu.zip)"
-msgstr "ZIP datoteka (ecu.zip)"
-
-msgid "DDT2000 folder (XML files)"
-msgstr "DDT2000 fascikla (XML datoteke)"
-
-#, python-format
-msgid ""
-"No ECU database in:\n"
-"%s"
-msgstr ""
-"Nema ECU baze podataka u:\n"
-"%s"
-
-msgid "Restart DDT4ALL to use this database."
-msgstr "Ponovo pokrenite DDT4ALL da biste koristili ovu bazu podataka."
-
-msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
-msgstr "XML baza podataka je samo za čitanje. Da biste uredili ovaj ECU, sačuvajte ga kao JSON datoteku (meni Datoteka)."
-
-msgid "ECU name"
-msgstr "Naziv ECU"
-
-msgid "Protocol"
-msgstr "Protokol"
-
-msgid "Projects"
-msgstr "Projekti"
-
-msgid "Key"
-msgstr "Ključ"
-
-msgid "Value"
-msgstr "Vrednost"
-
-msgid "Numeric decimal"
-msgstr "Decimalni broj"
-
-msgid "List"
-msgstr "Lista"
-
-msgid "String"
-msgstr "Niz znakova"
-
-msgid "Hexadecimal"
-msgstr "Heksadecimalno"
-
-msgid "Not found"
-msgstr "Nije pronađeno"
-
-msgid "Scan vehicle"
-msgstr "Skeniraj vozilo"
-
-msgid "Yes"
-msgstr "Da"
-
-msgid "Cancel"
-msgstr "Otkaži"
-
-msgid "Abort"
-msgstr "Prekini"
-
-msgid "There was an error clearing DTC"
-msgstr "Došlo je do greške pri brisanju DTC"
-
-msgid "ECU returned error (check logview)"
-msgstr "ECU je vratio grešku (pogledajte dnevnik)"
-
-#, python-format
-msgid "Cannot write to directory %s"
-msgstr "Nije moguće pisati u fasciklu %s"
-
 msgid "ECU List Order"
 msgstr "Redosled liste ECU"
 
@@ -2052,159 +2216,8 @@ msgstr "Po kratkom nazivu"
 msgid "By Full Name"
 msgstr "Po punom nazivu"
 
-msgid "<font color='red'>UCH NOT READY</font>"
-msgstr "<font color='red'>UCH NIJE SPREMAN</font>"
-
-#, python-format
-msgid "Reading %s"
-msgstr "Čitanje %s"
-
-msgid "None"
-msgstr "Nema"
-
-msgid "After sales (default)"
-msgstr "Postprodaja (podrazumevano)"
-
-msgid "Open File"
-msgstr "Otvori datoteku"
-
-msgid "XML files"
-msgstr "XML datoteke"
-
-msgid "Collaborator"
-msgstr "Saradnik"
-
-msgid "insufficient data"
-msgstr "nedovoljno podataka"
-
-#, python-format
-msgid "Error filtering project: %s"
-msgstr "Greška pri filtriranju projekta: %s"
-
-msgid "Error: "
-msgstr "Greška: "
-
-msgid "Malformed ecu.zip file."
-msgstr "Datoteka ecu.zip je neispravna."
-
-msgid "Unknown Device"
-msgstr "Nepoznat uređaj"
-
-#, python-format
-msgid "Error detecting serial ports: %s"
-msgstr "Greška pri otkrivanju serijskih portova: %s"
-
-#, python-format
-msgid "Attempting reconnection to %s"
-msgstr "Pokušaj ponovnog povezivanja sa %s"
-
-#, python-format
-msgid "Reconnection failed: %s"
-msgstr "Ponovno povezivanje nije uspelo: %s"
-
-#, python-format
-msgid "Connection to %(port)s failed: %(error)s"
-msgstr "Povezivanje sa %(port)s nije uspelo: %(error)s"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with saved settings"
-msgstr "Pokušaj %(adapter)s na %(port)s sa sačuvanim podešavanjima"
-
-#, python-format
-msgid "Trying %(adapter)s at %(port)s with optimal settings"
-msgstr "Pokušaj %(adapter)s na %(port)s sa optimalnim podešavanjima"
-
-#, python-format
-msgid "%s does not answer anymore"
-msgstr "%s više ne odgovara"
-
-#, python-format
-msgid "%(device)s speed switch failed: %(answer)s"
-msgstr "Promena brzine %(device)s nije uspela: %(answer)s"
-
-msgid "32-bit driver: run DDT4All with 32-bit Python"
-msgstr "32-bitni drajver: pokrenite DDT4All sa 32-bitnim Python-om"
-
-msgid "DLL not found: "
-msgstr "DLL nije pronađen: "
-
-msgid "J2534 is only available on Windows"
-msgstr "J2534 je dostupan samo na Windows-u"
-
-#, python-format
-msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
-msgstr "Nije moguće učitati %(file)s (potreban 32-bitni Python?): %(error)s"
-
-msgid "Not connected to a DoIP entity"
-msgstr "Nije povezano sa DoIP uređajem"
-
-msgid "DoIP connection closed by peer"
-msgstr "DoIP vezu je zatvorila druga strana"
-
-msgid "Default"
-msgstr "Podrazumevano"
-
-msgid "The language will change at the end of the scan."
-msgstr "Jezik će se promeniti na kraju skeniranja."
-
-msgid "USB-DIAG3 not found: is it plugged in?"
-msgstr "USB-DIAG3 nije pronađen: da li je priključen?"
-
-msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
-msgstr "USB-DIAG3 zahteva WinUSB drajver: instalirajte ga pomoću programa Zadig"
-
-msgid "The USB-DIAG3 cannot be opened, is another program using it?"
-msgstr "USB-DIAG3 ne može da se otvori, da li ga koristi drugi program?"
-
-#, python-format
-msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
-msgstr "USB-DIAG3 zahteva datoteku %(file)s iz programa DDT2000. Kopirajte je u: %(folder)s"
-
-#, python-format
-msgid "No valid firmware for the USB-DIAG3 in: %s"
-msgstr "Nema ispravnog firmvera za USB-DIAG3 u: %s"
-
-msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
-msgstr "USB-DIAG3 prima samo jednu CAN adresu istovremeno: izaberite onu koju želite da pratite"
-
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
-msgstr "ECU na K liniji (KWP2000 / ISO8) još nisu podržani sa USB-DIAG3"
-
-#, python-format
-msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
-msgstr "DoIP порука за ECU %(address)04X одбијена са кодом %(code)s"
-
-#, python-format
-msgid "DoIP routing activation rejected with code %s"
-msgstr "Активација DoIP рутирања одбијена са кодом %s"
-
-msgid "DoIP tester logical address (0E00 to 0FFF) : "
-msgstr "Логичка адреса DoIP тестера (0E00 до 0FFF) : "
-
-msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
-msgstr "ECU на K-линији (KWP2000 / ISO8) нису доступни преко DoIP"
-
-msgid "The selected vehicle has no DoIP address for this ECU"
-msgstr "Изабрано возило нема DoIP адресу за овај ECU"
-
-msgid "The vehicle does not acknowledge the DoIP messages"
-msgstr "Возило не потврђује DoIP поруке"
-
-msgid "The vehicle does not answer to the DoIP routing activation"
-msgstr "Возило не одговара на активацију DoIP рутирања"
-
-msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
-msgstr "Овај ECU је на Ethernet прикључку возила: изаберите DoIP адаптер"
-
-msgid "Version of the ECU database of these vehicles:"
-msgstr "Верзија ECU базе података ових возила:"
-
-msgid "No version given, projects.json was not created"
-msgstr "Верзија није наведена, projects.json није направљен"
-
-#, python-format
-msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
-msgstr "Возила (projects.json) су верзије %(vehicles)s, ECU база података је %(database)s"
+msgid "Theme"
+msgstr "Tema"
 
 msgid "System Theme"
 msgstr "Sistemska tema"
@@ -2214,6 +2227,9 @@ msgstr "Tamna tema"
 
 msgid "Light Theme"
 msgstr "Svetla tema"
+
+msgid "Interface language"
+msgstr "Jezik interfejsa"
 
 msgid "Panels"
 msgstr "Paneli"
@@ -2236,9 +2252,6 @@ msgstr "Nije moguće učitati dodatak "
 msgid "Help"
 msgstr "Pomoć"
 
-msgid "Web Wiki"
-msgstr "Veb Viki"
-
 msgid "About Developers"
 msgstr "O programerima"
 
@@ -2247,21 +2260,6 @@ msgstr "Preuzmi Git ažuriranje"
 
 msgid "About"
 msgstr "O programu"
-
-msgid "About DDT4ALL"
-msgstr "O DDT4ALL-u"
-
-msgid " version:"
-msgstr " verzija:"
-
-msgid "Contributors"
-msgstr "Сарадници"
-
-msgid "Translators"
-msgstr "Преводиоци"
-
-msgid "Created by:"
-msgstr "Kreirao:"
 
 msgid "History cleared"
 msgstr "Istorija obrisana"
@@ -2281,6 +2279,9 @@ msgstr "Opcije"
 #, python-format
 msgid "Error updating menu bar: %s"
 msgstr "Greška pri ažuriranju trake menija: %s"
+
+msgid "The language will change at the end of the scan."
+msgstr "Jezik će se promeniti na kraju skeniranja."
 
 msgid "CAN Line 1 Auto"
 msgstr "CAN linija 1 Auto"
@@ -2308,6 +2309,10 @@ msgstr "Protokol ISO8"
 
 msgid "Save database (keep '.zip' extension)"
 msgstr "Sačuvaj bazu podataka (zadržite ekstenziju '.zip')"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Nije moguće pisati u fasciklu %s"
 
 msgid "Zipping XML database... (this can take a few minutes)"
 msgstr "Zipovanje XML baze podataka... (ovo može potrajati nekoliko minuta)"
@@ -2363,6 +2368,12 @@ msgstr "Sačuvaj ECU (zadržite ekstenziju '.json')"
 msgid "Save record (keep '.txt' extension)"
 msgstr "Sačuvaj zapis (zadržite ekstenziju '.txt')"
 
+msgid "Open File"
+msgstr "Otvori datoteku"
+
+msgid "XML files"
+msgstr "XML datoteke"
+
 msgid "Recorded "
 msgstr "Snimljeno "
 
@@ -2402,20 +2413,29 @@ msgstr "VGate (Visoka brzina)"
 msgid "DoIP (Diagnostics over IP)"
 msgstr "DoIP (Dijagnostika preko IP)"
 
-msgid "Interface language"
-msgstr "Jezik interfejsa"
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP datoteka (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 fascikla (XML datoteke)"
+
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "ECU database"
+msgstr "ECU baza podataka"
+
+msgid "Folder with DevDiagFirmware.xml"
+msgstr ""
+
+msgid "USB-DIAG3 firmware"
+msgstr ""
+
+msgid "No firmware found"
+msgstr ""
 
 msgid "Port speed"
 msgstr "Brzina porta"
-
-msgid "Connected mode"
-msgstr "Povezani režim"
-
-msgid "Edition mode"
-msgstr "Režim uređivanja"
-
-msgid "ELM benchmark"
-msgstr "Test performansi ELM"
 
 msgid "WiFi port : "
 msgstr "WiFi port: "
@@ -2465,6 +2485,9 @@ msgstr "DoIP port: "
 msgid "DoIP Timeout (seconds) : "
 msgstr "DoIP timeout (sekunde) : "
 
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "Логичка адреса DoIP тестера (0E00 до 0FFF) : "
+
 msgid "Enable Vehicle Announcement Discovery"
 msgstr "Omogući otkrivanje objava vozila"
 
@@ -2473,6 +2496,17 @@ msgstr "Automatsko ponovno povezivanje pri gubitku veze"
 
 msgid "Change UART speed"
 msgstr "Promeni UART brzinu"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Nema ECU baze podataka u:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Ponovo pokrenite DDT4ALL da biste koristili ovu bazu podataka."
 
 #, python-format
 msgid "DoIP device added to list: %(ip)s:%(port)s"
@@ -2515,21 +2549,6 @@ msgstr "Brzina: "
 
 msgid "Connection test failed"
 msgstr "Test veze nije uspeo"
-
-msgid "Troubleshooting suggestions:"
-msgstr "Predlozi za rešavanje problema:"
-
-msgid "1. Check device is properly connected"
-msgstr "1. Proverite da je uređaj pravilno povezan"
-
-msgid "2. Try different baud rates"
-msgstr "2. Pokušajte sa različitim baudrate-ovima"
-
-msgid "3. Ensure device drivers are installed"
-msgstr "3. Uverite se da su drajveri uređaja instalirani"
-
-msgid "4. Check port permissions (Linux/macOS)"
-msgstr "4. Proverite dozvole za port (Linux/macOS)"
 
 msgid "Connection test successful!"
 msgstr "Test veze je uspeo!"
@@ -2600,8 +2619,38 @@ msgstr "Morate označiti preporuke"
 msgid "Please select a communication port"
 msgstr "Izaberite komunikacioni port"
 
+msgid "Default"
+msgstr "Podrazumevano"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Abort"
+msgstr "Prekini"
+
+#, python-format
+msgid "Database version: %s"
+msgstr "Verzija baze podataka: %s"
+
+#, python-format
+msgid ""
+"The vehicles (projects.json) are of the version %(vehicles)s, the ECU "
+"database is %(database)s"
+msgstr ""
+"Возила (projects.json) су верзије %(vehicles)s, ECU база података је "
+"%(database)s"
+
 msgid "ECU Command"
 msgstr "ECU komanda"
+
+msgid "Key"
+msgstr "Ključ"
+
+msgid "Value"
+msgstr "Vrednost"
 
 msgid "Start diagnostic session"
 msgstr "Pokreni dijagnostičku sesiju"
@@ -2642,6 +2691,27 @@ msgstr "Nedostaju podaci u tabeli"
 #, python-format
 msgid "Invalid data in table: %s"
 msgstr "Nevažeći podaci u tabeli: %s"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU je vratio grešku (pogledajte dnevnik)"
+
+msgid "None"
+msgstr "Nema"
+
+msgid "Numeric decimal"
+msgstr "Decimalni broj"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Niz znakova"
+
+msgid "Hexadecimal"
+msgstr "Heksadecimalno"
+
+msgid "After sales (default)"
+msgstr "Postprodaja (podrazumevano)"
 
 msgid "Err, cannot rename "
 msgstr "Greška, nije moguće preimenovati "
@@ -2718,14 +2788,14 @@ msgstr "ELM odgovor: "
 msgid "Button request not found : "
 msgstr "Zahtev dugmeta nije pronađen: "
 
-msgid "Sending request :"
-msgstr "Slanje zahteva:"
-
 msgid "Unknown request "
 msgstr "Nepoznat zahtev "
 
 msgid "Command aborted "
 msgstr "Komanda prekinuta "
+
+msgid "Sending request :"
+msgstr "Slanje zahteva:"
 
 msgid "Value error of this stuff need a bypass gateway maybe."
 msgstr "Greška vrednosti: možda je potreban bypass gateway."
@@ -2776,6 +2846,9 @@ msgstr "<center>Upravo ćete obrisati dijagnostičke kodove grešaka</center>"
 msgid "<center>Ae you sure this is what you want.</center>"
 msgstr "<center>Da li ste sigurni da to želite?</center>"
 
+msgid "There was an error clearing DTC"
+msgstr "Došlo je do greške pri brisanju DTC"
+
 msgid "Clear DTC failed"
 msgstr "Brisanje DTC nije uspelo"
 
@@ -2794,20 +2867,23 @@ msgstr "Čitanje DTC je vratilo grešku"
 msgid "No DTC"
 msgstr "Nema DTC"
 
+msgid "insufficient data"
+msgstr "nedovoljno podataka"
+
 msgid "Invalid DTC response: "
 msgstr "Nevažeći DTC odgovor: "
 
 msgid "DTC parsing error - response: "
 msgstr "Greška analize DTC - odgovor: "
 
+msgid "ECU trouble codes"
+msgstr "Kodovi grešaka ECU-a"
+
 msgid "Diagnostic Trouble Codes"
 msgstr "Dijagnostički kodovi grešaka"
 
 msgid "Clear ALL DTC"
 msgstr "Obriši SVE DTC"
-
-msgid "ECU trouble codes"
-msgstr "Kodovi grešaka ECU-a"
 
 msgid "Parsing screen "
 msgstr "Analiza prikaza "
