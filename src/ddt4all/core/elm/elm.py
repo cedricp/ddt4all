@@ -1551,6 +1551,7 @@ class ELM:
                 sBS = hex(min({nFrames - cFrame, 0x7}))[2:]
                 frsp = self.send_raw('300' + sBS + '00' + sBS)
                 nodataflag = False
+                received = cFrame
                 for s in frsp.split('\n'):
                     if s.strip()[:len(raw_command[Fc - 1])] == raw_command[Fc - 1]:  # echo cancellation
                         continue
@@ -1572,8 +1573,11 @@ class ELM:
                             result += s[2:16]
                         continue
 
-                if nodataflag:
+                if nodataflag or cFrame == received:
+                    # The ECU is silent or a frame is lost: asking again would never end
                     break
+            if len(result) // 2 < rspLen:
+                noErrors = False
         else:  # wrong response (first frame omitted)
             self.error_frame += 1
             noErrors = False

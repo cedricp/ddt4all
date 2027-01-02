@@ -41,9 +41,6 @@ msgstr "DoIP verbinding mislukt: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Er is geen logisch DoIP-ECU-adres geselecteerd"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Waarschuwing, kan geen waarde met teken krijgen voor"
-
 msgid "Division by zero, please check data item: "
 msgstr "Deling door nul, controleer gegevensitem: "
 

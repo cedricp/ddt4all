@@ -206,7 +206,7 @@ class EcuRequest:
                 raise KeyError('Ecurequest::build_data_stream : Data %s does not exist' % k)
 
             if v in data.items:
-                v = hex(data.items[v])[2:].upper()
+                v = data.getItemValue(v)
 
             # Never send the default bytes of the request in place of a refused value
             if data.setValue(v, data_stream, datatitem, self.ecu_file.endianness) is None:

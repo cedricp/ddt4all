@@ -44,9 +44,6 @@ msgstr "Соединение DoIP не выполнено: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Логический адрес ЭБУ DoIP не выбран"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Предупреждение, невозможно получить значение со знаком для"
-
 msgid "Division by zero, please check data item: "
 msgstr "Деление на ноль, пожалуйста проверьте элемент данных: "
 

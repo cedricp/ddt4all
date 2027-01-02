@@ -37,9 +37,6 @@ msgstr "DoIP 连接失败：%s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "未选择 DoIP ECU 逻辑地址"
 
-msgid "Warning, cannot get signed value for"
-msgstr "警告，无法获取有符号值："
-
 msgid "Division by zero, please check data item: "
 msgstr "除以零错误，请检查数据项： "
 

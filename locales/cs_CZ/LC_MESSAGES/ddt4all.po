@@ -39,9 +39,6 @@ msgstr "Připojení DoIP selhalo: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Není vybrána logická adresa ECU DoIP"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Varování, nelze získat hodnotu se znaménkem pro"
-
 msgid "Division by zero, please check data item: "
 msgstr "Dělení nulou, prosím zkontrolujte datovou položku: "
 

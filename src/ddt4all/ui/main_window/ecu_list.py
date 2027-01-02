@@ -364,11 +364,7 @@ class EcuList(widgets.QWidget):
         name = selected
         if target:
             self.ecuscan.addTarget(target)
-            if target.addr in self.ecuscan.ecu_database.addr_group_mapping:
-                group = self.ecuscan.ecu_database.addr_group_mapping[target.addr]
-            else:
-                group = "Unknown"
-            name = "[ " + group + " ] " + name
+            name = self.ecuscan.listName(target)
         if selected:
             if name not in options.main_window.ecunamemap:
                 options.main_window.ecunamemap[name] = selected

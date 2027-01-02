@@ -33,6 +33,12 @@ class EcuScanner:
     def addTarget(self, target):
         self.ecus[target.name] = target
 
+    def listName(self, target, addr=None):
+        """Name of an ECU in the lists: "[ UCH ] name", with the group of the list of all the ECUs and of the logs"""
+        # The targets of the original database (eculist.xml) have no group
+        group = self.ecu_database.addr_group_mapping.get(addr or target.addr) or target.group
+        return "[ " + group.strip() + " ] " + target.name if group.strip() else target.name
+
     def clear(self):
         self.totalecu = 0
         self.ecus = {}
@@ -120,9 +126,7 @@ class EcuScanner:
             if exact_target is not None:
                 found_exact = True
                 exact_target.addr = addr
-                ecuname = "[ " + exact_target.group + " ] " + exact_target.name
-
-                self.ecus[ecuname] = exact_target
+                self.ecus[self.listName(exact_target, addr)] = exact_target
                 self.num_ecu_found += 1
                 if label is not None:
                     label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)
@@ -166,7 +170,7 @@ class EcuScanner:
 
             if kept_ecu:
                 kept_ecu.addr = addr
-                self.approximate_ecus[kept_ecu.name] = kept_ecu
+                self.approximate_ecus[self.listName(kept_ecu, addr)] = kept_ecu
                 self.num_ecu_found += 1
                 if label is not None:
                     label.setText(_("Found: ") + " %i ECU" % self.num_ecu_found)

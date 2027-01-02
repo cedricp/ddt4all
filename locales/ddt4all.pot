@@ -39,9 +39,6 @@ msgstr ""
 msgid "No DoIP ECU logical address is selected"
 msgstr ""
 
-msgid "Warning, cannot get signed value for"
-msgstr ""
-
 msgid "Division by zero, please check data item: "
 msgstr ""
 

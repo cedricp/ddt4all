@@ -40,9 +40,6 @@ msgstr "DoIP bağlantısı başarısız: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "DoIP ECU mantıksal adresi seçilmedi"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Uyarı, işaretli değer alınamıyor:"
-
 msgid "Division by zero, please check data item: "
 msgstr "Sıfıra bölme, lütfen veri öğesini kontrol edin: "
 

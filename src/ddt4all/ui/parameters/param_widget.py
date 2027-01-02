@@ -1023,17 +1023,21 @@ class ParamWidget(widgets.QWidget):
                 msgbox.setText(message)
                 msgbox.exec_()
 
-        request_list = self.button_requests[txt]
+        # Some files have a send without request nor delay: DDT2000 skips it
+        request_list = [req for req in self.button_requests[txt] if req['RequestName']]
+        for req in request_list:
+            # Look at all of them first: send nothing rather than a part of the commands
+            if self.ecurequestsparser.get_request(req['RequestName']) is None:
+                self.logview.append(_("Unknown request ") + req['RequestName'])
+                self.logview.append(_("Command aborted "))
+                return
+
         for req in request_list:
             request_delay = float(req['Delay'].encode('ascii'))
             request_name = req['RequestName']
             self.logview.append(u'<font color=purple>' + _('Sending request :') + '</font>' + request_name)
 
             ecu_request = self.ecurequestsparser.get_request(request_name)
-            if ecu_request is None:
-                self.logview.append(_("Unknown request ") + request_name)
-                self.logview.append(_("Command aborted "))
-
             sendbytes_data_items = ecu_request.sendbyte_dataitems
             rcvbytes_data_items = ecu_request.dataitems
 
@@ -1068,8 +1072,7 @@ class ParamWidget(widgets.QWidget):
                     # Get value from user input combo box
                     combo_value = widget.currentText()
                     newval = combo_value
-                    items_ref = ecu_data.items
-                    input_value = hex(int(items_ref[combo_value]))[2:]
+                    input_value = ecu_data.getItemValue(combo_value)
                 try:
                     elm_data_stream = ecu_data.setValue(input_value, elm_data_stream, dataitem,
                                                     ecu_request.ecu_file.endianness)
@@ -1222,6 +1225,7 @@ class ParamWidget(widgets.QWidget):
                 request = self.getRequest(self.ecurequestsparser.requests, req_name)
                 if not request:
                     self.logview.append(_("Cannot call request ") + req_name)
+                    continue
                 self.sendElm(request.sentbytes, True)
 
         self.recorddict = {}
@@ -1494,7 +1498,7 @@ class ParamWidget(widgets.QWidget):
             html += "<p>"
             for k in request.dataitems.keys():
                 # Filter out NDTC, not needed
-                if k == "NDTC":
+                if k == "NDTC" or k not in self.ecurequestsparser.data:
                     continue
                 ecu_data = self.ecurequestsparser.data[k]
                 dataitem = request.dataitems[k]

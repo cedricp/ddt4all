@@ -1,12 +1,7 @@
 import math
 import string
 
-from ddt4all.core.ecu.utils import (
-    cleanhtml,
-    getChildText,
-    hex16_tosigned,
-    hex8_tosigned
-)
+from ddt4all.core.ecu.utils import cleanhtml, getChildText
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
@@ -216,6 +211,10 @@ class EcuData:
             if self.bytescount < len(value):
                 value = value[0:self.bytescount]
 
+            # Only one byte for each character
+            if not test_mode and any(ord(char) > 0xFF for char in value):
+                return None
+
             asciival = ""
             for i in range(self.bytescount):
                 if not test_mode:
@@ -262,6 +261,10 @@ class EcuData:
             else:
                 # Value is base 16
                 value = int('0x' + value, 16)
+
+            # Refuse a value that does not fit, its bits would be cut into another value
+            if not self.bytesascii and value >> self.bitscount:
+                return None
 
         valueasbin = bin(value)[2:].zfill(self.bitscount)
 
@@ -326,6 +329,19 @@ class EcuData:
 
         return bytes_list
 
+    def getItemValue(self, text):
+        """Hexadecimal value of a text of the list, to give to setValue()"""
+        value = self.items[text]
+        if value < 0:
+            value &= (1 << self.bitscount) - 1
+        return "%X" % value
+
+    def toSigned(self, value):
+        """The first bit of the data is its sign, whatever its length: 8, 12, 32 bits..."""
+        if self.signed and value >> (self.bitscount - 1) & 1:
+            value -= 1 << self.bitscount
+        return value
+
     def getDisplayValue(self, elm_data, dataitem, ecu_endian):
         value = self.getHexValue(elm_data, dataitem, ecu_endian)
         if value is None:
@@ -338,30 +354,17 @@ class EcuData:
         if not self.scaled:
             val = int('0x' + value, 16)
 
-            # Manage signed values
-            if self.signed:
-                if self.bytescount == 1:
-                    val = hex8_tosigned(val)
-                elif self.bytescount == 2:
-                    val = hex16_tosigned(val)
-                else:
-                    print(_("Warning, cannot get signed value for") + " %s" % dataitem.name)
-
-            # Manage mapped values if exists
-            if val in self.lists:
-                return self.lists[val]
+            # Manage mapped values if exists, some lists of signed data have unsigned numbers
+            for number in (self.toSigned(val), val):
+                if number in self.lists:
+                    return self.lists[number]
 
             # Return default hex value
             return value
 
         value = int('0x' + value, 16)
 
-        # Manage signed values
-        if self.signed:
-            if self.bytescount == 1:
-                value = hex8_tosigned(value)
-            elif self.bytescount == 2:
-                value = hex16_tosigned(value)
+        value = self.toSigned(value)
 
         if self.divideby == 0:
             print(_("Division by zero, please check data item: "), dataitem.name)

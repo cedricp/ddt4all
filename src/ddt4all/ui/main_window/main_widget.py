@@ -1001,10 +1001,12 @@ class MainWidget(widgets.QMainWindow):
         """Restore last opened ECU if available in the current list"""
         last_ecu = options.get_last_opened_ecu()
         if last_ecu:
+            # Its group can be written in another way: it was missing with the original database
+            last_name = last_ecu.split(" ] ", 1)[-1]
             # Check if the ECU is in the current treeview_ecu list
             for i in range(self.treeview_ecu.count()):
                 item_text = self.treeview_ecu.item(i).text()
-                if item_text == last_ecu or last_ecu in item_text:
+                if item_text.split(" ] ", 1)[-1] == last_name or last_ecu in item_text:
                     # Found the ECU, select it
                     self.treeview_ecu.setCurrentRow(i)
                     # Trigger the changeECU function

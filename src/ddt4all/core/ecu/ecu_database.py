@@ -241,7 +241,8 @@ class EcuDatabase:
 
                 for target in targets:
                     self.numecu += 1
-                    group = target.getAttribute("group")
+                    # The original eculist.xml only gives the name of the function
+                    group = target.getAttribute("group") or function.getAttribute("Name")
                     href = target.getAttribute("href")
                     name = target.getAttribute("Name")
                     protnode = target.getElementsByTagName("Protocol")

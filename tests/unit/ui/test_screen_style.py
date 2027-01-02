@@ -133,6 +133,37 @@ def test_messages_of_the_buttons(qapp):
     assert len(view.button_requests) == 4
 
 
+@pytest.mark.parametrize("names, expected", [
+    (["Session", "", "Read"], ["1003", "2101"]), ([""], []), (["Session", "Nothing", "Read"], [])])
+def test_sends_of_a_button_without_request(monkeypatch, names, expected):
+    """Like DDT2000, an empty one is skipped. Nothing is sent when a request is unknown."""
+    monkeypatch.setattr("ddt4all.ui.parameters.param_widget.time.sleep", lambda delay: None)
+    requests = {name: SimpleNamespace(sendbyte_dataitems={}, dataitems={}, get_formatted_sentbytes=lambda sent=sent: [sent])
+                for name, sent in (("Session", "1003"), ("Read", "2101"))}
+    sent = []
+    view = SimpleNamespace(
+        button_requests={"Start_0": [{"Delay": "0" if name else "", "RequestName": name} for name in names]},
+        button_messages={}, logview=[], logfile=None, inputdict={}, displaydict={}, updateDisplays=lambda: None,
+        ecurequestsparser=SimpleNamespace(get_request=requests.get), sendElm=lambda data: sent.append(data) or "")
+    ParamWidget.buttonClicked(view, "Start_0")
+    assert sent == expected
+
+
+def test_screen_which_asks_an_unknown_request_first(monkeypatch):
+    """Cluster_C1AHS has one: the values of the screen were not read"""
+    monkeypatch.setattr("ddt4all.ui.parameters.param_widget.options.auto_refresh", False)
+    sent, updated = [], []
+    view = SimpleNamespace(
+        panel=SimpleNamespace(presend=[{"Delay": "0", "RequestName": name} for name in ("Nothing", "Read")]),
+        allow_parameters_update=True, startDiagnosticSession=lambda: None, logview=[], infobox=None,
+        ecurequestsparser=SimpleNamespace(requests={"Read": SimpleNamespace(sentbytes="2101")}),
+        getRequest=lambda requests, name: requests.get(name), displaydict={"Values": None},
+        sendElm=lambda data, auto: sent.append(data), updateDisplay=lambda name, inputs: updated.append(name))
+    ParamWidget.updateDisplays(view)
+    assert (sent, updated) == (["2101"], ["Values"])
+    assert len(view.logview) == 1
+
+
 def test_null_characters_are_hidden_but_kept_in_the_fields():
     """Linux draws a box for each of them, but a field without them would send other bytes."""
     texts = {}

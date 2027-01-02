@@ -41,9 +41,6 @@ msgstr "DoIP kapcsolat sikertelen: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nincs kiválasztva DoIP ECU logikai cím"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Figyelmeztetés, nem lehet előjeles értéket kapni ehhez"
-
 msgid "Division by zero, please check data item: "
 msgstr "Nullával való osztás, kérem ellenőrizze az adatelemet: "
 

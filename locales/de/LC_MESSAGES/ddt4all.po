@@ -41,9 +41,6 @@ msgstr "DoIP-Verbindung fehlgeschlagen: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Es ist keine logische DoIP-ECU-Adresse ausgewählt"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Warnung, Vorzeichenwert kann nicht abgerufen werden für"
-
 msgid "Division by zero, please check data item: "
 msgstr "Division durch Null, bitte Datenpunkt überprüfen: "
 

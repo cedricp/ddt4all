@@ -41,9 +41,6 @@ msgstr "Falha na ligação DoIP: %s"
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nenhum endereço lógico de ECU DoIP está selecionado"
 
-msgid "Warning, cannot get signed value for"
-msgstr "Aviso, não é possível obter o valor com sinal para"
-
 msgid "Division by zero, please check data item: "
 msgstr "Divisão por zero, verifique o item de dados: "
 
