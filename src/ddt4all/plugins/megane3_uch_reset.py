@@ -12,9 +12,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Megane/Scenic III UCH Reset")
-category = _("UCH Tools")
+plugin_name = N_("Megane/Scenic III UCH Reset")
+category = N_("UCH Tools")
 need_hw = True
 ecufile = "BCM_X95_SW_2_V_1_2"
 

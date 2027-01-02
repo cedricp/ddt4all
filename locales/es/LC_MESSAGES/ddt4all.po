@@ -2167,6 +2167,9 @@ msgstr "Activación de enrutamiento DoIP rechazada con el código 0x%02X"
 msgid "Default"
 msgstr "Predeterminado"
 
+msgid "The language will change at the end of the scan."
+msgstr "El idioma cambiará al terminar el escaneo."
+
 msgid "System Theme"
 msgstr "Tema del sistema"
 

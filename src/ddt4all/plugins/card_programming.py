@@ -14,9 +14,10 @@ from ddt4all.ui.theme import ThemeLabel, color
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Megane/Scenic II card programming")
-category = _("Keys")
+plugin_name = N_("Megane/Scenic II card programming")
+category = N_("Keys")
 need_hw = True
 ecufile = "UCH_84_J84_03_60"
 

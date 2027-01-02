@@ -2151,6 +2151,9 @@ msgstr "DoIP yönlendirme etkinleştirmesi 0x%02X koduyla reddedildi"
 msgid "Default"
 msgstr "Varsayılan"
 
+msgid "The language will change at the end of the scan."
+msgstr "Dil, tarama bittiğinde değişecek."
+
 msgid "System Theme"
 msgstr "Sistem Teması"
 

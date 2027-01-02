@@ -60,6 +60,7 @@ except ImportError:                        # ddt4all legacy (2.x / 3.0.x)
 
 _ = options.translator('ddt4all') if hasattr(options, 'translator') \
     else (lambda text: text)
+N_ = getattr(options, 'N_', lambda text: text)
 
 
 class MacroExit(Exception):
@@ -112,8 +113,8 @@ def include_target(line):
     return match.group(1) if match else None
 
 
-#: ``bit_cmd`` guard messages (translated like every other UI string)
-BIT_CMD_ERROR_1 = _("""ERROR: command should have 5 parameters: 
+#: ``bit_cmd`` guard messages, translated when they are shown
+BIT_CMD_ERROR_1 = N_("""ERROR: command should have 5 parameters: 
     <command> <lid> <rsp_len> <offset> <hex mask> <hex value>
         <lid> - ECUs local identifier. Length should be 2 simbols for KWP or 4 for CAN
         <rsp_len> - lengt of command response including positive response bytes, equals MinBytes from ddt db
@@ -123,7 +124,7 @@ BIT_CMD_ERROR_1 = _("""ERROR: command should have 5 parameters:
     <hex mask> and <hex value> should have equal length
 """)
 
-BIT_CMD_ERROR_2 = _("""ERROR: command should have 6 parameters: 
+BIT_CMD_ERROR_2 = N_("""ERROR: command should have 6 parameters: 
     <command> <lid> <rsp_len> <offset> <hex mask> <hex value> <label>
         <lid> - ECUs local identifier. Length should be 2 simbols for KWP or 4 for CAN
         <rsp_len> - lengt of command response including positive response bytes, equals MinBytes from ddt db
@@ -134,7 +135,7 @@ BIT_CMD_ERROR_2 = _("""ERROR: command should have 6 parameters:
     <hex mask> and <hex value> should have equal length
 """)
 
-BIT_CMD_ERROR_3 = _("""ERROR: command should have 4 or 7 parameters: 
+BIT_CMD_ERROR_3 = N_("""ERROR: command should have 4 or 7 parameters: 
     <command> <lid> <rsp_len> <offset> <hex mask> <hex value> <label>
         <lid> - ECUs local identifier. Length should be 2 simbols for KWP or 4 for CAN
         <rsp_len> - lengt of command response including positive response bytes, equals MinBytes from ddt db
@@ -876,19 +877,19 @@ class MacroEngine(object):
         par = l.strip().split(' ')
 
         if fnc in ('set_bits', 'xor_bits', 'exit_if', 'exit_if_not'):
-            error_msg = BIT_CMD_ERROR_1
+            error_msg = _(BIT_CMD_ERROR_1)
             if len(par) != 5:
                 self.log(error_msg)
                 return
 
         if fnc in ('goto_if', 'goto_if_not'):
-            error_msg = BIT_CMD_ERROR_2
+            error_msg = _(BIT_CMD_ERROR_2)
             if len(par) != 6:
                 self.log(error_msg)
                 return
 
         if fnc in ('value',):
-            error_msg = BIT_CMD_ERROR_3
+            error_msg = _(BIT_CMD_ERROR_3)
             if len(par) == 4:
                 par = par + ['1', '0', '1']
             if len(par) != 7:

@@ -12,9 +12,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("RSAT4 AIRBAG Reset")
-category = _("Airbag Tools")
+plugin_name = N_("RSAT4 AIRBAG Reset")
+category = N_("Airbag Tools")
 need_hw = True
 ecufile = "RSAT4_ACU_eng_v15_20150511T131328"
 

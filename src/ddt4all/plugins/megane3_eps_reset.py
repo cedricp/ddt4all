@@ -12,9 +12,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("ZOE/FLENCE/Megane III/Scenic III EPS Reset")
-category = _("EPS Tools")
+plugin_name = N_("ZOE/FLENCE/Megane III/Scenic III EPS Reset")
+category = N_("EPS Tools")
 need_hw = True
 
 class Virginizer(gui.QDialog):

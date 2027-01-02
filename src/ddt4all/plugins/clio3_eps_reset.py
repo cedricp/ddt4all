@@ -13,9 +13,10 @@ from ddt4all.plugins.vin_crc import calc_crc
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Modus/Clio III EPS Reset")
-category = _("EPS Tools")
+plugin_name = N_("Modus/Clio III EPS Reset")
+category = N_("EPS Tools")
 need_hw = True
 ecufile = "DAE_J77_X85_Gen2___v3.7"
 

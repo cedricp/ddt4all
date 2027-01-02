@@ -1965,6 +1965,9 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+msgid "The language will change at the end of the scan."
+msgstr ""
+
 msgid "System Theme"
 msgstr ""
 

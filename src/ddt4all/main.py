@@ -134,7 +134,8 @@ def main(argv=None) -> int:
             return 0
         # Mode 3: Language/DoIP change - reload dialog without exiting
         if pc.mode == 3:
-            pc = MainWindowOptions(app)
+            previous, pc = pc, MainWindowOptions(app)
+            pc.continue_from(previous)
             continue
 
         options.opt_can2 = pc.CAN2

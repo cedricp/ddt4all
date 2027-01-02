@@ -2163,6 +2163,9 @@ msgstr "Активацію маршрутизації DoIP відхилено з
 msgid "Default"
 msgstr "За замовчуванням"
 
+msgid "The language will change at the end of the scan."
+msgstr "Мова зміниться після завершення сканування."
+
 msgid "System Theme"
 msgstr "Системна тема"
 

@@ -12,9 +12,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Clio IV EPS Reset")
-category = _("EPS Tools")
+plugin_name = N_("Clio IV EPS Reset")
+category = N_("EPS Tools")
 need_hw = True
 ecufile = "X98ph2_X87ph2_EPS_HFP_v1.00_20150622T140219_20160726T172209"
 

@@ -2155,6 +2155,9 @@ msgstr "Aktivace směrování DoIP odmítnuta s kódem 0x%02X"
 msgid "Default"
 msgstr "Výchozí"
 
+msgid "The language will change at the end of the scan."
+msgstr "Jazyk se změní po dokončení skenování."
+
 msgid "System Theme"
 msgstr "Motiv systému"
 

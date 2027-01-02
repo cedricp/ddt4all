@@ -20,9 +20,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Zoe water pump Reset")
-category = _("EVC Tools")
+plugin_name = N_("Zoe water pump Reset")
+category = N_("EVC Tools")
 need_hw = True
 ecufile = "EVC_3180_RH5_510_V1.1_20210422T184714"
 

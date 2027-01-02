@@ -2164,6 +2164,9 @@ msgstr "Attivazione del routing DoIP rifiutata con codice 0x%02X"
 msgid "Default"
 msgstr "Predefinita"
 
+msgid "The language will change at the end of the scan."
+msgstr "La lingua cambierà al termine della scansione."
+
 msgid "System Theme"
 msgstr "Tema di sistema"
 

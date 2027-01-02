@@ -2157,6 +2157,9 @@ msgstr "Activarea rutării DoIP a fost respinsă cu codul 0x%02X"
 msgid "Default"
 msgstr "Implicită"
 
+msgid "The language will change at the end of the scan."
+msgstr "Limba se va schimba la sfârșitul scanării."
+
 msgid "System Theme"
 msgstr "Tema sistemului"
 

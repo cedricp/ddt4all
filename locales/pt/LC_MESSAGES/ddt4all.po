@@ -2171,6 +2171,9 @@ msgstr "Ativação do encaminhamento DoIP recusada com o código 0x%02X"
 msgid "Default"
 msgstr "Predefinido"
 
+msgid "The language will change at the end of the scan."
+msgstr "O idioma mudará no fim da pesquisa."
+
 msgid "System Theme"
 msgstr "Tema do sistema"
 

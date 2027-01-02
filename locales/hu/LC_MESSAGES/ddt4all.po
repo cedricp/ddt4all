@@ -2163,6 +2163,9 @@ msgstr "A DoIP útválasztás aktiválása elutasítva, kód: 0x%02X"
 msgid "Default"
 msgstr "Alapértelmezett"
 
+msgid "The language will change at the end of the scan."
+msgstr "A nyelv a keresés végén változik meg."
+
 msgid "System Theme"
 msgstr "Rendszertéma"
 

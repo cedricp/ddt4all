@@ -2153,6 +2153,9 @@ msgstr "Aktivacija DoIP rutiranja odbijena sa kodom 0x%02X"
 msgid "Default"
 msgstr "Podrazumevano"
 
+msgid "The language will change at the end of the scan."
+msgstr "Jezik će se promeniti na kraju skeniranja."
+
 msgid "System Theme"
 msgstr "Sistemska tema"
 

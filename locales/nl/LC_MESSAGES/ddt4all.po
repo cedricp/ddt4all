@@ -2155,6 +2155,9 @@ msgstr "DoIP-routeringsactivering geweigerd met code 0x%02X"
 msgid "Default"
 msgstr "Standaard"
 
+msgid "The language will change at the end of the scan."
+msgstr "De taal verandert na afloop van de scan."
+
 msgid "System Theme"
 msgstr "Systeemthema"
 

@@ -13,9 +13,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Laguna II UCH Reset")
-category = _("UCH Tools")
+plugin_name = N_("Laguna II UCH Reset")
+category = N_("UCH Tools")
 need_hw = True
 ecufile = "UCH___M2S_X74_et_X73"
 

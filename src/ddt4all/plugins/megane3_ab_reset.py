@@ -12,9 +12,10 @@ from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Megane3 AIRBAG Reset")
-category = _("Airbag Tools")
+plugin_name = N_("Megane3 AIRBAG Reset")
+category = N_("Airbag Tools")
 need_hw = True
 ecufile = "MRSZ_X95_L38_L43_L47_20110505T101858"
 

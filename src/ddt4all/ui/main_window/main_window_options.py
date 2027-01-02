@@ -13,7 +13,7 @@ from ddt4all.core.elm.device_manager import DeviceManager
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
-from ddt4all.ui.main_window.j2534_tile import J2534TileMixin, j2534_checker
+from ddt4all.ui.main_window.j2534_tile import ADAPTER_J2534, J2534TileMixin, j2534_checker
 from ddt4all.ui.main_window.icons_paths import (
     ICON_BT,
     ICON_DERELEK,
@@ -426,6 +426,37 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         elm.detect_usb_device()  # must run on main thread before any PortScanWorker starts
         self.rescan_ports()
         self.show_database()
+
+    def continue_from(self, previous):
+        """Keep what was chosen in the dialog which this one replaces, in another language."""
+        buttons = {"STD_BT": self.btbutton, "STD_WIFI": self.wifibutton, "OBDLINK": self.obdlinkbutton,
+                   "ELS27": self.elsbutton, "VLINKER": self.vlinkerbutton, "DERLEK": self.derelekbutton,
+                   "VGATE": self.vgatebutton, ADAPTER_J2534: self.j2534button}
+        if options.configuration.get("doip_scan", True):
+            buttons["DOIP"] = self.doipbutton
+        if previous.adapter in buttons:
+            buttons[previous.adapter].click()
+
+        if not self._j2534_active():
+            # Without waiting for the next scan of the ports
+            row = previous.listview.currentRow()
+            while previous.listview.count():
+                self.listview.addItem(previous.listview.takeItem(0))
+            self.listview.setCurrentRow(row)
+            self.ports, self.portcount = previous.ports, previous.portcount
+
+        for name in ("speedcombo", "obdlinkspeedcombo", "doip_presetcombo"):
+            combo = getattr(self, name)
+            combo.blockSignals(True)
+            combo.setCurrentIndex(getattr(previous, name).currentIndex())
+            combo.blockSignals(False)
+        for name in ("wifiinput", "doip_ipinput"):
+            getattr(self, name).setText(getattr(previous, name).text())
+        for name in ("doip_portinput", "doip_timeoutinput"):
+            getattr(self, name).setValue(getattr(previous, name).value())
+        for name in ("safetycheck", "safetyCAN2check", "doip_announcecheck", "doip_reconnectcheck"):
+            getattr(self, name).setChecked(getattr(previous, name).isChecked())
+        self.move(previous.pos())
 
     def show_database(self):
         path = options.configuration.get("database_path", "")

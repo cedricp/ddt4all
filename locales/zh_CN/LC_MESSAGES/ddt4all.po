@@ -2117,6 +2117,9 @@ msgstr "DoIP 路由激活被拒绝，代码 0x%02X"
 msgid "Default"
 msgstr "默认"
 
+msgid "The language will change at the end of the scan."
+msgstr "语言将在扫描结束后更改。"
+
 msgid "System Theme"
 msgstr "系统主题"
 

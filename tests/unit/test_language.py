@@ -92,7 +92,8 @@ def test_language_menu_replaces_the_window_once(config, monkeypatch, qt):
     created = []
 
     class Window:
-        app = vehicles = None
+        app = vehicles = next_language = None
+        scanning = False
         language_group = qt.QActionGroup(_app)
         replaced = closed = False
 
@@ -115,6 +116,7 @@ def test_language_menu_replaces_the_window_once(config, monkeypatch, qt):
             self.shown = True
 
     change, check = main_widget.MainWidget.change_language, main_widget.MainWidget.check_language
+    scan_project = main_widget.MainWidget.scan_project
     monkeypatch.setattr(main_widget, "MainWidget", NewWindow)
     window = Window()
     for name, code in utils.languages():
@@ -127,7 +129,16 @@ def test_language_menu_replaces_the_window_once(config, monkeypatch, qt):
     change(window, default)
     assert not created
 
-    change(window, next(a for a in window.language_group.actions() if a.data() == "de"))
+    german = next(a for a in window.language_group.actions() if a.data() == "de")
+
+    def scan(project):
+        # The language waits for the end of the scan, which uses the window
+        change(window, german)
+        check(window)
+        assert not created and window.language_group.checkedAction() is german and len(window.logview) == 1
+
+    window.logview, window.run_scan, window.change_language = [], scan, lambda action: change(window, action)
+    scan_project(window, "ALL")
     assert [(w.language, w.previous) for w in created] == [("Ja", window)]
     assert window.closed
     assert json.loads((options.get_config_dir() / "config.json").read_text(encoding="utf-8"))["lang"] == "de"
@@ -164,3 +175,48 @@ def test_manual_command_without_session_sends_only_the_command(session, expected
     ParamWidget.send_manual_cmd(view)
 
     assert sent == expected
+
+
+def test_plugin_names_are_translated_when_they_are_shown(config, qt):
+    from importlib import import_module
+    from ddt4all.plugins import PLUGIN_MODULES
+    config("de", ["fr-FR"])
+    translate = options.translator("ddt4all")
+    plugins = [import_module("ddt4all.plugins." + name) for name in PLUGIN_MODULES]
+
+    assert {"Airbag Tools", "Keys", "Macros"} <= {plugin.category for plugin in plugins}
+    assert translate("Airbag Tools") == "Airbag-Tools"
+
+
+@pytest.mark.parametrize("button, adapter", [("usbbutton", "STD_USB"), ("wifibutton", "STD_WIFI"),
+                                             ("btbutton", "STD_BT"), ("obdlinkbutton", "OBDLINK"),
+                                             ("elsbutton", "ELS27"), ("vlinkerbutton", "VLINKER"),
+                                             ("derelekbutton", "DERLEK"), ("vgatebutton", "VGATE")])
+def test_options_keep_the_choices_in_another_language(config, monkeypatch, qt, button, adapter):
+    from ddt4all.ui.main_window import main_window_options as dialogs
+    config("fr", ["fr-FR"])
+    options.translator("ddt4all")
+    monkeypatch.setattr(dialogs.MainWindowOptions, "rescan_ports", lambda self: None)
+    monkeypatch.setattr(dialogs.elm, "detect_usb_device", lambda: None)
+    first, second = dialogs.MainWindowOptions(_app), None
+    try:
+        first._on_ports_found([("COM1", "Port", "", "online"), ("COM3", "USB Serial Port", "", "online")])
+        if adapter != "STD_USB":
+            getattr(first, button).click()
+        first.listview.setCurrentRow(1)
+        first.speedcombo.setCurrentIndex(3)
+        first.wifiinput.setText("10.0.0.5:35000")
+        first.safetycheck.setChecked(True)
+        first.safetyCAN2check.setChecked(True)
+        second = dialogs.MainWindowOptions(_app)
+        second.continue_from(first)
+
+        assert (second.adapter, getattr(second, button).isChecked()) == (adapter, True)
+        assert second.ports[second.listview.currentItem().text()][0] == "COM3" and second.listview.count() == 2
+        assert second.speedcombo.currentIndex() == 3 and second.wifiinput.text() == "10.0.0.5:35000"
+        assert second.safetycheck.isChecked() and second.safetyCAN2check.isChecked()
+        assert second.wifiinput.isEnabled() == first.wifiinput.isEnabled()
+    finally:
+        for dialog in (first, second):
+            if dialog:
+                dialog.done(0)

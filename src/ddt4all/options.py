@@ -365,6 +365,11 @@ def clear_history():
     save_config()
 
 
+def N_(message):
+    """Mark a text to translate when it is shown, in the language used at that time."""
+    return message
+
+
 def translator(domain, lang=None):
     load_configuration()
     # Use provided language or configuration language

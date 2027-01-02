@@ -1,5 +1,5 @@
 import datetime
-from importlib import import_module, reload
+from importlib import import_module
 import json
 import os
 from pkgutil import iter_modules
@@ -72,6 +72,9 @@ class MainWidget(widgets.QMainWindow):
         """previous: window to replace, in another language. This one continues where it was."""
         super(MainWidget, self).__init__(parent)
         self.replaced = False
+        self.scanning = False
+        self.next_language = None  # chosen during a scan, used after it
+        current_tab = previous.tabbedview.currentIndex() if previous else 1
         self.setIcon()
         if previous:
             self.screenlogfile = previous.screenlogfile
@@ -111,7 +114,9 @@ class MainWidget(widgets.QMainWindow):
         self.paramview = None
         
         # Initialize documentation view based on WebEngine availability
-        if HAS_WEBENGINE:
+        if HAS_WEBENGINE and previous:
+            self.docview = previous.docview
+        elif HAS_WEBENGINE:
             self.docview = webkitwidgets.QWebEngineView()
             self.docview.load(core.QUrl("https://github.com/cedricp/ddt4all/wiki"))
             
@@ -194,7 +199,7 @@ class MainWidget(widgets.QMainWindow):
         self.scrollview.setHorizontalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
         self.scrollview.setVerticalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
 
-        self.snifferview = Sniffer()
+        self.snifferview = previous.snifferview if previous else Sniffer()
 
         self.tabbedview.addTab(self.docview, _("Documentation"))
         self.tabbedview.addTab(self.scrollview, _("Screen"))
@@ -240,7 +245,13 @@ class MainWidget(widgets.QMainWindow):
         
         self.ecunamemap = {}
 
-        self.eculistwidget = EcuList(self.ecu_scan, self.treeview_ecu, self.vehicles)
+        if previous:
+            # Filling it again with all the ECUs is slow
+            self.eculistwidget = previous.eculistwidget
+            self.eculistwidget.treeview_ecu = self.treeview_ecu
+            self.eculistwidget.translate()
+        else:
+            self.eculistwidget = EcuList(self.ecu_scan, self.treeview_ecu, self.vehicles)
         self.treeview_eculist = widgets.QDockWidget(self)
         self.treeview_eculist.setWindowTitle(_("Ecu List Window"))
         self.treeview_eculist.setWidget(self.eculistwidget)
@@ -474,12 +485,9 @@ class MainWidget(widgets.QMainWindow):
         for modulename in plugin_modules:
             try:
                 plug = import_module("{}.{}".format(plugins_package.__name__, modulename))
-                if previous:
-                    # Its name was translated when it was loaded
-                    plug = reload(plug)
 
-                category = plug.category
-                name = plug.plugin_name
+                category = _(plug.category)
+                name = _(plug.plugin_name)
 
                 # if options.simulation_mode and need_hw:
                 #    continue
@@ -511,15 +519,14 @@ class MainWidget(widgets.QMainWindow):
         about_content.triggered.connect(self.about_content_msg)
 
         self.setConnected(True)
-        self.tabbedview.setCurrentIndex(1)
         if previous:
             self.continue_from(previous)
         else:
             self.showMaximized()
+        self.tabbedview.setCurrentIndex(current_tab)
 
     def continue_from(self, previous):
         """Take the contents of a window in another language: the ECU, its changes, the lists and the logs."""
-        current_tab = previous.tabbedview.currentIndex()
         self.restoreGeometry(previous.saveGeometry())
         self.toolbar.setVisible(previous.toolbar.isVisible())
         docks = ("treeview_eculist", "treedock_ecu", "treedock_widget", "treedock_logs")
@@ -535,7 +542,6 @@ class MainWidget(widgets.QMainWindow):
 
         self.logview.setHtml(previous.logview.toHtml())
         self.logview.moveCursor(gui.QTextCursor.End)
-        self.eculistwidget.restore_ecu = False
 
         self.ecunamemap = previous.ecunamemap
         current_ecu = previous.treeview_ecu.currentRow()
@@ -554,10 +560,6 @@ class MainWidget(widgets.QMainWindow):
             for child in [item] + [item.child(i) for i in range(item.childCount())]:
                 if child.text(0) in selected:
                     child.setSelected(True)
-
-        self.tabbedview.removeTab(self.tabbedview.indexOf(self.snifferview))
-        self.snifferview = previous.snifferview
-        self.tabbedview.insertTab(2, self.snifferview, _("CAN Sniffer"))
 
         if previous.paramview:
             previous.scrollview.takeWidget()
@@ -585,8 +587,6 @@ class MainWidget(widgets.QMainWindow):
             self.sdscombo.setCurrentIndex(previous.sdscombo.currentIndex())
             self.sdscombo.setEnabled(previous.sdscombo.isEnabled())
         self.sdsready = previous.sdsready
-
-        self.tabbedview.setCurrentIndex(current_tab)
 
     def about_content_msg(self):
         msgbox = widgets.QMessageBox()
@@ -755,10 +755,18 @@ class MainWidget(widgets.QMainWindow):
 
     def check_language(self):
         for action in self.language_group.actions():
-            action.setChecked(is_configured_language(action.data()))
+            if self.next_language:
+                action.setChecked(action is self.next_language)
+            else:
+                action.setChecked(is_configured_language(action.data()))
 
     def change_language(self, action):
         """Replace this window by another one in the language, with the same contents."""
+        if self.scanning:
+            # The scan uses this window until its end
+            self.next_language = action
+            self.logview.append(_("The language will change at the end of the scan."))
+            return
         if is_configured_language(action.data()):
             return
         options.configuration["lang"] = action.data()
@@ -1001,12 +1009,14 @@ class MainWidget(widgets.QMainWindow):
                     break
 
     def scan_project(self, project):
-        # The scan uses this window until its end
-        self.language_group.setEnabled(False)
+        self.scanning = True
         try:
             self.run_scan(project)
         finally:
-            self.language_group.setEnabled(True)
+            self.scanning = False
+            action, self.next_language = self.next_language, None
+            if action:
+                self.change_language(action)
 
     def run_scan(self, project):
         if project == "ALL":

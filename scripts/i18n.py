@@ -97,6 +97,7 @@ def pot_create(args):
     xgettext_base = [
         xgettext,
         "--from-code=UTF-8",
+        "--keyword=N_",
         "--no-location",
         f"--width={args.width}",
         "--no-wrap",

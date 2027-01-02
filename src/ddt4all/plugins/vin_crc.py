@@ -15,9 +15,10 @@ import ddt4all.options as options
 from ddt4all.ui.theme import color
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("CRC calculator")
-category = _("VIN")
+plugin_name = N_("CRC calculator")
+category = N_("VIN")
 # We need an ELM to work
 need_hw = False
 
