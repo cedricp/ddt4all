@@ -104,7 +104,8 @@ def main(argv=None) -> int:
                 f.write(f'#define __version__ "{version.__version__}"\n')
                 f.write(f'#define __email__ "{version.__email__}"\n')
                 f.write(f'#define __codename__ "{version.__codename__}"\n')
-                f.write(f'#define __status__ "{version.__status__}"')
+                f.write(f'#define __status__ "{version.__status__}"\n')
+                f.write(f'#define __ecu_version__ "{version.__ecu_version__}"')
         except (OSError, IOError) as e:
             print(_("Warning: Could not write version.h: %s") % e)
 

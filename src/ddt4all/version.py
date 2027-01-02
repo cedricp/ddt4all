@@ -1,6 +1,6 @@
 __appname__ = "DDT4ALL"
 __author__ = "Cedric PAILLE"
-__copyright__ = "Copyright ©2016-2026"
+__copyright__ = "Copyright ©2016-2027"
 __credits__ = []
 __contributors__ = {
     "Furtif": "Collaborator",
@@ -29,3 +29,4 @@ __maintainer__ = "Cedric PAILLE"
 __email__ = "cedricpaille@gmail.com"
 __codename__ = "Caelvorn"
 __status__ = "dev"
+__ecu_version__ = "v6"
