@@ -94,10 +94,11 @@ class MainWidget(widgets.QMainWindow):
         if not previous:
             options.socket_timeout = False
         options.ecu_scanner = self.ecu_scan
-        print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
+        if not previous:
+            print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
         database = self.ecu_scan.ecu_database
         self.database_info = get_database_info(database.zip_version, database.xml_version)
-        if self.database_info:
+        if self.database_info and not previous:
             print(self.database_info)
         self.setWindowTitle(get_window_title(self.database_info))
         if self.ecu_scan.getNumEcuDb() == 0:
