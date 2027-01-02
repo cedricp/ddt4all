@@ -528,7 +528,12 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 options.save_config()
                 path = ""
         else:
-            database_missing = False
+            # Automatic mode: check if a database exists in any of the search locations.
+            database_missing = not (
+                os.path.isfile(os.path.join(options.get_config_dir(), "ecu.zip"))
+                or os.path.isfile("ecu.zip")
+                or os.path.isdir("ecus")
+            )
         if database_missing:
             self.databaseinput.setText(_("No database found"))
             self.databaseinput.setStyleSheet("color: red;")
