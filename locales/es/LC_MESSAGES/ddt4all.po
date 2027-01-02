@@ -2445,13 +2445,13 @@ msgid "ECU database"
 msgstr "Base de datos de ECU"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "Carpeta con DevDiagFirmware.xml"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "Firmware USB-DIAG3"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "No se encontró ningún firmware"
 
 msgid "Port speed"
 msgstr "Velocidad del puerto"

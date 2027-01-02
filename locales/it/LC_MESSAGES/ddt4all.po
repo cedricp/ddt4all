@@ -2441,13 +2441,13 @@ msgid "ECU database"
 msgstr "Database ECU"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "Cartella con DevDiagFirmware.xml"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "Firmware USB-DIAG3"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "Nessun firmware trovato"
 
 msgid "Port speed"
 msgstr "Velocità della porta"

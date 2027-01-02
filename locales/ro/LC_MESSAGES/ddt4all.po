@@ -2433,13 +2433,13 @@ msgid "ECU database"
 msgstr "Baza de date ECU"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "Folder cu DevDiagFirmware.xml"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "Firmware USB-DIAG3"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "Nu a fost găsit niciun firmware"
 
 msgid "Port speed"
 msgstr "Viteza portului"

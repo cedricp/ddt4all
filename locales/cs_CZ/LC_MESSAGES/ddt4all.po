@@ -2427,13 +2427,13 @@ msgid "ECU database"
 msgstr "Databáze ECU"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "Složka se souborem DevDiagFirmware.xml"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "Firmware USB-DIAG3"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "Nebyl nalezen žádný firmware"
 
 msgid "Port speed"
 msgstr "Rychlost portu"

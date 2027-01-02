@@ -2436,13 +2436,13 @@ msgid "ECU database"
 msgstr "База даних ЕБУ"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "Папка з файлом DevDiagFirmware.xml"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "Фірмвар USB-DIAG3"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "Фірмвар не знайдено"
 
 msgid "Port speed"
 msgstr "Швидкість порта"

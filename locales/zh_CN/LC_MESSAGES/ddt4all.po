@@ -2374,13 +2374,13 @@ msgid "ECU database"
 msgstr "ECU 数据库"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "包含 DevDiagFirmware.xml 的文件夹"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "USB-DIAG3 固件"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "未找到固件"
 
 msgid "Port speed"
 msgstr "端口速度"

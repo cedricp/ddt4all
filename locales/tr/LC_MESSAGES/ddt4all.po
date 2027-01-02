@@ -2428,13 +2428,13 @@ msgid "ECU database"
 msgstr "ECU veritabanı"
 
 msgid "Folder with DevDiagFirmware.xml"
-msgstr ""
+msgstr "DevDiagFirmware.xml içeren klasör"
 
 msgid "USB-DIAG3 firmware"
-msgstr ""
+msgstr "USB-DIAG3 firmware"
 
 msgid "No firmware found"
-msgstr ""
+msgstr "Firmware bulunamadı"
 
 msgid "Port speed"
 msgstr "Bağlantı noktası hızı"
