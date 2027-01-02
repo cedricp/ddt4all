@@ -530,6 +530,12 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
     def show_firmware(self):
         path = options.configuration.get("firmware_path", "")
+        if path and not os.path.isfile(os.path.join(path, "DevDiagFirmware.xml")):
+            # The configured folder does not contain DevDiagFirmware.xml:
+            # fall back to automatic and show the error.
+            options.configuration["firmware_path"] = ""
+            options.save_config()
+            path = ""
         self.firmwareinput.setText(os.path.normpath(path) if path else _("Automatic"))
         self.firmwareinput.setCursorPosition(0)
         self.firmwareinput.setToolTip(self.firmwareinput.text())
