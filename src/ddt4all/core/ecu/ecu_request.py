@@ -1,7 +1,17 @@
 from ddt4all.core.ecu.data_item import DataItem
+from ddt4all.core.ecu.utils import getChildNodesByName, getChildText
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
+
+def add_dataitem(dataitems, item):
+    """Add an item of an XML file, the last position wins if the data is there twice."""
+    previous = dataitems.get(item.name)
+    if previous is not None:
+        position = previous.dump()
+        item.others = position.pop('others', []) + [position]
+    dataitems[item.name] = item
+
 
 class EcuRequest:
     def __init__(self, data, ecu_file):
@@ -13,6 +23,10 @@ class EcuRequest:
         self.dataitems = {}
         self.sendbyte_dataitems = {}
         self.name = ''
+        self.comment = ''
+        self.maintainability = False
+        self.variablelength = False
+        self.blob = False
         self.ecu_file = ecu_file
         # StartDiagSession requirements
         # Seems relatively useless...
@@ -35,6 +49,10 @@ class EcuRequest:
                 self.sentbytes = data['sentbytes']
 
             self.name = data['name']
+            self.comment = data.get('comment', '')
+            self.maintainability = data.get('maintainability', False)
+            self.variablelength = data.get('variablelength', False)
+            self.blob = data.get('blob', False)
             if 'deny_sds' in data:
                 if 'nosds' in data['deny_sds']:
                     self.sds['nosds'] = False
@@ -65,6 +83,10 @@ class EcuRequest:
         else:
             self.xmldoc = data
             self.name = self.xmldoc.getAttribute("Name")
+            self.comment = getChildText(self.xmldoc, "Comment")
+            self.maintainability = bool(getChildNodesByName(self.xmldoc, "DossierMaintenabilite"))
+            self.variablelength = bool(self.xmldoc.getElementsByTagName("VariableLength"))
+            self.blob = bool(getChildNodesByName(self.xmldoc, "Blob"))
 
             accessdata = self.xmldoc.getElementsByTagName("DenyAccess").item(0)
             if accessdata:
@@ -102,7 +124,7 @@ class EcuRequest:
                 if dataitems:
                     for dataitem in dataitems:
                         di = DataItem(dataitem, self.ecu_file.endianness)
-                        self.dataitems[di.name] = di
+                        add_dataitem(self.dataitems, di)
 
             sentdata = self.xmldoc.getElementsByTagName("Sent")
             if sentdata:
@@ -116,7 +138,7 @@ class EcuRequest:
                 if dataitems:
                     for dataitem in dataitems:
                         di = DataItem(dataitem, self.ecu_file.endianness)
-                        self.sendbyte_dataitems[di.name] = di
+                        add_dataitem(self.sendbyte_dataitems, di)
 
     def send_request(self, inputvalues=None, test_data=None):
         if inputvalues is None:
@@ -146,7 +168,8 @@ class EcuRequest:
         # "NR:33:..."), "WRONG RESPONSE", or the empty string of a silent ECU
         if not options.simulation_mode:
             expected = "%02X" % (int(request_stream[:2], 16) + 0x40)
-            if not elmstream.strip().upper().startswith(expected):
+            if (not elmstream.strip().upper().startswith(expected)
+                    or not self.is_reply_to(request_stream, elmstream)):
                 print(_("Request ECU Error"), elmstream)
                 return None
 
@@ -156,6 +179,14 @@ class EcuRequest:
             print(_("Decoded values"), values)
 
         return values
+
+    @staticmethod
+    def is_reply_to(request, reply):
+        """Reads and writes: the reply repeats the identifier of the request ("22 F1 8A" -> "62 F1 8A")"""
+        request, reply = (stream.replace(" ", "").upper() for stream in (request, reply))
+        digits = {"21": 2, "22": 4, "2E": 4, "3B": 2}.get(request[:2], 0)
+        identifier = reply[2:2 + digits]
+        return request[2:2 + digits].startswith(identifier)
 
     def get_data_inputs(self):
         return self.sendbyte_dataitems.keys()
@@ -175,7 +206,7 @@ class EcuRequest:
                 raise KeyError('Ecurequest::build_data_stream : Data %s does not exist' % k)
 
             if v in data.items:
-                v = hex(data.items[v])[2:].upper()
+                v = data.getItemValue(v)
 
             # Never send the default bytes of the request in place of a refused value
             if data.setValue(v, data_stream, datatitem, self.ecu_file.endianness) is None:
@@ -211,6 +242,14 @@ class EcuRequest:
             js['sentbytes'] = self.sentbytes
 
         js['name'] = self.name
+        if self.comment != '':
+            js['comment'] = self.comment
+        if self.maintainability:
+            js['maintainability'] = self.maintainability
+        if self.variablelength:
+            js['variablelength'] = self.variablelength
+        if self.blob:
+            js['blob'] = self.blob
         js['deny_sds'] = []
         if self.sds['nosds'] is False:
             js['deny_sds'].append('nosds')

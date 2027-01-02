@@ -8,6 +8,8 @@ import PyQt5.QtWidgets as widgets
 import ddt4all.options as options
 from ddt4all.ui.utils import (
     colorConvert,
+    fontStyle,
+    fitLabelFont,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -39,8 +41,8 @@ class LabelWidget(widgets.QLabel):
         return
 
     def get_zip_graphic(self, name):
-        if os.path.exists("ecu.zip"):
-            zf = zipfile.ZipFile("ecu.zip", "r")
+        if os.path.exists(options.zip_file):
+            zf = zipfile.ZipFile(options.zip_file, "r")
             zname = "graphics/" + name + ".gif"
             if zname not in zf.namelist():
                 zname = "graphics/" + name + ".GIF"
@@ -67,6 +69,9 @@ class LabelWidget(widgets.QLabel):
                 # Ensure the path is a string and the file exists
                 if isinstance(imgname, str) and os.path.exists(imgname):
                     self.img = gui.QMovie(imgname)
+            if self.img is None:
+                # Image not found
+                pass
             elif self.img.isValid():
                 self.setMovie(self.img)
                 self.img.start()
@@ -76,12 +81,12 @@ class LabelWidget(widgets.QLabel):
             self.setText(text)
 
         rect = getRectangleXML(getChildNodesByName(xmldata, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(xmldata, self.uiscale)
+        qfnt = fitLabelFont(getXMLFont(xmldata, self.uiscale), text, rect['width'], rect['height'])
 
         self.area = rect['width'] * rect['height']
         self.setFont(qfnt)
         self.resize(rect['width'], rect['height'])
-        self.setStyleSheet("background: %s; color: %s" % (colorConvert(color), getFontColor(xmldata)))
+        self.setStyleSheet("background: %s; color: %s; %s" % (colorConvert(color), getFontColor(xmldata), fontStyle(qfnt)))
 
         self.move(rect['left'], rect['top'])
         if alignment == '2':
@@ -99,7 +104,8 @@ class LabelWidget(widgets.QLabel):
 
         rect = jsdata['bbox']
         self.area = rect['width'] * rect['height']
-        qfnt = jsonFont(jsdata['font'], self.uiscale)
+        qfnt = fitLabelFont(jsonFont(jsdata['font'], self.uiscale), text,
+                            rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
         self.ismovable = True
         self.setFont(qfnt)
@@ -115,6 +121,9 @@ class LabelWidget(widgets.QLabel):
                 # Ensure the path is a string and the file exists
                 if isinstance(imgname, str) and os.path.exists(imgname):
                     self.img = gui.QMovie(imgname)
+            if self.img is None:
+                # Image not found
+                pass
             elif self.img.isValid():
                 self.setMovie(self.img)
                 self.img.start()
@@ -124,7 +133,7 @@ class LabelWidget(widgets.QLabel):
             self.setText(text)
 
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
-        self.setStyleSheet("background: %s; color: %s" % (color, fontcolor))
+        self.setStyleSheet("background: %s; color: %s; %s" % (color, fontcolor, fontStyle(qfnt)))
 
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         if alignment == '2':
@@ -147,7 +156,7 @@ class LabelWidget(widgets.QLabel):
     def update_json(self):
         if self.jsondata:
             # TODO : Manage colors and presend commands
-            self.jsondata['bbox']['width'] = self.width() * self.uiscale
-            self.jsondata['bbox']['height'] = self.height() * self.uiscale
-            self.jsondata['bbox']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['bbox']['top'] = self.pos().y() * self.uiscale
+            self.jsondata['bbox']['width'] = round(self.width() * self.uiscale)
+            self.jsondata['bbox']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['bbox']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['bbox']['top'] = round(self.pos().y() * self.uiscale)

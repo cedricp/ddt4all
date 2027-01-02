@@ -47,7 +47,7 @@ from .cmd_engine import MacroEngine, MacroError, MacroExit
 from .ddt4all_adapter import (Ddt4allContext, describe_macro_dir,
                               installed_macro_dir, macro_dir_origin,
                               scan_macro_dir)
-from .elm_log import default_log_name, logs_folder, safe_name
+from .elm_log import default_log_name, logs_folder
 
 
 # --------------------------------------------------------------------------- #
@@ -76,18 +76,12 @@ except ImportError:                        # ddt4all legacy (2.x / 3.0.x)
 _ = options.translator('ddt4all') if hasattr(options, 'translator') \
     else (lambda text: text)
 
-#: ELM connection state, as translatable literals (the adapter returns the
-#: technical value, the GUI owns the wording).
-ELM_LABELS = {
-    True: _("ELM connected"),
-    False: _("ELM not connected"),
-}
-
-#: Origin of the macro folder, as translatable literals.
-MACRO_DIR_LABELS = {
-    'installed': _("installed copy (cmd_macros_lib/macros)"),
-    'custom': _("manually chosen folder"),
-}
+def macro_dir_label(origin):
+    """Translated label of a macro folder origin."""
+    return {
+        'installed': _("installed copy (cmd_macros_lib/macros)"),
+        'custom': _("manually chosen folder"),
+    }.get(origin, origin or _("(none)"))
 
 
 def addressing_label(book):
@@ -253,15 +247,10 @@ class MacroRunnerDialog(gui.QDialog):
         # the traffic in its own format and its own folder.
         self.log_check = gui.QCheckBox(_("Log ELM traffic to file"))
         self.log_check.setChecked(True)
-        self.log_edit = gui.QLineEdit(default_log_name(self.ctx.options))
-        self.log_edit.setMaximumWidth(120)
-        self.log_edit.setToolTip(self.log_tooltip())
-        self.log_edit.textChanged.connect(self.update_log_tooltip)
+        self.log_check.setToolTip(self.log_tooltip())
 
         log_row = gui.QHBoxLayout()
         log_row.addWidget(self.log_check)
-        log_row.addWidget(gui.QLabel(_("Log file name:")))
-        log_row.addWidget(self.log_edit)
         log_row.addStretch(1)
 
         # --- trees: .cmd per ECU + named macros per *.txt ---------------
@@ -338,11 +327,8 @@ class MacroRunnerDialog(gui.QDialog):
         :class:`NaturalItem`. Sorting is therefore done by
         :meth:`sort_tree`, on a header click.
 
-        No alternating row colours: the ddt4all stylesheets
-        (``resources/styles/qstyle*.qss``) have no ``alternate-background-color``
-        rule, so the stripes would be painted with the **system** palette
-        (near-white) over the dark theme. ddt4all's own ``QTreeWidget``
-        (``ui/main_window/ecu_list.py``) does the same.
+        No alternating row colours, like ddt4all's own ``QTreeWidget``
+        (``ui/main_window/ecu_list.py``).
         """
         tree = gui.QTreeWidget()
         tree.setHeaderLabels([header])
@@ -440,8 +426,17 @@ class MacroRunnerDialog(gui.QDialog):
         groups = 0
         seen = set()
 
-        for path in sorted(txts, key=natural_key):
-            rel = os.path.relpath(path, folder).replace(os.sep, '/')
+        # The macros of the chosen folder first: they replace the installed
+        # ones with the same name, as in load_named_macros()
+        files = [(path, os.path.relpath(path, folder).replace(os.sep, '/'))
+                 for path in sorted(txts, key=natural_key)]
+        if self.origin != 'installed':
+            installed, origin = installed_macro_dir(self.plugin_dir)
+            files += [(path, "%s - %s" % (os.path.relpath(path, installed).replace(os.sep, '/'),
+                                          self.origin_label(origin)))
+                      for path in sorted(scan_macro_dir(installed)[1], key=natural_key)]
+
+        for path, rel in files:
             engine = MacroEngine(None, log=lambda _m: None)
             try:
                 engine.parse_file(path)
@@ -472,6 +467,19 @@ class MacroRunnerDialog(gui.QDialog):
         self.sort_tree(tree)
         return groups, len(seen)
 
+    def load_named_macros(self, engine):
+        """Gives the ``*.txt`` macros to the engine: a ``.cmd`` calls them too.
+
+        The installed ones (``init.txt``) are always available, even with
+        another folder, which can redefine them.
+        """
+        folder = self.folder_edit.text().strip()
+        installed, _origin = installed_macro_dir(self.plugin_dir)
+        if installed and macro_dir_origin(folder, self.plugin_dir) != 'installed':
+            engine.load_macro_dir(installed)
+        if folder:
+            engine.load_macro_dir(folder)
+
     def reload_macros(self):
         """Reloads both trees (``.cmd`` and named ``*.txt`` macros)."""
         folder = self.folder_edit.text().strip()
@@ -495,25 +503,21 @@ class MacroRunnerDialog(gui.QDialog):
                            "named": macros, "txt": mgroups})
         self.update_status(groups, leaves, macros)
 
-    def log_files(self, name=None):
+    def log_files(self):
         """The two ddt4all journal files: ``(elm, ecu)``.
 
         Same folder and same names as ``ELM.__init__`` (``get_logs_dir()`` and
         ``elm_<options.log>.txt``).
         """
-        base = safe_name(name if name is not None
-                         else self.log_edit.text().strip())
+        base = default_log_name(self.ctx.options)
         folder = logs_folder(self.ctx.options)
         return (os.path.join(folder, 'elm_%s.txt' % base),
                 os.path.join(folder, 'ecu_%s.txt' % base))
 
-    def log_tooltip(self, name=None):
-        """Tooltip of the journal field: the two files really written."""
-        elm, ecu = self.log_files(name)
+    def log_tooltip(self):
+        """Tooltip of the journal check box: the two files really written."""
+        elm, ecu = self.log_files()
         return _("Journal files: %(elm)s and %(ecu)s") % {"elm": elm, "ecu": ecu}
-
-    def update_log_tooltip(self, _text=''):
-        self.log_edit.setToolTip(self.log_tooltip())
 
     def open_elm_log(self):
         """Opens the ddt4all journal for the run (None if off/ELM/impossible).
@@ -525,7 +529,7 @@ class MacroRunnerDialog(gui.QDialog):
         """
         if not self.log_check.isChecked():
             return None
-        journal = self.ctx.elm_log(self.log_edit.text().strip())
+        journal = self.ctx.elm_log()
         if journal is None:
             self.append_log(_("No ELM connection: the journal is not written."))
             return None
@@ -539,12 +543,12 @@ class MacroRunnerDialog(gui.QDialog):
         return journal
 
     def origin_label(self, origin):
-        """Translated label of a macro folder origin (see MACRO_DIR_LABELS)."""
-        return MACRO_DIR_LABELS.get(origin, origin or _("(none)"))
+        """Translated label of a macro folder origin ."""
+        return macro_dir_label(origin)
 
     def elm_label(self):
-        """Translated ELM connection label (see ELM_LABELS)."""
-        return ELM_LABELS[self.ctx.elm is not None]
+        """Translated ELM connection label."""
+        return _("ELM connected") if self.ctx.elm is not None else _("ELM not connected")
 
     def addressing_label(self):
         """Translated **effective** addressing source (see module function)."""
@@ -623,8 +627,16 @@ class MacroRunnerDialog(gui.QDialog):
             abort_hook=lambda: (self.worker is not None
                                 and self.worker.is_aborted()),
             interactive=True)
-        if kind == 'macro':
-            engine.load_macro_dir(self.folder_edit.text().strip())
+        self.load_named_macros(engine)
+        if kind == 'cmd':
+            try:
+                # Also replaces the "include" lines by the content of the files
+                target = engine.load_commands(target)
+            except MacroError as err:
+                self.append_log(_("ERROR: %(error)s") % {"error": err})
+                if journal is not None:
+                    journal.close()
+                return
 
         self.engine = engine
         self.worker = MacroWorker(engine, kind, target, name, self,
@@ -641,13 +653,7 @@ class MacroRunnerDialog(gui.QDialog):
         if not path:
             self.append_log(_("Select a .cmd file (double-click to run)."))
             return
-        try:
-            with open(path, 'rt', encoding='utf-8', errors='replace') as f:
-                lines = f.readlines()
-        except OSError as err:
-            self.append_log(_("Cannot read %(file)s: %(error)s") % {"file": path, "error": err})
-            return
-        self.start_worker('cmd', lines,
+        self.start_worker('cmd', path,
                           item.data(0, core.Qt.UserRole + 1)
                           or os.path.basename(path))
 

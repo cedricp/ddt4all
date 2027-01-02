@@ -70,6 +70,27 @@ def test_negative_response_is_logged_with_can_id(make_elm, cfc0, addr, can_id):
     assert ";%s;10C0;7F1031;" % can_id in elm.vf.getvalue()
 
 
+@pytest.mark.parametrize("replies, expected", [
+    ({"3002002": "21070809\n220A"}, "WRONG RESPONSE"),
+    ({"3002002": "2107080910111213\n2214"}, "61 80 01 02 03 04 07 08 09 10 11 12 13 14"),
+    ({"3002002": "2107080910111213", "3001001": "2214"}, "61 80 01 02 03 04 07 08 09 10 11 12 13 14"),
+    ({"3002002": ""}, "WRONG RESPONSE"), ({"3002002": "NO DATA"}, "WRONG RESPONSE"),
+    ({"3002002": "2214"}, "WRONG RESPONSE"),
+    ({"3002002": "2107080910111213", "3001001": "NO DATA"}, "WRONG RESPONSE")])
+def test_long_reply_which_stops_in_the_middle(make_elm, monkeypatch, replies, expected):
+    """The software flow control asked for the missing frames for ever, or gave the beginning as the whole reply"""
+    elm = make_elm({"0221801": "100E618001020304", **replies})
+    elm.ATCFC0, sent, send_raw = True, [], elm.send_raw
+
+    def limited(command):
+        sent.append(command)
+        assert len(sent) < 20
+        return send_raw(command)
+
+    monkeypatch.setattr(elm, "send_raw", limited)
+    assert elm.send_can_cfc0("2180") == expected
+
+
 def test_address_change_does_not_reopen_the_socket(make_elm):
     elm = make_elm()
     for addr in ("01", "D2", "01"):

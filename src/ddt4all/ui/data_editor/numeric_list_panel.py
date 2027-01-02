@@ -2,6 +2,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import init_table
 
 _ = options.translator('ddt4all')
 
@@ -37,11 +38,7 @@ class NumericListPanel(widgets.QFrame):
         layoutv.addLayout(layout)
 
         self.itemtable = widgets.QTableWidget()
-        self.itemtable.setRowCount(1)
-        self.itemtable.setColumnCount(2)
-        self.itemtable.verticalHeader().hide()
-        self.itemtable.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.itemtable.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        init_table(self.itemtable, _("Value;Text").split(";"), 1)
 
         layoutv.addWidget(self.itemtable)
 

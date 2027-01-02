@@ -11,7 +11,8 @@ from PyQt5.QtCore import QSortFilterProxyModel
 import ddt4all.core.ecu.ecu_database as ecudb
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
-from ddt4all.ui.main_window.icons_paths import ICON_SCAN, ICON_FIND
+from ddt4all.ui.main_window.icons_paths import ICON_FIND, ICON_FIND_B, ICON_SCAN, ICON_SCAN_B
+from ddt4all.ui.theme import notifier
 
 _ = options.translator('ddt4all')
 
@@ -63,18 +64,18 @@ class EcuList(widgets.QWidget):
 
         # Search button - focuses combo box and shows completer popup
         self.search_button = widgets.QPushButton()
-        self.search_button.setIcon(gui.QIcon(ICON_FIND))
-        self.search_button.setToolTip(_("Search vehicle"))
-        self.search_button.setFixedWidth(32)
         self.search_button.clicked.connect(self._on_search_clicked)
 
-        scanbutton = widgets.QPushButton()
-        scanbutton.setIcon(gui.QIcon(ICON_SCAN))
-        scanbutton.clicked.connect(self.scanselvehicle)
+        self.scan_button = widgets.QPushButton()
+        for button in (self.search_button, self.scan_button):
+            button.setIconSize(core.QSize(20, 20))
+        self.update_icons()
+        notifier.changed.connect(self.update_icons)
+        self.scan_button.clicked.connect(self.scanselvehicle)
 
         layouth.addWidget(self.search_button)
         layouth.addWidget(self.vehicle_combo, 1)  # Stretch factor 1 to fill available space
-        layouth.addWidget(scanbutton)
+        layouth.addWidget(self.scan_button)
         layout.addLayout(layouth)
         self.setLayout(layout)
         self.list = widgets.QTreeWidget(self)
@@ -83,9 +84,21 @@ class EcuList(widgets.QWidget):
         self.ecuscan = ecuscan  # Store reference to ecuscan
         self.list.doubleClicked.connect(self.ecuSel)
         self.init()
+        self.translate()
         
         # Schedule auto-filter and auto-select of last ECU after initialization is complete
         core.QTimer.singleShot(100, self.auto_restore_state)
+
+    def translate(self):
+        """Show the texts in the current language, also when the main window is replaced by another one"""
+        self.search_button.setToolTip(_("Search vehicle"))
+        self.scan_button.setToolTip(_("Scan vehicle"))
+        self.list.setHeaderLabels([_('ECU name'), 'ID', _('Protocol'), _('Supplier'), 'Diag', 'Soft', 'Version',
+                                   _('Projects')])
+
+    def update_icons(self):
+        self.search_button.setIcon(gui.QIcon(ICON_FIND_B if options.dark_mode else ICON_FIND))
+        self.scan_button.setIcon(gui.QIcon(ICON_SCAN_B if options.dark_mode else ICON_SCAN))
 
     def populateVehicleCombo(self):
         """Populate vehicle combo box based on current sorting mode"""
@@ -195,8 +208,7 @@ class EcuList(widgets.QWidget):
             return
         
         project = str(self.vehicles["projects"][project_key]["code"])
-        ecudb.addressing = self.vehicles["projects"][project_key]["addressing"]
-        ecudb.doip_addressing = self.vehicles["projects"][project_key]["DoIP"]
+        ecudb.set_vehicle_addressing(self.vehicles["projects"][project_key])
         elm.snat = self.vehicles["projects"][project_key]["snat"]
         elm.snat_ext = self.vehicles["projects"][project_key]["snat_ext"]
         elm.dnat = self.vehicles["projects"][project_key]["dnat"]
@@ -207,14 +219,6 @@ class EcuList(widgets.QWidget):
         self.list.clear()
         self.list.setSortingEnabled(True)
         self.list.setColumnCount(8)
-        self.list.model().setHeaderData(0, core.Qt.Horizontal, 'ECU name')
-        self.list.model().setHeaderData(1, core.Qt.Horizontal, 'ID')
-        self.list.model().setHeaderData(2, core.Qt.Horizontal, 'Protocol')
-        self.list.model().setHeaderData(3, core.Qt.Horizontal, 'Supplier')
-        self.list.model().setHeaderData(4, core.Qt.Horizontal, 'Diag')
-        self.list.model().setHeaderData(5, core.Qt.Horizontal, 'Soft')
-        self.list.model().setHeaderData(6, core.Qt.Horizontal, 'Version')
-        self.list.model().setHeaderData(7, core.Qt.Horizontal, 'Projets')
         self.list.sortByColumn(0, core.Qt.AscendingOrder)
         stored_ecus = {"Custom": []}
 
@@ -251,11 +255,15 @@ class EcuList(widgets.QWidget):
             stored_ecus[grp].append([cs[:-8][7:], name, protocol])
 
         longgroupnames = {}
+        known_ecus = {grp: {(row[0], row[1]) for row in rows} for grp, rows in stored_ecus.items()}
         for ecu in self.ecuscan.ecu_database.targets:
             if ecu.addr in self.ecuscan.ecu_database.addr_group_mapping:
                 grp = self.ecuscan.ecu_database.addr_group_mapping[ecu.addr]
                 if ecu.addr in self.ecuscan.ecu_database.addr_group_mapping_long:
-                    longgroupnames[grp] = self.ecuscan.ecu_database.addr_group_mapping_long[ecu.addr]
+                    # Some short names are used by several addresses, with different full names
+                    full = self.ecuscan.ecu_database.addr_group_mapping_long[ecu.addr].strip()
+                    if full:
+                        longgroupnames.setdefault(grp, set()).add(full)
             else:
                 grp = "?"
 
@@ -270,12 +278,9 @@ class EcuList(widgets.QWidget):
             diag = ecu.diagversion
 
             row = [ecu.name, ecu.addr, ecu.protocol, supplier, diag, soft, version, projname]
-            found = False
-            for r in stored_ecus[grp]:
-                if (r[0], r[1]) == (row[0], row[1]):
-                    found = True
-                    break
-            if not found:
+            known = known_ecus.setdefault(grp, set())
+            if (ecu.name, ecu.addr) not in known:
+                known.add((ecu.name, ecu.addr))
                 stored_ecus[grp].append(row)
 
         keys = list(stored_ecus.keys())
@@ -285,14 +290,29 @@ class EcuList(widgets.QWidget):
             keys.sort()
         for e in keys:
             item = widgets.QTreeWidgetItem(self.list, [e])
-            if e in longgroupnames:
-                item.setToolTip(0, longgroupnames[e])
-            elif e in self.ecuscan.ecu_database.addr_group_mapping:
-                item.setToolTip(0, self.ecuscan.ecu_database.addr_group_mapping[e])
+            item.setData(0, core.Qt.UserRole, (e, " / ".join(sorted(longgroupnames.get(e, ())))))
             for t in stored_ecus[e]:
                 widgets.QTreeWidgetItem(item, t)
 
+        self.update_group_names()
+
+    def update_group_names(self):
+        """Short or full names of the groups, the other one is in the tooltip"""
+        full_names = options.get_eculist_sort_mode() == "full"
+        self.list.setSortingEnabled(False)
+        for i in range(self.list.topLevelItemCount()):
+            item = self.list.topLevelItem(i)
+            short, full = item.data(0, core.Qt.UserRole)
+            if full_names and full and full != short.strip():
+                item.setText(0, f"{full} - [{short.strip()}]")
+                item.setToolTip(0, short)
+            else:
+                item.setText(0, short)
+                item.setToolTip(0, full)
+        self.list.setSortingEnabled(True)
         self.list.resizeColumnToContents(0)
+        if self.list.currentItem():
+            self.list.scrollToItem(self.list.currentItem())
 
     def filterProject(self):
         # Check if vehicles database is available AND has ECUs
@@ -313,8 +333,7 @@ class EcuList(widgets.QWidget):
         options.set_last_selected_vehicle(project_key)
         
         project = str(self.vehicles["projects"][project_key]["code"])
-        ecudb.addressing = self.vehicles["projects"][project_key]["addressing"]
-        ecudb.doip_addressing = self.vehicles["projects"][project_key]["DoIP"]
+        ecudb.set_vehicle_addressing(self.vehicles["projects"][project_key])
         elm.snat = self.vehicles["projects"][project_key]["snat"]
         elm.snat_ext = self.vehicles["projects"][project_key]["snat_ext"]
         elm.dnat = self.vehicles["projects"][project_key]["dnat"]
@@ -345,11 +364,7 @@ class EcuList(widgets.QWidget):
         name = selected
         if target:
             self.ecuscan.addTarget(target)
-            if target.addr in self.ecuscan.ecu_database.addr_group_mapping:
-                group = self.ecuscan.ecu_database.addr_group_mapping[target.addr]
-            else:
-                group = "Unknown"
-            name = "[ " + group + " ] " + name
+            name = self.ecuscan.listName(target)
         if selected:
             if name not in options.main_window.ecunamemap:
                 options.main_window.ecunamemap[name] = selected
@@ -366,7 +381,7 @@ class EcuList(widgets.QWidget):
             try:
                 self.filterProject()
             except Exception as e:
-                print(f"Error filtering project: {e}")
+                print(_("Error filtering project: %s") % e)
         
         # Auto-select the last opened ECU
         last_ecu = options.get_last_opened_ecu()

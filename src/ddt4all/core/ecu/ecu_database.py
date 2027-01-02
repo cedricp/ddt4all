@@ -1,5 +1,6 @@
 import glob
 import os
+import re
 import xml.dom.minidom
 import zipfile
 
@@ -11,6 +12,91 @@ import ddt4all.options as options
 _ = options.translator('ddt4all')
 addressing = {}
 doip_addressing = {}
+# Logical addresses (numbers) of the ECUs of the vehicle, by address, see get_logical_address()
+logical_addressing = {"CAN": {}, "DOIP": {}}
+
+
+def set_vehicle_addressing(vehicle):
+    """Use the addresses of this vehicle of projects.json."""
+    global addressing, doip_addressing
+    addressing = vehicle["addressing"]
+    doip_addressing = vehicle["DoIP"]
+    # Not in the projects.json of the previous versions
+    logical_addressing["CAN"] = vehicle.get("logical_can", {})
+    logical_addressing["DOIP"] = vehicle.get("logical_doip", {})
+
+
+def get_logical_address(protocol, address, file_address=None):
+    """Address of an ECU over DoIP, None if it cannot be reached.
+
+    `address` is the hexadecimal one of the database. An ECU on CAN is reached through the
+    gateway of the vehicle, which only knows the address of the vehicle file. The ECU file
+    often only repeats the one of the database: `file_address` is for the Ethernet ECUs, when
+    the vehicle does not tell.
+    """
+    protocol = protocol.upper()
+    logical = logical_addressing.get(protocol, {}).get(str(address).upper())
+    if logical is None and protocol == "DOIP":
+        try:
+            logical = int(file_address or address, 16)
+        except ValueError:
+            return None
+    return logical
+
+
+ZIP_VERSION_FILE = "version.json"
+
+
+def findDatabase(path):
+    """Path for options.set_database_path() of a zip file or folder chosen by the user, None if it has no database."""
+    if os.path.isdir(path):
+        path = os.path.abspath(path)
+        # DDT2000 also has an EcuList.xml, without any ECU, next to the "ecus" folder
+        if os.path.exists(os.path.join(path, "ecus", "eculist.xml")):
+            return path
+        if os.path.basename(path).lower() == "ecus" and os.path.exists(os.path.join(path, "eculist.xml")):
+            return os.path.dirname(path)
+        path = os.path.join(path, "ecu.zip")
+    try:
+        with zipfile.ZipFile(path) as zf:
+            zf.getinfo("db.json")
+    except (KeyError, OSError, zipfile.BadZipFile):
+        return None
+    return os.path.abspath(path) if path.lower().endswith(".zip") else None
+
+
+def getZipVersion(filename=None):
+    """Version of a zipped database: None without a zip file, "" if it has no version.
+
+    It has its own file in the archive: the released versions of DDT4ALL and EcuTweaker
+    take every key of db.json for an ECU, and cannot open a db.json with a "version".
+    """
+    if filename is None:
+        filename = options.zip_file
+    if not os.path.exists(filename):
+        return None
+    try:
+        with zipfile.ZipFile(filename, mode='r') as zf:
+            return str(json.loads(zf.read(ZIP_VERSION_FILE))["version"])
+    except (KeyError, TypeError, ValueError, OSError, zipfile.BadZipFile):
+        return ""
+
+
+def getXmlVersion(folder=None):
+    """Version of the original XML database, the date of its eculist.xml (without the time).
+
+    None without an eculist.xml, "" if it has no date.
+    """
+    if not folder and not options.xml_database:
+        return None
+    try:
+        with open(os.path.join(folder or options.ecus_dir, "eculist.xml"), "rb") as f:
+            # It is at the beginning, and the file is big
+            header = f.read(4096)
+    except OSError:
+        return None
+    date = re.search(rb"<Date>\s*([^<T\s]+)", header)
+    return date.group(1).decode("utf-8", "replace") if date else ""
 
 
 class EcuDatabase:
@@ -20,15 +106,20 @@ class EcuDatabase:
         self.targets = []
         self.vehiclemap = {}
         self.numecu = 0
+        # None if there is no ecu.zip, "" if it has no version
+        self.zip_version = None
+        # The same for eculist.xml, which is used along with ecu.zip if both are there
+        self.xml_version = getXmlVersion()
         self.available_addr_kwp = []
         self.available_addr_can = []
-        self.available_addr_doip = []  # Add DoIP address support
+        self.available_addr_doip = []
         self.addr_group_mapping_long = {}
         self.addr_group_mapping = {}
 
         for k, v in doip_addressing.items():
-            self.addr_group_mapping[k] = v
-            self.addr_group_mapping_long[k] = v
+            # Unlike `addressing`, it gives the address (a number) of each name
+            self.addr_group_mapping["%02X" % v] = k
+            self.addr_group_mapping_long["%02X" % v] = k
 
         for k, v in addressing.items():
             self.addr_group_mapping[k] = v[0]
@@ -46,7 +137,7 @@ class EcuDatabase:
             for ecu_dict in ecus_dict:
                 href = jsonecu_file.replace(".targets", "")
                 name = os.path.basename(href)
-                jprotocol = ecu_dict['protocol'] or "Unknown" # this is empty for doip in *.json
+                jprotocol = ecu_dict['protocol'] or "DOIP"  # empty in the database
                 # Fix typo bug
                 diagversion = ""
                 if 'diagnostic_version' in ecu_dict:
@@ -62,6 +153,8 @@ class EcuDatabase:
                 elif 'CAN' in jprotocol:
                     if addr not in self.available_addr_can:
                         self.available_addr_can.append(str(addr))
+                elif jprotocol == "DOIP" and str(addr) not in self.available_addr_doip:
+                    self.available_addr_doip.append(str(addr))
 
                 if str(addr) not in self.addr_group_mapping:
                     print(_("Adding group "), addr, ecu_dict['group'])
@@ -79,19 +172,23 @@ class EcuDatabase:
 
                 self.targets.append(ecu_ident)
 
-        if os.path.exists("ecu.zip") and not forceXML:
-            zf = zipfile.ZipFile("ecu.zip", mode='r')
+        if os.path.exists(options.zip_file) and not forceXML:
+            zf = zipfile.ZipFile(options.zip_file, mode='r')
             try:
                 jsdb = zf.read("db.json")
             except:
-                print("Malformed ecu.zip file.")
+                print(_("Malformed ecu.zip file."))
                 return
 
             dbdict = json.loads(jsdb)
+            self.zip_version = getZipVersion() or str(dbdict.get("version", ""))
             for href, targetv in dbdict.items():
+                if not isinstance(targetv, dict):
+                    # Not an ECU
+                    continue
                 self.numecu += 1
                 ecugroup = targetv['group']
-                ecuprotocol = targetv['protocol'] or "Unknown" # this is empty for doip in ecu.zip
+                ecuprotocol = targetv['protocol'] or "DOIP"  # empty in the database
                 ecuprojects = targetv['projects']
                 ecuaddress = targetv['address']
                 ecuname = targetv['ecuname']
@@ -102,6 +199,8 @@ class EcuDatabase:
                 elif 'CAN' in ecuprotocol:
                     if ecuaddress not in self.available_addr_can:
                         self.available_addr_can.append(str(ecuaddress))
+                elif ecuprotocol == "DOIP" and str(ecuaddress) not in self.available_addr_doip:
+                    self.available_addr_doip.append(str(ecuaddress))
 
                 if str(ecuaddress) not in self.addr_group_mapping:
                     self.addr_group_mapping[ecuaddress] = targetv['group']
@@ -126,7 +225,7 @@ class EcuDatabase:
                 for proj in ecuprojects:
                     self.addVehicleMapEntry(proj, ecuprotocol, ecuaddress)
 
-        if os.path.exists(xmlfile):
+        if options.xml_database and os.path.exists(xmlfile):
             xdom = xml.dom.minidom.parse(xmlfile)
             self.xmldoc = xdom.documentElement
 
@@ -142,7 +241,8 @@ class EcuDatabase:
 
                 for target in targets:
                     self.numecu += 1
-                    group = target.getAttribute("group")
+                    # The original eculist.xml only gives the name of the function
+                    group = target.getAttribute("group") or function.getAttribute("Name")
                     href = target.getAttribute("href")
                     name = target.getAttribute("Name")
                     protnode = target.getElementsByTagName("Protocol")
@@ -158,6 +258,9 @@ class EcuDatabase:
                     elif 'KWP' in protocol.upper():
                         if address not in self.available_addr_kwp:
                             self.available_addr_kwp.append(str(address))
+                    elif 'UNKNOWN' in protocol.upper():  # DoIP, see EcuIdent
+                        if address not in self.available_addr_doip:
+                            self.available_addr_doip.append(str(address))
 
                     autoidents = target.getElementsByTagName("AutoIdents")
                     projectselems = target.getElementsByTagName("Projects")

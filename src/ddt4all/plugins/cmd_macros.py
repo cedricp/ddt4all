@@ -24,10 +24,11 @@ _CONTEXT = Ddt4allContext()
 _ = (_CONTEXT.options.translator('ddt4all')
      if _CONTEXT.options is not None and hasattr(_CONTEXT.options, 'translator')
      else (lambda text: text))
+N_ = getattr(_CONTEXT.options, 'N_', lambda text: text)
 
 
-plugin_name = _("DDT2000 command macros (.cmd)")
-category = _("Macros")
+plugin_name = N_("DDT2000 command macros (.cmd)")
+category = N_("Macros")
 # an ELM connection is required: ddt4all asks for it before running
 need_hw = True
 

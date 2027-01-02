@@ -8,7 +8,6 @@ import threading
 import time
 
 from ddt4all.core.elm.device_manager import DeviceManager
-import ddt4all.core.doip.doip_devices as doip_devices
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
@@ -72,11 +71,11 @@ class Port:
             if saved_settings and 'baudrate' in saved_settings:
                 self.settings = saved_settings
                 translate_arg = _("Using saved settings for")
-                print (("%(text)s %(type)s: %(settings)s") % {"text": translate_arg, "type": self.adapter_type, "settings": self.settings})
+                print(translate_arg, self.adapter_type)
             else:
                 self.settings = DeviceManager.get_optimal_settings(self.adapter_type)
                 translate_arg = _("Using optimal settings for")
-                print(("%(text)s %(type)s: %(settings)s") % {"text": translate_arg, "type": self.adapter_type, "settings": self.settings})
+                print(translate_arg, self.adapter_type)
 
             # Use provided speed if specified, otherwise use setting
             if speed > 0:
@@ -84,21 +83,6 @@ class Port:
 
             translate_arg = _("Using settings for")
             print(f"{translate_arg} {self.adapter_type}: {self.settings}")
-
-            # Check if this is a DoIP connection (only for non-ELM327 devices)
-            if ":" in self.portName and self.portName.count(":") == 1:
-                ip, port = self.portName.split(":")
-                try:
-                    port_num = int(port)
-                    if port_num == 13400:  # DoIP port
-                        # ELM327 doesn't support DoIP, only modern adapters
-                        if self.adapter_type.upper() not in ['ELM327', 'STD_USB', 'STD_BT', 'STD_WIFI']:
-                            self.init_doip(ip, port_num)
-                            return
-                        else:
-                            print(_("ELM327 doesn't support DoIP, falling back to serial mode"))
-                except ValueError:
-                    pass  # Not a valid port number, continue with serial
 
             # Platform-specific serial port configuration
             current_platform = platform.system().lower()
@@ -132,21 +116,21 @@ class Port:
             self.hdr.reset_output_buffer()
 
             translate_arg = _("Serial port opened")
-            print("%s: %s" % (translate_arg, self.hdr))
+            print("%s: %s @ %s" % (translate_arg, self.portName, self.settings.get("baudrate", speed)))
             self.connectionStatus = True
             # Settings are saved by ELM.__init__ only after ELM communication is confirmed,
             # not here — opening the port at a speed doesn't mean the ELM responds at that speed.
 
         except serial.SerialException as e:
             error_msg = _("Serial connection error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             print(_("ELM not connected or wrong COM port"), self.portName)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except Exception as e:
             error_msg = _("Unexpected error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
@@ -166,26 +150,6 @@ class Port:
             options.elm_failed = True
             self.connectionStatus = False
 
-    # TODO: Review DoIP initialization entry point from ELM port.
-    def init_doip(self, ip, port):
-        """Initialize DoIP connection"""
-        try:
-            print(_("Initializing DoIP connection to %(ip)s:%(port)s") % {"ip": ip, "port": port})
-            self.doip_device = doip_devices.DoIPDevice(ip, port)
-            
-            if self.doip_device.connect():
-                self.connectionStatus = True
-                self.portType = 3  # DoIP connection type
-                print(_("DoIP connection established: %(ip)s:%(port)s") % {"ip": ip, "port": port})
-            else:
-                print(_("DoIP connection failed: %(ip)s:%(port)s") % {"ip": ip, "port": port})
-                self.connectionStatus = False
-                
-        except Exception as e:
-            print(_("DoIP initialization failed: %s") % e)
-            self.connectionStatus = False
-            options.elm_failed = True
-
     def close(self):
         """Enhanced close method with proper cleanup"""
         with self._lock:
@@ -197,7 +161,7 @@ class Port:
                         if hasattr(self.hdr, 'reset_output_buffer'):
                             self.hdr.reset_output_buffer()
                     self.hdr.close()
-                    print(_("Port closed: %s") % self.hdr)
+                    print(_("Port closed: %s") % self.portName)
                 self.connectionStatus = False
             except (AttributeError, OSError, Exception) as e:
                 print(_("Error closing port: %s") % e)
@@ -238,19 +202,19 @@ class Port:
 
         except socket.timeout:
             error_msg = _("WiFi connection timeout to %(ip)s:%(port)s") % {"ip": self.ipaddr, "port": self.tcpprt}
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except socket.error as e:
             error_msg = _("WiFi connection error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
         except Exception as e:
             error_msg = _("Unexpected WiFi error: %s") % e
-            print("Error: " + error_msg)
+            print(_("Error: ") + error_msg)
             options.last_error = error_msg
             options.elm_failed = True
             self.connectionStatus = False
@@ -341,6 +305,11 @@ class Port:
             if self.hdr and hasattr(self.hdr, 'baudrate'):
                 self.hdr.baudrate = rate
 
+    def clear_input(self):
+        """Forget what was received and not read yet."""
+        if self.portType != 1 and hasattr(self.hdr, "reset_input_buffer"):
+            self.hdr.reset_input_buffer()
+
     def write(self, data):
         """Enhanced write method with automatic reconnection and better error handling"""
         with self._lock:
@@ -420,7 +389,7 @@ class Port:
                 if self.portType == 1 and self.hdr is not None:
                     remaining = deadline - time.time()
                     if remaining <= 0:
-                        return self.buff + _("TIMEOUT")
+                        return self.buff + "TIMEOUT"
                     rlist, __, ___ = select.select([self.hdr], [], [], min(0.05, remaining))
                     if not rlist:
                         continue
@@ -442,7 +411,7 @@ class Port:
                 return self.buff
 
             if time.time() > deadline:
-                return self.buff + _("TIMEOUT")
+                return self.buff + "TIMEOUT"
 
     def check_elm(self):
 

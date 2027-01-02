@@ -9,6 +9,12 @@ import ddt4all.options as options
 from ddt4all.ui.data_editor.numeric_list_panel import NumericListPanel
 from ddt4all.ui.data_editor.numeric_panel import NumericPanel
 from ddt4all.ui.data_editor.other_panel import OtherPanel
+from ddt4all.ui.data_editor.view_helpers import (
+    ReadOnlyLabel,
+    init_table,
+    set_read_only,
+    use_available_width,
+)
 from ddt4all.ui.main_window.icons_paths import ICON_OBD
 import ddt4all.version as version
 
@@ -44,23 +50,21 @@ class DataEditor(widgets.QWidget):
         self.layouth = widgets.QHBoxLayout()
 
         self.datatable = widgets.QTableWidget()
-        self.datatable.setFixedWidth(350)
-        self.datatable.setRowCount(1)
-        self.datatable.setColumnCount(2)
-        self.datatable.verticalHeader().hide()
-        self.datatable.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.datatable.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        self.datatable.setMinimumWidth(350)
+        init_table(self.datatable, _("Data name;Description").split(";"), 0, 1)
         # self.datatable.setShowGrid(False)
 
-        self.layouth.addWidget(self.datatable)
+        self.layouth.addWidget(self.datatable, 1)
 
         self.editorcontent = widgets.QFrame()
         self.editorcontent.setFrameStyle(widgets.QFrame.Sunken)
         self.editorcontent.setFrameShape(widgets.QFrame.Box)
 
         self.layoutv = widgets.QVBoxLayout()
-        self.layouth.addLayout(self.layoutv)
-        self.layoutv.addLayout(layout_action)
+        self.layouth.addLayout(self.layoutv, 2)
+        self.read_only = False
+        self.readonlylabel = ReadOnlyLabel()
+        self.layoutv.addWidget(self.readonlylabel)
 
         desclayout = widgets.QHBoxLayout()
         labeldescr = widgets.QLabel(_("Description"))
@@ -71,6 +75,7 @@ class DataEditor(widgets.QWidget):
         typelayout = widgets.QHBoxLayout()
         typelabel = widgets.QLabel(_("Data type"))
         self.typecombo = widgets.QComboBox()
+        use_available_width(self.typecombo)
         self.typecombo.addItem(_("Numeric"))
         self.typecombo.addItem(_("Numeric items"))
         self.typecombo.addItem(_("Hex"))
@@ -81,10 +86,14 @@ class DataEditor(widgets.QWidget):
         self.layoutv.addLayout(typelayout)
 
         self.nonePanel = widgets.QWidget()
-        self.layoutv.addWidget(self.nonePanel)
+        self.layoutv.addWidget(self.nonePanel, 1)
         self.currentWidget = self.nonePanel
 
-        self.setLayout(self.layouth)
+        # The buttons above all: beside the table, they need too much width in some languages
+        layout = widgets.QVBoxLayout()
+        layout.addLayout(layout_action)
+        layout.addLayout(self.layouth)
+        self.setLayout(layout)
 
         self.typecombo.currentIndexChanged.connect(self.switchType)
 
@@ -106,6 +115,7 @@ class DataEditor(widgets.QWidget):
                     appIcon = gui.QIcon(ICON_OBD)
                     msgbox.setWindowIcon(appIcon)
                     msgbox.setWindowTitle(version.__appname__)
+                    msgbox.setIcon(widgets.QMessageBox.Warning)
                     msgbox.setText(_("Data is used by request %s") % reqname)
                     msgbox.exec_()
                     return
@@ -115,6 +125,7 @@ class DataEditor(widgets.QWidget):
                     appIcon = gui.QIcon(ICON_OBD)
                     msgbox.setWindowIcon(appIcon)
                     msgbox.setWindowTitle(version.__appname__)
+                    msgbox.setIcon(widgets.QMessageBox.Warning)
                     msgbox.setText(_("Data is used by request %s") % reqname)
                     msgbox.exec_()
                     return
@@ -151,6 +162,11 @@ class DataEditor(widgets.QWidget):
         for c in children:
             if isinstance(c, widgets.QWidget):
                 c.setEnabled(enable)
+
+    def set_read_only(self, read_only):
+        self.read_only = read_only
+        self.readonlylabel.setVisible(read_only)
+        set_read_only(self, read_only)
 
     def edititem(self, name):
         items = self.datatable.findItems(name, core.Qt.MatchExactly)
@@ -255,7 +271,7 @@ class DataEditor(widgets.QWidget):
             self.currentWidget.hide()
             self.currentWidget.destroy()
             self.currentWidget = NumericPanel(self.currentecudata)
-            self.layoutv.addWidget(self.currentWidget)
+            self.layoutv.addWidget(self.currentWidget, 1)
 
         if num == 1:
             self.typecombo.setCurrentIndex(1)
@@ -263,7 +279,7 @@ class DataEditor(widgets.QWidget):
             self.currentWidget.hide()
             self.currentWidget.destroy()
             self.currentWidget = NumericListPanel(self.currentecudata)
-            self.layoutv.addWidget(self.currentWidget)
+            self.layoutv.addWidget(self.currentWidget, 1)
 
         if num == 2:
             self.typecombo.setCurrentIndex(2)
@@ -271,16 +287,19 @@ class DataEditor(widgets.QWidget):
             self.currentWidget.hide()
             self.currentWidget.destroy()
             self.currentWidget = OtherPanel(self.currentecudata)
-            self.layoutv.addWidget(self.currentWidget)
+            self.layoutv.addWidget(self.currentWidget, 1)
 
         if num == 3:
             self.layoutv.removeWidget(self.currentWidget)
             self.currentWidget.hide()
             self.currentWidget.destroy()
             self.currentWidget = widgets.QWidget()
-            self.layoutv.addWidget(self.currentWidget)
+            self.layoutv.addWidget(self.currentWidget, 1)
             self.descpriptioneditor.setEnabled(False)
             self.typecombo.setEnabled(False)
+
+        if self.read_only:
+            set_read_only(self, True)
 
     def disconnect_table(self):
         try:
@@ -304,6 +323,8 @@ class DataEditor(widgets.QWidget):
 
             itemk = widgets.QTableWidgetItem(k)
             itemc = widgets.QTableWidgetItem(data.comment)
+            itemk.setToolTip(k)
+            itemc.setToolTip(data.comment)
 
             itemc.setFlags(itemc.flags() ^ core.Qt.ItemIsEditable)
 
@@ -323,6 +344,7 @@ class DataEditor(widgets.QWidget):
 
     def set_ecu(self, ecu):
         self.ecurequestsparser = ecu
+        self.set_read_only(False)
         self.switchType(3)
         self.init_table()
         self.enable_view(True)

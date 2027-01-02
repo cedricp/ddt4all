@@ -2,6 +2,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import init_table, use_available_width
 
 _ = options.translator('ddt4all')
 
@@ -26,8 +27,8 @@ class ButtonData(widgets.QFrame):
         self.delaybox = widgets.QSpinBox()
         self.delaybox.setRange(0, 100000)
         self.delaybox.setSingleStep(50)
-        self.delaybox.setFixedWidth(80)
         self.requestcombo = widgets.QComboBox()
+        use_available_width(self.requestcombo)
         self.requestaddbutton = widgets.QPushButton(_("Add"))
         self.requestdelbutton = widgets.QPushButton(_("Del"))
         self.requestrefbutton = widgets.QPushButton(_("Refresh"))
@@ -36,17 +37,15 @@ class ButtonData(widgets.QFrame):
 
         layoutbar.addWidget(self.delaybox)
         layoutbar.addWidget(self.requestcombo)
-        layoutbar.addWidget(self.requestmoveupbutton)
         layoutbar.addWidget(self.requestaddbutton)
-        layoutbar.addWidget(self.requestdelbutton)
-        layoutbar.addWidget(self.requestrefbutton)
-        layoutbar.addWidget(self.requestcheckbutton)
 
-        self.requestrefbutton.setFixedWidth(80)
-        self.requestdelbutton.setFixedWidth(60)
-        self.requestaddbutton.setFixedWidth(60)
-        self.requestmoveupbutton.setFixedWidth(70)
-        self.requestcheckbutton.setFixedWidth(80)
+        # Own row: the names of the requests are long, and the buttons too in some languages
+        buttonbar = widgets.QHBoxLayout()
+        buttonbar.addWidget(self.requestmoveupbutton)
+        buttonbar.addWidget(self.requestdelbutton)
+        buttonbar.addWidget(self.requestrefbutton)
+        buttonbar.addWidget(self.requestcheckbutton)
+        buttonbar.addStretch()
 
         self.requestrefbutton.clicked.connect(self.refresh_request)
         self.requestdelbutton.clicked.connect(self.delete_request)
@@ -55,13 +54,11 @@ class ButtonData(widgets.QFrame):
         self.requestcheckbutton.clicked.connect(self.check_data)
 
         layout.addLayout(layoutbar)
+        layout.addLayout(buttonbar)
 
         self.setLayout(layout)
 
-        self.requesttable.setColumnCount(2)
-        self.requesttable.verticalHeader().hide()
-        self.requesttable.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.requesttable.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        init_table(self.requesttable, _("Delay;Request").split(";"), 1)
         # self.requesttable.setShowGrid(False)
 
     def check_data(self):

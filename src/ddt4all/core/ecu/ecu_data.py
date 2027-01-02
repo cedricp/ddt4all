@@ -1,11 +1,7 @@
 import math
 import string
 
-from ddt4all.core.ecu.utils import (
-    cleanhtml,
-    hex16_tosigned,
-    hex8_tosigned
-)
+from ddt4all.core.ecu.utils import cleanhtml, getChildText
 import ddt4all.options as options
 
 _ = options.translator('ddt4all')
@@ -28,6 +24,9 @@ class EcuData:
         self.description = ''
         self.unit = ""
         self.comment = ''
+        # Comment of the XML file, with its HTML tags
+        self.rawcomment = ''
+        self.mnemonic = ''
         self.name = name
 
         if data:
@@ -62,6 +61,12 @@ class EcuData:
                 self.unit = data['unit']
             if 'comment' in data:
                 self.comment = data['comment']
+            if 'rawcomment' in data:
+                self.rawcomment = data['rawcomment']
+            if 'description' in data:
+                self.description = data['description']
+            if 'mnemonic' in data:
+                self.mnemonic = data['mnemonic']
 
             if 'lists' in data:
                 for k, v in data['lists'].items():
@@ -70,13 +75,10 @@ class EcuData:
         else:
             self.xmldoc = data
             self.name = self.xmldoc.getAttribute("Name")
-            description = self.xmldoc.getElementsByTagName("Description")
-            if description:
-                self.description = description.item(0).firstChild.nodeValue.replace('<![CDATA[', '').replace(']]>', '')
-
-            comment = self.xmldoc.getElementsByTagName("Comment")
-            if comment:
-                self.comment = comment.item(0).firstChild.nodeValue.replace('<![CDATA[', '').replace(']]>', '')
+            self.description = getChildText(self.xmldoc, "Description").replace('<![CDATA[', '').replace(']]>', '')
+            self.comment = getChildText(self.xmldoc, "Comment").replace('<![CDATA[', '').replace(']]>', '')
+            self.rawcomment = self.comment
+            self.mnemonic = getChildText(self.xmldoc, "Mnemonic")
 
             lists = self.xmldoc.getElementsByTagName("List")
             if lists:
@@ -111,7 +113,8 @@ class EcuData:
                     self.bytescount = int(math.ceil(float(bitscount) / 8.0))
 
                 signed = bits.item(0).getAttribute("signed")
-                if signed:
+                # signed="0" exists too
+                if signed == '1':
                     self.signed = True
 
                 binary = bits.item(0).getElementsByTagName("Binary")
@@ -139,7 +142,8 @@ class EcuData:
                     if format:
                         self.format = format
 
-                    unit = sc.getAttribute("Unit")
+                    # Some files have it in lower case
+                    unit = sc.getAttribute("Unit") or sc.getAttribute("unit")
                     if unit:
                         self.unit = unit
 
@@ -174,8 +178,15 @@ class EcuData:
             js['lists'] = lst
         if self.unit != '':
             js['unit'] = self.unit
-        if self.comment != '':
+        if cleanhtml(self.comment) != '':
             js['comment'] = cleanhtml(self.comment)
+        # Unless the comment was edited since
+        if self.rawcomment != js.get('comment', '') == cleanhtml(self.rawcomment):
+            js['rawcomment'] = self.rawcomment
+        if self.description != '':
+            js['description'] = self.description
+        if self.mnemonic != '':
+            js['mnemonic'] = self.mnemonic
         return self.name, js
 
     def setValue(self, value, bytes_list, dataitem, ecu_endian, test_mode=False):
@@ -199,6 +210,10 @@ class EcuData:
                 value = value.ljust(self.bytescount)
             if self.bytescount < len(value):
                 value = value[0:self.bytescount]
+
+            # Only one byte for each character
+            if not test_mode and any(ord(char) > 0xFF for char in value):
+                return None
 
             asciival = ""
             for i in range(self.bytescount):
@@ -246,6 +261,10 @@ class EcuData:
             else:
                 # Value is base 16
                 value = int('0x' + value, 16)
+
+            # Refuse a value that does not fit, its bits would be cut into another value
+            if not self.bytesascii and value >> self.bitscount:
+                return None
 
         valueasbin = bin(value)[2:].zfill(self.bitscount)
 
@@ -310,6 +329,19 @@ class EcuData:
 
         return bytes_list
 
+    def getItemValue(self, text):
+        """Hexadecimal value of a text of the list, to give to setValue()"""
+        value = self.items[text]
+        if value < 0:
+            value &= (1 << self.bitscount) - 1
+        return "%X" % value
+
+    def toSigned(self, value):
+        """The first bit of the data is its sign, whatever its length: 8, 12, 32 bits..."""
+        if self.signed and value >> (self.bitscount - 1) & 1:
+            value -= 1 << self.bitscount
+        return value
+
     def getDisplayValue(self, elm_data, dataitem, ecu_endian):
         value = self.getHexValue(elm_data, dataitem, ecu_endian)
         if value is None:
@@ -322,30 +354,17 @@ class EcuData:
         if not self.scaled:
             val = int('0x' + value, 16)
 
-            # Manage signed values
-            if self.signed:
-                if self.bytescount == 1:
-                    val = hex8_tosigned(val)
-                elif self.bytescount == 2:
-                    val = hex16_tosigned(val)
-                else:
-                    print(_("Warning, cannot get signed value for") + " %s" % dataitem.name)
-
-            # Manage mapped values if exists
-            if val in self.lists:
-                return self.lists[val]
+            # Manage mapped values if exists, some lists of signed data have unsigned numbers
+            for number in (self.toSigned(val), val):
+                if number in self.lists:
+                    return self.lists[number]
 
             # Return default hex value
             return value
 
         value = int('0x' + value, 16)
 
-        # Manage signed values
-        if self.signed:
-            if self.bytescount == 1:
-                value = hex8_tosigned(value)
-            elif self.bytescount == 2:
-                value = hex16_tosigned(value)
+        value = self.toSigned(value)
 
         if self.divideby == 0:
             print(_("Division by zero, please check data item: "), dataitem.name)

@@ -5,6 +5,7 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 from ddt4all.ui.data_editor.check_box import CheckBox
+from ddt4all.ui.data_editor.view_helpers import init_table
 
 _ = options.translator('ddt4all')
 
@@ -15,10 +16,8 @@ class RequestTable(widgets.QTableWidget):
         self.sendbyteeditor = None
         self.rcvbyteeditor = None
         self.reqs = []
-        self.setFixedWidth(350)
-        self.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
-        self.verticalHeader().hide()
+        self.setMinimumWidth(350)
+        init_table(self, _("Request name;Bytes;Manual").split(";"), 0)
         # self.setShowGrid(False)
         self.currentreq = None
         self.sdsupdate = True
@@ -115,7 +114,9 @@ class RequestTable(widgets.QTableWidget):
 
             manual = CheckBox(request_inst)
 
-            self.setItem(count, 0, widgets.QTableWidgetItem(req))
+            item = widgets.QTableWidgetItem(req)
+            item.setToolTip(req)
+            self.setItem(count, 0, item)
             sbtext = request_inst.sentbytes
             if len(sbtext) > 10:
                 sbtext = sbtext[0:10] + "..."

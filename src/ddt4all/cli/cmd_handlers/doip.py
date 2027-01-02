@@ -15,9 +15,6 @@ def cmd_doip(args: argparse.Namespace) -> int:
         "doip_target_port", getattr(options, "doip_target_port", 13400)
     )
     device = DoIPDevice(target_ip, target_port)
-    device.timeout = float(
-        options.configuration.get("doip_timeout", getattr(options, "doip_timeout", 5))
-    )
 
     try:
         if not device.connect():

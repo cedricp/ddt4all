@@ -26,6 +26,7 @@ class DonationWidget(widgets.QLabel):
         appIcon = gui.QIcon(ICON_OBD)
         msgbox.setWindowIcon(appIcon)
         msgbox.setWindowTitle(version.__appname__)
+        msgbox.setIcon(widgets.QMessageBox.Question)
         msgbox.setText(
             _("<center>This Software is free, but I need money to buy cables/ECUs and make this application more reliable</center>"))
         okbutton = widgets.QPushButton(_('Yes I contribute'))
@@ -44,5 +45,6 @@ class DonationWidget(widgets.QLabel):
         appIcon = gui.QIcon(ICON_OBD)
         msgbox.setWindowIcon(appIcon)
         translate_arg = _("Thank you for you contribution, if nothing happens, please go to")
+        msgbox.setIcon(widgets.QMessageBox.Information)
         msgbox.setText("<center>" + translate_arg + ": https://github.com/cedricp/ddt4all</center>")
         msgbox.exec_()

@@ -5,6 +5,7 @@ import PyQt5.QtWidgets as widgets
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import use_available_width
 from ddt4all.ui.sniffer.sniffer_thread import SnifferThread
 
 _ = options.translator('ddt4all')
@@ -30,8 +31,9 @@ class Sniffer(widgets.QWidget):
         self.startbutton.setCheckable(True)
         self.startbutton.toggled.connect(self.startmonitoring)
 
-        self.addressinfo.setFixedWidth(90)
-        self.startbutton.setFixedWidth(90)
+        self.addressinfo.setMinimumWidth(90)
+        self.startbutton.setMinimumWidth(90)
+        use_available_width(self.framecombo)
 
         hlayout.addWidget(self.addressinfo)
         hlayout.addWidget(self.framecombo)

@@ -38,27 +38,8 @@ msgstr "Veículo VIN=%(vin)s endereço lógico=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "Falha na ligação DoIP: %s"
 
-msgid "Not connected to DoIP device"
-msgstr "Não ligado ao dispositivo DoIP"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "Nenhum endereço lógico de ECU DoIP está selecionado"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "Formato de pedido hex inválido: %s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "Os comandos AT do ELM não são suportados através de DoIP"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "A inicialização K-line não é suportada através de DoIP"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "O endereçamento K-line não é suportado através de DoIP"
-
-msgid "Warning, cannot get signed value for"
-msgstr "Aviso, não é possível obter o valor com sinal para"
 
 msgid "Division by zero, please check data item: "
 msgstr "Divisão por zero, verifique o item de dados: "
@@ -152,10 +133,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "A inicializar a ligação DoIP a %(ip)s:%(port)s"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "Ligação DoIP estabelecida: %(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "Veículo DoIP detetado: VIN=%(vin)s endereço=%(addr)04X"
 
@@ -173,39 +150,6 @@ msgstr "A analisar endereço DoIP %(addr)s ECU: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Modo de simulação: o endereço DoIP %s não foi consultado"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "A ignorar o endereço DoIP inválido %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "Falha na análise DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "Não foi possível iniciar a sessão UDS DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "Falha na identificação UDS DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr ""
-"Não foi possível fechar a sessão de diagnóstico DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "Não foi possível iniciar a sessão legada DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "Falha na identificação legada DoIP em %(addr)s: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "Não foi possível fechar a sessão legada DoIP em %(addr)s: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -381,9 +325,6 @@ msgstr "A usar as definições ideais para"
 msgid "Using settings for"
 msgstr "A usar as definições para"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "O ELM327 não suporta DoIP, a voltar ao modo série"
-
 msgid "Serial port opened"
 msgstr "Porta série aberta"
 
@@ -409,14 +350,6 @@ msgstr "Ligação série estabelecida: %(port)s @ %(baud)s baud"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "Falha na ligação Bluetooth: %s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "Falha na ligação DoIP: %(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "Falha na inicialização do DoIP: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -492,9 +425,6 @@ msgstr "Erro de escrita na porta série: %s"
 msgid "*       Write error: %s"
 msgstr "*       Erro de escrita: %s"
 
-msgid "TIMEOUT"
-msgstr "TEMPO ESGOTADO"
-
 msgid "Checking port speed:"
 msgstr "A verificar a velocidade da porta:"
 
@@ -522,9 +452,17 @@ msgstr ""
 msgid "J2534 channel setup failed: "
 msgstr "Falha na configuração do canal J2534: "
 
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
-msgstr ""
-"As ECUs K-line (KWP2000 / ISO8) ainda não são suportadas pelo módulo J2534"
+msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
+msgstr "Este adaptador não consegue enviar mais de 8 bytes na linha K: use um adaptador OBDLink (STN) ou J2534"
+
+msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
+msgstr "Os adaptadores J2534 só acedem às ECU KWP2000 da linha K, não às ISO8"
+
+msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
+msgstr "A ECU não responde na linha K (pino 7 da tomada): verifique se a ignição está ligada"
+
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "O veículo não está pronto para o diagnóstico: ligue a ignição"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "Falha na configuração do sniffer J2534: "
@@ -1119,9 +1057,6 @@ msgstr "Pasta de macros:"
 
 msgid "Log ELM traffic to file"
 msgstr "Registar tráfego do ELM em ficheiro"
-
-msgid "Log file name:"
-msgstr "Nome do ficheiro de registo:"
 
 msgid ".cmd files (by ECU)"
 msgstr "Ficheiros .cmd (por ECU)"
@@ -1806,6 +1741,20 @@ msgstr "Nenhum driver J2534 encontrado. Instale o driver da sua interface."
 msgid "%d loaded ECUs in database."
 msgstr "%d ECUs carregadas na base de dados."
 
+#, python-format
+msgid "Database version: %s"
+msgstr "Versão da base de dados: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "Nova versão da base de dados ECU (atual: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Nenhuma versão indicada, a base de dados não foi criada"
+
+msgid "unknown"
+msgstr "desconhecida"
+
 msgid "No ECU database is installed"
 msgstr "Nenhuma base de dados de ECU está instalada"
 
@@ -1826,24 +1775,82 @@ msgstr ""
 "\n"
 "Reinicie o DDT4ALL após instalar ou atualizar a base de dados."
 
+msgid "Getting started"
+msgstr "Primeiros passos"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "Na janela de ligação, escolha a base de dados de ECU com \"%s\": o ficheiro ecu.zip ou a pasta DDT2000."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Clique na imagem do seu adaptador e depois selecione-o na lista."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "\"%(test)s\" verifica o adaptador e \"%(connect)s\" abre o programa. \"%(edit)s\" mostra os ecrãs sem veículo."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "Selecione o seu veículo por cima da lista de ECU e clique em \"%s\" para encontrar as suas ECU, ou faça duplo clique numa ECU da lista."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Clique na ECU na sua janela e depois num dos seus ecrãs: os valores estão no separador \"%s\"."
+
+msgid "Connections"
+msgstr "Ligações"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Selecione a porta série do adaptador. Um adaptador Bluetooth tem de ser primeiro emparelhado com o computador."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Ligue o computador à rede do adaptador e escreva o endereço e a porta, por exemplo 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Apenas Windows: instale o controlador da interface. Um controlador de 32 bits precisa da versão de 32 bits do Python."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Apenas CAN. Precisa do controlador WinUSB no Windows e do ficheiro DevDiagFirmware.xml do DDT2000."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Ligue o veículo à porta Ethernet do computador, ative a procura DoIP e selecione o veículo na lista."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Mostra também no registo os pedidos da atualização automática."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "Permite escrever na ECU e escolher a sessão de diagnóstico."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Lê continuamente os valores do ecrã e grava-os."
+
+msgid "Reads the values of the screen once."
+msgstr "Lê uma vez os valores do ecrã."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "Lê as avarias da ECU, que podem depois ser apagadas."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Envia um pedido escrito em hexadecimal."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "Envia um pedido do ficheiro da ECU, com os valores que escrever."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "A experimentar quando as respostas longas da ECU estão incompletas."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Os registos estão na pasta %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Ative o modo especialista apenas se souber o que está a fazer: valores errados podem danificar o veículo."
+
+msgid "More help"
+msgstr "Mais ajuda"
+
 msgid "DDT4All Documentation"
 msgstr "Documentação DDT4All"
-
-msgid "WebEngine not available."
-msgstr "WebEngine não disponível."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr ""
-"Para a documentação completa com navegação na Web, instale o PyQtWebEngine:"
-
-msgid "Visit the online documentation at:"
-msgstr "Visite a documentação online em:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Esta vista básica continuará a mostrar a documentação da ECU quando "
-"disponível."
 
 msgid "Refresh rate (ms):"
 msgstr "Taxa de atualização (ms):"
@@ -1920,6 +1927,9 @@ msgstr "Ampliar"
 msgid "Zoom Out"
 msgstr "Reduzir"
 
+msgid "Fit to window"
+msgstr "Ajustar à janela"
+
 msgid "UI Edit"
 msgstr "Edição da IU"
 
@@ -1963,7 +1973,7 @@ msgid "View"
 msgstr "Ver"
 
 msgid "CarList Order"
-msgstr "Ordem CarList"
+msgstr "Ordem da lista de carros"
 
 msgid "By Project Code"
 msgstr "Por código do projeto"
@@ -1973,6 +1983,250 @@ msgstr "Por nome do carro"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "ECU database"
+msgstr "Base de dados ECU"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "Ficheiro ZIP (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "Pasta DDT2000 (ficheiros XML)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Nenhuma base de dados ECU em:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Reinicie o DDT4ALL para usar esta base de dados."
+
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "A base de dados XML é só de leitura. Para editar esta ECU, guarde-a como ficheiro JSON (menu Ficheiro)."
+
+msgid "ECU name"
+msgstr "Nome da ECU"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "Projects"
+msgstr "Projetos"
+
+msgid "Key"
+msgstr "Chave"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Numeric decimal"
+msgstr "Número decimal"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "String"
+msgstr "Cadeia de texto"
+
+msgid "Hexadecimal"
+msgstr "Hexadecimal"
+
+msgid "Not found"
+msgstr "Não encontrado"
+
+msgid "Scan vehicle"
+msgstr "Analisar veículo"
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Abort"
+msgstr "Abortar"
+
+msgid "There was an error clearing DTC"
+msgstr "Ocorreu um erro ao apagar os DTC"
+
+msgid "ECU returned error (check logview)"
+msgstr "A ECU devolveu um erro (ver o registo)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "Não é possível escrever na pasta %s"
+
+msgid "ECU List Order"
+msgstr "Ordem da lista de ECU"
+
+msgid "By Short Name"
+msgstr "Por nome curto"
+
+msgid "By Full Name"
+msgstr "Por nome completo"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH NÃO PRONTA</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "A ler %s"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "After sales (default)"
+msgstr "Pós-venda (predefinida)"
+
+msgid "Open File"
+msgstr "Abrir ficheiro"
+
+msgid "XML files"
+msgstr "Ficheiros XML"
+
+msgid "Collaborator"
+msgstr "Colaborador"
+
+msgid "insufficient data"
+msgstr "dados insuficientes"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Erro ao filtrar o projeto: %s"
+
+msgid "Error: "
+msgstr "Erro: "
+
+msgid "Malformed ecu.zip file."
+msgstr "O ficheiro ecu.zip está malformado."
+
+msgid "Unknown Device"
+msgstr "Dispositivo desconhecido"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Erro ao detetar as portas série: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "A tentar religar a %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Falha ao religar: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "Falha na ligação a %(port)s: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "A tentar %(adapter)s em %(port)s com as definições guardadas"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "A tentar %(adapter)s em %(port)s com as definições ideais"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s deixou de responder"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "Falha ao mudar a velocidade de %(device)s: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "Driver de 32 bits: execute o DDT4All com Python de 32 bits"
+
+msgid "DLL not found: "
+msgstr "DLL não encontrada: "
+
+msgid "J2534 is only available on Windows"
+msgstr "O J2534 só está disponível no Windows"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "Não é possível carregar %(file)s (é preciso Python de 32 bits?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Sem ligação a um dispositivo DoIP"
+
+msgid "DoIP connection closed by peer"
+msgstr "Ligação DoIP fechada pelo outro dispositivo"
+
+msgid "Default"
+msgstr "Predefinido"
+
+msgid "The language will change at the end of the scan."
+msgstr "O idioma mudará no fim da pesquisa."
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 não encontrado: está ligado?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "O USB-DIAG3 precisa do controlador WinUSB: instale-o com o Zadig"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "Não é possível abrir o USB-DIAG3, outro programa está a usá-lo?"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "O USB-DIAG3 precisa do ficheiro %(file)s do DDT2000. Copie-o para: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "Nenhum firmware válido para o USB-DIAG3 em: %s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "O USB-DIAG3 recebe apenas um endereço CAN de cada vez: escolha o que quer monitorizar"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "As ECU de linha K (KWP2000 / ISO8) ainda não são suportadas com o USB-DIAG3"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "Mensagem DoIP para a ECU %(address)04X recusada com o código %(code)s"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "Ativação do encaminhamento DoIP recusada com o código %s"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "Endereço lógico do testador DoIP (0E00 a 0FFF) : "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "As ECU em linha K (KWP2000 / ISO8) não são acessíveis por DoIP"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "O veículo selecionado não tem endereço DoIP para esta ECU"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "O veículo não confirma as mensagens DoIP"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "O veículo não responde à ativação do encaminhamento DoIP"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Esta ECU está na tomada Ethernet do veículo: selecione o adaptador DoIP"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Versão da base de dados ECU destes veículos:"
+
+msgid "No version given, projects.json was not created"
+msgstr "Nenhuma versão indicada, o projects.json não foi criado"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "Os veículos (projects.json) são da versão %(vehicles)s, a base de dados ECU é %(database)s"
+
+msgid "System Theme"
+msgstr "Tema do sistema"
 
 msgid "Dark Theme"
 msgstr "Tema escuro"
@@ -2018,6 +2272,12 @@ msgstr "Sobre o DDT4ALL"
 
 msgid " version:"
 msgstr " versão:"
+
+msgid "Contributors"
+msgstr "Contribuidores"
+
+msgid "Translators"
+msgstr "Tradutores"
 
 msgid "Created by:"
 msgstr "Criado por:"
@@ -2128,10 +2388,6 @@ msgstr "Gravado "
 msgid " entries"
 msgstr " entradas"
 
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "Endereço de ECU DoIP inválido: %s"
-
 msgid "No"
 msgstr "Não"
 
@@ -2188,9 +2444,6 @@ msgstr "Reconheço que o uso indevido pode causar danos ao meu veículo."
 
 msgid "Enable CAN2"
 msgstr "Ativar CAN2"
-
-msgid "Dark style"
-msgstr "Estilo escuro"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "Tempo limite do socket WiFi"
@@ -2351,21 +2604,6 @@ msgstr "  Configuração guardada e lista de dispositivos recarregada"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "Erro na atualização DoIP forçada: %s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "Erro na atualização DoIP diferida: %s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "Dispositivo DoIP atualizado: %(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "Dispositivo DoIP removido da lista (análise desativada)"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "Erro na atualização DoIP direcionada: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (Diagnóstico sobre IP) selecionado"

@@ -441,6 +441,21 @@ def test_ecu_file_connect_to_hardware_kline_init_failure_returns_false(dummy_ecu
     mocker.patch.object(options, "opt_si", None)
 
     assert ecu.connect_to_hardware() is False
+    assert ecu.connection_error == ""
+    mock_elm.kline_error = "no answer"
+    assert ecu.connect_to_hardware() is False
+    assert ecu.connection_error == "no answer"
+
+
+def test_kline_times_of_the_file():
+    ecu = EcuFile("")
+    assert ecu.kline_timing() == {}
+    ecu.header = {"tag": "Target", "children": [{"tag": "K", "attributes": {"BaudRate": "10400"}, "children": [
+        {"tag": "InterByte", "attributes": {"Delay": "10"}},
+        {"tag": "ReplyToRequest", "attributes": {"Delay": "300"}},
+        {"tag": "RequestToReply", "attributes": {"Timeout": "x"}},
+    ]}]}
+    assert ecu.kline_timing() == {"byteDelay": 10, "requestDelay": 300}
 
 
 @pytest.mark.parametrize(
@@ -466,14 +481,11 @@ def test_ecu_file_is_responding_can(mocker, responses, expected):
     assert mock_elm.cmd.call_count == len(responses)
 
 
-@pytest.mark.parametrize(
-    "protocol, simulation, doip",
-    [("KWP2000", False, False), ("CAN", True, False), ("CAN", False, True)],
-)
-def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation, doip):
+@pytest.mark.parametrize("protocol, simulation", [("KWP2000", False), ("CAN", True)])
+def test_ecu_file_is_responding_sends_nothing_when_not_needed(mocker, protocol, simulation):
     ecu = EcuFile(None)
     ecu.ecu_protocol = protocol
-    mock_elm = mocker.Mock(is_doip_device=doip)
+    mock_elm = mocker.Mock(is_doip_device=False)
     mocker.patch.object(options, "simulation_mode", simulation)
     mocker.patch.object(options, "elm", mock_elm)
 

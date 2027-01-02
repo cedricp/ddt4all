@@ -23,6 +23,8 @@ from ddt4all.core.j2534.j2534_device import (
     J2534Lib,
     scan_j2534_devices,
 )
+from ddt4all.core.usbdiag.usbdiag_device import PORT, UsbDiag3Lib
+from ddt4all.ui.theme import set_item_background
 
 try:
     from ddt4all.ui.main_window.icons_paths import ICON_J2534
@@ -72,11 +74,12 @@ class J2534ScanWorker(core.QThread):
 
 def j2534_checker(port, speed, adapter, logview, app):
     """Same signature as elm.elm_checker(), used by the dialog's check button.
-    `port` is the driver DLL path; speed/adapter are ignored."""
-    logview.append(_("Opening J2534 driver: ") + str(port))
+    `port` is the driver DLL path, or the USB-DIAG3; speed/adapter are ignored."""
+    if port != PORT:
+        logview.append(_("Opening J2534 driver: ") + str(port))
     app.processEvents()
     try:
-        lib = J2534Lib(port)
+        lib = UsbDiag3Lib() if port == PORT else J2534Lib(port)
         lib.open()
     except J2534Error as exc:
         options.last_error = str(exc)
@@ -110,11 +113,12 @@ class J2534TileMixin:
         self.j2534button = widgets.QPushButton()
         if ICON_J2534:
             self.j2534button.setIcon(gui.QIcon(ICON_J2534))
-            self.j2534button.setIconSize(core.QSize(60, 60))
+            self.j2534button.setIconSize(core.QSize(52, 52))
         else:
             self.j2534button.setText("J2534")
         self.j2534button.setFixedHeight(64)
         self.j2534button.setFixedWidth(64)
+        self.j2534button.setProperty("adapter", True)
         self.j2534button.setCheckable(True)
         self.j2534button.setToolTip(_("J2534 PassThru (OpenPort 2.0, GODIAG GD101, ...)"))
         self.j2534button.setVisible(sys.platform == "win32")  # J2534 drivers are Windows-only
@@ -196,7 +200,7 @@ class J2534TileMixin:
 
             item = widgets.QListWidgetItem(self.listview)
             item.setText(text)
-            item.setBackground(gui.QColor(*_STATUS_COLORS.get(entry.get("status"), (192, 192, 192))))
+            set_item_background(item, *_STATUS_COLORS.get(entry.get("status"), (192, 192, 192)))
             if entry.get("message"):
                 item.setToolTip(entry["message"])
             if entry.get("status") == "online":

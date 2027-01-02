@@ -96,7 +96,7 @@ def test_airbag_status_is_unknown_when_not_read(qapp, mocker, module_name, value
     dialog, ecu = open_dialog(mocker, module_name)
     ecu.requests.__getitem__.return_value.send_request.return_value = values
     dialog.check_virgin_status()
-    assert "orange" in dialog.status_check.text()
+    assert "orange" in dialog.status_check.source
 
 
 @pytest.mark.parametrize("current, before, color", [
@@ -115,14 +115,14 @@ def test_megane3_airbag_needs_both_states(qapp, mocker, current, before, color):
         requests[name].send_request.return_value = None if crash is None else {"crash détecté": crash}
     ecu.requests = requests
     dialog.check_virgin_status()
-    assert color in dialog.status_check.text()
+    assert color in dialog.status_check.source
 
 
 def test_clio3_unread_status_keeps_the_reset_disabled(qapp, mocker):
     dialog, ecu = open_dialog(mocker, "clio3_eps_reset")
     ecu.requests.__getitem__.return_value.send_request.return_value = None
     dialog.check_virgin_status()
-    assert "orange" in dialog.status_check.text()
+    assert "orange" in dialog.status_check.source
     assert not dialog.virginize_button.isEnabled()
 
 
@@ -145,7 +145,7 @@ def test_zoe_reset_all_fails_if_one_counter_fails(qapp, mocker):
     dialog, ecu = open_dialog(mocker, "zoe_waterpump_counter_reset")
     ecu.requests.__getitem__.return_value.send_request.side_effect = [None, {}, {}, {}]
     dialog.reset_ecu()
-    assert "red" in dialog.status_check.text()
+    assert "red" in dialog.status_check.source
 
 
 @pytest.mark.parametrize("reply, isk", [

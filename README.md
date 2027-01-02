@@ -31,7 +31,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 
 - **Diagnostics**: Read / Clear DTC, manual ECU requests, auto-scan ECUs, live parameter monitoring.
 - **Screens**: Custom ECU parameter screens designer, screen recorder, data editor.
-- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000, J2534 PassThru (CAN only).
+- **Networks**: CAN bus sniffing (with live non-blocking capture), DoIP, KWP2000, J2534 PassThru (CAN and KWP2000).
 - **Database**: XML + ZIP (auto `ecu.zip`), JSON internal conversion, graphics extraction.
 - **Automation**: Plugin system (vehicle-specific procedures) and extensible Python CLI.
 - **Internationalization**: gettext/polib catalogs in 15 languages, real-time switch, HTML-aware strings.
@@ -51,7 +51,8 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 | OBDLink EX | 500k / 1M / 2M | 115200 | 2 s | RTS/CTS | Professional | Tested and confirmed |
 | ELS27 | standard | 38400 | 4 s | None | Alternative | Good ELM327 equivalent |
 | ELS27 V5 | standard | 38400 | 4 s | None | Enhanced | CAN pins 12-13, PyRen / Renolink compatible |
-| DERLEK USB-DIAG2/3 | standard | 38400 | 4 s | None | Professional | Auto pin swap, STN/STPX support * |
+| DERLEK USB-DIAG2/3 (serial port) | standard | 38400 | 4 s | None | Professional | Auto pin swap, STN/STPX support * |
+| DERELEK USB-DIAG3 (USB `0DAA:109A`) | CAN 250k / 500k | N/A ** | 1 s | By DDT4All | Native USB | No serial port, CAN only, see [below](#derelek-usb-diag3-native-usb-can-only) * |
 | USB CAN | varies | 38400 | 5 s | None | Special | Automatic detection / fallback |
 | Tactrix OpenPort 2.0 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, 32-bit driver, tested |
 | GODIAG GD101 | CAN 250k / 500k | N/A ** | 1 s | By the device | J2534 PassThru | Windows only, must be in J2534 mode, tested |
@@ -59,8 +60,8 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 
 > \* DERLEK USB-DIAG2/3 status: not checked on real hardware yet.
 >
-> \*\* J2534 interfaces have no serial baud rate: the CAN speed comes from the ECU file
-> or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows-can-only).
+> \*\* J2534 interfaces and the native USB-DIAG3 have no serial baud rate: the CAN speed comes from the ECU file
+> or the "CAN line" selector. See [J2534 PassThru](#j2534-passthru-windows).
 
 ### Connection methods
 
@@ -73,7 +74,7 @@ OBDLink SX/EX, ELS27 and DERLEK adapters, as well as J2534 PassThru interfaces
 > Most adapters appear as a standard serial port. Dedicated USB-CAN / USB-ELM327
 > devices are handled natively with an automatic fallback.
 
-### J2534 PassThru (Windows, CAN only)
+### J2534 PassThru (Windows)
 
 DDT4All can use any interface that provides a **SAE J2534-1 v04.04** ("PassThru")
 driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101**
@@ -97,13 +98,13 @@ driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101
 
 **Limitations**
 
-- **CAN (ISO15765) only**, 11-bit and 29-bit IDs. K-line ECUs (KWP2000 / ISO8) are
-  not supported.
+- **CAN (ISO15765)**, 11-bit and 29-bit IDs, and **KWP2000 on the K-line** (ISO14230, fast
+  or 5 baud init) when the driver of the interface supports it. The ISO8 ECUs are not supported.
 - 500 kbps is used unless the ECU file or the "CAN line" selector asks for 250 kbps;
   there is no automatic speed detection.
 - CAN line 2 is not supported: the "CAN Line 2" entries still use CAN line 1.
 - Raw ELM commands (`AT...`, `ST...`, and `_xxx` lines in DDT2000 macros) are ignored.
-- **Not tested on hardware yet**: writing to ECUs (expert mode, macros), the CAN
+- **Not tested on hardware yet**: the K-line, writing to ECUs (expert mode, macros), the CAN
   sniffer and automatic reconnection.
 
 **Advanced settings** (environment variables, read at start-up)
@@ -114,20 +115,42 @@ driver. Tested on real hardware with **Tactrix OpenPort 2.0** and **GODIAG GD101
 | `DDT4ALL_J2534_SAMPLE_POINT` | driver default | CAN sample point, in percent (ignored if the driver refuses it) |
 | `DDT4ALL_J2534_SJW` | driver default | Synchronization jump width, in percent (ignored if the driver refuses it) |
 
-### DoIP diagnostics (Experimental not work `//fixme`)
+### DERELEK USB-DIAG3 (native USB, CAN only)
 
-DDT4All includes a native Python ISO 13400 DoIP driver. Select **DoIP** in the
-connection dialog to discover a vehicle, open TCP diagnostics, and activate
-routing. Enable **DoIP Scan** in the options to scan the logical addresses in
-the selected DDT project. Discovery reports the DoIP entity/gateway address;
-individual ECU logical addresses come from the project data.
+The genuine box (USB id `0DAA:109A`) has no serial port. When it is plugged in, the list of
+ports shows `USB-DIAG3`.
+
+- **Driver (Windows):** WinUSB, the one of DDT2000 or installed with [Zadig](https://zadig.akeo.ie/).
+  Not `libusbK`. On Linux and macOS, `libusb` is used.
+- **Firmware:** the box needs the one of DDT2000, which is not part of DDT4All. `DevDiagFirmware.xml`
+  is found in the DDT2000 folder of *Program Files*, or can be copied to the DDT4All folder. It is
+  loaded at each connection, and nothing is written permanently to the box.
+- K-line (KWP2000 / ISO8) ECUs are not supported, and the CAN sniffer needs an address.
+- The older USB-DIAG and USB-DIAG2 native boxes are not supported.
+- **Not tested on a real box yet**, only with an emulator: reports are welcome.
+
+### DoIP diagnostics (Ethernet, experimental)
+
+DDT4All speaks ISO 13400-2 (DoIP) itself, through the Ethernet port of the computer and a DoIP
+cable on the diagnostic socket of the vehicle. No VCI is needed.
+
+- **Connection:** enable **DoIP Scan** in the connection window, then select **DoIP** and the
+  vehicle. The vehicles that answer on the network are in the list with their VIN; the address of
+  another one can be typed. Vehicles usually take a link-local address (`169.254.x.x`): leave the
+  Ethernet port of the computer on automatic addressing.
+- **Routing activation:** same order as DDT2000, central security (`0xE0`) then the default type
+  (`0x00`). The logical address of the tester is `0E80`, it can be changed.
+- **ECUs:** the ones on Ethernet are reached at their logical address, and the ones on CAN through
+  the gateway, at the address (`10xx`) of the DDT2000 vehicle files. **Select the vehicle first.**
+  K-line ECUs cannot be reached.
+- Vehicles that require TLS or an authentication are not supported: the code of their refusal is
+  shown.
+- **Not tested on a real vehicle yet**, only with an emulator: reports are welcome.
 
 ECU matching uses identifiers returned by the ECU (UDS DIDs, with the legacy
 `0x2180` identification request as a fallback) and the existing DDT database.
-DoIP is distinct from [J2534](#j2534-passthru-windows-can-only) and does not
-provide Bosch MTS J2534 support. Real
-VCI and vehicle validation is still required; the automated tests use mocked
-network peers.
+DoIP is distinct from [J2534](#j2534-passthru-windows) and does not
+provide Bosch MTS J2534 support.
 
 ---
 
@@ -165,7 +188,7 @@ and no `#, fuzzy` remains), keep valid gettext syntax and preserve the original
 
 - **Python** `>=3.8` (3.10 or newer recommended)
 - **PyQt5** `>=5.15, <5.16` — GUI framework
-- **PyQtWebEngine** `>=5.15, <5.16` — optional, full HTML documentation view
+- **PyQtWebEngine** `>=5.15, <5.16` — optional, the documentation tab does not need it any more
 - **pyserial** `==3.5` — serial port communication
 - **pyusb** `==1.2.1` — USB access
 - **crcmod** `==1.7` — checksums
@@ -303,6 +326,7 @@ a common interface (`request()`, `set_can_addr()`, `start_session_can()`, ...):
 |---------|---------------|-----------|
 | ELM327, VLinker, VGate, OBDLink, ELS27, DERLEK | `ELM` (`core/elm/elm.py`) | Serial / Bluetooth / WiFi, AT / ST commands |
 | J2534 PassThru | `J2534Device` (`core/j2534/j2534_device.py`), subclass of `ELM` | Vendor DLL through `ctypes`, ISO15765 |
+| DERELEK USB-DIAG3 (native USB) | `UsbDiag3Device` (`core/usbdiag/usbdiag_device.py`), subclass of `J2534Device` | WinUSB / libusb, ISO-TP done by DDT4All |
 | DoIP | `DoIPDevice` (`core/doip/doip_devices.py`) | TCP/IP, ISO 13400 |
 
 - `core/elm/` — ELM327 / adapter communication (`elm.py`, `device_manager.py`,
@@ -329,11 +353,14 @@ a common interface (`request()`, `set_can_addr()`, `start_session_can()`, ...):
 ### Data & resources
 
 - `generated/` — compiled resources and `.mo` translation catalogs
-- `resources/projects.json` — vehicle projects and ECU addressing
+- `resources/projects.json` — vehicle projects and ECU addressing. It has the version of the ECU
+  database it goes with, and the log tells when another one is used. To create it again from the
+  DDT2000 files: `python -m ddt4all parameters --dumpprojects` (add `--zipconvert` to create
+  `ecu.zip` with the same version)
 - `resources/icons/`, `resources/styles/` (repository root) — icons and Qt style sheets
 - `scripts/resources.qrc` (repository root) — Qt resource descriptor, generated by
   `scripts/gen_qrc.py`
-- `vehicles/` (repository root) — vehicle-specific files
+- `vehicles/` (repository root) — ECU lists saved by the user (`*.ecu`), created with the first one
 - `json/` (repository root) — JSON database folder
 - `logs/` (repository root) — runtime logs (see also the platform user-log directory)
 
@@ -391,8 +418,7 @@ Prebuilt installers are published on the [Releases page](https://github.com/cedr
 
 ### Installation
 
-- **PyQtWebEngine missing** — DDT4All still works; only the full web-based
-  documentation view is limited (graceful fallback).
+- **PyQtWebEngine missing** — DDT4All works without it, the documentation tab included.
 - **Windows serial fails** — reinstall `pywin32` and run
   `python -m pywin32_postinstall -install`, ideally with admin rights.
 

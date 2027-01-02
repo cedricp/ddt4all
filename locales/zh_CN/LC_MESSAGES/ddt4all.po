@@ -34,27 +34,8 @@ msgstr "车辆 VIN=%(vin)s 逻辑地址=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "DoIP 连接失败：%s"
 
-msgid "Not connected to DoIP device"
-msgstr "未连接到 DoIP 设备"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "未选择 DoIP ECU 逻辑地址"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "无效的十六进制请求格式：%s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "DoIP 不支持 ELM AT 命令"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "DoIP 不支持 K-line 初始化"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "DoIP 不支持 K-line 寻址"
-
-msgid "Warning, cannot get signed value for"
-msgstr "警告，无法获取有符号值："
 
 msgid "Division by zero, please check data item: "
 msgstr "除以零错误，请检查数据项： "
@@ -146,10 +127,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "正在初始化与 %(ip)s:%(port)s 的 DoIP 连接"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "DoIP 连接已建立：%(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "发现 DoIP 车辆：VIN=%(vin)s 地址=%(addr)04X"
 
@@ -167,38 +144,6 @@ msgstr "正在扫描 DoIP 地址 %(addr)s ECU：%(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "模拟模式：DoIP 地址 %s 未被查询"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "跳过无效的 DoIP 地址 %(addr)s：%(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "DoIP 扫描在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 启动 DoIP UDS 会话：%(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "DoIP UDS 识别在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 关闭 DoIP 诊断会话：%(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 启动 DoIP 旧版会话：%(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "DoIP 旧版识别在 %(addr)s 失败：%(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "无法在 %(addr)s 关闭 DoIP 旧版会话：%(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -366,9 +311,6 @@ msgstr "正在使用最佳设置用于"
 msgid "Using settings for"
 msgstr "正在使用设置用于"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 不支持 DoIP，正在回退至串口模式"
-
 msgid "Serial port opened"
 msgstr "串口已打开"
 
@@ -394,14 +336,6 @@ msgstr "串口连接已建立：%(port)s @ %(baud)s 波特率"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "蓝牙连接失败：%s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "DoIP 连接失败：%(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "DoIP 初始化失败：%s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -475,9 +409,6 @@ msgstr "串口写入错误：%s"
 msgid "*       Write error: %s"
 msgstr "*       写入错误：%s"
 
-msgid "TIMEOUT"
-msgstr "超时"
-
 msgid "Checking port speed:"
 msgstr "正在检查端口速度："
 
@@ -504,8 +435,17 @@ msgstr "J2534 通道：%(baud)d bps，29 位=%(ext)s，填充=%(pad)s %(timing)s
 msgid "J2534 channel setup failed: "
 msgstr "J2534 通道设置失败： "
 
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
-msgstr "J2534 模块暂不支持 K 线（KWP2000 / ISO8）ECU"
+msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
+msgstr "此适配器无法在 K-line 上发送超过 8 个字节：请使用 OBDLink（STN）或 J2534 适配器"
+
+msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
+msgstr "J2534 适配器只能访问 K-line 上的 KWP2000 ECU，不能访问 ISO8 ECU"
+
+msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
+msgstr "ECU 在 K-line（插座第 7 针）上没有响应：请检查点火开关是否已打开"
+
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "车辆尚未准备好诊断：请打开点火开关"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "J2534 嗅探器设置失败： "
@@ -1082,9 +1022,6 @@ msgstr "宏文件夹："
 msgid "Log ELM traffic to file"
 msgstr "将 ELM 通信记录到文件"
 
-msgid "Log file name:"
-msgstr "日志文件名："
-
 msgid ".cmd files (by ECU)"
 msgstr ".cmd 文件（按 ECU 分类）"
 
@@ -1643,7 +1580,7 @@ msgid "Engineering"
 msgstr "工程"
 
 msgid "Supplier"
-msgstr "供应商级"
+msgstr "供应商"
 
 msgid "Reload requests"
 msgstr "重新加载请求"
@@ -1756,6 +1693,20 @@ msgstr "未找到 J2534 驱动程序。请安装您的接口的驱动程序。"
 msgid "%d loaded ECUs in database."
 msgstr "数据库已加载 %d 个 ECU。"
 
+#, python-format
+msgid "Database version: %s"
+msgstr "数据库版本：%s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "ECU 数据库的新版本（当前：%s）："
+
+msgid "No version given, the database was not created"
+msgstr "未指定版本，未创建数据库"
+
+msgid "unknown"
+msgstr "未知"
+
 msgid "No ECU database is installed"
 msgstr "未安装 ECU 数据库"
 
@@ -1775,21 +1726,82 @@ msgstr ""
 "\n"
 "安装或更新数据库后，请重启 DDT4ALL。"
 
+msgid "Getting started"
+msgstr "入门"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "在连接窗口中，用“%s”选择 ECU 数据库：ecu.zip 文件或 DDT2000 文件夹。"
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "点击您的适配器图片，然后在列表中选择它。"
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "“%(test)s”检查适配器，“%(connect)s”打开程序。“%(edit)s”可在没有车辆时查看屏幕。"
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "在 ECU 列表上方选择您的车辆，然后点击“%s”查找其 ECU，或双击列表中的 ECU。"
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "在 ECU 窗口中点击该 ECU，再点击它的一个屏幕：数值显示在“%s”选项卡中。"
+
+msgid "Connections"
+msgstr "连接"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "选择适配器的串口。蓝牙适配器必须先与计算机配对。"
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "将计算机连接到适配器的网络，然后输入其地址和端口，例如 192.168.0.10:35000。"
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "仅限 Windows：安装接口的驱动程序。32 位驱动程序需要 32 位版本的 Python。"
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "仅支持 CAN。在 Windows 上需要 WinUSB 驱动程序，以及 DDT2000 的 DevDiagFirmware.xml 文件。"
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "将车辆连接到计算机的以太网端口，启用 DoIP 扫描，然后在列表中选择车辆。"
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "在日志中同时显示自动刷新的请求。"
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "允许写入 ECU，并选择诊断会话。"
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "连续读取屏幕的数值并记录。"
+
+msgid "Reads the values of the screen once."
+msgstr "读取一次屏幕的数值。"
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "读取 ECU 的故障，随后可以清除。"
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "发送以十六进制输入的请求。"
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "发送 ECU 文件中的请求，并附上您输入的数值。"
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "当 ECU 的长响应不完整时可以尝试。"
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "日志位于文件夹 %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "仅在您清楚自己在做什么时才启用专家模式：错误的数值可能损坏车辆。"
+
+msgid "More help"
+msgstr "更多帮助"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All 使用文档"
-
-msgid "WebEngine not available."
-msgstr "WebEngine 组件不可用。"
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr "若需体验完整的网页级文档浏览功能，请安装 PyQtWebEngine："
-
-msgid "Visit the online documentation at:"
-msgstr "访问在线文档："
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr "此基础视图仍将在可用时显示 ECU 文档。"
 
 msgid "Refresh rate (ms):"
 msgstr "刷新率 (毫秒):"
@@ -1866,6 +1878,9 @@ msgstr "放大"
 msgid "Zoom Out"
 msgstr "缩小"
 
+msgid "Fit to window"
+msgstr "适应窗口"
+
 msgid "UI Edit"
 msgstr "界面编辑"
 
@@ -1920,6 +1935,250 @@ msgstr "按车型名称"
 msgid "Theme"
 msgstr "主题"
 
+msgid "ECU database"
+msgstr "ECU 数据库"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP 文件 (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 文件夹 (XML 文件)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"此处没有 ECU 数据库:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "请重新启动 DDT4ALL 以使用此数据库。"
+
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "XML 数据库为只读。要编辑此 ECU，请将其保存为 JSON 文件（文件菜单）。"
+
+msgid "ECU name"
+msgstr "ECU 名称"
+
+msgid "Protocol"
+msgstr "协议"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "Key"
+msgstr "键"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Numeric decimal"
+msgstr "十进制数"
+
+msgid "List"
+msgstr "列表"
+
+msgid "String"
+msgstr "字符串"
+
+msgid "Hexadecimal"
+msgstr "十六进制"
+
+msgid "Not found"
+msgstr "未找到"
+
+msgid "Scan vehicle"
+msgstr "扫描车辆"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Abort"
+msgstr "中止"
+
+msgid "There was an error clearing DTC"
+msgstr "清除 DTC 时出错"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU 返回错误（请查看日志）"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "无法写入文件夹 %s"
+
+msgid "ECU List Order"
+msgstr "ECU列表排序"
+
+msgid "By Short Name"
+msgstr "按简称"
+
+msgid "By Full Name"
+msgstr "按全称"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH 未就绪</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "正在读取 %s"
+
+msgid "None"
+msgstr "无"
+
+msgid "After sales (default)"
+msgstr "售后（默认）"
+
+msgid "Open File"
+msgstr "打开文件"
+
+msgid "XML files"
+msgstr "XML 文件"
+
+msgid "Collaborator"
+msgstr "协作者"
+
+msgid "insufficient data"
+msgstr "数据不足"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "筛选项目时出错：%s"
+
+msgid "Error: "
+msgstr "错误： "
+
+msgid "Malformed ecu.zip file."
+msgstr "ecu.zip 文件格式错误。"
+
+msgid "Unknown Device"
+msgstr "未知设备"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "检测串口时出错：%s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "正在尝试重新连接 %s"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "重新连接失败：%s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "连接 %(port)s 失败：%(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "正在使用已保存的设置尝试 %(port)s 上的 %(adapter)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "正在使用最佳设置尝试 %(port)s 上的 %(adapter)s"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s 不再响应"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "%(device)s 切换速度失败：%(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32 位驱动程序：请用 32 位 Python 运行 DDT4All"
+
+msgid "DLL not found: "
+msgstr "未找到 DLL： "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 仅在 Windows 上可用"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "无法加载 %(file)s（需要 32 位 Python？）：%(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "未连接到 DoIP 设备"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP 连接已被对方关闭"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "The language will change at the end of the scan."
+msgstr "语言将在扫描结束后更改。"
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "未找到 USB-DIAG3：是否已插入？"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3 需要 WinUSB 驱动程序：请使用 Zadig 安装"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "无法打开 USB-DIAG3，是否正被其他程序使用？"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "USB-DIAG3 需要 DDT2000 的文件 %(file)s。请将其复制到：%(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "以下文件中没有适用于 USB-DIAG3 的有效固件：%s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "USB-DIAG3 一次只能接收一个 CAN 地址：请选择要监视的地址"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "USB-DIAG3 暂不支持 K 线（KWP2000 / ISO8）ECU"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "发送到 ECU %(address)04X 的 DoIP 消息被拒绝，代码 %(code)s"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "DoIP 路由激活被拒绝，代码 %s"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "DoIP 测试仪逻辑地址（0E00 至 0FFF）： "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "无法通过 DoIP 访问 K-line（KWP2000 / ISO8）ECU"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "所选车辆没有此 ECU 的 DoIP 地址"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "车辆未确认 DoIP 消息"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "车辆未响应 DoIP 路由激活"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "此 ECU 位于车辆的以太网接口：请选择 DoIP 适配器"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "这些车辆的 ECU 数据库版本："
+
+msgid "No version given, projects.json was not created"
+msgstr "未指定版本，未创建 projects.json"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "车辆（projects.json）版本为 %(vehicles)s，ECU 数据库版本为 %(database)s"
+
+msgid "System Theme"
+msgstr "系统主题"
+
 msgid "Dark Theme"
 msgstr "暗黑主题"
 
@@ -1964,6 +2223,12 @@ msgstr "关于 DDT4ALL"
 
 msgid " version:"
 msgstr " 版本："
+
+msgid "Contributors"
+msgstr "贡献者"
+
+msgid "Translators"
+msgstr "翻译者"
 
 msgid "Created by:"
 msgstr "开发者："
@@ -2074,10 +2339,6 @@ msgstr "已记录 "
 msgid " entries"
 msgstr " 条记录"
 
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "无效的 DoIP ECU 地址：%s"
-
 msgid "No"
 msgstr "否"
 
@@ -2134,9 +2395,6 @@ msgstr "我了解使用不当可能会损坏我的车辆。"
 
 msgid "Enable CAN2"
 msgstr "启用 CAN2 总线"
-
-msgid "Dark style"
-msgstr "暗黑风格"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi Socket 超时时间"
@@ -2296,21 +2554,6 @@ msgstr "  配置已保存，设备列表已重新加载"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "强制 DoIP 更新出错：%s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "延迟 DoIP 更新出错：%s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP 设备已更新：%(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP 设备已从列表中移除（扫描已禁用）"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "定向 DoIP 更新出错：%s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "已选择 DoIP (基于 IP 的诊断)"

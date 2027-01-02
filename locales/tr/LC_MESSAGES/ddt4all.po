@@ -37,27 +37,8 @@ msgstr "Araç VIN=%(vin)s mantıksal adres=0x%(address)04X EID=%(eid)s"
 msgid "DoIP connection failed: %s"
 msgstr "DoIP bağlantısı başarısız: %s"
 
-msgid "Not connected to DoIP device"
-msgstr "DoIP cihazına bağlı değil"
-
 msgid "No DoIP ECU logical address is selected"
 msgstr "DoIP ECU mantıksal adresi seçilmedi"
-
-#, python-format
-msgid "Invalid hex request format: %s"
-msgstr "Geçersiz hex istek formatı: %s"
-
-msgid "ELM AT commands are not supported over DoIP"
-msgstr "ELM AT komutları DoIP üzerinden desteklenmiyor"
-
-msgid "K-line initialization is not supported over DoIP"
-msgstr "K-line başlatma DoIP üzerinden desteklenmiyor"
-
-msgid "K-line addressing is not supported over DoIP"
-msgstr "K-line adresleme DoIP üzerinden desteklenmiyor"
-
-msgid "Warning, cannot get signed value for"
-msgstr "Uyarı, işaretli değer alınamıyor:"
 
 msgid "Division by zero, please check data item: "
 msgstr "Sıfıra bölme, lütfen veri öğesini kontrol edin: "
@@ -151,10 +132,6 @@ msgid "Initializing DoIP connection to %(ip)s:%(port)s"
 msgstr "%(ip)s:%(port)s adresine DoIP bağlantısı başlatılıyor"
 
 #, python-format
-msgid "DoIP connection established: %(ip)s:%(port)s"
-msgstr "DoIP bağlantısı kuruldu: %(ip)s:%(port)s"
-
-#, python-format
 msgid "DoIP vehicle discovered: VIN=%(vin)s address=%(addr)04X"
 msgstr "DoIP aracı algılandı: VIN=%(vin)s adres=%(addr)04X"
 
@@ -172,38 +149,6 @@ msgstr "DoIP adresi %(addr)s ECU taranıyor: %(name)s"
 #, python-format
 msgid "Simulation mode: DoIP address %s was not queried"
 msgstr "Simülasyon modu: DoIP adresi %s sorgulanmadı"
-
-#, python-format
-msgid "Skipping invalid DoIP address %(addr)s: %(error)s"
-msgstr "Geçersiz DoIP adresi %(addr)s atlanıyor: %(error)s"
-
-#, python-format
-msgid "DoIP scan failed at %(addr)s: %(error)s"
-msgstr "DoIP taraması %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP UDS session at %(addr)s: %(error)s"
-msgstr "DoIP UDS oturumu %(addr)s konumunda başlatılamadı: %(error)s"
-
-#, python-format
-msgid "DoIP UDS identification failed at %(addr)s: %(error)s"
-msgstr "DoIP UDS tanımlaması %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP diagnostic session at %(addr)s: %(error)s"
-msgstr "DoIP tanılama oturumu %(addr)s konumunda kapatılamadı: %(error)s"
-
-#, python-format
-msgid "Could not start DoIP legacy session at %(addr)s: %(error)s"
-msgstr "DoIP eski oturum %(addr)s konumunda başlatılamadı: %(error)s"
-
-#, python-format
-msgid "DoIP legacy identification failed at %(addr)s: %(error)s"
-msgstr "DoIP eski tanımlama %(addr)s konumunda başarısız: %(error)s"
-
-#, python-format
-msgid "Could not close DoIP legacy session at %(addr)s: %(error)s"
-msgstr "DoIP eski oturum %(addr)s konumunda kapatılamadı: %(error)s"
 
 #, python-format
 msgid "Device detection error: %s"
@@ -375,9 +320,6 @@ msgstr "Optimal ayarlar kullanılıyor:"
 msgid "Using settings for"
 msgstr "Ayarlar kullanılıyor:"
 
-msgid "ELM327 doesn't support DoIP, falling back to serial mode"
-msgstr "ELM327 DoIP desteklemiyor, seri moda geçiliyor"
-
 msgid "Serial port opened"
 msgstr "Seri port açıldı"
 
@@ -403,14 +345,6 @@ msgstr "Seri bağlantı kuruldu: %(port)s @ %(baud)s baud"
 #, python-format
 msgid "Bluetooth connection failed: %s"
 msgstr "Bluetooth bağlantısı başarısız: %s"
-
-#, python-format
-msgid "DoIP connection failed: %(ip)s:%(port)s"
-msgstr "DoIP bağlantısı başarısız: %(ip)s:%(port)s"
-
-#, python-format
-msgid "DoIP initialization failed: %s"
-msgstr "DoIP başlatma başarısız: %s"
 
 #, python-format
 msgid "Port closed: %s"
@@ -486,9 +420,6 @@ msgstr "Seri yazma hatası: %s"
 msgid "*       Write error: %s"
 msgstr "*       Yazma hatası: %s"
 
-msgid "TIMEOUT"
-msgstr "ZAMAN AŞIMI"
-
 msgid "Checking port speed:"
 msgstr "Port hızı kontrol ediliyor:"
 
@@ -515,10 +446,17 @@ msgstr "J2534 kanalı: %(baud)d bps, 29 bit=%(ext)s, dolgu=%(pad)s %(timing)s"
 msgid "J2534 channel setup failed: "
 msgstr "J2534 kanalı kurulumu başarısız: "
 
-msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet"
-msgstr ""
-"K hattı (KWP2000 / ISO8) ECU'ları J2534 modülü tarafından henüz "
-"desteklenmiyor"
+msgid "This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter"
+msgstr "Bu adaptör K-line üzerinden 8 bayttan fazlasını gönderemez: bir OBDLink (STN) veya J2534 adaptörü kullanın"
+
+msgid "The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones"
+msgstr "J2534 adaptörleri K-line üzerinde yalnızca KWP2000 ECU'larına erişir, ISO8 olanlara erişemez"
+
+msgid "The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on"
+msgstr "ECU K-line üzerinden (soketin 7. pini) yanıt vermiyor: kontağın açık olduğunu kontrol edin"
+
+msgid "The vehicle is not ready for the diagnostic: switch the ignition on"
+msgstr "Araç teşhis için hazır değil: kontağı açın"
 
 msgid "J2534 sniffer setup failed: "
 msgstr "J2534 sniffer kurulumu başarısız: "
@@ -1107,9 +1045,6 @@ msgstr "Makro klasörü:"
 
 msgid "Log ELM traffic to file"
 msgstr "ELM trafiğini dosyaya kaydet"
-
-msgid "Log file name:"
-msgstr "Günlük dosyası adı:"
 
 msgid ".cmd files (by ECU)"
 msgstr ".cmd dosyaları (ECU'ya göre)"
@@ -1788,6 +1723,20 @@ msgstr "J2534 sürücüsü bulunamadı. Arayüzünüzün sürücüsünü yükley
 msgid "%d loaded ECUs in database."
 msgstr "Veritabanına %d adet ECU yüklendi."
 
+#, python-format
+msgid "Database version: %s"
+msgstr "Veritabanı sürümü: %s"
+
+#, python-format
+msgid "New version of the ECU database (current one: %s):"
+msgstr "ECU veritabanının yeni sürümü (mevcut: %s):"
+
+msgid "No version given, the database was not created"
+msgstr "Sürüm belirtilmedi, veritabanı oluşturulmadı"
+
+msgid "unknown"
+msgstr "bilinmiyor"
+
 msgid "No ECU database is installed"
 msgstr "ECU veritabanı yüklü değil"
 
@@ -1808,22 +1757,82 @@ msgstr ""
 "Veritabanını yükledikten veya güncelledikten sonra DDT4ALL'u yeniden "
 "başlatın."
 
+msgid "Getting started"
+msgstr "İlk adımlar"
+
+#, python-format
+msgid "In the connection window, choose the ECU database with \"%s\": the file ecu.zip or the DDT2000 folder."
+msgstr "Bağlantı penceresinde \"%s\" ile ECU veritabanını seçin: ecu.zip dosyası veya DDT2000 klasörü."
+
+msgid "Click the picture of your adapter, then select it in the list."
+msgstr "Adaptörünüzün resmine tıklayın, ardından listeden seçin."
+
+#, python-format
+msgid "\"%(test)s\" checks the adapter, and \"%(connect)s\" opens the program. \"%(edit)s\" shows the screens without a vehicle."
+msgstr "\"%(test)s\" adaptörü denetler, \"%(connect)s\" programı açar. \"%(edit)s\" ekranları araç olmadan gösterir."
+
+#, python-format
+msgid "Select your vehicle above the ECU list, then click \"%s\" to find its ECUs, or double click an ECU of the list."
+msgstr "ECU listesinin üstünden aracınızı seçin, ardından ECU'larını bulmak için \"%s\" düğmesine tıklayın veya listedeki bir ECU'ya çift tıklayın."
+
+#, python-format
+msgid "Click the ECU in its window, then one of its screens: the values are in the tab \"%s\"."
+msgstr "Kendi penceresinde ECU'ya, ardından ekranlarından birine tıklayın: değerler \"%s\" sekmesindedir."
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Select the serial port of the adapter. A Bluetooth adapter must first be paired with the computer."
+msgstr "Adaptörün seri portunu seçin. Bluetooth adaptörü önce bilgisayarla eşleştirilmelidir."
+
+msgid "Connect the computer to the network of the adapter, then type its address and port, for example 192.168.0.10:35000."
+msgstr "Bilgisayarı adaptörün ağına bağlayın, ardından adresini ve portunu yazın, örneğin 192.168.0.10:35000."
+
+msgid "Windows only: install the driver of the interface. A 32-bit driver needs the 32-bit version of Python."
+msgstr "Yalnızca Windows: arayüzün sürücüsünü kurun. 32 bit sürücü, Python'un 32 bit sürümünü gerektirir."
+
+msgid "CAN only. It needs the WinUSB driver on Windows, and the file DevDiagFirmware.xml of DDT2000."
+msgstr "Yalnızca CAN. Windows'ta WinUSB sürücüsü ve DDT2000'in DevDiagFirmware.xml dosyası gerekir."
+
+msgid "Connect the vehicle to the Ethernet port of the computer, enable the DoIP scan, then select the vehicle in the list."
+msgstr "Aracı bilgisayarın Ethernet portuna bağlayın, DoIP taramasını etkinleştirin, ardından listeden aracı seçin."
+
+msgid "Also shows the requests of the automatic refresh in the log."
+msgstr "Otomatik yenilemenin isteklerini de günlükte gösterir."
+
+msgid "Allows writing to the ECU, and choosing the diagnostic session."
+msgstr "ECU'ya yazmaya ve tanılama oturumunu seçmeye izin verir."
+
+msgid "Reads the values of the screen continuously, and records them."
+msgstr "Ekrandaki değerleri sürekli okur ve kaydeder."
+
+msgid "Reads the values of the screen once."
+msgstr "Ekrandaki değerleri bir kez okur."
+
+msgid "Reads the faults of the ECU, which can then be cleared."
+msgstr "ECU'nun arızalarını okur; bunlar daha sonra silinebilir."
+
+msgid "Sends a request typed in hexadecimal."
+msgstr "Onaltılık olarak yazılan bir istek gönderir."
+
+msgid "Sends a request of the ECU file, with the values you type."
+msgstr "ECU dosyasındaki bir isteği, yazdığınız değerlerle gönderir."
+
+msgid "To try when the long replies of the ECU are incomplete."
+msgstr "ECU'nun uzun yanıtları eksik olduğunda deneyin."
+
+#, python-format
+msgid "The logs are in the folder %s"
+msgstr "Günlükler şu klasördedir: %s"
+
+msgid "Only enable the expert mode if you know what you are doing: wrong values can damage the vehicle."
+msgstr "Uzman modunu yalnızca ne yaptığınızı biliyorsanız etkinleştirin: yanlış değerler araca zarar verebilir."
+
+msgid "More help"
+msgstr "Daha fazla yardım"
+
 msgid "DDT4All Documentation"
 msgstr "DDT4All Belgeleri"
-
-msgid "WebEngine not available."
-msgstr "WebEngine kullanılamıyor."
-
-msgid ""
-"For full documentation with web browsing capability, install PyQtWebEngine:"
-msgstr "Web'de gezinme özellikli tam belgeler için PyQtWebEngine kurun:"
-
-msgid "Visit the online documentation at:"
-msgstr "Çevrimiçi belgeleri şu adreste ziyaret edin:"
-
-msgid "This basic view will still show ECU documentation when available."
-msgstr ""
-"Bu temel görünüm, mevcut olduğunda ECU belgelerini göstermeye devam edecek."
 
 msgid "Refresh rate (ms):"
 msgstr "Yenileme hızı (ms):"
@@ -1900,6 +1909,9 @@ msgstr "Yakınlaştır"
 msgid "Zoom Out"
 msgstr "Uzaklaştır"
 
+msgid "Fit to window"
+msgstr "Pencereye sığdır"
+
 msgid "UI Edit"
 msgstr "UI Düzenle"
 
@@ -1954,6 +1966,250 @@ msgstr "Araç Adına Göre"
 msgid "Theme"
 msgstr "Tema"
 
+msgid "ECU database"
+msgstr "ECU veritabanı"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "ZIP file (ecu.zip)"
+msgstr "ZIP dosyası (ecu.zip)"
+
+msgid "DDT2000 folder (XML files)"
+msgstr "DDT2000 klasörü (XML dosyaları)"
+
+#, python-format
+msgid ""
+"No ECU database in:\n"
+"%s"
+msgstr ""
+"Burada ECU veritabanı yok:\n"
+"%s"
+
+msgid "Restart DDT4ALL to use this database."
+msgstr "Bu veritabanını kullanmak için DDT4ALL'ı yeniden başlatın."
+
+msgid "The XML database is read only. To edit this ECU, save it as a JSON file (File menu)."
+msgstr "XML veritabanı salt okunurdur. Bu ECU'yu düzenlemek için JSON dosyası olarak kaydedin (Dosya menüsü)."
+
+msgid "ECU name"
+msgstr "ECU adı"
+
+msgid "Protocol"
+msgstr "Protokol"
+
+msgid "Projects"
+msgstr "Projeler"
+
+msgid "Key"
+msgstr "Anahtar"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "Numeric decimal"
+msgstr "Ondalık sayı"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "String"
+msgstr "Metin"
+
+msgid "Hexadecimal"
+msgstr "Onaltılık"
+
+msgid "Not found"
+msgstr "Bulunamadı"
+
+msgid "Scan vehicle"
+msgstr "Aracı tara"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Abort"
+msgstr "Durdur"
+
+msgid "There was an error clearing DTC"
+msgstr "DTC silinirken bir hata oluştu"
+
+msgid "ECU returned error (check logview)"
+msgstr "ECU hata döndürdü (günlüğe bakın)"
+
+#, python-format
+msgid "Cannot write to directory %s"
+msgstr "%s klasörüne yazılamıyor"
+
+msgid "ECU List Order"
+msgstr "ECU Listesi Sırası"
+
+msgid "By Short Name"
+msgstr "Kısa Ada Göre"
+
+msgid "By Full Name"
+msgstr "Tam Ada Göre"
+
+msgid "<font color='red'>UCH NOT READY</font>"
+msgstr "<font color='red'>UCH HAZIR DEĞİL</font>"
+
+#, python-format
+msgid "Reading %s"
+msgstr "%s okunuyor"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "After sales (default)"
+msgstr "Satış sonrası (varsayılan)"
+
+msgid "Open File"
+msgstr "Dosya aç"
+
+msgid "XML files"
+msgstr "XML dosyaları"
+
+msgid "Collaborator"
+msgstr "Proje ortağı"
+
+msgid "insufficient data"
+msgstr "yetersiz veri"
+
+#, python-format
+msgid "Error filtering project: %s"
+msgstr "Proje filtrelenirken hata: %s"
+
+msgid "Error: "
+msgstr "Hata: "
+
+msgid "Malformed ecu.zip file."
+msgstr "ecu.zip dosyası bozuk."
+
+msgid "Unknown Device"
+msgstr "Bilinmeyen cihaz"
+
+#, python-format
+msgid "Error detecting serial ports: %s"
+msgstr "Seri portlar algılanırken hata: %s"
+
+#, python-format
+msgid "Attempting reconnection to %s"
+msgstr "%s için yeniden bağlanılıyor"
+
+#, python-format
+msgid "Reconnection failed: %s"
+msgstr "Yeniden bağlantı başarısız: %s"
+
+#, python-format
+msgid "Connection to %(port)s failed: %(error)s"
+msgstr "%(port)s bağlantısı başarısız: %(error)s"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with saved settings"
+msgstr "%(adapter)s, %(port)s üzerinde kayıtlı ayarlarla deneniyor"
+
+#, python-format
+msgid "Trying %(adapter)s at %(port)s with optimal settings"
+msgstr "%(adapter)s, %(port)s üzerinde en uygun ayarlarla deneniyor"
+
+#, python-format
+msgid "%s does not answer anymore"
+msgstr "%s artık yanıt vermiyor"
+
+#, python-format
+msgid "%(device)s speed switch failed: %(answer)s"
+msgstr "%(device)s hız değişimi başarısız: %(answer)s"
+
+msgid "32-bit driver: run DDT4All with 32-bit Python"
+msgstr "32 bit sürücü: DDT4All'ı 32 bit Python ile çalıştırın"
+
+msgid "DLL not found: "
+msgstr "DLL bulunamadı: "
+
+msgid "J2534 is only available on Windows"
+msgstr "J2534 yalnızca Windows'ta kullanılabilir"
+
+#, python-format
+msgid "Cannot load %(file)s (32-bit Python required?): %(error)s"
+msgstr "%(file)s yüklenemiyor (32 bit Python mu gerekli?): %(error)s"
+
+msgid "Not connected to a DoIP entity"
+msgstr "Bir DoIP cihazına bağlı değil"
+
+msgid "DoIP connection closed by peer"
+msgstr "DoIP bağlantısı karşı tarafça kapatıldı"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "The language will change at the end of the scan."
+msgstr "Dil, tarama bittiğinde değişecek."
+
+msgid "USB-DIAG3 not found: is it plugged in?"
+msgstr "USB-DIAG3 bulunamadı: takılı mı?"
+
+msgid "The USB-DIAG3 needs the WinUSB driver: install it with Zadig"
+msgstr "USB-DIAG3, WinUSB sürücüsünü gerektirir: Zadig ile yükleyin"
+
+msgid "The USB-DIAG3 cannot be opened, is another program using it?"
+msgstr "USB-DIAG3 açılamıyor, başka bir program mı kullanıyor?"
+
+#, python-format
+msgid "The USB-DIAG3 needs the file %(file)s of DDT2000. Copy it to: %(folder)s"
+msgstr "USB-DIAG3, DDT2000'in %(file)s dosyasını gerektirir. Şuraya kopyalayın: %(folder)s"
+
+#, python-format
+msgid "No valid firmware for the USB-DIAG3 in: %s"
+msgstr "USB-DIAG3 için geçerli bellenim yok: %s"
+
+msgid "The USB-DIAG3 receives only one CAN address at a time: choose the one to monitor"
+msgstr "USB-DIAG3 aynı anda yalnızca bir CAN adresi alır: izlenecek olanı seçin"
+
+msgid "K-line (KWP2000 / ISO8) ECUs are not supported by the USB-DIAG3 yet"
+msgstr "K hattı (KWP2000 / ISO8) ECU'ları USB-DIAG3 ile henüz desteklenmiyor"
+
+#, python-format
+msgid "DoIP message to the ECU %(address)04X refused with code %(code)s"
+msgstr "%(address)04X ECU'suna gönderilen DoIP mesajı %(code)s koduyla reddedildi"
+
+#, python-format
+msgid "DoIP routing activation rejected with code %s"
+msgstr "DoIP yönlendirme etkinleştirmesi %s koduyla reddedildi"
+
+msgid "DoIP tester logical address (0E00 to 0FFF) : "
+msgstr "DoIP test cihazının mantıksal adresi (0E00 - 0FFF) : "
+
+msgid "K-line (KWP2000 / ISO8) ECUs cannot be reached over DoIP"
+msgstr "K-line (KWP2000 / ISO8) ECU'larına DoIP üzerinden erişilemez"
+
+msgid "The selected vehicle has no DoIP address for this ECU"
+msgstr "Seçili aracın bu ECU için DoIP adresi yok"
+
+msgid "The vehicle does not acknowledge the DoIP messages"
+msgstr "Araç DoIP mesajlarını onaylamıyor"
+
+msgid "The vehicle does not answer to the DoIP routing activation"
+msgstr "Araç DoIP yönlendirme etkinleştirmesine yanıt vermiyor"
+
+msgid "This ECU is on the Ethernet socket of the vehicle: select the DoIP adapter"
+msgstr "Bu ECU aracın Ethernet soketinde: DoIP adaptörünü seçin"
+
+msgid "Version of the ECU database of these vehicles:"
+msgstr "Bu araçların ECU veritabanı sürümü:"
+
+msgid "No version given, projects.json was not created"
+msgstr "Sürüm belirtilmedi, projects.json oluşturulmadı"
+
+#, python-format
+msgid "The vehicles (projects.json) are of the version %(vehicles)s, the ECU database is %(database)s"
+msgstr "Araçlar (projects.json) %(vehicles)s sürümünde, ECU veritabanı %(database)s"
+
+msgid "System Theme"
+msgstr "Sistem Teması"
+
 msgid "Dark Theme"
 msgstr "Karanlık Tema"
 
@@ -1998,6 +2254,12 @@ msgstr "DDT4ALL Hakkında"
 
 msgid " version:"
 msgstr " sürüm:"
+
+msgid "Contributors"
+msgstr "Katkıda Bulunanlar"
+
+msgid "Translators"
+msgstr "Çevirmenler"
 
 msgid "Created by:"
 msgstr "Oluşturan:"
@@ -2108,10 +2370,6 @@ msgstr "Kaydedildi "
 msgid " entries"
 msgstr " kayıt"
 
-#, python-format
-msgid "Invalid DoIP ECU address: %s"
-msgstr "Geçersiz DoIP ECU adresi: %s"
-
 msgid "No"
 msgstr "Hayır"
 
@@ -2168,9 +2426,6 @@ msgstr "Hatalı kullanımın aracıma zarar verebileceğini kabul ediyorum."
 
 msgid "Enable CAN2"
 msgstr "CAN2'yi etkinleştir"
-
-msgid "Dark style"
-msgstr "Karanlık stil"
 
 msgid "WiFi Socket-TimeOut"
 msgstr "WiFi soketi zaman aşımı"
@@ -2330,21 +2585,6 @@ msgstr "  Yapılandırma kaydedildi ve cihaz listesi yeniden yüklendi"
 #, python-format
 msgid "Error in force DoIP update: %s"
 msgstr "Zorunlu DoIP güncelleme hatası: %s"
-
-#, python-format
-msgid "Error in delayed DoIP update: %s"
-msgstr "Gecikmeli DoIP güncelleme hatası: %s"
-
-#, python-format
-msgid "DoIP device updated: %(ip)s:%(port)s"
-msgstr "DoIP cihazı güncellendi: %(ip)s:%(port)s"
-
-msgid "DoIP device removed from list (scan disabled)"
-msgstr "DoIP cihazı listeden kaldırıldı (tarama devre dışı)"
-
-#, python-format
-msgid "Error in targeted DoIP update: %s"
-msgstr "Hedefli DoIP güncelleme hatası: %s"
 
 msgid "DoIP (Diagnostics over IP) selected"
 msgstr "DoIP (IP Üzerinden Tanılama) seçildi"

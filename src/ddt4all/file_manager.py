@@ -63,5 +63,12 @@ def get_projects_path():
     return BASE_DIR / "resources" / "projects.json"
 
 
+def get_new_projects_path():
+    """Where a new projects.json has to be written, to be the one of get_projects_path()."""
+    if is_run_from_src():
+        return BASE_DIR / "resources" / "projects.json"
+    return Path(_dirs.user_data_dir) / "projects.json"
+
+
 def is_not_package_file(path):
     return not path.endswith("__init__.py")

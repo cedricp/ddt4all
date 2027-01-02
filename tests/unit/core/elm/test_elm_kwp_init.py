@@ -18,7 +18,6 @@ class FakeELM:
         self.currentprotocol = ""
         self.currentaddress = ""
         self.currentsubprotocol = ""
-        self.previous_protocol = ""
         self.lf = 0
         self.responses = {"AT FI": list(fast), "AT SI": list(slow)}
         self.cmd_log = []
@@ -65,3 +64,79 @@ def test_set_iso_addr_init_sequence(mocker, opt_si, fast, slow, sequence, succes
     assert ("81" in elm.cmd_log) is success
     assert elm.currentprotocol == ("iso" if success else "")
     assert "AT AT 1" in elm.cmd_log
+    # Some ECUs have key bytes of their own
+    assert elm.cmd_log.index("AT KW0") < elm.cmd_log.index(sequence[0])
+
+
+def test_times_of_the_ecu_file(mocker):
+    mocker.patch.object(options, "opt_si", False)
+    elm = FakeELM([INIT_OK])
+    assert ELM.set_iso_addr(elm, "7A", dict(ECU, requestDelay=300, replyTimeout=1500))
+    assert elm.busLoad == 0.3
+    assert "AT AT 1" not in elm.cmd_log  # it would shorten the time of the response
+    elm = FakeELM([INIT_OK])
+    assert ELM.set_iso_addr(elm, "7A", dict(ECU, requestDelay=5, replyTimeout=300))
+    assert elm.busLoad == 0
+    assert "AT AT 1" in elm.cmd_log
+
+
+@pytest.fixture
+def kline(monkeypatch):
+    """A real ELM, connected on the K-line, whose adapter replies from a table."""
+    monkeypatch.setattr(options, "simulation_mode", False)
+    monkeypatch.setattr(options, "opt_stn_basic", False)
+    monkeypatch.setattr(options, "elm_uart_buffer_size", 0x1ff)
+    elm = ELM.__new__(ELM)
+    elm.port, elm.lf, elm.vf = None, 0, 0
+    elm.currentprotocol, elm.currentaddress, elm.rsp_cache = "iso", "7A", {}
+    elm.replies, elm.sent = {}, []
+
+    def send_raw(command, until=">"):
+        elm.sent.append(command)
+        return command + "\n" + elm.replies.get(command, "?") + "\n>"
+    elm.send_raw = send_raw
+    return elm
+
+
+def test_previous_session_is_closed_before_the_reset(kline):
+    kline.replies["82"] = "C2"
+    kline.init_iso()
+    assert kline.sent[:2] == ["82", "AT WS"]
+    kline.sent.clear()
+    kline.init_iso()
+    assert "82" not in kline.sent
+
+
+def test_response_pending_is_not_part_of_the_response(kline):
+    kline.replies.update({"2180": "7F 21 78\n61 80 01", "2181": "7F 21 78", "2182": "7F 21 12"})
+    assert kline.request("2180", cache=False).strip() == "61 80 01"
+    assert kline.request("2181", cache=False).strip() == "7F 21 78"
+    assert kline.request("2182", cache=False).strip() == "7F 21 12"
+
+
+def test_start_session_ignores_the_echo(kline):
+    kline.replies.update({"10C0": "50 C0", "1085": "7F 10 12"})
+    assert kline.start_session_iso("10C0") is True
+    assert kline.start_session_iso("1085") is False
+
+
+LONG = "3B80" + "11" * 10
+
+
+def test_long_request_is_explained_when_the_adapter_refuses_it(kline):
+    kline.replies["3B800102030405FF"] = "7B 80"
+    assert kline.request("3B800102030405FF", cache=False).strip() == "7B 80"
+    assert kline.request(LONG, cache=False).startswith("WRONG RESPONSE: ")
+    kline.replies[LONG] = "7B 80"  # some adapters accept it
+    assert kline.request(LONG, cache=False).strip() == "7B 80"
+
+
+def test_long_request_with_stn(kline, monkeypatch):
+    monkeypatch.setattr(options, "opt_stn_basic", True)
+    kline.replies["STPX D:" + LONG] = "7F 3B 78\n7B 80"
+    assert kline.request(LONG, cache=False).strip() == "7B 80"
+
+    monkeypatch.setattr(options, "elm_uart_buffer_size", 20)
+    kline.replies.update({"STPX L:12": "DATA", LONG: "7B 80"})
+    assert kline.request(LONG, cache=False).strip() == "7B 80"
+    assert kline.sent[-2:] == ["STPX L:12", LONG]

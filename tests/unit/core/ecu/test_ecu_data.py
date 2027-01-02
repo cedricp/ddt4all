@@ -77,6 +77,40 @@ def test_set_value_keeps_a_displayed_scaled_value(scaling, endian):
         assert data.setValue(displayed, ["00"], item, "Big") == stream
 
 
+@pytest.mark.parametrize("bits, response, expected", [
+    (8, "FF", "-1"), (12, "FF F0", "-1"), (12, "7F F0", "2047"), (16, "FF 9C", "-100"),
+    (24, "FF FF FE", "-2"), (32, "FF FF FF 9C", "-100"), (32, "00 00 00 64", "100")])
+def test_signed_value_of_any_length(bits, response, expected):
+    data = EcuData({"bitscount": bits, "bytescount": -(-bits // 8), "scaled": True, "signed": True})
+    item = DataItem({"firstbyte": 1}, "")
+
+    assert data.getDisplayValue(response, item, "Big") == expected
+    stream = response.split()
+    empty = stream[:-1] + ["%02X" % (int(stream[-1], 16) & (0xFF >> (bits % 8 or 8)))]
+    assert data.setValue(expected, empty, item, "Big") == stream
+
+
+def test_lists_of_signed_data():
+    data = EcuData({"bitscount": 8, "signed": True, "lists": {"-1": "Invalid", "254": "Absent", "1": "Present"}})
+    item = DataItem({"firstbyte": 1}, "")
+
+    for raw, text in (("FF", "Invalid"), ("FE", "Absent"), ("01", "Present")):
+        assert data.getDisplayValue(raw, item, "Big") == text
+        assert data.setValue(data.getItemValue(text), ["00"], item, "Big") == [raw]
+    # One bit: 1 is also its sign
+    data = EcuData({"bitscount": 1, "signed": True, "lists": {"0": "No", "1": "Yes"}})
+    assert data.getDisplayValue("80", item, "Big") == "Yes"
+
+
+@pytest.mark.parametrize("properties, value", [
+    ({"bitscount": 8}, "1FF"), ({"bitscount": 4}, "10"), ({"bytescount": 2, "bitscount": 16, "bytesascii": True}, "a\u20ac")])
+def test_set_value_refuses_text_and_hexadecimal_that_do_not_fit(properties, value):
+    """The first bits were written, which are another value"""
+    item = DataItem({"firstbyte": 1}, "")
+
+    assert EcuData(properties).setValue(value, ["00", "00"], item, "Big") is None
+
+
 def test_set_value_writes_negative_values_as_twos_complement():
     data = EcuData({"bitscount": 16, "bytescount": 2, "scaled": True, "signed": True, "divideby": 10.0})
     item = DataItem({"firstbyte": 1}, "")

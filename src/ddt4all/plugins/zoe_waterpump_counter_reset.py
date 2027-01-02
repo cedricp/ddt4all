@@ -8,6 +8,7 @@ import PyQt5.QtCore as core
 import PyQt5.QtGui as qtgui
 import PyQt5.QtWidgets as gui
 from PyQt5.QtWidgets import (
+    QHeaderView,
     QTableWidget,
     QTableWidgetItem,
     QLabel
@@ -15,12 +16,14 @@ from PyQt5.QtWidgets import (
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Zoe water pump Reset")
-category = _("EVC Tools")
+plugin_name = N_("Zoe water pump Reset")
+category = N_("EVC Tools")
 need_hw = True
 ecufile = "EVC_3180_RH5_510_V1.1_20210422T184714"
 
@@ -39,6 +42,9 @@ class Virginizer(gui.QDialog):
         self.table.setColumnCount(3)
         self.table.setHorizontalHeaderLabels([_("Name"), _("Values"), _("Action")])  # columns headers
         self.table.setColumnWidth(0, 200)
+        # The width of the window depends on the language
+        self.table.setMinimumWidth(430)
+        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
 
         # Add data to table
         data = [
@@ -73,12 +79,12 @@ class Virginizer(gui.QDialog):
         # Add table to layout
         layout.addWidget(self.table)
 
-        infos = gui.QLabel(_("Zoe water pump counters<br>"
+        infos = ThemeLabel(_("Zoe water pump counters<br>"
                              "<font color='red'>THIS PLUGIN WILL ERASE WATER PUMP COUNTERS<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
 
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("Check values"))
-        self.status_check = gui.QLabel(_("Waiting action"))
+        self.status_check = ThemeLabel(_("Waiting action"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Reset all counters"))
         layout.addWidget(infos)
@@ -122,7 +128,7 @@ class Virginizer(gui.QDialog):
     def show_value(self, row, values, key_name):
         """Show a counter in the table. Returns False if it could not be read."""
         value = values.get(key_name) if values is not None else None
-        text = str(value) if value is not None else "Not found"
+        text = str(value) if value is not None else _("Not found")
         options.main_window.logview.append(text)
         self.table.setItem(row, 1, QTableWidgetItem(text))
         return value is not None
@@ -132,7 +138,7 @@ class Virginizer(gui.QDialog):
         pumptimer_check_request = self.evc_ecu.requests[
             u'DataRead.($3531) V_Timer_DrivWEP_ON']
 
-        options.main_window.logview.append("reading V_Timer_DrivWEP_ON")
+        options.main_window.logview.append(_("Reading %s") % "V_Timer_DrivWEP_ON")
         pumptimer_check_values = pumptimer_check_request.send_request()
         return self.show_value(3, pumptimer_check_values, key_name)
 

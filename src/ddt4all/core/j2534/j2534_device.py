@@ -1,8 +1,8 @@
-"""J2534 (PassThru) backend for DDT4All -- CAN / ISO15765 only.
+"""J2534 (PassThru) backend for DDT4All -- CAN / ISO15765 and KWP2000 on the K-line.
 
 Status: device detection, CAN ECU scan and connecting to ECUs tested on real hardware
 with Tactrix OpenPort 2.0 and GODIAG GD101. Writing to ECUs, the CAN sniffer and
-automatic reconnection are NOT tested on hardware yet.
+automatic reconnection are NOT tested on hardware yet, nor is the K-line.
 Constants follow SAE J2534-1 v04.04.
 Windows only. A 32-bit driver (OpenPort 2.0) needs 32-bit Python; 64-bit drivers need 64-bit Python.
 
@@ -38,6 +38,7 @@ from ddt4all.file_manager import get_logs_dir
 _ = options.translator('ddt4all')
 
 # ---- J2534-1 v04.04 constants -----------------------------------------------
+ISO14230 = 4
 CAN = 5
 ISO15765 = 6
 PASS_FILTER = 1
@@ -48,9 +49,12 @@ FLOW_CONTROL_FILTER = 3
 # PassThruIoctl IDs
 SET_CONFIG = 0x02
 READ_VBATT = 0x03
+FIVE_BAUD_INIT = 0x04
+FAST_INIT = 0x05
 CLEAR_RX_BUFFER = 0x08
 
 # SET_CONFIG parameters
+P4_MIN = 0x0C             # K-line: time between the bytes of the tester, in half milliseconds
 ISO15765_BS = 0x1E
 ISO15765_STMIN = 0x1F
 BIT_SAMPLE_POINT = 0x17   # optional: percent of the bit time (driver dependent)
@@ -63,12 +67,19 @@ TX_INDICATION = 0x08
 
 # return codes
 STATUS_NOERROR = 0x00
+ERR_FAILED = 0x07
 ERR_DEVICE_NOT_CONNECTED = 0x08
 ERR_TIMEOUT = 0x09
 ERR_BUFFER_EMPTY = 0x10
 ERR_DEVICE_IN_USE = 0x14
 
 DEFAULT_RESPONSE_TIMEOUT = 1.0  # seconds to wait for the first response frame (ELM: AT ST FF)
+
+KLINE_BAUD = 10400
+KLINE_TESTER = 0xF1
+KLINE_BYTE_DELAY = 5  # milliseconds, the one of the adapters
+START_COMMUNICATION = b"\x81"
+STOP_COMMUNICATION = b"\x82"
 
 
 def _env_flag(name, default):
@@ -110,6 +121,34 @@ class SCONFIG(ctypes.Structure):
 
 class SCONFIG_LIST(ctypes.Structure):
     _fields_ = [("NumOfParams", ULONG), ("ConfigPtr", ctypes.POINTER(SCONFIG))]
+
+
+class SBYTE_ARRAY(ctypes.Structure):
+    _fields_ = [("NumOfBytes", ULONG), ("BytePtr", ctypes.POINTER(ctypes.c_ubyte))]
+
+
+def kline_message_bytes(ecu, payload):
+    """KWP2000 message (ISO 14230-2) without its checksum, which the adapter adds."""
+    if len(payload) > 0x3F:
+        return bytes((0x80, ecu, KLINE_TESTER, len(payload))) + bytes(payload)
+    return bytes((0x80 | len(payload), ecu, KLINE_TESTER)) + bytes(payload)
+
+
+def kline_payload(message, ecu):
+    """Data of a KWP2000 message, empty when it does not come from this ECU or is incomplete."""
+    if not message:
+        return b""
+    start = 1
+    if message[0] & 0xC0:  # the addresses follow
+        if len(message) < 3 or message[2] != ecu:
+            return b""
+        start = 3
+    length = message[0] & 0x3F
+    if length == 0 and len(message) > start:
+        length = message[start]
+        start += 1
+    data = message[start:start + length]
+    return data if len(data) == length else b""
 
 
 class J2534Error(Exception):
@@ -220,9 +259,9 @@ def scan_j2534_devices(timeout=3.0):
     devices = list_j2534_devices()
     for entry in devices:
         if entry.get("needs_32bit_python"):
-            entry["status"], entry["message"] = "error", "32-bit driver: run DDT4All with 32-bit Python"
+            entry["status"], entry["message"] = "error", _("32-bit driver: run DDT4All with 32-bit Python")
         elif not os.path.isfile(entry["dll"]):
-            entry["status"], entry["message"] = "error", "DLL not found: " + entry["dll"]
+            entry["status"], entry["message"] = "error", _("DLL not found: ") + entry["dll"]
         else:
             entry["status"], entry["message"] = probe_device(entry["dll"], timeout)
     return devices
@@ -233,11 +272,11 @@ class J2534Lib:
 
     def __init__(self, dll_path):
         if sys.platform != "win32":
-            raise J2534Error("J2534 is only available on Windows")
+            raise J2534Error(_("J2534 is only available on Windows"))
         try:
             self.dll = ctypes.WinDLL(dll_path)  # __stdcall
         except OSError as exc:
-            raise J2534Error("Cannot load %s (32-bit Python required?): %s" % (dll_path, exc))
+            raise J2534Error(_("Cannot load %(file)s (32-bit Python required?): %(error)s") % {"file": dll_path, "error": exc})
         self.device_id = ULONG(0)
         self.is_open = False
 
@@ -314,6 +353,39 @@ class J2534Lib:
                                                   None, byref(filter_id)), "PassThruStartMsgFilter")
         return filter_id.value
 
+    # ---- K-line ----
+    @staticmethod
+    def _kline_msg(data):
+        msg = PASSTHRU_MSG()
+        msg.ProtocolID = ISO14230
+        msg.DataSize = len(data)
+        ctypes.memmove(msg.Data, bytes(data), len(data))
+        return msg
+
+    def start_kline_filter(self, channel):
+        """Nothing is received without a filter: this one passes everything."""
+        mask, pattern = self._kline_msg(b"\0"), self._kline_msg(b"\0")
+        filter_id = ULONG(0)
+        self._chk(self.dll.PassThruStartMsgFilter(channel, PASS_FILTER, byref(mask), byref(pattern),
+                                                  None, byref(filter_id)), "PassThruStartMsgFilter")
+        return filter_id.value
+
+    def fast_init(self, channel, data):
+        request, answer = self._kline_msg(data), PASSTHRU_MSG()
+        self._chk(self.dll.PassThruIoctl(channel, FAST_INIT, byref(request), byref(answer)), "FAST_INIT")
+
+    def five_baud_init(self, channel, address):
+        request = (ctypes.c_ubyte * 1)(address)
+        key_bytes = (ctypes.c_ubyte * 2)()
+        self._chk(self.dll.PassThruIoctl(channel, FIVE_BAUD_INIT, byref(SBYTE_ARRAY(1, request)),
+                                         byref(SBYTE_ARRAY(2, key_bytes))), "FIVE_BAUD_INIT")
+
+    def write_kline(self, channel, data, timeout_ms=2000):
+        msg = self._kline_msg(data)
+        count = ULONG(1)
+        self._chk(self.dll.PassThruWriteMsgs(channel, byref(msg), byref(count), timeout_ms),
+                  "PassThruWriteMsgs")
+
     def stop_filter(self, channel, filter_id):
         self.dll.PassThruStopMsgFilter(channel, filter_id)
 
@@ -343,6 +415,13 @@ class J2534Device(elm_mod.ELM):
     """
 
     is_j2534_device = True
+    has_kline = True
+    # ISO8 is not KWP2000: its requests, like its key bytes, are the ones of each ECU
+    kline_message = options.N_("The J2534 adapters only reach the KWP2000 ECUs of the K-line, not the ISO8 ones")
+    kline_error = ""  # why the last connection on the K-line failed
+    _kline = None     # (address, fast init, settings of the ECU) of the K-line in use
+    open_lib = J2534Lib
+    errors = J2534Error  # the ones of _exchange()
 
     def __init__(self, portName, rate, adapter_type="J2534", maxspeed="No"):
         # Deliberately NOT calling ELM.__init__ (serial port + AT handshake).
@@ -369,7 +448,7 @@ class J2534Device(elm_mod.ELM):
         options.port_speed = rate
 
         try:
-            self.lib = J2534Lib(portName)
+            self.lib = self.open_lib(portName)
             self.lib.open()
         except J2534Error as exc:
             options.elm_failed = True
@@ -409,7 +488,8 @@ class J2534Device(elm_mod.ELM):
         if len(options.log) > 0:
             self.lf = open(os.path.join(get_logs_dir(), "elm_" + options.log + ".txt"), "at", encoding="utf-8")
             self.vf = open(os.path.join(get_logs_dir(), "ecu_" + options.log + ".txt"), "at", encoding="utf-8")
-            self.vf.write("# TimeStamp;Address;Command;Response;Error\n")
+            self.vf.write("# TimeStamp;Address;Command;Response;Error\n# "
+                          + datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n")
 
     def _close_channel(self):
         if self.lib is not None and self.channel is not None:
@@ -463,8 +543,10 @@ class J2534Device(elm_mod.ELM):
         command = command.upper()
         if command[:2] in ("AT", "ST"):
             return "OK"  # ELM/STN configuration -- meaningless for J2534
+        if self.currentprotocol == "iso":
+            return self.send_kline(command)
         if self.currentprotocol != "can":
-            return "WRONG RESPONSE"  # K-line not implemented
+            return "WRONG RESPONSE"
         return self.send_can(command)
 
     def start_session_can(self, start_session):
@@ -483,16 +565,19 @@ class J2534Device(elm_mod.ELM):
         self.response_timeout = value / 1000.0 if value and value > 0 else DEFAULT_RESPONSE_TIMEOUT
 
     def close_protocol(self):
-        pass
+        with self._lock:
+            self._stop_kline()
 
     # ---- CAN ----------------------------------------------------------------
     def init_can(self):
+        with self._lock:
+            self._stop_kline()
         self.currentprotocol = "can"
         self.currentaddress = "7e0"
         self.startSession = ""
         self.lastCMDtime = 0
         self.l1_cache = {}
-        tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+        tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
         self._write_lf('#' * 60 + "\n# [" + tmstr + "] Init CAN (J2534)\n" + '#' * 60 + "\n")
 
     @staticmethod
@@ -632,9 +717,8 @@ class J2534Device(elm_mod.ELM):
                 # first frame of a multi-frame response has started: give it time to finish
                 deadline = max(deadline, options.dtt4all_time() + 1.0)
                 continue
-            if msg.DataSize <= 4:
-                continue
-            data = bytes(msg.Data[4:msg.DataSize])
+            data = bytes(msg.Data[:msg.DataSize])
+            data = data[4:] if self._kline is None else kline_payload(data, self._kline[0])
             if not data:
                 continue
             if data[0] == 0x7F and len(data) >= 3 and data[1] == sid:
@@ -647,9 +731,24 @@ class J2534Device(elm_mod.ELM):
             # anything else (e.g. periodic broadcasts on the ECU's TX id) is ignored
         return None
 
-    def _send_can(self, command):
-        """Send one UDS request, return the same string formats as ELM.send_can():
-        'XX XX XX' (positive), 'NR:xx:text', 'WRONG RESPONSE' or '' (no data)."""
+    def _is_ready(self):
+        if self.channel is None and self._last_setup is not None and not self._sniffing:
+            self._restore_channel()  # e.g. after the CAN sniffer released the bus
+        return self.channel is not None and self.filter_id is not None
+
+    def _exchange(self, payload):
+        """Send a request, return the bytes of its response or None."""
+        self.lib.clear_rx(self.channel)
+        start = options.dtt4all_time()
+        self.lib.write(self.channel, self._tx_id, payload, self._tx_flags)
+        return self._wait_response(payload[0], (payload[0] + 0x40) & 0xFF, start)
+
+    def _is_lost(self, exc):
+        return exc.code == ERR_DEVICE_NOT_CONNECTED
+
+    def _transact(self, command, is_ready, exchange):
+        """Send one request. Returns the bytes of its response, or a text as ELM.send_can():
+        'WRONG RESPONSE', '' (no data)..."""
         command = command.strip().replace(' ', '').upper()
         if len(command) == 0:
             return
@@ -659,25 +758,21 @@ class J2534Device(elm_mod.ELM):
             return "HEX ERROR"
         if options.simulation_mode:
             return ""
-        if self.channel is None and self._last_setup is not None and not self._sniffing:
-            self._restore_channel()  # e.g. after the CAN sniffer released the bus
-        if self.channel is None or self.filter_id is None:
+        if not is_ready():
             return ""
 
         payload = bytes.fromhex(command)
-        expected_pos = (payload[0] + 0x40) & 0xFF
         tb = options.dtt4all_time()
         tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
         self._write_lf("> [" + tmstr + "] Request: " + command + "\n")
 
         try:
-            self.lib.clear_rx(self.channel)
-            self.lib.write(self.channel, self._tx_id, payload, self._tx_flags)
-            result = self._wait_response(payload[0], expected_pos, tb)
-        except J2534Error as exc:
+            result = exchange(payload)
+        except self.errors as exc:
             options.last_error = str(exc)
+            self._write_lf("< Error: " + str(exc) + "\n")
             self.error_can += 1
-            if exc.code == ERR_DEVICE_NOT_CONNECTED:
+            if self._is_lost(exc):
                 # makes ParamWidget.sendElm() notice the loss and call reconnect_elm()
                 self.connectionStatus = False
             return "WRONG RESPONSE"
@@ -693,7 +788,16 @@ class J2534Device(elm_mod.ELM):
 
         hexstr = ' '.join('%02X' % b for b in result)
         self._write_lf("< [" + str(round(roundtrip, 3)) + "] Response: " + hexstr + "\n")
+        return result
 
+    def _send_can(self, command):
+        """Send one UDS request, return the same string formats as ELM.send_can():
+        'XX XX XX' (positive), 'NR:xx:text', 'WRONG RESPONSE' or '' (no data)."""
+        result = self._transact(command, self._is_ready, self._exchange)
+        if not isinstance(result, bytes):
+            return result
+
+        hexstr = ' '.join('%02X' % b for b in result)
         if result[0] == 0x7F:
             nrc = "%02X" % result[2]
             if nrc in negrsp:
@@ -702,12 +806,13 @@ class J2534Device(elm_mod.ELM):
             return "WRONG RESPONSE"
         return hexstr
 
-    # ---- K-line: not implemented --------------------------------------------------
+    # ---- K-line (KWP2000) ----------------------------------------------------------
     def _warn_kline(self):
+        self.kline_error = _(self.kline_message)
         if self._kline_warned:
             return
         self._kline_warned = True
-        message = _("K-line (KWP2000 / ISO8) ECUs are not supported by the J2534 backend yet")
+        message = _(self.kline_message)
         print(message)
         try:
             options.main_window.logview.append("<font color=red>" + message + "</font>")
@@ -715,12 +820,116 @@ class J2534Device(elm_mod.ELM):
             pass
 
     def init_iso(self):
-        self.previous_protocol = self.currentprotocol
+        with self._lock:
+            self._stop_kline()
         self.currentprotocol = ""
+        self.currentaddress = ""
+        self.startSession = ""
+
+    def _stop_kline(self):
+        """End the communication with the ECU and release the K-line, if it is in use."""
+        if self._kline is None:
+            return
+        if self.channel is not None:
+            try:
+                self.lib.write_kline(self.channel, kline_message_bytes(self._kline[0], STOP_COMMUNICATION))
+                self.lib.read(self.channel, 300)
+            except J2534Error:
+                pass  # the ECU ends it alone after 5 seconds
+        self._close_channel()
+        self._kline = None
+        self.busLoad = 0
 
     def set_iso_addr(self, addr, ecu):
-        self._warn_kline()
+        """Same as ELM.set_iso_addr(): False when the ECU does not answer."""
+        if not self.has_kline:
+            self._warn_kline()
+            return False
+        with self._lock:
+            if self.currentprotocol == "iso" and self.currentaddress == addr and self.channel is not None:
+                return True
+            self._stop_kline()
+            self._write_lf('#' * 60 + "\n# Connect to: [" + elm_mod.clean_bytestring(
+                ecu['ecuname']) + "] Addr: " + addr + " Protocol: KWP2000\n" + '#' * 60 + "\n")
+            self.currentprotocol = ""
+            self.currentaddress = ""
+            self.failed_address = addr
+            self.startSession = ""
+            self.lastCMDtime = 0
+            self.rsp_cache = {}
+            self._kline = (int(addr, 16), not options.opt_si, ecu)
+            if not self._open_kline():
+                self._kline = None
+                return False
+            self.busLoad = elm_mod.kline_delay(ecu)
+            self.currentprotocol = "iso"
+            self.currentaddress = addr
+            return True
+
+    def _open_kline(self):
+        """Connect the K-line and wake up the ECU: the initialisation of its file, then the other one."""
+        address, fast, ecu = self._kline
+        self.kline_error = ""
+        self._close_channel()
+        try:
+            self.channel = self.lib.connect(ISO14230, 0, KLINE_BAUD)
+            self.filter_id = self.lib.start_kline_filter(self.channel)
+            byte_delay = ecu.get('byteDelay', 0)
+            if byte_delay > KLINE_BYTE_DELAY:
+                try:
+                    self.lib.set_config(self.channel, {P4_MIN: byte_delay * 2})
+                except J2534Error as exc:
+                    print(_("J2534: driver refused %(name)s: %(error)s") % {"name": "P4_MIN", "error": exc})
+            for fast_init in (fast, not fast):
+                try:
+                    if fast_init:
+                        self.lib.fast_init(self.channel, kline_message_bytes(address, START_COMMUNICATION))
+                    else:
+                        self.lib.five_baud_init(self.channel, address)
+                    self._write_lf("# %s init: OK\n" % ("Fast" if fast_init else "5 baud"))
+                    return True
+                except J2534Error as exc:
+                    if exc.code not in (ERR_FAILED, ERR_TIMEOUT, ERR_BUFFER_EMPTY):
+                        raise
+                    self._write_lf("# %s init: %s\n" % ("Fast" if fast_init else "5 baud", exc))
+            self.kline_error = _("The ECU does not answer on the K-line (pin 7 of the socket): check that the ignition is on")
+        except J2534Error as exc:
+            self.kline_error = options.last_error = str(exc)
+            self._write_lf("# Error: %s\n" % exc)
+            print(_("J2534 channel setup failed: ") + str(exc))
+            if self._is_lost(exc):
+                self.connectionStatus = False
+        self._close_channel()
         return False
+
+    def _is_kline_ready(self):
+        if self._kline is None or self._sniffing:
+            return False
+        return self.channel is not None or self._open_kline()  # the CAN sniffer releases the channel
+
+    def _exchange_kline(self, payload):
+        self.lib.clear_rx(self.channel)
+        start = options.dtt4all_time()
+        self.lib.write_kline(self.channel, kline_message_bytes(self._kline[0], payload))
+        timeout = self.response_timeout
+        self.response_timeout = max(timeout, self._kline[2].get('replyTimeout', 0) / 1000.0)
+        try:
+            return self._wait_response(payload[0], (payload[0] + 0x40) & 0xFF, start)
+        finally:
+            self.response_timeout = timeout
+
+    def send_kline(self, command):
+        """Same replies as the ELM on the K-line: the echo of the request, then the response."""
+        command = command.strip().replace(' ', '')
+        if len(command) > 2 * 0xFF:
+            return "WRONG RESPONSE"
+        with self._lock:
+            result = self._transact(command, self._is_kline_ready, self._exchange_kline)
+        if isinstance(result, bytes):
+            result = ' '.join('%02X' % b for b in result)
+        elif result and result.startswith("WRONG"):
+            return result
+        return command + "\n" + (result or "NO DATA")
 
     def set_iso8_addr(self, addr, ecu):
         self._warn_kline()

@@ -9,12 +9,14 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Laguna II UCH Reset")
-category = _("UCH Tools")
+plugin_name = N_("Laguna II UCH Reset")
+category = N_("UCH Tools")
 need_hw = True
 ecufile = "UCH___M2S_X74_et_X73"
 
@@ -27,11 +29,11 @@ class Virginizer(gui.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("Laguna II UCH Reset"))
         layout = gui.QVBoxLayout()
-        infos = gui.QLabel(
+        infos = ThemeLabel(
             _("LAGUNA II UCH VIRGINIZER<br><font color='red'>THIS PLUGIN WILL ERASE YOUR UCH<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("Check UCH Virgin"))
-        self.status_check = gui.QLabel(_("Waiting"))
+        self.status_check = ThemeLabel(_("Waiting"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Virginize UCH"))
         layout.addWidget(infos)

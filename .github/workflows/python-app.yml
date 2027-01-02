@@ -32,6 +32,13 @@ jobs:
             architecture: x86_64
           - runner: macos-15
             architecture: arm64
+        # GitHub has few macOS arm64 runners: these jobs can wait 15 minutes and then be
+        # cancelled. One is enough, Python 3.8 is still tested on the three other platforms
+        exclude:
+          - python-version: "3.8"
+            platform:
+              runner: macos-15
+              architecture: arm64
 
     steps:
       - uses: actions/checkout@v7

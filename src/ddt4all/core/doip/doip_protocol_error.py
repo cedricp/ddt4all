@@ -1,4 +1,2 @@
-# TODO: Review DoIP protocol error class and ensure consistent exception use.
 class DoIPProtocolError(Exception):
-    """DoIP Protocol specific errors"""
-    pass
+    """The DoIP entity cannot be reached, refused a message, or does not respect ISO 13400."""

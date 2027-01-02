@@ -3,6 +3,7 @@ import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
+from ddt4all.ui.data_editor.view_helpers import use_available_width
 from ddt4all.ui.utils import PATH_PNG_ODB
 import ddt4all.version as version
 
@@ -23,6 +24,8 @@ class EcuCommand(widgets.QDialog):
         layout = widgets.QVBoxLayout()
         self.req_combo = widgets.QComboBox()
         self.sds_combo = widgets.QComboBox()
+        use_available_width(self.req_combo)
+        use_available_width(self.sds_combo)
         self.com_table = widgets.QTableWidget()
         self.rcv_table = widgets.QTableWidget()
         self.isotp_frame_edit = widgets.QLineEdit()
@@ -31,6 +34,9 @@ class EcuCommand(widgets.QDialog):
 
         self.rcv_table.setColumnCount(2)
         self.rcv_table.verticalHeader().hide()
+        self.rcv_table.setHorizontalHeaderLabels([_("Key"), _("Value")])
+        for table in (self.com_table, self.rcv_table):
+            table.horizontalHeader().setStretchLastSection(True)
         layout.addWidget(widgets.QLabel(_("Start diagnostic session")))
         layout.addWidget(self.sds_combo)
         layout.addWidget(widgets.QLabel(_("Request")))
@@ -47,6 +53,7 @@ class EcuCommand(widgets.QDialog):
         layout.addWidget(button)
         button.clicked.connect(self.execute)
         self.setLayout(layout)
+        self.resize(760, 700)
         self.reqs = []
         self.send_data = []
         self.current_request = None
@@ -67,6 +74,7 @@ class EcuCommand(widgets.QDialog):
         appIcon = gui.QIcon(PATH_PNG_ODB)
         msgbox.setWindowIcon(appIcon)
         msgbox.setWindowTitle(version.__appname__)
+        msgbox.setIcon(widgets.QMessageBox.Warning)
         msgbox.setText(text)
         msgbox.exec_()
 
@@ -79,6 +87,7 @@ class EcuCommand(widgets.QDialog):
         appIcon = gui.QIcon(PATH_PNG_ODB)
         msgbox.setWindowIcon(appIcon)
         msgbox.setWindowTitle(version.__appname__)
+        msgbox.setIcon(widgets.QMessageBox.Warning)
         msgbox.setText(text)
         msgbox.exec_()
 
@@ -128,7 +137,8 @@ class EcuCommand(widgets.QDialog):
             appIcon = gui.QIcon(PATH_PNG_ODB)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
-            msgbox.setText("ECU returned error (check logview)")
+            msgbox.setIcon(widgets.QMessageBox.Critical)
+            msgbox.setText(_("ECU returned error (check logview)"))
             msgbox.exec_()
             return
         received_data = self.current_request.get_values_from_stream(reveived_stream)
@@ -141,7 +151,7 @@ class EcuCommand(widgets.QDialog):
             if v is not None:
                 item = widgets.QTableWidgetItem(v)
             else:
-                item = widgets.QTableWidgetItem("NONE")
+                item = widgets.QTableWidgetItem(_("None"))
             self.rcv_table.setItem(itemcount, 1, item)
             itemcount += 1
 
@@ -155,8 +165,8 @@ class EcuCommand(widgets.QDialog):
         self.com_table.setRowCount(len(self.current_request.sendbyte_dataitems))
         self.send_data = []
 
-        self.com_table.setHorizontalHeaderLabels(["Key", "Value", "Unit", "Data type", "Description"])
-        self.rcv_table.setHorizontalHeaderLabels(["Key", "Value"])
+        self.com_table.setHorizontalHeaderLabels([_("Key"), _("Value"), _("Unit"), _("Data type"), _("Description")])
+        self.rcv_table.setHorizontalHeaderLabels([_("Key"), _("Value")])
 
         itemcount = 0
         for k, v in self.current_request.sendbyte_dataitems.items():
@@ -170,13 +180,13 @@ class EcuCommand(widgets.QDialog):
             item.setFlags(item.flags() ^ core.Qt.ItemIsEditable)
             self.com_table.setItem(itemcount, 2, item)
             if ecudata.scaled:
-                item = widgets.QTableWidgetItem("Numeric decimal")
+                item = widgets.QTableWidgetItem(_("Numeric decimal"))
             elif len(ecudata.items):
-                item = widgets.QTableWidgetItem("List")
+                item = widgets.QTableWidgetItem(_("List"))
             elif ecudata.bytesascii:
-                item = widgets.QTableWidgetItem("String")
+                item = widgets.QTableWidgetItem(_("String"))
             else:
-                item = widgets.QTableWidgetItem("Hexadecimal")
+                item = widgets.QTableWidgetItem(_("Hexadecimal"))
             item.setFlags(item.flags() ^ core.Qt.ItemIsEditable)
             self.com_table.setItem(itemcount, 3, item)
             item = widgets.QTableWidgetItem(ecudata.description)

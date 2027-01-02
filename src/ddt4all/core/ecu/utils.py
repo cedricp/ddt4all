@@ -23,3 +23,28 @@ def getChildNodesByName(parent, name):
         if node.nodeType == node.ELEMENT_NODE and node.localName == name:
             nodes.append(node)
     return nodes
+
+
+def getText(node):
+    """All the text of an XML element, without the text of its children."""
+    return ''.join(c.data for c in node.childNodes if c.nodeType in (c.TEXT_NODE, c.CDATA_SECTION_NODE))
+
+
+def getChildText(parent, name):
+    nodes = getChildNodesByName(parent, name)
+    return getText(nodes[0]) if nodes else ''
+
+
+def xmlToDict(node, skip=()):
+    """Lossless copy of an XML element, for what DDT4ALL keeps but does not use."""
+    js = {'tag': node.localName}
+    if node.attributes.length:
+        js['attributes'] = dict(node.attributes.items())
+    text = getText(node)
+    if text.strip():
+        js['text'] = text
+    children = [xmlToDict(c, skip) for c in node.childNodes
+                if c.nodeType == c.ELEMENT_NODE and c.localName not in skip]
+    if children:
+        js['children'] = children
+    return js

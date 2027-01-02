@@ -2,8 +2,10 @@ import codecs
 import json
 import os
 from pathlib import Path
+import signal
 import sys
 
+import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
@@ -12,6 +14,7 @@ import ddt4all.core.ecu.ecu_database as ecu_db
 import ddt4all.core.elm.elm as elm
 from ddt4all.core.doip.doip_devices import DoIPDevice
 from ddt4all.core.j2534.j2534_device import J2534Device
+from ddt4all.core.usbdiag import usbdiag_device
 from ddt4all.file_manager import (
     get_config_dir,
     get_json_dir,
@@ -23,6 +26,7 @@ import ddt4all.options as options
 from ddt4all.ui.main_window.main_widget import MainWidget
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
+    ButtonTranslator,
     set_socket_timeout,
     set_theme_style
 )
@@ -51,16 +55,32 @@ def load_this():
     try:
         with open(get_projects_path(), "r", encoding="UTF-8") as f:
             vehicles_loc = json.loads(f.read())
-        ecu_db.addressing = vehicles_loc["projects"]["All"]["addressing"]
-        ecu_db.doip_addressing = vehicles_loc["projects"]["All"]["DoIP"]
+        ecu_db.set_vehicle_addressing(vehicles_loc["projects"]["All"])
         elm.snat = vehicles_loc["projects"]["All"]["snat"]
         elm.snat_ext = vehicles_loc["projects"]["All"]["snat_ext"]
         elm.dnat = vehicles_loc["projects"]["All"]["dnat"]
         elm.dnat_ext = vehicles_loc["projects"]["All"]["dnat_ext"]
         return vehicles_loc
     except (FileNotFoundError, json.JSONDecodeError, KeyError) as e:
-        print(_("resources/projects.json not found or invalid.") + f" Error: {e}")
+        print(_("resources/projects.json not found or invalid.") + " " + _("Error: ") + str(e))
         exit(-1) # TODO raise ?
+
+
+def quit_on_ctrl_c(app):
+    """Close the application on Ctrl+C in the terminal: the KeyboardInterrupt in a Qt slot made it crash
+
+    Keep the returned timer: Python only handles the signals when some of its code runs
+    """
+    def close(*args):
+        # A second Ctrl+C stops it at once
+        signal.signal(signal.SIGINT, signal.SIG_DFL)
+        core.QTimer.singleShot(0, app.closeAllWindows)
+
+    signal.signal(signal.SIGINT, close)
+    timer = core.QTimer()
+    timer.timeout.connect(lambda: None)
+    timer.start(250)
+    return timer
 
 
 def main(argv=None) -> int:
@@ -100,18 +120,26 @@ def main(argv=None) -> int:
     options.socket_timeout = False
 
     app = widgets.QApplication(sys.argv)
+    # For the windows which do not set their own one
+    app.setWindowIcon(gui.QIcon(":icons/obd.png"))
+    button_translator = ButtonTranslator()
+    app.installTranslator(button_translator)
+    ctrl_c_timer = quit_on_ctrl_c(app)  # noqa: F841
 
     try:
         with open(get_config_dir() / "config.json", "r", encoding="UTF-8") as f:
             configuration = json.loads(f.read())
-        set_theme_style(app, 2 if configuration.get("dark") else 0)
+        set_theme_style(app, configuration.get("theme", "dark" if configuration.get("dark") else "light"))
         set_socket_timeout(1 if configuration.get("socket_timeout") else 0)
     except (FileNotFoundError, json.JSONDecodeError, KeyError):
-        set_theme_style(app, 0)
+        set_theme_style(app, "light")
 
-    app.setStyle("plastic")
+    if os.name != "nt":
+        # Same drawing on Linux and macOS: the native style of macOS ignores parts of the style sheets
+        app.setStyle("Fusion")
 
-    if os.path.exists(options.ecus_dir + '/eculist.xml'):
+    options.set_database_path(options.configuration.get("database_path", ""))
+    if options.xml_database and os.path.exists(options.ecus_dir + '/eculist.xml'):
         print(_("Using custom DDT database"))
 
     Path(get_json_dir()).mkdir(parents=True, exist_ok=True)
@@ -126,7 +154,8 @@ def main(argv=None) -> int:
             return 0
         # Mode 3: Language/DoIP change - reload dialog without exiting
         if pc.mode == 3:
-            pc = MainWindowOptions(app)
+            previous, pc = pc, MainWindowOptions(app)
+            pc.continue_from(previous)
             continue
 
         options.opt_can2 = pc.CAN2
@@ -146,13 +175,17 @@ def main(argv=None) -> int:
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Warning)
             msgbox.setText(_("No COM port selected"))
             msgbox.exec_()
+            continue
 
-        if pc.adapter.upper() == "DOIP":
+        if options.port == usbdiag_device.PORT:
+            options.elm = usbdiag_device.UsbDiag3Device(options.port, port_speed, pc.adapter)
+        elif pc.adapter.upper() == "DOIP":
             try:
                 target_ip, target_port = options.port.rsplit(":", 1)
-                options.elm = DoIPDevice(target_ip, int(target_port))
+                options.elm = DoIPDevice(target_ip, target_port)
                 options.elm_failed = not options.elm.connect()
                 if options.elm_failed:
                     options.last_error = options.elm.last_error
@@ -173,7 +206,10 @@ def main(argv=None) -> int:
             msgbox = widgets.QMessageBox()
             msgbox.setWindowIcon(gui.QIcon(":icons/obd.png"))
             msgbox.setWindowTitle(version.__appname__)
-            if pc.adapter.upper() == "DOIP":
+            msgbox.setIcon(widgets.QMessageBox.Critical)
+            if options.port == usbdiag_device.PORT:
+                msgbox.setText(last_error)
+            elif pc.adapter.upper() == "DOIP":
                 msgbox.setText(_("DoIP connection failed: ") + last_error)
             elif pc.adapter.upper() == "J2534":
                 msgbox.setText(_("J2534 connection failed: ") + last_error)

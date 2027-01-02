@@ -7,6 +7,8 @@ from ddt4all.ui.display_dict import DisplayDict
 from ddt4all.ui.displaymod.style_label import StyleLabel
 from ddt4all.ui.utils import (
     colorConvert,
+    fontStyle,
+    fitFont,
     jsonFont,
     getChildNodesByName,
     getFontColor,
@@ -59,11 +61,11 @@ class DisplayWidget(widgets.QWidget):
 
     def update_json(self):
         if self.jsondata:
-            self.jsondata['width'] = self.qlabel.width() * self.uiscale
-            self.jsondata['rect']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['rect']['top'] = self.pos().y() * self.uiscale
-            self.jsondata['rect']['height'] = self.height() * self.uiscale
-            self.jsondata['rect']['width'] = self.width() * self.uiscale
+            self.jsondata['width'] = round(self.qlabel.width() * self.uiscale)
+            self.jsondata['rect']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['rect']['top'] = round(self.pos().y() * self.uiscale)
+            self.jsondata['rect']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['rect']['width'] = round(self.width() * self.uiscale)
 
     def change_ratio(self, x):
         valnewx = self.qlabelval.pos().x() + x
@@ -85,7 +87,7 @@ class DisplayWidget(widgets.QWidget):
         color = display.getAttribute("Color")
         width = int(display.getAttribute("Width")) / self.uiscale
         rect = getRectangleXML(getChildNodesByName(display, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(display, self.uiscale)
+        qfnt = fitFont(getXMLFont(display, self.uiscale), rect['height'])
         if req_name not in self.ecurequestsparser.requests:
             print(_("No request named"), req_name)
             return
@@ -117,6 +119,8 @@ class DisplayWidget(widgets.QWidget):
         self.move(rect['left'], rect['top'])
         self.resize(rect['width'], rect['height'])
 
+        # On the parent: the style of the value changes with its state
+        self.setStyleSheet("QLabel { %s }" % fontStyle(qfnt))
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)
@@ -161,7 +165,7 @@ class DisplayWidget(widgets.QWidget):
         color = display['color']
         width = display['width'] / self.uiscale
         rect = display['rect']
-        qfnt = jsonFont(display['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(display['font'], self.uiscale), rect['height'] / self.uiscale)
         fontcolor = display['fontcolor']
 
         req = self.ecurequestsparser.requests[req_name]
@@ -185,6 +189,8 @@ class DisplayWidget(widgets.QWidget):
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
+        # On the parent: the style of the value changes with its state
+        self.setStyleSheet("QLabel { %s }" % fontStyle(qfnt))
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)

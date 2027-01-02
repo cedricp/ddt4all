@@ -7,6 +7,9 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 from ddt4all.ui.utils import (
+    SCREEN_BOX_STYLE,
+    fontStyle,
+    fitFont,
     jsonFont,
     getChildNodesByName,
     getRectangleXML,
@@ -43,7 +46,7 @@ class ButtonRequest(widgets.QPushButton):
     def initXML(self, xmldata):
         text = xmldata.getAttribute("Text")
         rect = getRectangleXML(getChildNodesByName(xmldata, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(xmldata, self.uiscale)
+        qfnt = fitFont(getXMLFont(xmldata, self.uiscale), rect['height'] - 2)
         self.messages = getChildNodesByName(xmldata, "Message")
         as_picture = False
 
@@ -62,29 +65,32 @@ class ButtonRequest(widgets.QPushButton):
                     buffer.open(core.QIODevice.ReadOnly)
                     pixmap.loadFromData(buffer.readAll())
                     self.setIcon(QIcon(pixmap))
-                    self.setIconSize(self.size())
                     as_picture = True
         if not as_picture:
             self.setFont(qfnt)
             self.setText(text)
-            self.setStyleSheet("background: yellow; color: black")
+            self.setStyleSheet("background: yellow; color: black; %s %s" % (SCREEN_BOX_STYLE, fontStyle(qfnt)))
+        else:
+            self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'], rect['height'])
+        if as_picture:
+            self.setIconSize(self.size())
         self.move(rect['left'], rect['top'])
         self.butname = text + "_" + str(self.count)
 
     def initJson(self, jsdata):
         text = jsdata['text']
         rect = jsdata['rect']
-        qfnt = jsonFont(jsdata['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(jsdata['font'], self.uiscale), rect['height'] / self.uiscale - 2)
         self.messages = jsdata['messages']
         as_picture = False
 
         if text.upper().startswith("::BTN:"):
             gifName = text.replace("::BTN:|", "").replace("::btn:|", "").replace("::btn:DOWN|", "").replace("::btn:UP|", "").replace("::btn:LEFT|", "").replace("::btn:RIGHT|", "").replace("\\", "/")
-            if os.path.exists("ecu.zip"):
-                image_data = self.extract_image_from_zip('ecu.zip', os.path.join(options.graphics_dir, gifName + '.gif'))
+            if os.path.exists(options.zip_file):
+                image_data = self.extract_image_from_zip(options.zip_file, os.path.join(options.graphics_dir, gifName + '.gif'))
                 if image_data is None:
-                    image_data = self.extract_image_from_zip('ecu.zip', os.path.join(options.graphics_dir, gifName + '.GIF'))
+                    image_data = self.extract_image_from_zip(options.zip_file, os.path.join(options.graphics_dir, gifName + '.GIF'))
                 if image_data:
                     pixmap = QPixmap()
                     byte_array = core.QByteArray(image_data)
@@ -92,13 +98,16 @@ class ButtonRequest(widgets.QPushButton):
                     buffer.open(core.QIODevice.ReadOnly)
                     pixmap.loadFromData(buffer.readAll())
                     self.setIcon(QIcon(pixmap))
-                    self.setIconSize(self.size())
                     as_picture = True
         if not as_picture:
             self.setFont(qfnt)
             self.setText(text)
-            self.setStyleSheet("background: yellow; color: black")
+            self.setStyleSheet("background: yellow; color: black; %s %s" % (SCREEN_BOX_STYLE, fontStyle(qfnt)))
+        else:
+            self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
+        if as_picture:
+            self.setIconSize(self.size())
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.butname = jsdata['text'] + "_" + str(self.count)
         self.uniquename = jsdata['uniquename']
@@ -130,7 +139,7 @@ class ButtonRequest(widgets.QPushButton):
 
     def update_json(self):
         if self.jsondata:
-            self.jsondata['rect']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['rect']['top'] = self.pos().y() * self.uiscale
-            self.jsondata['rect']['height'] = self.height() * self.uiscale
-            self.jsondata['rect']['width'] = self.width() * self.uiscale
+            self.jsondata['rect']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['rect']['top'] = round(self.pos().y() * self.uiscale)
+            self.jsondata['rect']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['rect']['width'] = round(self.width() * self.uiscale)

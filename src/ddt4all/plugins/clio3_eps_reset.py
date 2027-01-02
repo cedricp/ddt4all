@@ -8,13 +8,15 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.plugins.vin_crc import calc_crc
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Modus/Clio III EPS Reset")
-category = _("EPS Tools")
+plugin_name = N_("Modus/Clio III EPS Reset")
+category = N_("EPS Tools")
 need_hw = True
 ecufile = "DAE_J77_X85_Gen2___v3.7"
 
@@ -27,11 +29,11 @@ class Virginizer(gui.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("Modus/Clio III EPS Reset"))
         layout = gui.QVBoxLayout()
-        infos = gui.QLabel(
+        infos = ThemeLabel(
             _("Modus/Clio III EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("BLANK STATUS & VIN READ"))
-        self.status_check = gui.QLabel(_("Waiting"))
+        self.status_check = ThemeLabel(_("Waiting"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Virginize EPS"))
 
@@ -39,12 +41,12 @@ class Virginizer(gui.QDialog):
         self.virginize_button.setEnabled(False)
         self.virginize_button.clicked.connect(self.reset_ecu)
         check_button.clicked.connect(self.check_virgin_status)
-        status_vin = gui.QLabel(_("VIN - READ"))
+        status_vin = ThemeLabel(_("VIN - READ"))
         status_vin.setAlignment(core.Qt.AlignHCenter)
         self.vin_input = gui.QLineEdit()
         self.vin_input.setReadOnly(True)
 
-        status_vinout = gui.QLabel(_("VIN - WRITE"))
+        status_vinout = ThemeLabel(_("VIN - WRITE"))
         status_vinout.setAlignment(core.Qt.AlignHCenter)
         self.vin_output = gui.QLineEdit()
 

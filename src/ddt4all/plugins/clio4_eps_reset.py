@@ -8,12 +8,14 @@ import PyQt5.QtWidgets as gui
 
 from ddt4all.core.ecu.ecu_file import EcuFile
 import ddt4all.options as options
+from ddt4all.ui.theme import ThemeLabel
 from ddt4all.ui.utils import disable_buttons
 
 _ = options.translator('ddt4all')
+N_ = options.N_
 
-plugin_name = _("Clio IV EPS Reset")
-category = _("EPS Tools")
+plugin_name = N_("Clio IV EPS Reset")
+category = N_("EPS Tools")
 need_hw = True
 ecufile = "X98ph2_X87ph2_EPS_HFP_v1.00_20150622T140219_20160726T172209"
 
@@ -26,11 +28,11 @@ class Virginizer(gui.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("Clio IV EPS Reset"))
         layout = gui.QVBoxLayout()
-        infos = gui.QLabel(
+        infos = ThemeLabel(
             _("Clio IV EPS VIRGINIZER<br><font color='red'>THIS PLUGIN WILL RESET EPS IMMO DATA<br>GO AWAY IF YOU HAVE NO IDEA OF WHAT IT MEANS</font>"))
         infos.setAlignment(core.Qt.AlignHCenter)
         check_button = gui.QPushButton(_("Check EPS Virgin"))
-        self.status_check = gui.QLabel(_("Waiting"))
+        self.status_check = ThemeLabel(_("Waiting"))
         self.status_check.setAlignment(core.Qt.AlignHCenter)
         self.virginize_button = gui.QPushButton(_("Virginize EPS"))
         layout.addWidget(infos)

@@ -12,6 +12,7 @@ import serial
 from serial.tools import list_ports
 import socket
 import string
+import sys
 import time
 import re
 
@@ -40,13 +41,21 @@ dnat_ext = {}
 # USB port info cached by detect_usb_device() which must run on the main thread.
 # libusb_init() (called by get_backend()) is not safe to call from a non-main thread
 # on macOS due to IOKit restrictions and causes a SIGBUS.
+# Search of the DoIP vehicles, see get_available_ports()
+_doip_vehicles = {}
+_doip_search_time = None
+_doip_checked = {}
+
 _usb_port_cache = None      # (port_path, descriptor, "USB", "online") or None
 _usb_serial_cache = set()   # /dev paths claimed by USB detection, used to suppress duplicates
+_usb_diag3_cache = False    # a USB-DIAG3 is plugged in
 
 
 def detect_usb_device():
     """Detect USB OBD device and cache the result. MUST be called from the main thread."""
-    global _usb_port_cache, _usb_serial_cache
+    global _usb_port_cache, _usb_serial_cache, _usb_diag3_cache
+    from ddt4all.core.usbdiag import usbdiag_device  # lazy import: avoids a circular import
+    _usb_diag3_cache = usbdiag_device.is_plugged()
     try:
         import usb.backend.libusb1
         backend = usb.backend.libusb1.get_backend()
@@ -137,6 +146,11 @@ def get_available_ports():
     # Track serial ports already listed via USB detection to avoid duplicates
     usb_serial_ports = set()
 
+    # It has no serial port. Windows is asked again every time: this does not use libusb
+    from ddt4all.core.usbdiag import usbdiag_device  # lazy import: avoids a circular import
+    if usbdiag_device.is_plugged() if sys.platform == "win32" else _usb_diag3_cache:
+        ports.append((usbdiag_device.PORT, usbdiag_device.DESCRIPTION, "USB", "online"))
+
     # Use USB device previously detected on the main thread by detect_usb_device().
     # libusb is not safe to call from background threads on macOS, so detection is
     # deliberately deferred to the main-thread call and cached here.
@@ -145,31 +159,14 @@ def get_available_ports():
         usb_serial_ports.add(_usb_port_cache[0])
 
 
-    # Check for DoIP devices with optimized connectivity checking (only for DoIP-capable devices)
-    # DoIP devices - Use configured IP address instead of hardcoded values
-    doip_target_ip = getattr(options, 'doip_target_ip', '192.168.0.12')
-    doip_target_port = getattr(options, 'doip_target_port', 13400)
-    doip_scan_enabled = options.configuration.get('doip_scan', True)
-
-    # Only add DoIP devices if scan is enabled
-    if doip_scan_enabled:
-        doip_devices = [
-            (doip_target_ip, f"DoIP Device - {doip_target_ip}:{doip_target_port}"),
-        ]
-
-        # Only check DoIP status if not in simulation mode and not checking too frequently
-        if not getattr(options, 'simulation_mode', False) and not hasattr(get_available_ports, '_last_check_time'):
-            get_available_ports._last_check_time = time.time()
-            for ip, desc in doip_devices:
-                status = check_doip_status(ip, doip_target_port, timeout=0.5)  # Use configured port
-                port_entry = (f"{ip}:{doip_target_port}", desc, "DoIP", status)
-                ports.append(port_entry)
-                print(f"DoIP device {status}: {desc} at {ip}")
-        else:
-            # Use cached status or assume offline
-            for ip, desc in doip_devices:
-                port_entry = (f"{ip}:{doip_target_port}", desc, "DoIP", "offline")
-                ports.append(port_entry)
+    # The configured DoIP vehicle, and the ones that answer on the network
+    if options.configuration.get('doip_scan', True):
+        target = (options.doip_target_ip, options.doip_target_port)
+        found = find_doip_vehicles()
+        for ip, port in dict.fromkeys([target, *found]):
+            desc = f"DoIP Device - {found.get((ip, port)) or f'{ip}:{port}'}"
+            status = "online" if (ip, port) in found or doip_status(ip, port) == "online" else "offline"
+            ports.append((f"{ip}:{port}", desc, "DoIP", status))
 
     # Then check for serial ports
     try:
@@ -178,7 +175,8 @@ def get_available_ports():
         if item_count(portlist) == 0:
             return ports if ports else []
 
-        iterator = sorted(list(portlist))
+        # Linux lists serial ports of the motherboard which often do not exist: adapters first
+        iterator = sorted(portlist, key=lambda p: (p[0].startswith('/dev/ttyS') and p[2] == 'n/a', p))
         for port, desc, hwid in iterator:
             # Skip ports already listed via USB device detection (avoid duplicates)
             if port in usb_serial_ports or port in _usb_serial_cache:
@@ -217,7 +215,7 @@ def get_available_ports():
             ports.append((port, device_desc, hwid, status))
 
     except Exception as e:
-        print(f"Error detecting serial ports: {e}")
+        print(_("Error detecting serial ports: %s") % e)
         # Fallback: try common port patterns
         common_ports = []
         if platform.system().lower() == 'windows':
@@ -234,11 +232,37 @@ def get_available_ports():
                 # Test if port exists and is accessible
                 test_serial = serial.Serial(port, timeout=0.05)
                 test_serial.close()
-                ports.append((port, "Unknown Device", "", "online"))
+                ports.append((port, _("Unknown Device"), "", "online"))
             except Exception:
-                ports.append((port, "Unknown Device", "", "offline"))
+                ports.append((port, _("Unknown Device"), "", "offline"))
 
     return ports
+
+
+def find_doip_vehicles():
+    """VIN of the DoIP vehicles of the network, by (ip, port). It lasts one second: asked every 10 s."""
+    from ddt4all.core.doip.doip_connection import DEFAULT_PORT, DoIPConnection
+
+    global _doip_vehicles, _doip_search_time
+    if options.simulation_mode or not options.configuration.get("doip_vehicle_announcement", True):
+        return {}
+    if _doip_search_time is None or time.monotonic() - _doip_search_time > 10:
+        try:
+            found = DoIPConnection.discover()
+        except OSError:  # no network
+            found = []
+        _doip_vehicles = {(vehicle["address"], DEFAULT_PORT): vehicle["vin"] for vehicle in found}
+        _doip_search_time = time.monotonic()
+    return _doip_vehicles
+
+
+def doip_status(ip, port):
+    """Status of the configured vehicle, only checked once: it opens a connection."""
+    if options.simulation_mode:
+        return "offline"
+    if (ip, port) not in _doip_checked:
+        _doip_checked[ip, port] = check_doip_status(ip, port, timeout=0.5)
+    return _doip_checked[ip, port]
 
 
 def check_doip_status(ip, port, timeout=1):
@@ -298,12 +322,12 @@ def reconnect_elm():
 
         try:
             target_address = options.elm.target_address
+            # A gateway refuses a tester address that is already active on another connection
+            options.elm.disconnect()
             target_ip, target_port = options.port.rsplit(":", 1)
-            device = DoIPDevice(target_ip, int(target_port))
-            device.timeout = float(options.configuration.get("doip_timeout", 5))
+            device = DoIPDevice(target_ip, target_port)
             if device.connect():
-                if target_address is not None:
-                    device.set_target_address(target_address)
+                device.set_target_address(target_address)
                 options.elm = device
                 return True
             options.last_error = device.last_error
@@ -312,10 +336,8 @@ def reconnect_elm():
         return False
 
     if options.elm and getattr(options.elm, "is_j2534_device", False) is True:
-        from ddt4all.core.j2534.j2534_device import J2534Device  # lazy import: avoids a circular import
-
         options.elm.__del__()  # release the device before reopening it
-        device = J2534Device(options.port, options.port_speed, "J2534")
+        device = type(options.elm)(options.port, options.port_speed, options.elm.adapter_type)
         if device.connectionStatus:
             options.elm = device
             return True
@@ -340,7 +362,7 @@ def reconnect_elm():
                 status = "unknown"
 
             if port == options.port_name or desc == options.port_name:
-                print(f"Attempting reconnection to {port}")
+                print(_("Attempting reconnection to %s") % port)
                 try:
                     # Use saved settings for reconnection
                     device_key = DeviceManager.normalize_adapter_type(current_adapter)
@@ -351,7 +373,7 @@ def reconnect_elm():
                     if options.elm.connectionStatus:
                         return True
                 except Exception as e:
-                    print(f"Reconnection failed: {e}")
+                    print(_("Reconnection failed: %s") % e)
                     continue
 
     # Try other available ports
@@ -371,10 +393,10 @@ def reconnect_elm():
 
         if saved_settings and 'baudrate' in saved_settings:
             settings = saved_settings
-            print(f"Trying {current_adapter} device at {port} with saved settings")
+            print(_("Trying %(adapter)s at %(port)s with saved settings") % {"adapter": current_adapter, "port": port})
         else:
             settings = DeviceManager.get_optimal_settings(current_adapter)
-            print(f"Trying {current_adapter} device at {port} with optimal settings")
+            print(_("Trying %(adapter)s at %(port)s with optimal settings") % {"adapter": current_adapter, "port": port})
 
         try:
             options.elm = ELM(port, settings['baudrate'], current_adapter)
@@ -383,7 +405,7 @@ def reconnect_elm():
                 options.port_speed = settings['baudrate']
                 return True
         except Exception as e:
-            print(f"Connection to {port} failed: {e}")
+            print(_("Connection to %(port)s failed: %(error)s") % {"port": port, "error": e})
             continue
 
     return False
@@ -396,8 +418,70 @@ def errorval(val):
     return "Unregistered error"
 
 
+def find_speed(port_name, speeds, adapter_type):
+    """Quick search of the speed of a serial adapter: (speed, open port), or (None, None).
+
+    The adapters which are not found here are tried again by ELM, more slowly.
+    """
+    port = Port(port_name, speeds[0], adapter_type)
+    if port.portType != 0 and port.hdr is not None:
+        return speeds[0], port  # WiFi and Bluetooth have no speed
+    if port.hdr is not None:
+        for speed in speeds:
+            try:
+                port.change_rate(speed)
+            except (OSError, ValueError):  # not supported by this port
+                continue
+            # The first command can be mixed with the ones sent at a wrong speed
+            for _attempt in range(2):
+                port.clear_input()
+                port.write("ATI\r")
+                if re.search("ELM|OBDII", port.expect(">", 0.4).upper()):
+                    port.settings["baudrate"] = speed
+                    return speed, port
+    port.close()
+    return None, None
+
+
+def is_hex(response):
+    response = response.replace(" ", "")
+    return bool(response) and all(c in string.hexdigits for c in response)
+
+
+def is_negative(response):
+    response = response.replace(" ", "")
+    return response[:2] == "7F" and response[4:6] in negrsp
+
+
+def is_pending(response):
+    """The ECU needs more time: its real response comes later."""
+    response = response.replace(" ", "")
+    return len(response) == 6 and response.startswith("7F") and response.endswith("78")
+
+
+# ---- times of the ECU file on the K-line, see EcuFile.kline_timing() ----
+KLINE_MAX_BYTES = 8  # longest request of an ELM327
+KLINE_REQUEST_DELAY = 55  # ms between a response and the next request, which the adapters already wait
+ELM_TIMEOUT = 1000  # ms, AT ST FF
+
+
+def kline_delay(ecu):
+    """Seconds to wait before a request, for the ECUs which need more than the standard."""
+    delay = ecu.get('requestDelay', 0)
+    return delay / 1000.0 if delay > KLINE_REQUEST_DELAY else 0
+
+
+def is_slow_ecu(ecu):
+    """The adaptive timing would shorten the wait, already too short for this ECU."""
+    return ecu.get('replyTimeout', 0) > ELM_TIMEOUT
+
+
 class ELM:
     '''ELM327 class'''
+
+    buff = ""
+    # Address of the KWP or ISO8 ECU which did not answer, for the log
+    failed_address = ""
 
     port = 0
     lf = 0
@@ -409,6 +493,8 @@ class ELM:
     lastCMDtime = 0  # time when last command was sent to bus
     lastIOtime = 0  # time of the last exchange with the adapter (never reset by init_can & co)
     portTimeout = 5  # timeout of port (com or tcp)
+    lateCommands = ()  # commands which timed out, their replies can still arrive
+    waitLateReply = False  # the last command timed out: wait for its reply before the next command
     elmTimeout = 0  # timeout set by ATST
 
     # error counters
@@ -425,7 +511,6 @@ class ELM:
     screenRefreshTime = 0
 
     buff = ""
-    previous_protocol = ""
     currentprotocol = ""
     currentsubprotocol = ""
     currentaddress = ""
@@ -455,11 +540,19 @@ class ELM:
         # dict.fromkeys preserves order and removes duplicates (e.g. when rate == 38400).
         _speed_candidates = list(dict.fromkeys([int(rate), 38400, 115200, 230400, 57600, 9600, 500000, 1000000, 2000000]))
 
+        found_port = None
+        if not options.simulation_mode:
+            found_speed, found_port = find_speed(portName, _speed_candidates, adapter_type)
+            if found_port:
+                _speed_candidates.remove(found_speed)
+                _speed_candidates.insert(0, found_speed)
+
         for speed in _speed_candidates:
             print(_("Trying to open port ") + "%s @ %i" % (portName, speed))
 
             if not options.simulation_mode:
-                self.port = Port(portName, speed, self.adapter_type)
+                self.port = found_port or Port(portName, speed, self.adapter_type)
+                found_port = None
                 # Check if port initialization was successful
                 if not hasattr(self.port, 'hdr') or self.port.hdr is None:
                     options.elm_failed = True
@@ -481,7 +574,9 @@ class ELM:
             if len(options.log) > 0:
                 self.lf = open(os.path.join(get_logs_dir(), "elm_" + options.log + ".txt"), "at", encoding="utf-8")
                 self.vf = open(os.path.join(get_logs_dir(), "ecu_" + options.log + ".txt"), "at", encoding="utf-8")
-                self.vf.write("# TimeStamp;Address;Command;Response;Error\n")
+                now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                self.lf.write("\n" + "#" * 60 + "\n# [" + now + "] Connection @ %i\n" % speed + "#" * 60 + "\n")
+                self.vf.write("# TimeStamp;Address;Command;Response;Error\n# " + now + "\n")
 
             self.lastCMDtime = 0
             self.ATCFC0 = options.opt_cfc0
@@ -650,6 +745,21 @@ class ELM:
             if not options.elm_failed:
                 print(_("Connection established successfully"))
 
+    def answers_at_this_speed(self):
+        """Identify the adapter again, its first answers can be lost or mixed with the end of the previous one."""
+        timeout, self.portTimeout = self.portTimeout, 1
+        try:
+            for _attempt in range(3):
+                time.sleep(0.1)
+                self.port.clear_input()
+                answer = self.send_raw("ATI")
+                if "TIMEOUT" not in answer and re.search("ELM|OBD|STN", answer.upper()):
+                    self.port.clear_input()
+                    return True
+            return False
+        finally:
+            self.portTimeout = timeout
+
     def change_device_speed(self, baudrate, device_name="ELM"):
         # Unified speed switch for ELM (ATBRD) and STN-based adapters (ST SBR)
         if self.port is None:
@@ -660,14 +770,22 @@ class ELM:
             # STN / VGate / OBDLink style switching
             if dev in ("VGATE", "OBDLINK", "VLINKER", "STN"):
                 cmd = "ST SBR " + str(baudrate)
-                rsp = self.send_raw(cmd)
+                # Do not wait for the prompt: it is sent at the new speed
+                rsp = self.send_raw(cmd, until="OK")
                 if "OK" in rsp:
                     print((_("%s switched baudrate OK, changing UART speed now...") % device_name))
+                    time.sleep(0.05)
                     self.port.change_rate(baudrate)
-                    time.sleep(0.5)
-                    return
+                    if self.answers_at_this_speed():
+                        return
+                    # It may have kept its speed: slower, but it works
+                    print(_("Failed to switch OBDLink to ").replace("OBDLink", device_name) + str(baudrate))
+                    self.port.change_rate(options.port_speed)
+                    if self.answers_at_this_speed():
+                        return
+                    raise Exception(_("%s does not answer anymore") % device_name)
                 else:
-                    raise Exception(f"{device_name} speed switch failed: {rsp}")
+                    raise Exception(_("%(device)s speed switch failed: %(answer)s") % {"device": device_name, "answer": rsp})
 
             # Default: ELM327 ATBRD switching
             if baudrate == 57600:
@@ -694,6 +812,9 @@ class ELM:
             raise Exception((_("Not supported baudrate %s") % str(baudrate)))
 
     def __del__(self):
+        if getattr(getattr(self, 'port', None), 'hdr', True) is None:
+            # Already closed
+            return
         try:
             print(_("ELM reset..."))
             # Check if port exists and is valid before attempting reset
@@ -717,7 +838,21 @@ class ELM:
     def log_address(self):
         """CAN TX ID of the current ECU for the log (11 or 29 bits), or the raw address."""
         addr = self.currentaddress
-        return dnat.get(addr) or dnat_ext.get(addr) or addr
+        return dnat.get(addr) or dnat_ext.get(addr) or addr or self.failed_address
+
+    def log_request(self, command, response, error):
+        """Add a line to ecu_*.txt, the error is empty for a positive response."""
+        if self.vf != 0:
+            tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
+            self.vf.write(";".join((tmstr, self.log_address(), command.replace(" ", ""), response.strip(), error)) + "\n")
+            self.vf.flush()
+
+    def adapter_error(self):
+        """Error of the adapter in its last answer, like CAN ERROR."""
+        for line in clean_answer(None, self.buff):
+            if re.search(r"ERROR|NO DATA|BUFFER FULL|UNABLE|BUSY|STOPPED|\?", line):
+                return line
+        return "TIMEOUT" if "TIMEOUT" in self.buff else "NO RESPONSE"
 
     def request(self, req, positive='', cache=True, serviceDelay="0"):
         ''' Check if request is saved in L2 cache.
@@ -733,16 +868,20 @@ class ELM:
         # send cmd
         rsp = self.cmd(req, serviceDelay)
         if 'WRONG' in rsp:
+            if self.vf != 0:
+                self.log_request(req, "", rsp)
             return rsp
+        answer = rsp
 
         # parse responce
         res = ""
         if self.currentprotocol != "can":
             # Trivially reject first line (echo)
-            rsp_split = rsp.split('\n')[1:]
-            for s in rsp_split:
-                if '>' not in s and len(s.strip()):
-                    res += s.strip() + ' '
+            lines = [s.strip() for s in rsp.split('\n')[1:] if '>' not in s and len(s.strip())]
+            # "Response pending": the real response follows
+            lines = [s for i, s in enumerate(lines) if i == len(lines) - 1 or not is_pending(s)]
+            for s in lines:
+                res += s + ' '
         else:
             for s in rsp.split('\n'):
                 if ':' in s:
@@ -758,13 +897,9 @@ class ELM:
 
         # save log
 
-        if self.vf != 0:
-            errorstr = "Unknown"
-            if rsp[6:8] in list(negrsp.keys()):
-                errorstr = errorval(rsp[6:8])
-            tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-            self.vf.write(tmstr + ";" + self.log_address() + ";" + req.replace(' ', '') + ";" + rsp + ";" + errorstr + "\n")
-            self.vf.flush()
+        if self.vf != 0 and not answer.startswith("NR:") and not is_negative(rsp):  # otherwise already logged
+            error = "" if is_hex(rsp) else self.adapter_error()
+            self.log_request(req, rsp if is_hex(rsp) else "", error)
 
         return rsp
 
@@ -816,11 +951,7 @@ class ELM:
                 if self.lf != 0:
                     self.lf.write("# [" + str(tc - tb) + "] rsp: " + line + ": " + negrsp[line[6:8]] + "\n")
                     self.lf.flush()
-                if self.vf != 0:
-                    tmp_addr = self.log_address()
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(tmstr + ";" + tmp_addr + ";" + command + ";" + line + ";" + negrsp[line[6:8]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, line, negrsp[line[6:8]])
         return cmdrsp
 
     def set_can_timeout(self, value):
@@ -840,8 +971,10 @@ class ELM:
         if not options.opt_stpx_full and len(command) == 6 and command[:4] == '1902':
             command = '1902AF'
 
-        if command.upper()[:2] in ["AT", "ST"] or self.currentprotocol != "can":
+        if command.upper()[:2] in ["AT", "ST"]:
             return self.send_raw(command)
+        if self.currentprotocol != "can":
+            return self.send_kline(command)
 
         if self.ATCFC0:
             return self.send_can_cfc0(command)
@@ -858,6 +991,36 @@ class ELM:
                 self.cmd("AT CFC0")
                 rsp = self.send_can_cfc0(command)
             return rsp
+
+    def send_kline(self, command):
+        """Send a request on the K-line, the reply begins with its echo.
+
+        An ELM327 only sends 8 bytes there, "?" is its reply to a longer request.
+        The STN adapters send it with STPX.
+        """
+        request = command.replace(' ', '')
+        if len(request) <= 2 * KLINE_MAX_BYTES:
+            return self.send_raw(command)
+
+        if options.opt_stn_basic:
+            # Without the number of replies: "response pending" can come before the real one
+            line = "STPX D:" + request
+            if len(line) <= options.elm_uart_buffer_size:
+                rsp = self.send_raw(line)
+            else:
+                rsp = self.send_raw("STPX L:%i" % (len(request) // 2))
+                if "DATA" in rsp:
+                    rsp = self.send_raw(request)
+            lines = [s.strip() for s in rsp.split('\n')]
+            rsp = '\n'.join([request] + [s for s in lines if s and not s.startswith("STPX")
+                                         and s.replace(' ', '') != request])
+        else:
+            rsp = self.send_raw(command)
+
+        if '?' in rsp:
+            options.last_error = _("This adapter cannot send more than 8 bytes on the K-line: use an OBDLink (STN) or J2534 adapter")
+            return "WRONG RESPONSE: " + options.last_error
+        return rsp
 
     # Can be used only with OBDLink based ELM
     def send_can_cfc(self, command):
@@ -1054,12 +1217,7 @@ class ELM:
             # debug
             # print "Size error: ", result
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1125,12 +1283,7 @@ class ELM:
             # debug
             # print "Size error: ", result
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1296,16 +1449,9 @@ class ELM:
                 self.error_frame += 1
                 noerrors = False
 
-        errorstr = "Unknown"
-        # check for negative response (repeat the same as in cmd())
+        # check for negative response, logged below
         if result[:2] == '7F':
             noerrors = False
-            if result[4:6] in list(negrsp.keys()):
-                errorstr = errorval(result[4:6])
-            if self.vf != 0:
-                tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                self.vf.write(tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + errorstr + "\n")
-                self.vf.flush()
 
         # populate L1 cache
         if noerrors and command[:2] in options.safe_commands and not options.opt_n1c:
@@ -1320,14 +1466,7 @@ class ELM:
         else:
             # check for negative response (repeat the same as in cmd())
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    # debug
-                    # print result
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
@@ -1467,6 +1606,7 @@ class ELM:
                 sBS = hex(min({nFrames - cFrame, 0x7}))[2:]
                 frsp = self.send_raw('300' + sBS + '00' + sBS)
                 nodataflag = False
+                received = cFrame
                 for s in frsp.split('\n'):
                     if s.strip()[:len(raw_command[Fc - 1])] == raw_command[Fc - 1]:  # echo cancellation
                         continue
@@ -1488,8 +1628,11 @@ class ELM:
                             result += s[2:16]
                         continue
 
-                if nodataflag:
+                if nodataflag or cFrame == received:
+                    # The ECU is silent or a frame is lost: asking again would never end
                     break
+            if len(result) // 2 < rspLen:
+                noErrors = False
         else:  # wrong response (first frame omitted)
             self.error_frame += 1
             noErrors = False
@@ -1499,18 +1642,42 @@ class ELM:
             return result
         else:
             if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
-                if self.vf != 0:
-                    tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                    self.vf.write(
-                        tmstr + ";" + self.log_address() + ";" + command + ";" + result + ";" + negrsp[
-                            result[4:6]] + "\n")
-                    self.vf.flush()
+                self.log_request(command, result, negrsp[result[4:6]])
                 return "NR:" + result[4:6] + ':' + negrsp[result[4:6]]
             else:
                 return "WRONG RESPONSE"
 
-    def send_raw(self, command):
+    def drop_late_reply(self):
+        """The reply of a command which timed out would be taken for the one of the next command"""
+        if not self.waitLateReply or options.simulation_mode:
+            return
+        self.waitLateReply = False
+        reply = self.port.expect('>', self.portTimeout)
+        if '>' in reply:
+            self.lateCommands = ()
+            self.log_late_reply(reply)
+
+    def is_late_reply(self, command, reply):
+        """Recognize the reply of a previous command: it begins with the echo of this command"""
+        if not self.lateCommands or '>' not in reply:
+            return False
+        lines = [line.replace(' ', '').strip('>\r') for line in reply.split('\n')]
+        if command.replace(' ', '') in lines:
+            return False
+        for i, late in enumerate(self.lateCommands):
+            if late.replace(' ', '') in lines:
+                self.lateCommands = self.lateCommands[i + 1:]
+                return True
+        return False
+
+    def log_late_reply(self, reply):
+        if self.lf != 0:
+            self.lf.write("# Late reply ignored: " + format_answer("", reply) + "\n")
+            self.lf.flush()
+
+    def send_raw(self, command, until='>'):
         command = command.upper()
+        self.drop_late_reply()
         tb = options.dtt4all_time()  # start time
         # save command to log
         if self.lf != 0:
@@ -1521,17 +1688,29 @@ class ELM:
         if not options.simulation_mode:
             self.port.write(str(command + "\r").encode("utf-8"))  # send command
         # receive and parse responce
+        waiting_since = tb
         while True:
             tc = options.dtt4all_time()
             if options.simulation_mode:
                 break
-            self.buff = self.port.expect('>', self.portTimeout)
+            self.buff = self.port.expect(until, self.portTimeout)
             tc = options.dtt4all_time()
-            if (tc - tb) > self.portTimeout and "TIMEOUT" not in self.buff:
+            if self.is_late_reply(command, self.buff):
+                self.log_late_reply(self.buff)
+                waiting_since = tc
+                continue
+            if (tc - waiting_since) > self.portTimeout and "TIMEOUT" not in self.buff:
                 self.buff += "TIMEOUT"
             if "TIMEOUT" in self.buff:
                 self.error_timeout += 1
+                if until == '>' and '>' not in self.buff:
+                    # Wait only once, not before every command of a disconnected adapter
+                    self.waitLateReply = not self.lateCommands
+                    self.lateCommands = (*self.lateCommands, command)[-20:]
                 break
+            if self.lateCommands and '>' in self.buff:
+                # The replies arrive in order: only the one of the same command can still be late
+                self.lateCommands = (command,) if command in self.lateCommands else ()
             if command in self.buff:
                 break
             # ELM prompt received — adapter is done responding even if echo was off
@@ -1541,7 +1720,7 @@ class ELM:
                 break
             elif self.lf != 0:
                 tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-                self.lf.write("< [" + tmstr + "] Response: " + self.buff + "\n<shifted> Request: " + command + "\n")
+                self.lf.write("< [" + tmstr + "] Response: " + format_answer(command, self.buff) + "\n<shifted> Request: " + command + "\n")
                 self.lf.flush()
         # count errors
         if "?" in self.buff:
@@ -1561,7 +1740,7 @@ class ELM:
             self.response_time = ((self.response_time * 9) + roundtrip) / 10
         # save responce to log
         if self.lf != 0:
-            self.lf.write("< [" + str(round(roundtrip, 3)) + "] Response: " + self.buff + "\n")
+            self.lf.write("< [" + str(round(roundtrip, 3)) + "] Response: " + format_answer(command, self.buff) + "\n")
             self.lf.flush()
         return self.buff
 
@@ -1621,12 +1800,13 @@ class ELM:
 
     def init_can(self):
         self.currentprotocol = "can"
+        self.busLoad = 0
         self.currentaddress = "7e0"  # init add not change this
         self.startSession = ""
         self.lastCMDtime = 0
         self.l1_cache = {}
         if self.lf != 0:
-            tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+            tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
             self.lf.write('#' * 60 + "\n# [" + tmstr + "] Init CAN\n" + '#' * 60 + "\n")
             self.lf.flush()
         self.cmd("AT WS")
@@ -1822,12 +2002,14 @@ class ELM:
 
         if len(self.startSession) > 0:
             self.lastinitrsp = self.cmd(self.startSession)
-            if self.lastinitrsp.startswith('50'):
-                return True
-            return False
+            # The first line is the echo of the request
+            return any(s.strip().startswith('50') for s in self.lastinitrsp.split('\n')[1:])
 
     def init_iso(self):
-        self.previous_protocol = self.currentprotocol
+        if self.currentprotocol == "iso":
+            # Close the previous session, before the adapter forgets its ECU
+            self.cmd("82")
+        self.busLoad = 0
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
@@ -1835,7 +2017,7 @@ class ELM:
         self.lastCMDtime = 0
         self.lastinitrsp = ""
         if self.lf != 0:
-            tmstr = datetime.now().strftime("%x %H:%M:%S.%f")[:-3]
+            tmstr = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
             self.lf.write('#' * 60 + "\n# [" + tmstr + "] Init ISO\n" + '#' * 60 + "\n")
             self.lf.flush()
         self.cmd("AT WS")
@@ -1861,6 +2043,7 @@ class ELM:
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
+        self.failed_address = addr
         self.startSession = ""
         self.lastCMDtime = 0
         self.lastinitrsp = ""
@@ -1875,6 +2058,7 @@ class ELM:
         self.cmd("AT H0")                        # headers off
         self.cmd("AT AL")                        # Allow Long (>7 byte) messages
         self.cmd("AT KW0")                       # disables Key Bytes verification
+        self.busLoad = kline_delay(ecu)
         slowinit_addr = ecu.get("slowInit") or addr
         self.cmd("AT IIA " + slowinit_addr)
         self.lastinitrsp = self.cmd("AT SI")     # ISO8 needs slow init
@@ -1883,7 +2067,8 @@ class ELM:
             self.cmd("AT AT 1")                  # leave if fail enable adaptive timing
             return False
 
-        self.cmd("AT AT 1")                      # enable adaptive timing
+        if not is_slow_ecu(ecu):
+            self.cmd("AT AT 1")                  # enable adaptive timing
 
         # Commit session state only after successful initialization
         self.currentprotocol = "iso8"
@@ -1901,12 +2086,10 @@ class ELM:
                 ecu['protocol'] + "\n" + '#' * 60 + "\n")
             self.lf.flush()
 
-        if self.previous_protocol == "iso":
-            self.cmd("82")                          # close previous session
-
         self.currentprotocol = ""
         self.currentsubprotocol = ""
         self.currentaddress = ""
+        self.failed_address = addr
         self.startSession = ""
         self.lastCMDtime = 0
         self.lastinitrsp = ""
@@ -1919,6 +2102,8 @@ class ELM:
         self.cmd("AT AT 0")                         # disable adaptive timing
         self.cmd("AT H0")                           # headers off
         self.cmd("AT AL")                           # Allow Long (>7 byte) messages
+        self.cmd("AT KW0")                          # the key bytes of some ECUs are not the ones of the standard
+        self.busLoad = kline_delay(ecu)
 
         if options.opt_si:
             self.cmd("AT SP 4")                     # slow init mode 4
@@ -1951,7 +2136,8 @@ class ELM:
             self.cmd("AT AT 1")                     # leave if fail enable adaptive timing
             return False
 
-        self.cmd("AT AT 1")  # enable adaptive timing
+        if not is_slow_ecu(ecu):
+            self.cmd("AT AT 1")  # enable adaptive timing
 
         # Commit session state only after successful initialization
         self.currentprotocol = "iso"
@@ -1960,6 +2146,22 @@ class ELM:
 
         self.cmd("81")                              # start session
         return True
+
+def clean_answer(command, answer):
+    """Lines of an answer, without the echo of the command, the prompt and the empty lines."""
+    lines = [line.strip() for line in re.split(r"[\r\n>]+", answer.replace("\0", "").replace("TIMEOUT", ""))]
+    if command in lines:
+        lines = lines[lines.index(command) + 1:]
+    return [line for line in lines if line]
+
+
+def format_answer(command, answer):
+    """Answer for the log: on the same line, or one line per frame if there are several ones."""
+    lines = clean_answer(command, answer)
+    if "TIMEOUT" in answer:
+        lines.append("TIMEOUT")
+    return "\n    ".join(lines) or "(empty)"
+
 
 def elm_checker(port, speed, adapter, logview, app):
     """Enhanced ELM327 checker with better error handling and device detection"""
@@ -2025,7 +2227,7 @@ def elm_checker(port, speed, adapter, logview, app):
         # Get version information
         version_response = options.elm.send_raw("ATI")
         if version_response:
-            vers = version_response.strip()
+            vers = " ".join(clean_answer("ATI", version_response))
             logview.append(_("Device version: ") + vers)
 
     except Exception as e:
@@ -2044,31 +2246,39 @@ def elm_checker(port, speed, adapter, logview, app):
                 continue
 
             if len(cmd2) > 1:
-                rslt = options.elm.send_raw(cmd2)
-                resp = rslt.upper().strip()
+                # The commands without "A" listen to the bus until they are interrupted
+                options.elm.portTimeout = 5 if 'A' in cmd1 else 2
+                resp = options.elm.send_raw(cmd2).upper()
+                if 'TIMEOUT' in resp:
+                    # Interrupt it. Otherwise, the next command does it: it is lost, and every
+                    # following answer is taken for the one of another command.
+                    options.elm.port.write(" ")
+                    options.elm.port.expect('>', 1)
 
                 if 'H' in cmd1:
                     continue
 
                 total += 1
-                # Debug log
-                print(cmd2 + " " + resp)
-
                 if '?' in resp:
-                    chre = '<font color=red>[' + _('FAIL') + ']</font>'
+                    status, color = _('FAIL'), 'red'
                     if 'P' in cmd1:
                         pycom += 1
                 # Timeout is not an error
                 elif 'TIMEOUT' in resp:
-                    chre = '<font color=green>[' + _('OK/TIMEOUT') + ']</font>'
+                    status, color = _('OK/TIMEOUT'), 'green'
                     good += 1
                     vers = cmd0
                 else:
-                    chre = '<font color=green>[' + _('OK') + ']</font>'
+                    status, color = _('OK'), 'green'
                     good += 1
                     vers = cmd0
 
-                logview.append("%5s %10s %s" % (cmd0, cmd2, chre))
+                # One line for each command, and one more for each other line of its answer
+                answer = [line for line in clean_answer(cmd2, resp) if line not in ('OK', '?')]
+                start = "%-6s%-18s%-14s" % (cmd0, cmd2, '[' + status + ']')
+                print((start + ("\n" + " " * len(start)).join(answer)).rstrip())
+
+                logview.append("%5s %10s <font color=%s>[%s]</font>" % (cmd0, cmd2, color, status))
                 app.processEvents()
 
     options.elm.__del__()

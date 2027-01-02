@@ -1,3 +1,4 @@
+import datetime
 from importlib import import_module
 import json
 import os
@@ -11,9 +12,9 @@ import PyQt5.QtWidgets as widgets
 
 import ddt4all.options as options
 import ddt4all.plugins as plugins_package
+from ddt4all.core.ecu.ecu_database import getXmlVersion, getZipVersion
 from ddt4all.core.ecu.ecu_file import EcuFile
 from ddt4all.core.ecu.ecu_scanner import EcuScanner
-from ddt4all.core.doip.doip_protocol_error import DoIPProtocolError
 from ddt4all.core.parameters.helpers import zipConvertXML
 from ddt4all.file_manager import (
     get_dir,
@@ -24,6 +25,8 @@ from ddt4all.ui.data_editor.button_editor import ButtonEditor
 from ddt4all.ui.data_editor.request_editor import RequestEditor
 from ddt4all.ui.data_editor.ecu_param_editor import EcuParamEditor
 from ddt4all.ui.data_editor.data_editor import DataEditor
+from ddt4all.ui.main_window.about_dialog import AboutDialog
+from ddt4all.ui.main_window.documentation import DocumentationView
 from ddt4all.ui.main_window.ecu_finder import EcuFinder
 from ddt4all.ui.main_window.ecu_list import EcuList
 from ddt4all.ui.main_window.icons_paths import (
@@ -33,6 +36,7 @@ from ddt4all.ui.main_window.icons_paths import (
     ICON_EXPERT,
     ICON_EXPERT_B,
     ICON_AUTOREFRESH,
+    ICON_AUTOREFRESH_B,
     ICON_REFRESH,
     ICON_HEX,
     ICON_COMMAND,
@@ -40,29 +44,44 @@ from ddt4all.ui.main_window.icons_paths import (
 )
 from ddt4all.ui.main_window.main_window_options import MainWindowOptions
 from ddt4all.ui.main_window.utils import (
+    is_configured_language,
+    languages,
+    get_database_info,
+    get_vehicles_warning,
+    get_window_title,
     isWritable,
     set_theme_style
 )
 from ddt4all.ui.parameters.param_widget import ParamWidget
+from ddt4all.ui.theme import ThemeTextEdit, color, notifier
 from ddt4all.ui.sniffer.sniffer import Sniffer
+from ddt4all.ui.utils import ElidedLabel
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
 
-# Optional WebEngine import for enhanced features
-try:
-    import PyQt5.QtWebEngineWidgets as webkitwidgets
-    HAS_WEBENGINE = True
-except ImportError:
-    print(_("Warning: PyQtWebEngine not available. Some features may be limited."))
-    webkitwidgets = None
-    HAS_WEBENGINE = False
+
+class ScreenArea(widgets.QScrollArea):
+    """Shows the screen of the ECU, which follows its size: window resized, panel moved or closed..."""
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self.widget(), 'fit_width'):
+            self.widget().fit_width()
+
 
 class MainWidget(widgets.QMainWindow):
-    def __init__(self, app, vehicles, parent=None):
+    def __init__(self, app, vehicles, parent=None, previous=None):
+        """previous: window to replace, in another language. This one continues where it was."""
         super(MainWidget, self).__init__(parent)
+        self.replaced = False
+        self.scanning = False
+        self.next_language = None  # chosen during a scan, used after it
+        current_tab = previous.tabbedview.currentIndex() if previous else 1
         self.setIcon()
-        if not options.simulation_mode:
+        if previous:
+            self.screenlogfile = previous.screenlogfile
+        elif not options.simulation_mode:
             Path(get_logs_dir()).mkdir(parents=True, exist_ok=True)
             self.screenlogfile = open(os.path.join(get_logs_dir() / "screens.txt"), "at", encoding="utf-8")
         else:
@@ -73,12 +92,18 @@ class MainWidget(widgets.QMainWindow):
         self.plugins = {}
         self.carlist_sort_mode = "code"  # Default sorting by project code
         options.main_window = self  # Set reference for language switching
-        self.setWindowTitle(version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__)
-        self.ecu_scan = EcuScanner()
+        self.ecu_scan = previous.ecu_scan if previous else EcuScanner()
         self.ecu_scan.qapp = app
-        options.socket_timeout = False
+        if not previous:
+            options.socket_timeout = False
         options.ecu_scanner = self.ecu_scan
-        print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
+        if not previous:
+            print(_("%d loaded ECUs in database.") % self.ecu_scan.getNumEcuDb())
+        database = self.ecu_scan.ecu_database
+        self.database_info = get_database_info(database.zip_version, database.xml_version)
+        if self.database_info and not previous:
+            print(self.database_info)
+        self.setWindowTitle(get_window_title(self.database_info))
         if self.ecu_scan.getNumEcuDb() == 0:
             msgbox = widgets.QMessageBox()
             appIcon = gui.QIcon(ICON_OBD)
@@ -92,31 +117,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.paramview = None
         
-        # Initialize documentation view based on WebEngine availability
-        if HAS_WEBENGINE:
-            self.docview = webkitwidgets.QWebEngineView()
-            self.docview.load(core.QUrl("https://github.com/cedricp/ddt4all/wiki"))
-            
-            # Configure WebEngine settings for optimal GitHub wiki experience
-            settings = self.docview.settings()
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.JavascriptEnabled, False)  # Disabled to prevent compatibility errors
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.AutoLoadImages, True)     # Better visual experience
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.PluginsEnabled, False)    # Security: disable plugins
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.LocalStorageEnabled, False)  # Security: no local storage
-            settings.setAttribute(webkitwidgets.QWebEngineSettings.LocalContentCanAccessRemoteUrls, False)  # Security
-        else:
-            # Fallback to basic text widget for documentation
-            self.docview = widgets.QTextEdit()
-            self.docview.setReadOnly(True)
-            self.docview.setHtml(f"""
-            <h2>{_("DDT4All Documentation")}</h2>
-            <p><strong>{_("WebEngine not available.")}</strong> {_("For full documentation with web browsing capability, install PyQtWebEngine:")}</p>
-            <pre>pip install PyQtWebEngine</pre>
-            <p>{_("Visit the online documentation at:")} <br>
-            <a href="https://github.com/cedricp/ddt4all/wiki">https://github.com/cedricp/ddt4all/wiki</a></p>
-            <p>{_("This basic view will still show ECU documentation when available.")}</p>
-            """)
-
+        self.docview = DocumentationView(self.database_info)
         self.screennames = []
 
         self.statusbar_widget = widgets.QStatusBar()
@@ -124,22 +125,19 @@ class MainWidget(widgets.QMainWindow):
 
         self.connectedstatus = widgets.QLabel()
         self.connectedstatus.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
-        self.protocolstatus = widgets.QLabel()
+        self.protocolstatus = ElidedLabel()
         self.progressstatus = widgets.QProgressBar()
-        self.infostatus = widgets.QLabel()
+        self.infostatus = ElidedLabel()
 
-        # Remove fixed widths to allow widgets to size properly
-        self.connectedstatus.setMinimumWidth(120)
+        # ElidedLabel: some languages need more width than a small screen has
         self.connectedstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.protocolstatus.setMinimumWidth(180)
         self.protocolstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.progressstatus.setMinimumWidth(200)
+        self.progressstatus.setMinimumWidth(100)
         self.progressstatus.setMaximumHeight(20)
         self.progressstatus.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         
-        self.infostatus.setMinimumWidth(200)
         self.infostatus.setSizePolicy(widgets.QSizePolicy.Expanding, widgets.QSizePolicy.Fixed)
 
         self.refreshtimebox = widgets.QSpinBox()
@@ -149,7 +147,7 @@ class MainWidget(widgets.QMainWindow):
         self.refreshtimebox.setMinimumWidth(60)
         self.refreshtimebox.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         self.refreshtimebox.valueChanged.connect(self.changeRefreshTime)
-        refrestimelabel = widgets.QLabel(_("Refresh rate (ms):"))
+        refrestimelabel = ElidedLabel(_("Refresh rate (ms):"))
         refrestimelabel.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
 
         self.cantimeout = widgets.QSpinBox()
@@ -159,7 +157,7 @@ class MainWidget(widgets.QMainWindow):
         self.cantimeout.setMinimumWidth(60)
         self.cantimeout.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
         self.cantimeout.valueChanged.connect(self.changeCanTimeout)
-        cantimeoutlabel = widgets.QLabel(_("Can timeout (ms) [0:AUTO] :"))
+        cantimeoutlabel = ElidedLabel(_("Can timeout (ms) [0:AUTO] :"))
         cantimeoutlabel.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
 
         self.statusbar_widget.addWidget(self.connectedstatus)
@@ -174,12 +172,12 @@ class MainWidget(widgets.QMainWindow):
         self.tabbedview = widgets.QTabWidget()
         self.setCentralWidget(self.tabbedview)
 
-        self.scrollview = widgets.QScrollArea()
+        self.scrollview = ScreenArea()
         self.scrollview.setWidgetResizable(False)
         self.scrollview.setHorizontalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
         self.scrollview.setVerticalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
 
-        self.snifferview = Sniffer()
+        self.snifferview = previous.snifferview if previous else Sniffer()
 
         self.tabbedview.addTab(self.docview, _("Documentation"))
         self.tabbedview.addTab(self.scrollview, _("Screen"))
@@ -190,10 +188,14 @@ class MainWidget(widgets.QMainWindow):
             self.requesteditor = RequestEditor()
             self.dataitemeditor = DataEditor()
             self.ecuparameditor = EcuParamEditor()
-            self.tabbedview.addTab(self.requesteditor, _("Requests"))
-            self.tabbedview.addTab(self.dataitemeditor, _("Data"))
-            self.tabbedview.addTab(self.buttonEditor, _("Buttons"))
-            self.tabbedview.addTab(self.ecuparameditor, _("Ecu parameters"))
+            for editor, title in ((self.requesteditor, _("Requests")), (self.dataitemeditor, _("Data")),
+                                  (self.buttonEditor, _("Buttons")), (self.ecuparameditor, _("Ecu parameters"))):
+                # With scroll bars in a small window, instead of a limit to its size
+                area = widgets.QScrollArea()
+                area.setFrameShape(widgets.QFrame.NoFrame)
+                area.setWidgetResizable(True)
+                area.setWidget(editor)
+                self.tabbedview.addTab(area, title)
 
         screen_widget = widgets.QWidget()
         self.treedock_widget = widgets.QDockWidget(self)
@@ -211,8 +213,13 @@ class MainWidget(widgets.QMainWindow):
 
         self.treedock_logs = widgets.QDockWidget(self)
         self.treedock_logs.setWindowTitle(_("Logs Window"))
-        self.logview = widgets.QTextEdit()
+        self.logview = ThemeTextEdit()
         self.logview.setReadOnly(True)
+        if self.database_info:
+            self.logview.append(self.database_info)
+            warning = get_vehicles_warning(vehicles, database.zip_version, database.xml_version)
+            if warning:
+                self.logview.append(warning)
         self.treedock_logs.setWidget(self.logview)
 
         self.treedock_ecu = widgets.QDockWidget(self)
@@ -223,7 +230,13 @@ class MainWidget(widgets.QMainWindow):
         
         self.ecunamemap = {}
 
-        self.eculistwidget = EcuList(self.ecu_scan, self.treeview_ecu, self.vehicles)
+        if previous:
+            # Filling it again with all the ECUs is slow
+            self.eculistwidget = previous.eculistwidget
+            self.eculistwidget.treeview_ecu = self.treeview_ecu
+            self.eculistwidget.translate()
+        else:
+            self.eculistwidget = EcuList(self.ecu_scan, self.treeview_ecu, self.vehicles)
         self.treeview_eculist = widgets.QDockWidget(self)
         self.treeview_eculist.setWindowTitle(_("Ecu List Window"))
         self.treeview_eculist.setWidget(self.eculistwidget)
@@ -244,15 +257,12 @@ class MainWidget(widgets.QMainWindow):
         self.log.setCheckable(True)
         self.log.setChecked(options.log_all)
         self.log.triggered.connect(self.changeLogMode)
-        if options.dark_mode:
-            self.expert = widgets.QAction(gui.QIcon(ICON_EXPERT_B), _("Expert mode (enable writing)"), self)
-        else:
-            self.expert = widgets.QAction(gui.QIcon(ICON_EXPERT), _("Expert mode (enable writing)"), self)
+        self.expert = widgets.QAction(_("Expert mode (enable writing)"), self)
         self.expert.setCheckable(True)
         self.expert.setChecked(options.promode)
         self.expert.triggered.connect(self.changeUserMode)
 
-        self.autorefresh = widgets.QAction(gui.QIcon(ICON_AUTOREFRESH), _("Auto refresh"), self)
+        self.autorefresh = widgets.QAction(_("Auto refresh"), self)
         self.autorefresh.setCheckable(True)
         self.autorefresh.setChecked(options.auto_refresh)
         self.autorefresh.triggered.connect(self.changeAutorefresh)
@@ -277,6 +287,7 @@ class MainWidget(widgets.QMainWindow):
         self.canlinecombo.setMinimumWidth(120)
         self.canlinecombo.setSizePolicy(widgets.QSizePolicy.Preferred, widgets.QSizePolicy.Fixed)
 
+        self.sdsready = False
         self.sdscombo = widgets.QComboBox()
         self.sdscombo.setMinimumWidth(250)
         self.sdscombo.setSizePolicy(widgets.QSizePolicy.Expanding, widgets.QSizePolicy.Fixed)
@@ -287,6 +298,10 @@ class MainWidget(widgets.QMainWindow):
         self.zoomoutbutton = widgets.QPushButton(_("Zoom Out"))
         self.zoominbutton.clicked.connect(self.zoomin)
         self.zoomoutbutton.clicked.connect(self.zoomout)
+        self.fitbutton = widgets.QPushButton(_("Fit to window"))
+        self.fitbutton.setCheckable(True)
+        self.fitbutton.setChecked(previous.fitbutton.isChecked() if previous else True)
+        self.fitbutton.clicked.connect(self.fit_to_window)
 
         self.toolbar.addSeparator()
         self.toolbar.addAction(self.log)
@@ -312,6 +327,8 @@ class MainWidget(widgets.QMainWindow):
         self.toolbar.addWidget(self.zoominbutton)
         self.toolbar.addSeparator()
         self.toolbar.addWidget(self.zoomoutbutton)
+        self.toolbar.addSeparator()
+        self.toolbar.addWidget(self.fitbutton)
 
         if options.simulation_mode:
             self.ui_edit_button = widgets.QPushButton(_("UI Edit"))
@@ -320,11 +337,9 @@ class MainWidget(widgets.QMainWindow):
             self.toolbar.addWidget(self.ui_edit_button)
             self.ui_edit_button.clicked.connect(self.toggle_edit)
 
-        if not os.path.exists(get_vehicles_dir()):
-            os.mkdir(get_vehicles_dir())
-
+        # Lists of ECUs saved by the user, the folder is created along with the first one
         ecu_files = []
-        for filename in os.listdir(get_vehicles_dir()):
+        for filename in os.listdir(get_vehicles_dir()) if os.path.isdir(get_vehicles_dir()) else []:
             basename, ext = os.path.splitext(filename)
             if ext == '.ecu':
                 ecu_files.append(basename)
@@ -355,8 +370,8 @@ class MainWidget(widgets.QMainWindow):
         identecu.triggered.connect(self.identEcu)
         newecuction = tools_menu.addAction(_("Create New ECU"))
         newecuction.triggered.connect(self.newEcu)
-        # Only show Zip database if ecu.zip doesn't exist (XML database)
-        if not os.path.exists("ecu.zip"):
+        # Only show Zip database if there is no zip file (XML database)
+        if options.xml_database and not os.path.exists(options.zip_file):
             zipdbaction = tools_menu.addAction(_("Zip database"))
             zipdbaction.triggered.connect(self.zipdb)
         clearhistoryaction = tools_menu.addAction(_("Clear DDT4ALL History"))
@@ -386,12 +401,34 @@ class MainWidget(widgets.QMainWindow):
         self.carlist_order_group.addAction(self.carlist_order_by_code)
         self.carlist_order_group.addAction(self.carlist_order_by_name)
 
+        eculist_order_menu = view_menu.addMenu(_("ECU List Order"))
+        self.eculist_order_group = widgets.QActionGroup(self)
+        for mode, text in (("short", _("By Short Name")), ("full", _("By Full Name"))):
+            action = self.eculist_order_group.addAction(text)
+            action.setCheckable(True)
+            action.setChecked(options.get_eculist_sort_mode() == mode)
+            action.triggered.connect(lambda _checked, mode=mode: self.setEcuListOrder(mode))
+            eculist_order_menu.addAction(action)
+
         # Theme menu (moved under View menu) with explicit Dark/Light selection
         theme_menu = view_menu.addMenu(_("Theme"))
+        theme_system_action = widgets.QAction(_("System Theme"), theme_menu)
+        theme_system_action.setCheckable(True)
         theme_dark_action = widgets.QAction(_("Dark Theme"), theme_menu)
         theme_dark_action.setCheckable(True)
         theme_light_action = widgets.QAction(_("Light Theme"), theme_menu)
         theme_light_action.setCheckable(True)
+
+        language_menu = view_menu.addMenu(_("Interface language"))
+        self.language_group = widgets.QActionGroup(self)
+        for name, code in languages():
+            action = self.language_group.addAction(name)
+            action.setCheckable(True)
+            action.setData(code)
+            language_menu.addAction(action)
+        self.language_group.triggered.connect(self.change_language)
+        language_menu.aboutToShow.connect(self.check_language)
+        self.check_language()
 
         show_menu = view_menu.addMenu(_("Panels"))
         show_menu.addAction(self.treedock_widget.toggleViewAction())
@@ -405,22 +442,14 @@ class MainWidget(widgets.QMainWindow):
 
         # Group theme actions so only one can be active
         theme_action_group = widgets.QActionGroup(self)
-        theme_action_group.addAction(theme_dark_action)
-        theme_action_group.addAction(theme_light_action)
         theme_action_group.setExclusive(True)
-
-        # Set initial checked state
-        if options.dark_mode:
-            theme_dark_action.setChecked(True)
-        else:
-            theme_light_action.setChecked(True)
-
-        # Connect actions to set the theme explicitly
-        theme_dark_action.triggered.connect(lambda checked: set_theme_style(app, 2))
-        theme_light_action.triggered.connect(lambda checked: set_theme_style(app, 0))
-
-        theme_menu.addAction(theme_dark_action)
-        theme_menu.addAction(theme_light_action)
+        self.theme_actions = {"system": theme_system_action, "dark": theme_dark_action, "light": theme_light_action}
+        for name, action in self.theme_actions.items():
+            theme_action_group.addAction(action)
+            theme_menu.addAction(action)
+            action.triggered.connect(lambda checked, theme_name=name: set_theme_style(app, theme_name))
+        self.theme_changed()
+        notifier.changed.connect(self.theme_changed)
 
         actionmenu = self.screenmenu.addMenu(_("Action"))
         cat_action = widgets.QAction(_("New Category"), actionmenu)
@@ -448,8 +477,8 @@ class MainWidget(widgets.QMainWindow):
             try:
                 plug = import_module("{}.{}".format(plugins_package.__name__, modulename))
 
-                category = plug.category
-                name = plug.plugin_name
+                category = _(plug.category)
+                name = _(plug.plugin_name)
 
                 # if options.simulation_mode and need_hw:
                 #    continue
@@ -481,23 +510,84 @@ class MainWidget(widgets.QMainWindow):
         about_content.triggered.connect(self.about_content_msg)
 
         self.setConnected(True)
-        self.tabbedview.setCurrentIndex(1)
-        self.showMaximized()
+        if previous:
+            self.continue_from(previous)
+        else:
+            self.showMaximized()
+            # Once the window has its size
+            core.QTimer.singleShot(0, self.arrange_docks)
+        self.tabbedview.setCurrentIndex(current_tab)
+
+    def arrange_docks(self):
+        """Leave most of the window to the ECU screen: the lists would take the width of the longest vehicle name."""
+        self.resizeDocks([self.treeview_eculist], [min(max(self.width() // 4, 250), 450)], core.Qt.Horizontal)
+        self.resizeDocks([self.treedock_logs], [min(self.height() // 5, 200)], core.Qt.Vertical)
+
+    def continue_from(self, previous):
+        """Take the contents of a window in another language: the ECU, its changes, the lists and the logs."""
+        self.restoreGeometry(previous.saveGeometry())
+        self.toolbar.setVisible(previous.toolbar.isVisible())
+        docks = ("treeview_eculist", "treedock_ecu", "treedock_widget", "treedock_logs")
+        for name in docks:
+            old, new = getattr(previous, name), getattr(self, name)
+            new.setFloating(old.isFloating())
+            if old.isFloating():
+                new.setGeometry(old.geometry())
+            new.setVisible(old.isVisible())
+        self.resizeDocks([self.treeview_eculist], [previous.treeview_eculist.width()], core.Qt.Horizontal)
+        self.resizeDocks([getattr(self, name) for name in docks],
+                         [getattr(previous, name).height() for name in docks], core.Qt.Vertical)
+
+        self.logview.setHtml(previous.logview.toHtml())
+        self.logview.moveCursor(gui.QTextCursor.End)
+
+        self.ecunamemap = previous.ecunamemap
+        current_ecu = previous.treeview_ecu.currentRow()
+        while previous.treeview_ecu.count():
+            self.treeview_ecu.addItem(previous.treeview_ecu.takeItem(0))
+        self.treeview_ecu.setCurrentRow(current_ecu)
+
+        self.screennames = previous.screennames
+        root = previous.treeview_params.invisibleRootItem()
+        expanded = [root.child(i).isExpanded() for i in range(root.childCount())]
+        selected = [item.text(0) for item in previous.treeview_params.selectedItems()]
+        items = root.takeChildren()
+        self.treeview_params.addTopLevelItems(items)
+        for item, is_expanded in zip(items, expanded):
+            item.setExpanded(is_expanded)
+            for child in [item] + [item.child(i) for i in range(item.childCount())]:
+                if child.text(0) in selected:
+                    child.setSelected(True)
+
+        if previous.paramview:
+            previous.scrollview.takeWidget()
+            self.paramview, previous.paramview = previous.paramview, None
+            self.paramview.move_to(self)
+            if options.simulation_mode:
+                self.show_in_editors(self.paramview.parser == "xml")
+                self.show_screen_in_editor(self.paramview.pagename)
+        self.protocolstatus.setText(previous.protocolstatus.text())
+
+        for name in ("diagaction", "hexinput", "cominput", "refresh"):
+            getattr(self, name).setEnabled(getattr(previous, name).isEnabled())
+        self.fctrigger.setChecked(previous.fctrigger.isChecked())
+        if options.simulation_mode:
+            self.ui_edit_button.setChecked(previous.ui_edit_button.isChecked())
+
+        if self.paramview:
+            if previous.canlinecombo.count():
+                self.set_can_combo(self.paramview.ecurequestsparser.ecu_protocol)
+            self.canlinecombo.blockSignals(True)
+            self.canlinecombo.setCurrentIndex(previous.canlinecombo.currentIndex())
+            self.canlinecombo.blockSignals(False)
+            # sdsready is not set yet: changing the combo box sends nothing
+            self.sdscombo.addItems(list(self.paramview.sds))
+            self.sdscombo.setCurrentIndex(previous.sdscombo.currentIndex())
+            self.sdscombo.setEnabled(previous.sdscombo.isEnabled())
+        self.sdsready = previous.sdsready
 
     def about_content_msg(self):
-        msgbox = widgets.QMessageBox()
-        appIcon = gui.QIcon(ICON_OBD)
-        msgbox.setWindowIcon(appIcon)
-        msgbox.setIcon(widgets.QMessageBox.Information)
-        msgbox.setWindowTitle(_("About DDT4ALL"))
-        text_about = version.__appname__ + _(" version:") + " %s" % version.__version__
-        msgbox.setText(text_about)
-        html = '<h2>' + _("Created by:") + " %s" % (version.__author__) + '</h2><table>'
-        for name, role in version.__contributors__.items():
-            html += f'<tr><td><a href="https://github.com/{name}" style="text-decoration: none; cursor: pointer;" target="_blank">{name}</a>: </td><td>{role}</td></tr>'
-        html += '</table>'
-        msgbox.setInformativeText(html)
-        msgbox.exec_()
+        AboutDialog(self.database_info, self).exec_()
 
     def setCarListOrderCode(self):
         """Set CarList sorting to by project code"""
@@ -514,6 +604,11 @@ class MainWidget(widgets.QMainWindow):
         self.carlist_order_by_code.setChecked(False)
         # Refresh the vehicle combo box
         self.eculistwidget.refreshVehicleList()
+
+    def setEcuListOrder(self, mode):
+        """Short or full names in the ECU list, which is sorted by them"""
+        options.set_eculist_sort_mode(mode)
+        self.eculistwidget.update_group_names()
 
     def clearHistory(self):
         """Clear last selected vehicle and last opened ECU history"""
@@ -639,7 +734,37 @@ class MainWidget(widgets.QMainWindow):
     def toggle_theme(self):
         """Toggle theme between light and dark"""
         new_theme = not options.dark_mode
-        set_theme_style(app=self, onoff=2 if new_theme else 0)
+        set_theme_style(self.app, "dark" if new_theme else "light")
+
+    def check_language(self):
+        for action in self.language_group.actions():
+            if self.next_language:
+                action.setChecked(action is self.next_language)
+            else:
+                action.setChecked(is_configured_language(action.data()))
+
+    def change_language(self, action):
+        """Replace this window by another one in the language, with the same contents."""
+        if self.scanning:
+            # The scan uses this window until its end
+            self.next_language = action
+            self.logview.append(_("The language will change at the end of the scan."))
+            return
+        if is_configured_language(action.data()):
+            return
+        options.configuration["lang"] = action.data()
+        options.save_config()
+        options.translator('ddt4all')
+        window = MainWidget(self.app, self.vehicles, previous=self)
+        window.show()
+        self.replaced = True
+        self.close()
+        self.deleteLater()
+
+    def theme_changed(self):
+        self.theme_actions.get(options.configuration.get("theme"), self.theme_actions["light"]).setChecked(True)
+        self.expert.setIcon(gui.QIcon(ICON_EXPERT_B if options.dark_mode else ICON_EXPERT))
+        self.autorefresh.setIcon(gui.QIcon(ICON_AUTOREFRESH_B if options.dark_mode else ICON_AUTOREFRESH))
         
     def show_options_dialog(self):
         """Show options dialog for device settings"""
@@ -690,6 +815,10 @@ class MainWidget(widgets.QMainWindow):
         if self.paramview:
             self.paramview.zoomout_page()
 
+    def fit_to_window(self, enabled):
+        if self.paramview:
+            self.paramview.set_auto_fit(enabled)
+
     def toggle_edit(self):
         options.mode_edit = self.ui_edit_button.isChecked()
 
@@ -723,13 +852,23 @@ class MainWidget(widgets.QMainWindow):
             appIcon = gui.QIcon(ICON_OBD)
             mbox.setWindowIcon(appIcon)
             mbox.setWindowTitle(version.__appname__)
-            mbox.setText("Cannot write to directory " + os.path.dirname(filename))
+            mbox.setIcon(widgets.QMessageBox.Critical)
+            mbox.setText(_("Cannot write to directory %s") % os.path.dirname(filename))
             mbox.exec_()
+            return
+
+        current = getZipVersion(filename) or _("unknown")
+        dbversion, accepted = widgets.QInputDialog.getText(
+            self, _("Zip database"), _("New version of the ECU database (current one: %s):") % current,
+            text=getXmlVersion() or "")
+        dbversion = dbversion.strip()
+        if not accepted or not dbversion:
+            self.logview.append(_("No version given, the database was not created"))
             return
 
         self.logview.append(_("Zipping XML database... (this can take a few minutes)"))
         core.QCoreApplication.processEvents()
-        zipConvertXML(filename)
+        zipConvertXML(filename, dbversion, os.path.dirname(os.path.dirname(options.ecus_dir)) or ".")
         self.logview.append(_("Zip job finished"))
 
     def launchPlugin(self, pim):
@@ -845,10 +984,12 @@ class MainWidget(widgets.QMainWindow):
         """Restore last opened ECU if available in the current list"""
         last_ecu = options.get_last_opened_ecu()
         if last_ecu:
+            # Its group can be written in another way: it was missing with the original database
+            last_name = last_ecu.split(" ] ", 1)[-1]
             # Check if the ECU is in the current treeview_ecu list
             for i in range(self.treeview_ecu.count()):
                 item_text = self.treeview_ecu.item(i).text()
-                if item_text == last_ecu or last_ecu in item_text:
+                if item_text.split(" ] ", 1)[-1] == last_name or last_ecu in item_text:
                     # Found the ECU, select it
                     self.treeview_ecu.setCurrentRow(i)
                     # Trigger the changeECU function
@@ -857,9 +998,27 @@ class MainWidget(widgets.QMainWindow):
                     break
 
     def scan_project(self, project):
+        self.scanning = True
+        paramview = self.paramview
+        if paramview:
+            paramview.pause()
+        scanned = True
+        try:
+            scanned = self.run_scan(project)
+        finally:
+            self.scanning = False
+            if paramview and paramview is self.paramview:
+                # Still the same ECU, but the adapter is now on the last scanned address
+                paramview.resume(scanned)
+                if scanned:
+                    self.show_screens()
+            action, self.next_language = self.next_language, None
+            if action:
+                self.change_language(action)
+
+    def run_scan(self, project):
         if project == "ALL":
-            self.scan()
-            return
+            return self.scan()
         self.ecu_scan.clear()
         self.logview.append(_("Scanning CAN") + " -> " + project)
         self.ecu_scan.scan(self.progressstatus, self.infostatus, project)
@@ -880,27 +1039,29 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(core.Qt.yellow)
+                item.setForeground(gui.QColor(color("yellow")))
             else:
-                item.setForeground(core.Qt.green)
+                item.setForeground(gui.QColor(color("green")))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(core.Qt.blue)
+            item.setForeground(gui.QColor(color("blue")))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)
         
         # Try to restore last opened ECU after scan is complete
         self.restore_last_ecu()
+        return True
 
     def scan(self):
         msgBox = widgets.QMessageBox()
         appIcon = gui.QIcon(ICON_OBD)
         msgBox.setWindowIcon(appIcon)
         msgBox.setWindowTitle(version.__appname__)
+        msgBox.setIcon(widgets.QMessageBox.Question)
         msgBox.setText(_('Scan options'))
         scancan = False
         scankwp = False
@@ -920,7 +1081,7 @@ class MainWidget(widgets.QMainWindow):
         msgBox.exec_()
 
         if msgBox.clickedButton() == cancelbutton:
-            return
+            return False
 
         if msgBox.clickedButton() == canbutton:
             self.logview.append(_("Scanning CAN"))
@@ -958,21 +1119,22 @@ class MainWidget(widgets.QMainWindow):
             self.ecunamemap[ecu] = self.ecu_scan.ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
             if '.xml' in self.ecu_scan.ecus[ecu].href.lower():
-                item.setForeground(core.Qt.yellow)
+                item.setForeground(gui.QColor(color("yellow")))
             else:
-                item.setForeground(core.Qt.green)
+                item.setForeground(gui.QColor(color("green")))
             self.treeview_ecu.addItem(item)
 
         for ecu in self.ecu_scan.approximate_ecus.keys():
             self.ecunamemap[ecu] = self.ecu_scan.approximate_ecus[ecu].name
             item = widgets.QListWidgetItem(ecu)
-            item.setForeground(core.Qt.blue)
+            item.setForeground(gui.QColor(color("blue")))
             self.treeview_ecu.addItem(item)
 
         self.progressstatus.setValue(0)
         
         # Try to restore last opened ECU after scan is complete
         self.restore_last_ecu()
+        return True
 
     def setConnected(self, on):
         if options.simulation_mode:
@@ -980,15 +1142,16 @@ class MainWidget(widgets.QMainWindow):
             self.connectedstatus.setText(_("EDITION MODE"))
             return
         if on:
-            self.connectedstatus.setStyleSheet("background-color : green; color: black")
+            self.connectedstatus.setStyleSheet("background-color : #2ecc40; color: black")
             self.connectedstatus.setText(_("CONNECTED"))
         else:
-            self.connectedstatus.setStyleSheet("background-color : red; color: black")
+            self.connectedstatus.setStyleSheet("background-color : #ff6b6b; color: black")
             self.connectedstatus.setText(_("DISCONNECTED"))
 
     def saveEcus(self):
+        Path(get_vehicles_dir()).mkdir(parents=True, exist_ok=True)
         filename_tuple = widgets.QFileDialog.getSaveFileName(self, _("Save vehicule (keep '.ecu' extension)"),
-                                                             "./vehicles/mycar.ecu", "*.ecu")
+                                                             os.path.join(get_vehicles_dir(), "mycar.ecu"), "*.ecu")
 
         filename = str(filename_tuple[0])
 
@@ -1054,7 +1217,8 @@ class MainWidget(widgets.QMainWindow):
         self.paramview.export_record(filename)
 
     def openxml(self):
-        filename_tuple = widgets.QFileDialog.getOpenFileName(self, "Open File", "./", "XML files (*.xml *.XML)")
+        filename_tuple = widgets.QFileDialog.getOpenFileName(self, _("Open File"), "./",
+                                                            _("XML files") + " (*.xml *.XML)")
 
         filename = str(filename_tuple[0])
 
@@ -1064,7 +1228,7 @@ class MainWidget(widgets.QMainWindow):
         self.set_param_file(filename, "", "", True)
 
     def loadEcu(self, name):
-        vehicle_file = "vehicles/" + name + ".ecu"
+        vehicle_file = os.path.join(get_vehicles_dir(), name + ".ecu")
         jsonfile = open(vehicle_file, "r")
         eculist = json.loads(jsonfile.read())
         
@@ -1123,15 +1287,7 @@ class MainWidget(widgets.QMainWindow):
 
         self.paramview.pagename = screen
         inited = self.paramview.init(screen, self.screenlogfile)
-        
-        # Adjust screen width to use full viewport width while preserving vertical scrolling
-        if inited and hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
-        
+
         self.diagaction.setEnabled(inited)
         self.hexinput.setEnabled(inited)
         self.cominput.setEnabled(inited)
@@ -1141,14 +1297,21 @@ class MainWidget(widgets.QMainWindow):
         options.auto_refresh = False
         self.refresh.setEnabled(True)
 
-        if options.simulation_mode and self.paramview.layoutdict:
-            if screen in self.paramview.layoutdict['screens']:
-                self.buttonEditor.set_layout(self.paramview.layoutdict['screens'][screen])
+        self.show_screen_in_editor(screen)
 
         self.paramview.setRefreshTime(self.refreshtimebox.value())
         self.set_can_combo(self.paramview.ecurequestsparser.ecu_protocol)
 
+    def show_screen_in_editor(self, screen):
+        if options.simulation_mode and self.paramview.layoutdict:
+            if screen in self.paramview.layoutdict['screens']:
+                self.buttonEditor.set_layout(self.paramview.layoutdict['screens'][screen])
+
     def closeEvent(self, event):
+        if self.replaced:
+            # The next window uses the adapter and the ECU
+            super(MainWidget, self).closeEvent(event)
+            return
         if self.paramview:
             self.paramview.tester_timer.stop()
         self.snifferview.stopthread()
@@ -1158,18 +1321,6 @@ class MainWidget(widgets.QMainWindow):
         except AttributeError:
             pass
     
-    def resizeEvent(self, event):
-        """Handle window resize to adjust screen widths while preserving vertical scrolling"""
-        super(MainWidget, self).resizeEvent(event)
-        
-        # Adjust screen width when window is resized
-        if hasattr(self, 'paramview') and self.paramview and hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
-
     def changeECU(self, index):
         item = self.treeview_ecu.model().itemData(index)
 
@@ -1195,18 +1346,14 @@ class MainWidget(widgets.QMainWindow):
                 isxml = False
             ecu_file = options.ecus_dir + ecu.href
             ecu_addr = ecu.addr
-            if getattr(options.elm, "is_doip_device", False) is True:
-                try:
-                    options.elm.set_target_address(ecu_addr)
-                except DoIPProtocolError as exc:
-                    self.logview.append(_("Invalid DoIP ECU address: %s") % exc)
-                    return
 
         if self.snifferview.set_file(ecu_file):
             self.tabbedview.setCurrentIndex(2)
         else:
             if self.screenlogfile:
-                self.screenlogfile.write("ECU : " + ecu.href + "\n")
+                now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                self.screenlogfile.write("# [%s] ECU : %s\n" % (now, ecu.href if ecu else ecu_name))
+                self.screenlogfile.flush()
 
         if self.paramview:
             if ecu_file == self.paramview.ddtfile:
@@ -1215,6 +1362,23 @@ class MainWidget(widgets.QMainWindow):
         
         # Save last opened ECU
         options.set_last_opened_ecu(ecu_name)
+
+    def show_in_editors(self, isxml):
+        self.requesteditor.set_ecu(self.paramview.ecurequestsparser)
+        self.dataitemeditor.set_ecu(self.paramview.ecurequestsparser)
+        self.buttonEditor.set_ecu(self.paramview.ecurequestsparser)
+        self.ecuparameditor.set_ecu(self.paramview.ecurequestsparser)
+        self.ecuparameditor.set_targets(self.paramview.targetsdata)
+        if isxml:
+            self.requesteditor.set_read_only(True)
+            self.dataitemeditor.set_read_only(True)
+            # They only know the contents of the JSON files
+            self.buttonEditor.enable_view(False)
+            self.ecuparameditor.enable_view(False)
+        self.buttonEditor.readonlylabel.setVisible(isxml)
+        self.ecuparameditor.readonlylabel.setVisible(isxml)
+        self.buttonEditor.readonlylabel.setEnabled(True)
+        self.ecuparameditor.readonlylabel.setEnabled(True)
 
     def set_param_file(self, ecu_file, ecu_addr, ecu_name, isxml):
         self.diagaction.setEnabled(True)
@@ -1226,6 +1390,7 @@ class MainWidget(widgets.QMainWindow):
 
         if self.paramview:
             uiscale_mem = self.paramview.uiscale
+            self.paramview.pause()
             self.paramview.setParent(None)
             self.paramview.close()
             self.paramview.destroy()
@@ -1234,29 +1399,17 @@ class MainWidget(widgets.QMainWindow):
                                                 self.protocolstatus, self.canlinecombo.currentIndex())
         self.paramview.infobox = self.infostatus
         if options.simulation_mode:
-            self.requesteditor.set_ecu(self.paramview.ecurequestsparser)
-            self.dataitemeditor.set_ecu(self.paramview.ecurequestsparser)
-            self.buttonEditor.set_ecu(self.paramview.ecurequestsparser)
-            self.ecuparameditor.set_ecu(self.paramview.ecurequestsparser)
-            self.ecuparameditor.set_targets(self.paramview.targetsdata)
-            if isxml:
-                self.requesteditor.enable_view(False)
-                self.dataitemeditor.enable_view(False)
-                self.buttonEditor.enable_view(False)
-                self.ecuparameditor.enable_view(False)
+            self.show_in_editors(isxml)
 
         self.paramview.uiscale = uiscale_mem
+        self.paramview.auto_fit = self.fitbutton.isChecked()
 
         self.scrollview.setWidget(self.paramview)
-        
-        # Adjust screen width to use full viewport width while preserving vertical scrolling
-        if hasattr(self.paramview, 'panel') and self.paramview.panel:
-            viewport_width = self.scrollview.viewport().width()
-            if viewport_width > self.paramview.panel.screen_width:
-                self.paramview.panel.screen_width = viewport_width
-                self.paramview.panel.resize(self.paramview.panel.screen_width, self.paramview.panel.screen_height)
-                self.paramview.resize(self.paramview.panel.screen_width + 50, self.paramview.panel.screen_height + 50)
-        
+
+        self.show_screens()
+
+    def show_screens(self):
+        self.treeview_params.clear()
         screens = self.paramview.categories.keys()
         self.screennames = []
         for screen in screens:

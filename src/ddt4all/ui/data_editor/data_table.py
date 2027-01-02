@@ -15,6 +15,16 @@ class DataTable(widgets.QTableWidget):
         self.issend = None
         self.requestname = None
 
+    def fit_name_column(self):
+        """The names use the free width, but are never cut: the table can be scrolled."""
+        others = sum(self.columnWidth(column) for column in range(1, self.columnCount()))
+        needed = max(self.sizeHintForColumn(0), self.horizontalHeader().sectionSizeHint(0))
+        self.setColumnWidth(0, max(needed, self.viewport().width() - others))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.fit_name_column()
+
     def goto_item(self, item):
         self.gotoitem.emit(item)
 
@@ -52,8 +62,10 @@ class DataTable(widgets.QTableWidget):
                 sa.triggered.connect(lambda state, name=sn, it=item_name: self.add_to_screen(name, it))
                 screenMenu.addAction(sa)
 
-            menu.addActions([action_goto, action_remove])
-            menu.addMenu(screenMenu)
+            menu.addAction(action_goto)
+            if self.editTriggers() != widgets.QAbstractItemView.NoEditTriggers:
+                menu.addAction(action_remove)
+                menu.addMenu(screenMenu)
 
             menu.exec_(event.globalPos())
             event.accept()

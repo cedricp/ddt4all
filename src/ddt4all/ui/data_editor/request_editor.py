@@ -4,6 +4,7 @@ from ddt4all.core.ecu.ecu_request import EcuRequest
 import ddt4all.options as options
 from ddt4all.ui.data_editor.param_editor import ParamEditor
 from ddt4all.ui.data_editor.request_table import RequestTable
+from ddt4all.ui.data_editor.view_helpers import ReadOnlyLabel, set_read_only
 
 _ = options.translator('ddt4all')
 
@@ -46,7 +47,7 @@ class RequestEditor(widgets.QWidget):
 
         self.layh = widgets.QHBoxLayout()
         self.requesttable = RequestTable()
-        self.layh.addWidget(self.requesttable)
+        self.layh.addWidget(self.requesttable, 1)
 
         self.layv = widgets.QVBoxLayout()
 
@@ -57,11 +58,13 @@ class RequestEditor(widgets.QWidget):
         self.tabs.addTab(self.sendbyteeditor, _("Send bytes"))
         self.tabs.addTab(self.receivebyteeditor, _("Receive bytes"))
 
+        self.readonlylabel = ReadOnlyLabel()
+        self.layv.addWidget(self.readonlylabel)
         self.layv.addLayout(layout_action)
         self.layv.addLayout(layoutsss)
         self.layv.addWidget(self.tabs)
 
-        self.layh.addLayout(self.layv)
+        self.layh.addLayout(self.layv, 2)
         self.setLayout(self.layh)
 
         self.requesttable.setSendByteEditor(self.sendbyteeditor)
@@ -77,6 +80,12 @@ class RequestEditor(widgets.QWidget):
         for c in children:
             if isinstance(c, widgets.QWidget):
                 c.setEnabled(enable)
+
+    def set_read_only(self, read_only):
+        self.readonlylabel.setVisible(read_only)
+        self.sendbyteeditor.read_only = read_only
+        self.receivebyteeditor.read_only = read_only
+        set_read_only(self, read_only)
 
     def add_request(self):
         ecu_datareq = {}
@@ -118,4 +127,5 @@ class RequestEditor(widgets.QWidget):
         self.ecurequestsparser = ecu
         self.init()
         self.enable_view(True)
+        self.set_read_only(False)
 

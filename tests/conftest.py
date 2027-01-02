@@ -32,6 +32,14 @@ def force_english_locale():
     #     pass
 
 
+@pytest.fixture(autouse=True)
+def restore_database(monkeypatch):
+    """Starting the program selects the database of the config.json of the developer: not for the next tests."""
+    import ddt4all.options as options
+    for name in ("zip_file", "xml_database", "ecus_dir", "graphics_dir"):
+        monkeypatch.setattr(options, name, getattr(options, name))
+
+
 @pytest.fixture
 def resources_path():
     return Path(__file__).resolve().parent / "resources"

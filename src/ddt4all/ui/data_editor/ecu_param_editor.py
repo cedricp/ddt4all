@@ -6,8 +6,16 @@ import PyQt5.QtWidgets as widgets
 import ddt4all.options as options
 from ddt4all.ui.data_editor.hex_line_edit import HexLineEdit
 from ddt4all.ui.data_editor.hex_spin_box import HexSpinBox
+from ddt4all.ui.data_editor.view_helpers import ReadOnlyLabel, init_table
 
 _ = options.translator('ddt4all')
+
+def hex_value(text):
+    try:
+        return int(str(text), 16)
+    except ValueError:
+        return 0
+
 
 class EcuParamEditor(widgets.QFrame):
     def __init__(self, parent=None):
@@ -17,6 +25,9 @@ class EcuParamEditor(widgets.QFrame):
 
         layoutv = widgets.QVBoxLayout()
         self.setLayout(layoutv)
+
+        self.readonlylabel = ReadOnlyLabel()
+        layoutv.addWidget(self.readonlylabel)
 
         gridlayout = widgets.QGridLayout()
         self.protocolcombo = widgets.QComboBox()
@@ -51,16 +62,10 @@ class EcuParamEditor(widgets.QFrame):
         autoident_label.setAlignment(core.Qt.AlignCenter)
 
         self.identtable = widgets.QTableWidget()
-        self.identtable.setColumnCount(4)
-        self.identtable.verticalHeader().hide()
-        self.identtable.setSelectionBehavior(widgets.QAbstractItemView.SelectRows)
-        self.identtable.setSelectionMode(widgets.QAbstractItemView.SingleSelection)
+        init_table(self.identtable, "Diag version;Supplier;Soft;Version".split(";"), 0, 1, 2, 3)
         self.identtable.itemSelectionChanged.connect(self.selection_changed)
         layoutv.addWidget(autoident_label)
         layoutv.addWidget(self.identtable)
-
-        headerstrings = "Diag version;Supplier;Soft;Version".split(";")
-        self.identtable.setHorizontalHeaderLabels(headerstrings)
 
         inputayout = widgets.QHBoxLayout()
         self.inputdiag = HexLineEdit(2, False)
@@ -148,6 +153,14 @@ class EcuParamEditor(widgets.QFrame):
             self.ecurequestsparser.endianness = 'Little'
         self.init()
 
+    def show_address_labels(self):
+        if self.ecurequestsparser.ecu_protocol == "CAN":
+            self.addr1label.setText(_("Tool > Ecu ID (Hex)"))
+            self.addr2label.setText(_("Ecu > Tool ID (Hex)"))
+        else:
+            self.addr1label.setText("KW1")
+            self.addr2label.setText("KW2")
+
     def protcol_changed(self):
         if self.protocolcombo.currentIndex() == 0:
             self.ecurequestsparser.ecu_protocol = "CAN"
@@ -221,11 +234,19 @@ class EcuParamEditor(widgets.QFrame):
         self.inputversion.setText(version)
 
     def init(self):
-        if self.targets is None:
-            return
-
         if not self.ecurequestsparser:
             return
+
+        # Only show the values: these signals would write them in the ECU, maybe changed
+        boxes = (self.funcadressedit, self.toolecuidbox, self.ecutoolidbox)
+        for box in boxes:
+            box.blockSignals(True)
+        self.show_values()
+        for box in boxes:
+            box.blockSignals(False)
+        self.show_targets()
+
+    def show_values(self):
 
         if self.ecurequestsparser.ecu_protocol == "CAN":
             self.toolecuidbox.set_can(True)
@@ -243,10 +264,11 @@ class EcuParamEditor(widgets.QFrame):
             self.toolecuidbox.set_can(False)
             self.ecutoolidbox.set_can(False)
             self.protocolcombo.setCurrentIndex(3)
+        else:
+            self.protocolcombo.setCurrentIndex(-1)
 
-        self.protcol_changed()
-
-        self.funcadressedit.setValue(int("0x" + self.ecurequestsparser.funcaddr, 16))
+        self.show_address_labels()
+        self.funcadressedit.setValue(hex_value(self.ecurequestsparser.funcaddr))
 
         if self.ecurequestsparser.endianness == 'Little':
             self.codingcombo.setCurrentIndex(1)
@@ -254,17 +276,19 @@ class EcuParamEditor(widgets.QFrame):
             self.codingcombo.setCurrentIndex(0)
 
         if self.ecurequestsparser.ecu_protocol == "CAN":
-            self.toolecuidbox.setValue(int("0x" + str(self.ecurequestsparser.ecu_send_id), 16))
-            self.ecutoolidbox.setValue(int("0x" + str(self.ecurequestsparser.ecu_recv_id), 16))
+            self.toolecuidbox.setValue(hex_value(self.ecurequestsparser.ecu_send_id))
+            self.ecutoolidbox.setValue(hex_value(self.ecurequestsparser.ecu_recv_id))
         else:
-            self.toolecuidbox.setValue(int("0x" + str(self.ecurequestsparser.kw1), 16))
-            self.ecutoolidbox.setValue(int("0x" + str(self.ecurequestsparser.kw2), 16))
+            self.toolecuidbox.setValue(hex_value(self.ecurequestsparser.kw1))
+            self.ecutoolidbox.setValue(hex_value(self.ecurequestsparser.kw2))
 
+    def show_targets(self):
+        targets = self.targets or []
         self.identtable.clearContents()
 
         count = 0
-        self.identtable.setRowCount(len(self.targets))
-        for target in self.targets:
+        self.identtable.setRowCount(len(targets))
+        for target in targets:
             if 'diagnostic_version' in target:
                 self.identtable.setItem(count, 0, widgets.QTableWidgetItem(target['diagnostic_version']))
             else:

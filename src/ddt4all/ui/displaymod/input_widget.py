@@ -7,7 +7,10 @@ from ddt4all.ui.utils import (
     getRectangleXML,
     getChildNodesByName,
     getXMLFont,
+    SCREEN_BOX_STYLE,
     colorConvert,
+    fitFont,
+    fontStyle,
     unicode,
     getFontColor,
     jsonFont
@@ -76,18 +79,29 @@ class InputWidget(widgets.QWidget):
         self.editwidget.move(valnewx, 0)
         self.update_json()
 
+    def setScreenStyle(self, qfnt):
+        # On the parent: the style of the input changes with its state
+        self.setStyleSheet(
+            "QLabel, QLineEdit, QComboBox, QComboBox QAbstractItemView { %s }"
+            "QLineEdit, QComboBox { %s }"
+            "QComboBox QAbstractItemView { border: 1px solid #808080;"
+            " selection-background-color: #0078d4; selection-color: #ffffff; }"
+            "QComboBox::down-arrow { image: url(\":/icons/down_arrow-n.png\"); }"
+            % (fontStyle(qfnt), SCREEN_BOX_STYLE))
+
     def initXML(self, input, inputdict):
         text = input.getAttribute("DataName")
         req_name = input.getAttribute("RequestName")
         color = input.getAttribute("Color")
         width = int(input.getAttribute("Width")) / self.uiscale
         rect = getRectangleXML(getChildNodesByName(input, "Rectangle")[0], self.uiscale)
-        qfnt = getXMLFont(input, self.uiscale)
+        qfnt = fitFont(getXMLFont(input, self.uiscale), rect['height'] - 2)
 
         if not color:
             color = 0xAAAAAA
 
         self.resize(rect['width'], rect['height'])
+        self.setScreenStyle(qfnt)
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setWordWrap(True)
         self.qlabel.setFont(qfnt)
@@ -149,16 +163,17 @@ class InputWidget(widgets.QWidget):
         color = jsoninput['color']
         width = int(jsoninput['width'] / self.uiscale)
         rect = jsoninput['rect']
-        qfnt = jsonFont(jsoninput['font'], self.uiscale)
+        qfnt = fitFont(jsonFont(jsoninput['font'], self.uiscale), rect['height'] / self.uiscale - 2)
         fntcolor = jsoninput['fontcolor']
 
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
 
+        self.setScreenStyle(qfnt)
         self.qlabel = widgets.QLabel(self)
         self.qlabel.setFont(qfnt)
         self.qlabel.setText(text)
-        self.qlabel.setStyleSheet("background:%s; color:%s" % (color, jsoninput))
+        self.qlabel.setStyleSheet("background:%s; color:%s" % (color, fntcolor))
         self.qlabel.setWordWrap(True)
         self.qlabel.resize(int(width), int(rect['height'] / self.uiscale))
 
@@ -190,7 +205,7 @@ class InputWidget(widgets.QWidget):
             self.editwidget = widgets.QLineEdit(self)
 
             self.editwidget.setFont(qfnt)
-            self.editwidget.setText("No Value")
+            self.editwidget.setText(_("No Value"))
             self.editwidget.setStyleSheet(
                 "background:%s; color:%s" % (color, fntcolor))
             if data.comment:

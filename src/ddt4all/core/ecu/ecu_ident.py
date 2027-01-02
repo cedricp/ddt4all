@@ -32,8 +32,8 @@ class EcuIdent:
             self.protocol = 'KWP2000'
         elif "ISO8" in protocol.upper():
             self.protocol = 'ISO8'
-        # DOIP not have protocol
-        elif "UNKNOWN" in protocol.upper():
+        # "Unknown protocol" in eculist.xml
+        elif "UNKNOWN" in protocol.upper() or protocol.upper() == "DOIP":
             self.protocol = 'DOIP'
         else:
             # debug
@@ -64,12 +64,11 @@ class EcuIdent:
 
         return True
 
-    # Everything must match but the version. check_addr=False is meant for DoIP,
-    # whose logical addresses are not comparable with the database ones.
-    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False, check_addr=True):
+    # Everything must match but the version
+    def checkApproximate(self, diagversion, supplier, soft, addr, ignore_case=False):
         if self.diagversion == "":
             return
-        if check_addr and not self.hasAddress(addr):
+        if not self.hasAddress(addr):
             return False
         if int("0x" + self.diagversion, 16) != int("0x" + diagversion, 16):
             return False

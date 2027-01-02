@@ -1,3 +1,4 @@
+import PyQt5.QtCore as core
 import PyQt5.QtWidgets as widgets
 
 from ddt4all.ui.data_editor.bit_container import BitContainer
@@ -7,6 +8,11 @@ class BitViewer(widgets.QScrollArea):
         super(BitViewer, self).__init__(parent)
         self.bc = []
         self.mainwidget = None
+        self.setVerticalScrollBarPolicy(core.Qt.ScrollBarAlwaysOff)
+        self.fit_height(BitContainer("00", 0).sizeHint().height())
+
+    def fit_height(self, height):
+        self.setFixedHeight(height + self.horizontalScrollBar().sizeHint().height() + 2 * self.frameWidth())
 
     def init(self, num):
         if self.mainwidget:
@@ -25,6 +31,7 @@ class BitViewer(widgets.QScrollArea):
 
         self.mainwidget.setLayout(self.layout)
         self.setWidget(self.mainwidget)
+        self.fit_height(self.mainwidget.sizeHint().height())
 
     def set_bytes_value(self, byte_list):
         num = len(byte_list)

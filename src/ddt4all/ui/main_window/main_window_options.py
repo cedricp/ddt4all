@@ -1,16 +1,21 @@
 
 import os
 import re
+import sys
 import time
 
 import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
 
+from ddt4all.core.doip.doip_devices import DoIPDevice
+from ddt4all.core.ecu.ecu_database import findDatabase, getXmlVersion, getZipVersion
+from ddt4all.core.elm.device_manager import DeviceManager
 import ddt4all.core.elm.elm as elm
 import ddt4all.options as options
 from ddt4all.ui.main_window.donation_widget import DonationWidget
-from ddt4all.ui.main_window.j2534_tile import J2534TileMixin, j2534_checker
+from ddt4all.core.usbdiag.usbdiag_device import PORT as USB_DIAG3
+from ddt4all.ui.main_window.j2534_tile import ADAPTER_J2534, J2534TileMixin, j2534_checker
 from ddt4all.ui.main_window.icons_paths import (
     ICON_BT,
     ICON_DERELEK,
@@ -24,9 +29,14 @@ from ddt4all.ui.main_window.icons_paths import (
     ICON_WIFI,
 )
 from ddt4all.ui.main_window.utils import (
+    is_configured_language,
+    languages,
+    get_database_info,
+    get_window_title,
     set_theme_style,
     set_socket_timeout
 )
+from ddt4all.ui.theme import ThemeLabel, ThemeTextEdit, set_item_background
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
@@ -39,6 +49,26 @@ except ImportError:
     print(_("Warning: PyQtWebEngine not available. Some features may be limited."))
     webkitwidgets = None
     HAS_WEBENGINE = False
+
+
+def doip_checker(port, speed, adapter, logview, app):
+    """Same signature as elm.elm_checker(), for the vehicle of this "ip:port"."""
+    device = DoIPDevice(*port.rsplit(":", 1))
+    try:
+        if not device.connect():
+            return False
+        for vehicle in device.vehicle_info:
+            logview.append(_("Vehicle VIN=%(vin)s logical address=0x%(address)04X EID=%(eid)s") % {
+                "vin": vehicle["vin"],
+                "address": vehicle["logical_address"],
+                "eid": vehicle["eid"],
+            })
+        logview.append(_("DoIP routing activated for %(ip)s:%(port)s") % {
+            "ip": device.target_ip, "port": device.target_port
+        })
+        return True
+    finally:
+        device.disconnect()
 
 
 class PortScanWorker(core.QThread):
@@ -67,14 +97,15 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.setWindowIcon(appIcon)
         self.setWindowTitle(_("Options"))
         layout = widgets.QVBoxLayout()
+        self.listview = widgets.QListWidget(self)
         label = widgets.QLabel(self)
         label.setText(_("ELM port selection"))
-        label.setAlignment(core.Qt.AlignHCenter | core.Qt.AlignVCenter)
+        # Title of the list below it
+        label.setStyleSheet("font-size: %dpt; font-weight: bold;" % (16 if sys.platform == "darwin" else 12))
+        label.setBuddy(self.listview)
         donationwidget = DonationWidget()
         self.setLayout(layout)
         self.adjustSize()
-
-        self.listview = widgets.QListWidget(self)
 
         layout.addWidget(label)
         layout.addWidget(self.listview)
@@ -82,81 +113,90 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         medialayout = widgets.QHBoxLayout()
         self.usbbutton = widgets.QPushButton()
         self.usbbutton.setIcon(gui.QIcon(ICON_USB))
-        self.usbbutton.setIconSize(core.QSize(60, 60))
+        self.usbbutton.setIconSize(core.QSize(52, 52))
         self.usbbutton.setFixedHeight(64)
         self.usbbutton.setFixedWidth(64)
+        self.usbbutton.setProperty("adapter", True)
         self.usbbutton.setCheckable(True)
         self.usbbutton.setToolTip(_("USB"))
         medialayout.addWidget(self.usbbutton)
 
         self.wifibutton = widgets.QPushButton()
         self.wifibutton.setIcon(gui.QIcon(ICON_WIFI))
-        self.wifibutton.setIconSize(core.QSize(60, 60))
+        self.wifibutton.setIconSize(core.QSize(52, 52))
         self.wifibutton.setFixedHeight(64)
         self.wifibutton.setFixedWidth(64)
+        self.wifibutton.setProperty("adapter", True)
         self.wifibutton.setCheckable(True)
         self.wifibutton.setToolTip(_("WiFi"))
         medialayout.addWidget(self.wifibutton)
 
         self.btbutton = widgets.QPushButton()
         self.btbutton.setIcon(gui.QIcon(ICON_BT))
-        self.btbutton.setIconSize(core.QSize(60, 60))
+        self.btbutton.setIconSize(core.QSize(52, 52))
         self.btbutton.setFixedHeight(64)
         self.btbutton.setFixedWidth(64)
+        self.btbutton.setProperty("adapter", True)
         self.btbutton.setCheckable(True)
         self.btbutton.setToolTip(_("Bluetooth"))
         medialayout.addWidget(self.btbutton)
 
         self.obdlinkbutton = widgets.QPushButton()
         self.obdlinkbutton.setIcon(gui.QIcon(ICON_OBDLINK))
-        self.obdlinkbutton.setIconSize(core.QSize(60, 60))
+        self.obdlinkbutton.setIconSize(core.QSize(52, 52))
         self.obdlinkbutton.setFixedHeight(64)
         self.obdlinkbutton.setFixedWidth(64)
+        self.obdlinkbutton.setProperty("adapter", True)
         self.obdlinkbutton.setCheckable(True)
         self.obdlinkbutton.setToolTip(_("OBDLINK SX/EX"))
         medialayout.addWidget(self.obdlinkbutton)
 
         self.elsbutton = widgets.QPushButton()
         self.elsbutton.setIcon(gui.QIcon(ICON_ELS27))
-        self.elsbutton.setIconSize(core.QSize(60, 60))
+        self.elsbutton.setIconSize(core.QSize(52, 52))
         self.elsbutton.setFixedHeight(64)
         self.elsbutton.setFixedWidth(64)
+        self.elsbutton.setProperty("adapter", True)
         self.elsbutton.setCheckable(True)
         self.elsbutton.setToolTip(_("ELS27/ELS27 V5 - May appear as FTDI/CH340/CP210x device"))
         medialayout.addWidget(self.elsbutton)
 
         self.vlinkerbutton = widgets.QPushButton()
         self.vlinkerbutton.setIcon(gui.QIcon(ICON_VLINKER))
-        self.vlinkerbutton.setIconSize(core.QSize(60, 60))
+        self.vlinkerbutton.setIconSize(core.QSize(52, 52))
         self.vlinkerbutton.setFixedHeight(64)
         self.vlinkerbutton.setFixedWidth(64)
+        self.vlinkerbutton.setProperty("adapter", True)
         self.vlinkerbutton.setCheckable(True)
         self.vlinkerbutton.setToolTip(_("Vlinker FS/MC"))
         medialayout.addWidget(self.vlinkerbutton)
 
         self.derelekbutton = widgets.QPushButton()
         self.derelekbutton.setIcon(gui.QIcon(ICON_DERELEK))
-        self.derelekbutton.setIconSize(core.QSize(60, 60))
+        self.derelekbutton.setIconSize(core.QSize(52, 52))
         self.derelekbutton.setFixedHeight(64)
         self.derelekbutton.setFixedWidth(64)
+        self.derelekbutton.setProperty("adapter", True)
         self.derelekbutton.setCheckable(True)
         self.derelekbutton.setToolTip(_("DERLEK USB-DIAG2/3"))
         medialayout.addWidget(self.derelekbutton)
 
         self.vgatebutton = widgets.QPushButton()
         self.vgatebutton.setIcon(gui.QIcon(ICON_VGATE))
-        self.vgatebutton.setIconSize(core.QSize(60, 60))
+        self.vgatebutton.setIconSize(core.QSize(52, 52))
         self.vgatebutton.setFixedHeight(64)
         self.vgatebutton.setFixedWidth(64)
+        self.vgatebutton.setProperty("adapter", True)
         self.vgatebutton.setCheckable(True)
         self.vgatebutton.setToolTip(_("VGate (High-Speed)"))
         medialayout.addWidget(self.vgatebutton)
 
         self.doipbutton = widgets.QPushButton()
         self.doipbutton.setIcon(gui.QIcon(ICON_DOIP))
-        self.doipbutton.setIconSize(core.QSize(60, 60))
+        self.doipbutton.setIconSize(core.QSize(52, 52))
         self.doipbutton.setFixedHeight(64)
         self.doipbutton.setFixedWidth(64)
+        self.doipbutton.setProperty("adapter", True)
         self.doipbutton.setCheckable(True)
         self.doipbutton.setToolTip(_("DoIP (Diagnostics over IP)"))
         medialayout.addWidget(self.doipbutton)
@@ -176,23 +216,39 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.doipbutton.toggled.connect(self.doip)
 
         # languages setting
-        if "LANG" not in os.environ.keys():
-            os.environ["LANG"] = "en_US"
         langlayout = widgets.QHBoxLayout()
         self.langcombo = widgets.QComboBox()
         langlabels = widgets.QLabel(_("Interface language"))
         langlayout.addWidget(langlabels)
         langlayout.addWidget(self.langcombo)
-        for s in options.lang_list:
-            self.langcombo.addItem(s)
-            if options.lang_list[s].split("_")[0] == os.environ['LANG'].split("_")[0]:
-                self.langcombo.setCurrentText(s)
+        for name, code in languages():
+            self.langcombo.addItem(name, code)
+            if is_configured_language(code):
+                self.langcombo.setCurrentIndex(self.langcombo.count() - 1)
         
         # Connect to real-time language switching
-        self.langcombo.currentTextChanged.connect(self.change_language_realtime)
+        self.langcombo.activated.connect(self.change_language_realtime)
         
         layout.addLayout(langlayout)
         #
+
+        databaselayout = widgets.QHBoxLayout()
+        self.databaseinput = widgets.QLineEdit()
+        self.databaseinput.setReadOnly(True)
+        databasebutton = widgets.QPushButton(_("Browse"))
+        databasemenu = widgets.QMenu(databasebutton)
+        databasemenu.addAction(_("ZIP file (ecu.zip)")).triggered.connect(lambda: self.choose_database_file())
+        databasemenu.addAction(_("DDT2000 folder (XML files)")).triggered.connect(lambda: self.choose_database_folder())
+        databasemenu.addAction(_("Automatic")).triggered.connect(lambda: self.set_database(""))
+        databasebutton.setMenu(databasemenu)
+        # Room for the arrow on both sides of the centered text
+        databasebutton.setMinimumWidth(databasebutton.sizeHint().width() + 24)
+        databaselayout.addWidget(widgets.QLabel(_("ECU database")))
+        databaselayout.addWidget(self.databaseinput)
+        databaselayout.addWidget(databasebutton)
+        layout.addLayout(databaselayout)
+        self.databaseerror = ThemeLabel("<font color='red'>%s</font>" % _("No database found"))
+        layout.addWidget(self.databaseerror)
 
         speedlayout = widgets.QHBoxLayout()
         self.speedcombo = widgets.QComboBox()
@@ -200,10 +256,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         speedlayout.addWidget(speedlabel)
         speedlayout.addWidget(self.speedcombo)
 
+        self.speedcombo.addItem(_("Automatic"), 0)
         for s in portSpeeds:
-            self.speedcombo.addItem(str(s))
+            self.speedcombo.addItem(str(s), s)
 
-        self.speedcombo.setCurrentIndex(0)
+        self.set_default_speed(38400)
 
         layout.addLayout(speedlayout)
 
@@ -241,14 +298,15 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         layout.addLayout(can2checklayout)
 
         darkstylelayout = widgets.QHBoxLayout()
-        self.darklayoutcheck = widgets.QCheckBox()
-        self.darklayoutcheck.setChecked(options.dark_mode)
-        self.darklayoutcheck.stateChanged.connect(
-            lambda onoff: set_theme_style(app, onoff)
+        self.themecombo = widgets.QComboBox()
+        for name, text in (("system", _("System Theme")), ("light", _("Light Theme")), ("dark", _("Dark Theme"))):
+            self.themecombo.addItem(text, name)
+        self.themecombo.setCurrentIndex(max(self.themecombo.findData(options.configuration.get("theme")), 0))
+        self.themecombo.currentIndexChanged.connect(
+            lambda index: set_theme_style(app, self.themecombo.itemData(index))
         )
-        darkstylelabel = widgets.QLabel(_("Dark style"))
-        darkstylelayout.addWidget(self.darklayoutcheck)
-        darkstylelayout.addWidget(darkstylelabel)
+        darkstylelayout.addWidget(widgets.QLabel(_("Theme")))
+        darkstylelayout.addWidget(self.themecombo)
         darkstylelayout.addStretch()
         layout.addLayout(darkstylelayout)
 
@@ -334,6 +392,16 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         doip_timeoutlayout.addStretch()
         doip_grouplayout.addLayout(doip_timeoutlayout)
         
+        # DoIP logical address of the tester
+        doip_testerlayout = widgets.QHBoxLayout()
+        doip_testerlabel = widgets.QLabel(_("DoIP tester logical address (0E00 to 0FFF) : "))
+        self.doip_testerinput = widgets.QLineEdit()
+        self.doip_testerinput.setValidator(gui.QRegExpValidator(core.QRegExp("0?[eEfF][0-9a-fA-F]{2}"), self))
+        self.doip_testerinput.setText(options.configuration.get("doip_tester_address", options.doip_tester_address))
+        doip_testerlayout.addWidget(doip_testerlabel)
+        doip_testerlayout.addWidget(self.doip_testerinput)
+        doip_grouplayout.addLayout(doip_testerlayout)
+
         # DoIP Vehicle Announcement
         doip_announcelayout = widgets.QHBoxLayout()
         self.doip_announcecheck = widgets.QCheckBox()
@@ -355,6 +423,9 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         doip_grouplayout.addLayout(doip_reconnectlayout)
         
 
+        for field in (self.doip_ipinput, self.doip_portinput):
+            field.editingFinished.connect(self.doip_address_edited)
+
         layout.addWidget(self.doip_groupbox)
         self.doip_groupbox.setVisible(bool(options.configuration.get('doip_scan', False)))
 
@@ -373,7 +444,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         button_layout.addWidget(button_elm_chk)
         layout.addLayout(button_layout)
 
-        self.logview = widgets.QTextEdit()
+        self.logview = ThemeTextEdit()
         layout.addWidget(self.logview)
         self.logview.hide()
 
@@ -389,36 +460,119 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.usb()
         elm.detect_usb_device()  # must run on main thread before any PortScanWorker starts
         self.rescan_ports()
-        self.setWindowTitle(version.__appname__ + " - Version: " + version.__version__ + " - Build status: " + version.__codename__)
+        self.show_database()
+
+    def continue_from(self, previous):
+        """Keep what was chosen in the dialog which this one replaces, in another language."""
+        buttons = {"STD_BT": self.btbutton, "STD_WIFI": self.wifibutton, "OBDLINK": self.obdlinkbutton,
+                   "ELS27": self.elsbutton, "VLINKER": self.vlinkerbutton, "DERLEK": self.derelekbutton,
+                   "VGATE": self.vgatebutton, ADAPTER_J2534: self.j2534button}
+        if options.configuration.get("doip_scan", True):
+            buttons["DOIP"] = self.doipbutton
+        if previous.adapter in buttons:
+            buttons[previous.adapter].click()
+
+        if not self._j2534_active():
+            # Without waiting for the next scan of the ports
+            row = previous.listview.currentRow()
+            while previous.listview.count():
+                self.listview.addItem(previous.listview.takeItem(0))
+            self.listview.setCurrentRow(row)
+            self.ports, self.portcount = previous.ports, previous.portcount
+
+        for name in ("speedcombo", "obdlinkspeedcombo", "doip_presetcombo"):
+            combo = getattr(self, name)
+            combo.blockSignals(True)
+            combo.setCurrentIndex(getattr(previous, name).currentIndex())
+            combo.blockSignals(False)
+        for name in ("wifiinput", "doip_ipinput", "doip_testerinput"):
+            getattr(self, name).setText(getattr(previous, name).text())
+        for name in ("doip_portinput", "doip_timeoutinput"):
+            getattr(self, name).setValue(getattr(previous, name).value())
+        for name in ("safetycheck", "safetyCAN2check", "doip_announcecheck", "doip_reconnectcheck"):
+            getattr(self, name).setChecked(getattr(previous, name).isChecked())
+        self.move(previous.pos())
+
+    def show_database(self):
+        path = options.configuration.get("database_path", "")
+        self.databaseinput.setText(os.path.normpath(path) if path else _("Automatic"))
+        self.databaseinput.setCursorPosition(0)
+        self.databaseinput.setToolTip(self.databaseinput.text())
+        self.databaseerror.setVisible(bool(path) and findDatabase(path) is None)
+        # The database is not loaded yet, only its version is read
+        self.setWindowTitle(get_window_title(get_database_info(getZipVersion(), getXmlVersion())))
+
+    def choose_database_file(self):
+        path = widgets.QFileDialog.getOpenFileName(
+            self, _("ZIP file (ecu.zip)"), options.configuration.get("database_path", ""), "*.zip")[0]
+        if path:
+            self.set_database(path)
+
+    def choose_database_folder(self):
+        path = widgets.QFileDialog.getExistingDirectory(
+            self, _("DDT2000 folder (XML files)"), options.configuration.get("database_path", ""))
+        if path:
+            self.set_database(path)
+
+    def set_database(self, path):
+        """Use the database of this zip file or folder, or the one of the DDT4ALL folder if it is empty."""
+        database = findDatabase(path) if path else ""
+        if database is None:
+            widgets.QMessageBox.warning(self, version.__appname__, _("No ECU database in:\n%s") % os.path.normpath(path))
+            return
+        options.configuration["database_path"] = database
+        options.save_config()
+        if options.main_window is None:
+            options.set_database_path(database)
+        else:
+            # The current one is already loaded
+            widgets.QMessageBox.information(self, version.__appname__, _("Restart DDT4ALL to use this database."))
+        self.show_database()
 
     def save_config(self):
         # Save configuration (language is already saved by real-time switching)
-        options.configuration["dark"] = options.dark_mode
         options.configuration["socket_timeout"] = options.socket_timeout
 
-        # Save DoIP configuration
-        options.configuration["doip_target_ip"] = self.doip_ipinput.text()
-        options.configuration["doip_target_port"] = self.doip_portinput.value()
-        options.configuration["doip_timeout"] = self.doip_timeoutinput.value()
-        options.configuration["doip_vehicle_announcement"] = self.doip_announcecheck.isChecked()
-        options.configuration["doip_auto_reconnect"] = self.doip_reconnectcheck.isChecked()
-        options.configuration["doip_preset"] = self.doip_presetcombo.currentText()
+        self.apply_doip_config()
         options.configuration["doip_scan"] = self.doip_scancheck.isChecked()
 
         options.save_config()
         self.close()  # Just close dialog, don't exit app
 
-    def change_language_realtime(self, language_name):
+    def apply_doip_config(self):
+        """Use the DoIP values of the window."""
+        values = {
+            "doip_target_ip": self.doip_ipinput.text().strip(),
+            "doip_target_port": self.doip_portinput.value(),
+            "doip_timeout": self.doip_timeoutinput.value(),
+            "doip_vehicle_announcement": self.doip_announcecheck.isChecked(),
+            "doip_auto_reconnect": self.doip_reconnectcheck.isChecked(),
+            "doip_preset": self.doip_presetcombo.currentText(),
+        }
+        if self.doip_testerinput.hasAcceptableInput():
+            values["doip_tester_address"] = self.doip_testerinput.text().upper().zfill(4)
+        for name, value in values.items():
+            setattr(options, name, value)
+            options.configuration[name] = value
+
+    def doip_address_edited(self):
+        """Show the vehicle of this address in the list of the ports."""
+        if (options.doip_target_ip, options.doip_target_port) != (
+                self.doip_ipinput.text().strip(), self.doip_portinput.value()):
+            self.apply_doip_config()
+            if not self._j2534_active():
+                self._force_doip_update()
+
+    def change_language_realtime(self, index):
         """Handle real-time language change from combo box"""
-        # Get the language code from the selected language name
-        if language_name in options.lang_list:
-            lang_code = options.lang_list[language_name]
+        lang_code = self.langcombo.itemData(index)
+        if lang_code != options.configuration["lang"]:
 
             # Update configuration
             options.configuration["lang"] = lang_code
 
             # Update environment variable BEFORE saving
-            os.environ['LANG'] = lang_code
+            os.environ['LANG'] = options.current_language()
 
             # Save configuration
             options.save_config()
@@ -474,7 +628,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             # Add DoIP device to list
             item = widgets.QListWidgetItem(self.listview)
             item.setText(itemname)
-            item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
+            set_item_background(item, 150, 50, 50)  # Dark red for offline
             self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
             
             print(_("DoIP device added to list: %(ip)s:%(port)s") % {"ip": doip_ip, "port": doip_port})
@@ -535,17 +689,23 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                     return
                 port = self.ports[portinfo][0]
 
-            speed = int(self.speedcombo.currentText())
+            speed = self.port_speed(port)
             
             # Show connection attempt
             self.logview.append(_("Attempting connection..."))
             self.logview.append(_("Port: ") + str(port))
-            self.logview.append(_("Speed: ") + str(speed))
+            self.logview.append(_("Speed: ") + (str(speed) if self.speedcombo.currentData() else _("Automatic")))
             
             # Process events to update UI
             core.QCoreApplication.processEvents()
             
-            checker = j2534_checker if self._j2534_active() else elm.elm_checker
+            if self._j2534_active() or port == USB_DIAG3:
+                checker = j2534_checker
+            elif self.adapter == "DOIP":
+                self.apply_doip_config()
+                checker = doip_checker
+            else:
+                checker = elm.elm_checker
             res = checker(port, speed, self.adapter, self.logview, core.QCoreApplication)
             if not res:
                 error_msg = options.get_last_error()
@@ -565,7 +725,8 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
             else:
                 self.logview.append("")
                 self.logview.append(_("Connection test successful!"))
-                self.logview.append(_("Checking port speed:") + " " + str(options.port_speed))
+                if self.adapter != "DOIP":
+                    self.logview.append(_("Checking port speed:") + " " + str(options.port_speed))
                 
         except Exception as e:
             self.logview.append(_("Error during connection test: ") + str(e))
@@ -593,9 +754,13 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 self.portcount = 0
                 return
 
-            if len(ports) == self.portcount:
+            # Not only their number: a DoIP vehicle found later has its VIN
+            if len(ports) == self.portcount and (
+                    {tuple(p[:3]) for p in ports} == {p[:3] for p in self.ports.values()}):
                 return
 
+            selected = self.listview.currentItem()
+            selected = self.ports.get(selected.text(), (None,))[0] if selected else None
             self.listview.clear()
             self.ports = {}
             self.portcount = len(ports)
@@ -619,35 +784,37 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                     itemname = f"{port}[{desc}]"
                 item.setText(itemname)
                 self.ports[itemname] = (port, desc, hwid, status)
+                if port == selected:
+                    self.listview.setCurrentItem(item)
 
                 # Highlight potential OBD devices based on description first
                 desc_lower = desc.lower()
-                is_obd_device = any(keyword in desc_lower for keyword in ['elm327', 'elm', 'obd', 'vlinker', 'obdlink', 'els27', 'doip'])
+                is_obd_device = any(keyword in desc_lower for keyword in ['elm327', 'elm', 'obd', 'vlinker', 'obdlink', 'els27', 'doip', 'usb-diag'])
                 
                 # Set device type with realistic, distinctive colors
                 if is_obd_device:
                     if 'doip' in desc_lower:
                         item.setData(32, "doip")  # Qt.UserRole + 1 for device type
-                        item.setBackground(gui.QColor(135, 206, 235))  # Sky blue for DoIP
+                        set_item_background(item, 135, 206, 235)  # Sky blue for DoIP
                     else:
                         item.setData(32, "obd")  # Qt.UserRole + 1 for device type
-                        item.setBackground(gui.QColor(144, 238, 144))  # Light green for OBD
+                        set_item_background(item, 144, 238, 144)  # Light green for OBD
                     font = item.font()
                     font.setBold(True)
                     item.setFont(font)
                 elif status == "online":
-                    item.setBackground(gui.QColor(60, 179, 113))  # Medium sea green
+                    set_item_background(item, 60, 179, 113)  # Medium sea green
                 elif status == "offline":
-                    item.setBackground(gui.QColor(205, 92, 92))  # Indian red
+                    set_item_background(item, 205, 92, 92)  # Indian red
                 else:
-                    item.setBackground(gui.QColor(192, 192, 192))  # Silver
+                    set_item_background(item, 192, 192, 192)  # Silver
 
             # Auto-select first OBD device if available
             if self.listview.count() > 0 and not self.listview.currentItem():
                 # Prioritize known OBD devices
                 for i in range(self.listview.count()):
                     item = self.listview.item(i)
-                    if any(device in item.text().upper() for device in ['ELM', 'OBD', 'VLINKER', 'OBDLINK']):
+                    if any(device in item.text().upper() for device in ['ELM', 'OBD', 'VLINKER', 'OBDLINK', 'USB-DIAG']):
                         self.listview.setCurrentItem(item)
                         break
                 else:
@@ -656,6 +823,18 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
 
         except Exception as e:
             print(_("Error updating port list: %s") % e)
+
+    def set_default_speed(self, speed):
+        """Usual speed of the selected adapter, the first one to be tried by the automatic mode."""
+        self.default_speed = speed
+        self.speedcombo.setCurrentIndex(0)
+
+    def port_speed(self, port):
+        """Chosen speed, or the one to begin with: the last one which worked with this adapter on this port."""
+        if self.speedcombo.currentData():
+            return self.speedcombo.currentData()
+        device = "%s_%s" % (DeviceManager.normalize_adapter_type(self.adapter), port)
+        return options.configuration.get("device_settings", {}).get(device, {}).get("baudrate", self.default_speed)
 
     def bt(self):
         self.adapter = "STD_BT"
@@ -668,7 +847,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vlinkerbutton.blockSignals(True)
         self.derelekbutton.blockSignals(True)
 
-        self.speedcombo.setCurrentIndex(2)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(True)
         self.wifibutton.setChecked(False)
         self.usbbutton.setChecked(False)
@@ -736,7 +915,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(True)
-        self.speedcombo.setCurrentIndex(0)
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -770,7 +949,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for OBDLINK
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.elsbutton.setChecked(False)
@@ -798,7 +977,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vlinkerbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for ELS27
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -829,7 +1008,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for Vlinker
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -864,7 +1043,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(0)  # 38400 baud for DERLEK
+        self.set_default_speed(38400)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -896,7 +1075,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for VGate (high speed)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -937,7 +1116,7 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.derelekbutton.blockSignals(True)
 
         self.usbbutton.setChecked(False)
-        self.speedcombo.setCurrentIndex(2)  # 115200 baud for VGate (high speed)
+        self.set_default_speed(115200)
         self.btbutton.setChecked(False)
         self.wifibutton.setChecked(False)
         self.obdlinkbutton.setChecked(False)
@@ -1074,68 +1253,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 item = widgets.QListWidgetItem(self.listview)
                 itemname = f"{doip_ip}:{doip_port}[DoIP Device - {doip_ip}:{doip_port}]"
                 item.setText(itemname)
-                item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
+                set_item_background(item, 150, 50, 50)  # Dark red for offline
                 self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
             
         except Exception as e:
             print(_("Error in force DoIP update: %s") % e)
-
-    def _delayed_doip_update(self):
-        """Delayed DoIP device list update to prevent crashes"""
-        try:
-            # Check if we're still in a valid state
-            if not hasattr(self, 'listview') or self.listview is None:
-                return
-                
-            # Force DoIP update - bypass all problematic operations
-            self._force_doip_update()
-                
-        except Exception as e:
-            print(_("Error in delayed DoIP update: %s") % e)
-            # Try force update as last resort
-            try:
-                self._force_doip_update()
-            except:
-                pass
-
-    def _update_doip_device_only(self):
-        """Update only the DoIP device in the list without full rescan"""
-        try:
-            # Get current DoIP configuration
-            doip_ip = getattr(options, 'doip_target_ip', '192.168.0.12')
-            doip_port = getattr(options, 'doip_target_port', 13400)
-            doip_scan_enabled = options.configuration.get('doip_scan', True)
-            
-            # Find and remove existing DoIP device
-            items_to_remove = []
-            for i in range(self.listview.count()):
-                item = self.listview.item(i)
-                item_text = item.text()
-                if 'DoIP Device' in item_text and doip_ip in item_text:
-                    items_to_remove.append(item)
-            
-            # Remove old DoIP devices
-            for item in items_to_remove:
-                row = self.listview.row(item)
-                itemname = item.text()
-                if itemname in self.ports:
-                    del self.ports[itemname]
-                self.listview.takeItem(row)
-                
-            # Add new DoIP device only if scan is enabled
-            if doip_scan_enabled:
-                item = widgets.QListWidgetItem(self.listview)
-                itemname = f"{doip_ip}:{doip_port}[DoIP Device - {doip_ip}:{doip_port}]"
-                item.setText(itemname)
-                item.setBackground(gui.QColor(150, 50, 50))  # Dark red for offline
-                self.ports[itemname] = (f"{doip_ip}:{doip_port}", f"DoIP Device - {doip_ip}:{doip_port}", "", "offline")
-                print(_("DoIP device updated: %(ip)s:%(port)s") % {"ip": doip_ip, "port": doip_port})
-            else:
-                print(_("DoIP device removed from list (scan disabled)"))
-            
-        except Exception as e:
-            print(_("Error in targeted DoIP update: %s") % e)
-            raise
 
     def doip(self):
         self.adapter = "DOIP"
@@ -1177,34 +1299,45 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
         self.vgatebutton.blockSignals(False)
         # self.elmchk.setEnabled(False)
 
-    def connectedMode(self):
+    def showEvent(self, event):
+        # Also when it is shown again after a failed connection
+        self.timer.start()
+        super().showEvent(event)
+
+    def done(self, result):
         self.timer.stop()
         if self._scan_worker is not None and self._scan_worker.isRunning():
             self._scan_worker.wait()
+        super().done(result)
+
+    def connectedMode(self):
+        self.apply_doip_config()
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
-        self.selectedportspeed = int(self.speedcombo.currentText())
         if not self.securitycheck:
             msgbox = widgets.QMessageBox()
             appIcon = gui.QIcon(ICON_OBD)
             msgbox.setWindowIcon(appIcon)
             msgbox.setWindowTitle(version.__appname__)
+            msgbox.setIcon(widgets.QMessageBox.Warning)
             msgbox.setText(_("You must check the recommandations"))
             msgbox.exec_()
             return
 
-        options.simulation_mode = False
-
         if self.wifibutton.isChecked():
+            options.simulation_mode = False
             self.port = str(self.wifiinput.text())
+            self.selectedportspeed = self.port_speed(self.port)
             self.mode = 1
             self.done(True)
         else:
             currentitem = self.listview.currentItem()
             if currentitem:
+                options.simulation_mode = False
                 portinfo = currentitem.text()
                 port_data = self.ports[portinfo]
                 self.port = port_data[0]
+                self.selectedportspeed = self.port_speed(self.port)
                 options.port_name = port_data[1]
                 self.mode = 1
                 self.raise_port_speed = self.obdlinkspeedcombo.currentText()
@@ -1214,13 +1347,11 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
                 appIcon = gui.QIcon(ICON_OBD)
                 msgbox.setWindowIcon(appIcon)
                 msgbox.setWindowTitle(version.__appname__)
+                msgbox.setIcon(widgets.QMessageBox.Warning)
                 msgbox.setText(_("Please select a communication port"))
                 msgbox.exec_()
 
     def demoMode(self):
-        self.timer.stop()
-        if self._scan_worker is not None and self._scan_worker.isRunning():
-            self._scan_worker.wait()
         self.securitycheck = self.safetycheck.isChecked()
         self.CAN2 = self.safetyCAN2check.isChecked()
         self.port = 'DUMMY'
