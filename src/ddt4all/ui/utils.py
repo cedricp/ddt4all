@@ -1,3 +1,5 @@
+import math
+
 import PyQt5.QtCore as core
 import PyQt5.QtGui as gui
 import PyQt5.QtWidgets as widgets
@@ -76,6 +78,42 @@ def getFontXML(xml):
 
 def getXMLFont(xml, scale=1):
     return jsonFont(getFontXML(xml), scale)
+
+
+# Automatic zoom of the ECU screens: readable text in a small window, not huge in a large one
+MIN_FITTED_SCALE = 8
+MAX_FITTED_SCALE = 16.5
+
+
+def screen_size(screen):
+    """Size of a screen of an ECU file, XML or JSON, with the elements which are a little outside."""
+    if isinstance(screen, dict):
+        width, height = int(screen['width']), int(screen['height'])
+        boxes = [element.get('rect') or element.get('bbox') for section in ('labels', 'displays', 'inputs', 'buttons')
+                 for element in screen.get(section, [])]
+    else:
+        width, height = int(screen.getAttribute("Width")), int(screen.getAttribute("Height"))
+        boxes = [getRectangleXML(rectangle) for name in ("Label", "Display", "Input", "Button")
+                 for element in getChildNodesByName(screen, name)
+                 for rectangle in getChildNodesByName(element, "Rectangle")]
+    right = max([box['left'] + box['width'] for box in boxes if box], default=0)
+    # Some files have elements very far away, by mistake
+    if width < right <= 1.5 * width:
+        width = right
+    return width, height
+
+
+def fitted_scale(width, height, available_width, available_height, scrollbar_width):
+    """Scale to see the whole width of a screen, within the limits."""
+    def scale(pixels):
+        # Rounded up: a little too large would show a scroll bar
+        exact = math.ceil(100 * width / max(pixels, 1)) / 100
+        return min(max(exact, MIN_FITTED_SCALE), MAX_FITTED_SCALE)
+
+    fitted = scale(available_width)
+    if height / fitted > available_height:
+        fitted = scale(available_width - scrollbar_width)
+    return fitted
 
 
 # The style sheet of the application (*.qss) must not change the ECU screens, which have

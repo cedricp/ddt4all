@@ -1854,6 +1854,9 @@ msgstr "Přiblížit"
 msgid "Zoom Out"
 msgstr "Oddálit"
 
+msgid "Fit to window"
+msgstr "Přizpůsobit oknu"
+
 msgid "UI Edit"
 msgstr "Upravit UI"
 

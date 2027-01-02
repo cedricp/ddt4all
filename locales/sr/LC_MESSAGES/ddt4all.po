@@ -1851,6 +1851,9 @@ msgstr "Uvećaj"
 msgid "Zoom Out"
 msgstr "Umanji"
 
+msgid "Fit to window"
+msgstr "Prilagodi prozoru"
+
 msgid "UI Edit"
 msgstr "Uredi UI"
 

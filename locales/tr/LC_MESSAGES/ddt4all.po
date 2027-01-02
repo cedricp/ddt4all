@@ -1849,6 +1849,9 @@ msgstr "Yakınlaştır"
 msgid "Zoom Out"
 msgstr "Uzaklaştır"
 
+msgid "Fit to window"
+msgstr "Pencereye sığdır"
+
 msgid "UI Edit"
 msgstr "UI Düzenle"
 

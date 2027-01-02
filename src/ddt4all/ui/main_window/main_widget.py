@@ -67,6 +67,15 @@ except ImportError:
     webkitwidgets = None
     HAS_WEBENGINE = False
 
+class ScreenArea(widgets.QScrollArea):
+    """Shows the screen of the ECU, which follows its size: window resized, panel moved or closed..."""
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self.widget(), 'fit_width'):
+            self.widget().fit_width()
+
+
 class MainWidget(widgets.QMainWindow):
     def __init__(self, app, vehicles, parent=None, previous=None):
         """previous: window to replace, in another language. This one continues where it was."""
@@ -195,7 +204,7 @@ class MainWidget(widgets.QMainWindow):
         self.tabbedview = widgets.QTabWidget()
         self.setCentralWidget(self.tabbedview)
 
-        self.scrollview = widgets.QScrollArea()
+        self.scrollview = ScreenArea()
         self.scrollview.setWidgetResizable(False)
         self.scrollview.setHorizontalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
         self.scrollview.setVerticalScrollBarPolicy(core.Qt.ScrollBarAsNeeded)
@@ -211,10 +220,14 @@ class MainWidget(widgets.QMainWindow):
             self.requesteditor = RequestEditor()
             self.dataitemeditor = DataEditor()
             self.ecuparameditor = EcuParamEditor()
-            self.tabbedview.addTab(self.requesteditor, _("Requests"))
-            self.tabbedview.addTab(self.dataitemeditor, _("Data"))
-            self.tabbedview.addTab(self.buttonEditor, _("Buttons"))
-            self.tabbedview.addTab(self.ecuparameditor, _("Ecu parameters"))
+            for editor, title in ((self.requesteditor, _("Requests")), (self.dataitemeditor, _("Data")),
+                                  (self.buttonEditor, _("Buttons")), (self.ecuparameditor, _("Ecu parameters"))):
+                # With scroll bars in a small window, instead of a limit to its size
+                area = widgets.QScrollArea()
+                area.setFrameShape(widgets.QFrame.NoFrame)
+                area.setWidgetResizable(True)
+                area.setWidget(editor)
+                self.tabbedview.addTab(area, title)
 
         screen_widget = widgets.QWidget()
         self.treedock_widget = widgets.QDockWidget(self)
@@ -317,6 +330,10 @@ class MainWidget(widgets.QMainWindow):
         self.zoomoutbutton = widgets.QPushButton(_("Zoom Out"))
         self.zoominbutton.clicked.connect(self.zoomin)
         self.zoomoutbutton.clicked.connect(self.zoomout)
+        self.fitbutton = widgets.QPushButton(_("Fit to window"))
+        self.fitbutton.setCheckable(True)
+        self.fitbutton.setChecked(previous.fitbutton.isChecked() if previous else True)
+        self.fitbutton.clicked.connect(self.fit_to_window)
 
         self.toolbar.addSeparator()
         self.toolbar.addAction(self.log)
@@ -342,6 +359,8 @@ class MainWidget(widgets.QMainWindow):
         self.toolbar.addWidget(self.zoominbutton)
         self.toolbar.addSeparator()
         self.toolbar.addWidget(self.zoomoutbutton)
+        self.toolbar.addSeparator()
+        self.toolbar.addWidget(self.fitbutton)
 
         if options.simulation_mode:
             self.ui_edit_button = widgets.QPushButton(_("UI Edit"))
@@ -527,7 +546,14 @@ class MainWidget(widgets.QMainWindow):
             self.continue_from(previous)
         else:
             self.showMaximized()
+            # Once the window has its size
+            core.QTimer.singleShot(0, self.arrange_docks)
         self.tabbedview.setCurrentIndex(current_tab)
+
+    def arrange_docks(self):
+        """Leave most of the window to the ECU screen: the lists would take the width of the longest vehicle name."""
+        self.resizeDocks([self.treeview_eculist], [min(max(self.width() // 4, 250), 450)], core.Qt.Horizontal)
+        self.resizeDocks([self.treedock_logs], [min(self.height() // 5, 200)], core.Qt.Vertical)
 
     def continue_from(self, previous):
         """Take the contents of a window in another language: the ECU, its changes, the lists and the logs."""
@@ -835,6 +861,10 @@ class MainWidget(widgets.QMainWindow):
     def zoomout(self):
         if self.paramview:
             self.paramview.zoomout_page()
+
+    def fit_to_window(self, enabled):
+        if self.paramview:
+            self.paramview.set_auto_fit(enabled)
 
     def toggle_edit(self):
         options.mode_edit = self.ui_edit_button.isChecked()
@@ -1338,14 +1368,6 @@ class MainWidget(widgets.QMainWindow):
         except AttributeError:
             pass
     
-    def resizeEvent(self, event):
-        """Handle window resize to adjust screen widths while preserving vertical scrolling"""
-        super(MainWidget, self).resizeEvent(event)
-        
-        # Adjust screen width when window is resized
-        if getattr(self, 'paramview', None):
-            self.paramview.fit_width()
-
     def changeECU(self, index):
         item = self.treeview_ecu.model().itemData(index)
 
@@ -1427,6 +1449,7 @@ class MainWidget(widgets.QMainWindow):
             self.show_in_editors(isxml)
 
         self.paramview.uiscale = uiscale_mem
+        self.paramview.auto_fit = self.fitbutton.isChecked()
 
         self.scrollview.setWidget(self.paramview)
 

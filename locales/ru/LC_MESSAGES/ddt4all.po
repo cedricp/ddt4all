@@ -1860,6 +1860,9 @@ msgstr "Приблизить"
 msgid "Zoom Out"
 msgstr "Отдалить"
 
+msgid "Fit to window"
+msgstr "По размеру окна"
+
 msgid "UI Edit"
 msgstr "Редактировать UI"
 

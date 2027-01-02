@@ -354,6 +354,36 @@ def test_vehicle_which_announces_itself(monkeypatch):
     assert [found["vin"] for found in vehicles] == ["VF1TEST0000000000"]
 
 
+def test_vehicle_with_several_addresses_is_found_once(monkeypatch):
+    monkeypatch.setattr(DoIPConnection, "_local_addresses", staticmethod(lambda: ["127.0.0.1"]))
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as free:
+        free.bind(("127.0.0.1", 0))
+        port = free.getsockname()[1]
+
+    def announce(address, vin):
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as vehicle:
+            vehicle.bind((address, 0))
+            vehicle.sendto(message(0x0004, vin + struct.pack(">H", GATEWAY) + bytes(13)), ("127.0.0.1", port))
+
+    try:
+        announce("127.0.0.2", b"VF1TEST0000000000")  # nobody listens yet
+    except OSError:
+        pytest.skip("only one local address on this system")
+
+    def announce_all():
+        for _ in range(5):
+            time.sleep(0.1)
+            announce("127.0.0.1", b"VF1TEST0000000000")
+            announce("127.0.0.2", b"VF1TEST0000000000")
+            announce("127.0.0.1", b"VF1TEST0000000001")
+
+    sender = threading.Thread(target=announce_all, daemon=True)
+    sender.start()
+    vehicles = DoIPConnection.discover("255.255.255.255", port, timeout=0.8)
+    sender.join()
+    assert sorted(found["vin"] for found in vehicles) == ["VF1TEST0000000000", "VF1TEST0000000001"]
+
+
 @pytest.mark.parametrize("mode, warned", [(0, True), (1, False), (2, False), (None, False)])
 def test_ignition_off_is_told(vehicle, monkeypatch, capsys, mode, warned):
     monkeypatch.setitem(options.configuration, "doip_vehicle_announcement", True)

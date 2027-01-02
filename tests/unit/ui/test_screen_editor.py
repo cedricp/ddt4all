@@ -52,7 +52,7 @@ def editor(qapp, monkeypatch):
     ecu.requests = {"R": EcuRequest({"name": "R", "sentbytes": "2101", "receivebyte_dataitems": {"Data": {"firstbyte": 3}}}, ecu)}
     screens = {"S": copy.deepcopy(SCREEN)}
     for name, value in dict(
-            layout=widgets.QVBoxLayout(widget), panel=None, uiscale=10, parser="json", timer=core.QTimer(widget),
+            layout=widgets.QVBoxLayout(widget), panel=None, uiscale=10, auto_fit=False, parser="json", timer=core.QTimer(widget),
             scrollarea=area, ecurequestsparser=ecu, xmlscreen=screens, layoutdict={"screens": screens},
             currentwidget=None, movingwidgets=[], sliding=False, logview=widgets.QTextEdit(area)).items():
         setattr(widget, name, value)

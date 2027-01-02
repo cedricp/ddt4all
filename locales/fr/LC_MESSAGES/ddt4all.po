@@ -1873,6 +1873,9 @@ msgstr "Zoom avant"
 msgid "Zoom Out"
 msgstr "Zoom arrière"
 
+msgid "Fit to window"
+msgstr "Ajuster à la fenêtre"
+
 msgid "UI Edit"
 msgstr "Modifier l'IU"
 

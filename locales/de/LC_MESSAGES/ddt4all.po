@@ -1871,6 +1871,9 @@ msgstr "Vergrößern"
 msgid "Zoom Out"
 msgstr "Verkleinern"
 
+msgid "Fit to window"
+msgstr "An Fenster anpassen"
+
 msgid "UI Edit"
 msgstr "UI bearbeiten"
 

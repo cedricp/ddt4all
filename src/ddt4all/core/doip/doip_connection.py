@@ -173,7 +173,8 @@ class DoIPConnection:
                     except (OSError, struct.error, DoIPProtocolError):
                         # Nobody on this port (Windows), or not a DoIP message
                         continue
-                    vehicles.setdefault(address[0], vehicle)
+                    # The same one can answer from several addresses
+                    vehicles.setdefault(payload[:31], vehicle)
         finally:
             for connection in sockets:
                 connection.close()

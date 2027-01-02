@@ -93,7 +93,7 @@ def test_screens_do_not_become_wider(qapp):
     area = widgets.QScrollArea()
     area.resize(600, 400)
     holder = widgets.QWidget()
-    holder.scrollarea = area
+    holder.scrollarea, holder.auto_fit = area, False
     widths = []
     for content in (9000, 2000, 2000, 9000):
         screen = {"width": content, "height": 1000, "color": "rgb(0,0,0)", "presend": []}

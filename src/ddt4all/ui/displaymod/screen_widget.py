@@ -78,5 +78,5 @@ class ScreenWidget(widgets.QFrame):
     def update_json(self):
         if self.jsondata:
             # TODO : Manage colors and presend commands
-            self.jsondata['width'] = self.width() * self.uiscale
-            self.jsondata['height'] = self.height() * self.uiscale
+            self.jsondata['width'] = round(self.width() * self.uiscale)
+            self.jsondata['height'] = round(self.height() * self.uiscale)

@@ -1,6 +1,7 @@
 import datetime
 import html
 import json
+import math
 import os
 import time
 import xml.dom.minidom
@@ -23,11 +24,15 @@ from ddt4all.ui.displaymod.input_widget import InputWidget
 from ddt4all.ui.displaymod.label_widget import LabelWidget
 from ddt4all.ui.displaymod.screen_widget import SCREEN_MARGIN, ScreenWidget
 from ddt4all.ui.parameters.ecu_command import EcuCommand
-from ddt4all.ui.utils import PATH_PNG_ODB
+from ddt4all.ui.utils import PATH_PNG_ODB, fitted_scale, screen_size
 from ddt4all.ui.theme import ThemeTextEdit
 import ddt4all.version as version
 
 _ = options.translator('ddt4all')
+
+# Limits of the zoom buttons, in units of the ECU file for each pixel
+LARGEST_ZOOM = 4
+SMALLEST_ZOOM = 20
 
 
 class ParamWidget(widgets.QWidget):
@@ -53,6 +58,10 @@ class ParamWidget(widgets.QWidget):
         self.ecurequestsparser = None
         self.panel = None
         self.uiscale = 8
+        # Follow the width of the window, until the user chooses a zoom
+        self.auto_fit = True
+        self.fit_timer = self.create_fit_timer()
+        self.reconnecting = False
         self.ecu_name = ecu_name
         self.button_requests = {}
         self.button_messages = {}
@@ -80,6 +89,14 @@ class ParamWidget(widgets.QWidget):
         self.record_keys = {}
         self.record_time = time.time()
         self.infobox = None
+
+    def create_fit_timer(self):
+        """The screen is drawn again once the user stops resizing the window."""
+        timer = core.QTimer(self)
+        timer.setSingleShot(True)
+        timer.setInterval(150)
+        timer.timeout.connect(self.fit_screen)
+        return timer
 
     def move_to(self, window):
         """Show this ECU in another main window, as it is: nothing is sent to the car."""
@@ -249,8 +266,8 @@ class ParamWidget(widgets.QWidget):
             return
 
         cursorpos = self.panel.mapFromGlobal(gui.QCursor.pos())
-        posx = cursorpos.x() * self.uiscale
-        posy = cursorpos.y() * self.uiscale
+        posx = round(cursorpos.x() * self.uiscale)
+        posy = round(cursorpos.y() * self.uiscale)
 
         button_dict = {}
         button_dict['text'] = "Newbutton"
@@ -277,8 +294,8 @@ class ParamWidget(widgets.QWidget):
             return
 
         cursorpos = self.panel.mapFromGlobal(gui.QCursor.pos())
-        posx = cursorpos.x() * self.uiscale
-        posy = cursorpos.y() * self.uiscale
+        posx = round(cursorpos.x() * self.uiscale)
+        posy = round(cursorpos.y() * self.uiscale)
 
         label_dict = {}
         label_dict['text'] = "NewLabel"
@@ -420,23 +437,85 @@ class ParamWidget(widgets.QWidget):
 
         event.accept()
 
-    def zoomin_page(self):
-        self.uiscale -= 1
-        if self.uiscale < 4:
-            self.uiscale = 4
+    def stop_auto_fit(self):
+        self.auto_fit = False
+        # The zoom can also come from the keyboard
+        button = getattr(options.main_window, 'fitbutton', None)
+        if button:
+            button.setChecked(False)
 
-        self.allow_parameters_update = False
-        self.init(self.current_screen)
-        self.allow_parameters_update = True
+    def zoomin_page(self):
+        self.stop_auto_fit()
+        self.rescale(max(math.ceil(self.uiscale) - 1, LARGEST_ZOOM))
 
     def zoomout_page(self):
-        self.uiscale += 1
-        if self.uiscale > 20:
-            self.uiscale = 20
+        self.stop_auto_fit()
+        self.rescale(min(math.floor(self.uiscale) + 1, SMALLEST_ZOOM))
+
+    def set_auto_fit(self, enabled):
+        self.auto_fit = enabled
+        self.fit_screen()
+
+    def fit_screen(self):
+        """Draw the screen again if its size does not match the one of the window."""
+        if self.reconnecting:
+            # The elements of the screen wait for a response
+            self.fit_timer.start()
+        elif self.panel and self.auto_fit:
+            self.rescale(self.get_fitted_scale())
+
+    def get_fitted_scale(self):
+        width, height = screen_size(self.xmlscreen[self.current_screen])
+        available = self.scrollarea.maximumViewportSize()
+        return fitted_scale(width, height, available.width() - SCREEN_MARGIN, available.height() - SCREEN_MARGIN,
+                            self.scrollarea.verticalScrollBar().sizeHint().width())
+
+    def rescale(self, scale):
+        """Change the size of the screen only: nothing is sent, the values and what the user typed are kept."""
+        if scale == self.uiscale:
+            return
+        self.uiscale = scale
+        if not self.panel:
+            return
+
+        sections = ("displaydict", "inputdict")
+        contents = [[self.get_content(data) for request in getattr(self, section).values() for data in request.data]
+                    for section in sections]
+        refreshing = self.timer.isActive()
+        updatelog = self.updatelog
+        bars = (self.scrollarea.verticalScrollBar(), self.scrollarea.horizontalScrollBar())
+        positions = [bar.value() / max(bar.maximum(), 1) for bar in bars]
 
         self.allow_parameters_update = False
-        self.init(self.current_screen)
-        self.allow_parameters_update = True
+        try:
+            self.init(self.current_screen)
+        finally:
+            self.allow_parameters_update = True
+        self.updatelog = updatelog
+
+        # The elements are always created in the same order
+        for section, saved in zip(sections, contents):
+            new = [data for request in getattr(self, section).values() for data in request.data]
+            for data, content in zip(new, saved):
+                self.set_content(data, content)
+        for bar, position in zip(bars, positions):
+            bar.setValue(round(position * bar.maximum()))
+        if refreshing:
+            self.timer.start(options.refreshrate)
+
+    @staticmethod
+    def get_content(data):
+        text = data.widget.currentIndex() if data.is_combo else data.widget.text()
+        return text, data.widget.styleSheet()
+
+    @staticmethod
+    def set_content(data, content):
+        text, style = content
+        if data.is_combo:
+            data.widget.setCurrentIndex(text)
+        else:
+            data.widget.setText(text)
+        data.widget.setStyleSheet(style)
 
     def init(self, screen, logfile=None):
         if logfile is not None:
@@ -717,7 +796,13 @@ class ParamWidget(widgets.QWidget):
             if not options.elm.connectionStat():
                 options.main_window.setConnected(False)
                 self.logview.append(_("Connection to ELM lost, trying to reconnect..."))
-                if reconnect_elm():
+                # The window still receives its events during this time
+                self.reconnecting = True
+                try:
+                    reconnected = reconnect_elm()
+                finally:
+                    self.reconnecting = False
+                if reconnected:
                     if not options.elm.connectionStatus:
                         self.logview.append(_("Cannot reconnect..."))
                         return
@@ -822,6 +907,8 @@ class ParamWidget(widgets.QWidget):
         """Use the full width of the window, or the one of the screen if it is larger."""
         if not self.panel:
             return
+        if self.auto_fit and self.get_fitted_scale() != self.uiscale:
+            self.fit_timer.start()
         available = self.scrollarea.maximumViewportSize()
         width = available.width()
         if self.height() > available.height():
@@ -846,6 +933,8 @@ class ParamWidget(widgets.QWidget):
             return False
 
         screen = self.xmlscreen[screen_name]
+        if self.auto_fit:
+            self.uiscale = self.get_fitted_scale()
 
         self.panel = ScreenWidget(self, self.uiscale)
 

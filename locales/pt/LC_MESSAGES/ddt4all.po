@@ -1869,6 +1869,9 @@ msgstr "Ampliar"
 msgid "Zoom Out"
 msgstr "Reduzir"
 
+msgid "Fit to window"
+msgstr "Ajustar à janela"
+
 msgid "UI Edit"
 msgstr "Edição da IU"
 

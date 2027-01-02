@@ -1859,6 +1859,9 @@ msgstr "Nagyítás"
 msgid "Zoom Out"
 msgstr "Kicsinyítés"
 
+msgid "Fit to window"
+msgstr "Ablakhoz igazítás"
+
 msgid "UI Edit"
 msgstr "UI szerkesztése"
 

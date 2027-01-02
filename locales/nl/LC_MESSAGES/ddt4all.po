@@ -1853,6 +1853,9 @@ msgstr "Inzoomen"
 msgid "Zoom Out"
 msgstr "Uitzoomen"
 
+msgid "Fit to window"
+msgstr "Aanpassen aan venster"
+
 msgid "UI Edit"
 msgstr "UI bewerken"
 

@@ -1817,6 +1817,9 @@ msgstr "放大"
 msgid "Zoom Out"
 msgstr "缩小"
 
+msgid "Fit to window"
+msgstr "适应窗口"
+
 msgid "UI Edit"
 msgstr "界面编辑"
 

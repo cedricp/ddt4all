@@ -1855,6 +1855,9 @@ msgstr "Mărește"
 msgid "Zoom Out"
 msgstr "Micșorează"
 
+msgid "Fit to window"
+msgstr "Potrivire la fereastră"
+
 msgid "UI Edit"
 msgstr "Editare UI"
 

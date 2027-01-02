@@ -61,11 +61,11 @@ class DisplayWidget(widgets.QWidget):
 
     def update_json(self):
         if self.jsondata:
-            self.jsondata['width'] = self.qlabel.width() * self.uiscale
-            self.jsondata['rect']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['rect']['top'] = self.pos().y() * self.uiscale
-            self.jsondata['rect']['height'] = self.height() * self.uiscale
-            self.jsondata['rect']['width'] = self.width() * self.uiscale
+            self.jsondata['width'] = round(self.qlabel.width() * self.uiscale)
+            self.jsondata['rect']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['rect']['top'] = round(self.pos().y() * self.uiscale)
+            self.jsondata['rect']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['rect']['width'] = round(self.width() * self.uiscale)
 
     def change_ratio(self, x):
         valnewx = self.qlabelval.pos().x() + x

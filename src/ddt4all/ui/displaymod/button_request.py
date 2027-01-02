@@ -65,7 +65,6 @@ class ButtonRequest(widgets.QPushButton):
                     buffer.open(core.QIODevice.ReadOnly)
                     pixmap.loadFromData(buffer.readAll())
                     self.setIcon(QIcon(pixmap))
-                    self.setIconSize(self.size())
                     as_picture = True
         if not as_picture:
             self.setFont(qfnt)
@@ -74,6 +73,8 @@ class ButtonRequest(widgets.QPushButton):
         else:
             self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'], rect['height'])
+        if as_picture:
+            self.setIconSize(self.size())
         self.move(rect['left'], rect['top'])
         self.butname = text + "_" + str(self.count)
 
@@ -97,7 +98,6 @@ class ButtonRequest(widgets.QPushButton):
                     buffer.open(core.QIODevice.ReadOnly)
                     pixmap.loadFromData(buffer.readAll())
                     self.setIcon(QIcon(pixmap))
-                    self.setIconSize(self.size())
                     as_picture = True
         if not as_picture:
             self.setFont(qfnt)
@@ -106,6 +106,8 @@ class ButtonRequest(widgets.QPushButton):
         else:
             self.setStyleSheet(SCREEN_BOX_STYLE)
         self.resize(rect['width'] / self.uiscale, rect['height'] / self.uiscale)
+        if as_picture:
+            self.setIconSize(self.size())
         self.move(rect['left'] / self.uiscale, rect['top'] / self.uiscale)
         self.butname = jsdata['text'] + "_" + str(self.count)
         self.uniquename = jsdata['uniquename']
@@ -137,7 +139,7 @@ class ButtonRequest(widgets.QPushButton):
 
     def update_json(self):
         if self.jsondata:
-            self.jsondata['rect']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['rect']['top'] = self.pos().y() * self.uiscale
-            self.jsondata['rect']['height'] = self.height() * self.uiscale
-            self.jsondata['rect']['width'] = self.width() * self.uiscale
+            self.jsondata['rect']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['rect']['top'] = round(self.pos().y() * self.uiscale)
+            self.jsondata['rect']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['rect']['width'] = round(self.width() * self.uiscale)

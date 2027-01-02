@@ -156,7 +156,7 @@ class LabelWidget(widgets.QLabel):
     def update_json(self):
         if self.jsondata:
             # TODO : Manage colors and presend commands
-            self.jsondata['bbox']['width'] = self.width() * self.uiscale
-            self.jsondata['bbox']['height'] = self.height() * self.uiscale
-            self.jsondata['bbox']['left'] = self.pos().x() * self.uiscale
-            self.jsondata['bbox']['top'] = self.pos().y() * self.uiscale
+            self.jsondata['bbox']['width'] = round(self.width() * self.uiscale)
+            self.jsondata['bbox']['height'] = round(self.height() * self.uiscale)
+            self.jsondata['bbox']['left'] = round(self.pos().x() * self.uiscale)
+            self.jsondata['bbox']['top'] = round(self.pos().y() * self.uiscale)
