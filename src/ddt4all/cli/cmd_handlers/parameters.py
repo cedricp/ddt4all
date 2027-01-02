@@ -15,7 +15,7 @@ _ = options.translator('ddt4all')
 def ask_zip_version() -> str:
     current = getZipVersion() or _("unknown")
     # Date of the XML database, used if the answer is empty
-    default = getXmlVersion() or ""
+    default = getXmlVersion() or getZipVersion() or ""
     question = _("New version of the ECU database (current one: %s):") % current + " "
     if default:
         question += "[%s] " % default

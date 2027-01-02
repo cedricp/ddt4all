@@ -137,7 +137,7 @@ def test_cmd_parameters_all_flags(mocker):
 
 
 @pytest.mark.parametrize("answer, date, version", [
-    (" v6 ", None, "v6"), ("", None, None), (EOFError, None, None),
+    (" v6 ", None, "v6"), ("", None, "v6"), (EOFError, None, None),
     ("v6", "2026-01-27", "v6"), ("", "2026-01-27", "2026-01-27"), (EOFError, "2026-01-27", None),
 ])
 def test_cmd_parameters_zipconvert_asks_the_version(mocker, answer, date, version):
