@@ -104,8 +104,9 @@ class ParamWidget(widgets.QWidget):
 
         response = self.sendElm(self.tester_presend_command, True)
         # Some ECUs refuse the one of their own file ("3E" on Sim32): try the other ones
+        # ELM.request() gives a refusal without its first letters: ":12:NR: SubFunction Not Supported"
         refused = (response or "").replace(" ", "").upper()
-        if refused.startswith(("7F3E12", "7F3E13", "NR:12", "NR:13")):
+        if refused.startswith(("7F3E12", "7F3E13", "NR:12", "NR:13", ":12:", ":13:")):
             if len(self.tester_refused) < 4:
                 self.tester_refused.append(self.tester_presend_command.replace(" ", "").upper())
             self.tester_presend_command = next((command for command in ("3E01", "3E00", "3E")

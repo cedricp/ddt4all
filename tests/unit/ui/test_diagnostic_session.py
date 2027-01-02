@@ -6,6 +6,8 @@ import pytest
 
 pytest.importorskip("PyQt5.QtWidgets")
 
+from ddt4all.core.elm.constants import negrsp  # noqa: E402
+from ddt4all.core.elm.elm import ELM  # noqa: E402
 import ddt4all.options as options  # noqa: E402
 from ddt4all.ui.main_window.main_widget import MainWidget  # noqa: E402
 from ddt4all.ui.parameters.param_widget import ParamWidget  # noqa: E402
@@ -36,6 +38,23 @@ def test_refused_tester_present_is_replaced(refusal):
     assert sent_tester_presents("3E", ["3E01"], refusal) == ["3E"] + ["3E01"] * 5
     assert sent_tester_presents("3E", ["3E00"], refusal) == ["3E", "3E01"] + ["3E00"] * 4
     assert sent_tester_presents("3E01", ["3E"], refusal) == ["3E01", "3E00"] + ["3E"] * 4
+
+
+def test_refusal_as_the_adapter_reports_it():
+    """Through the real ELM.request(), which changes the text of the refusal."""
+    adapter = ELM.__new__(ELM)
+    adapter.rsp_cache, adapter.vf, adapter.currentprotocol = {}, 0, "can"
+    adapter.cmd = lambda command, delay="0": "7E 01" if command == "3E01" else "NR:12:" + negrsp["12"]
+    sent = []
+
+    def send(command, auto):
+        sent.append(command)
+        return adapter.request(command, cache=False)
+
+    view = SimpleNamespace(tester_presend_command="3E", tester_refused=[], sendElm=send)
+    for _ in range(3):
+        ParamWidget.tester_send(view)
+    assert sent == ["3E", "3E01", "3E01"]
 
 
 def test_tester_present_of_the_ecu_file_is_kept():
