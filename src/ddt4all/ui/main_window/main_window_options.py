@@ -547,7 +547,10 @@ class MainWindowOptions(J2534TileMixin, widgets.QDialog):
     def _update_firmware_visibility(self):
         """Show the USB-DIAG3 firmware field only when the DERLEK adapter is selected."""
         self.firmware_widget.setVisible(self.adapter == "DERLEK")
-        self.firmwareerror.setVisible(False)
+        if self.adapter == "DERLEK":
+            self.show_firmware()
+        else:
+            self.firmwareerror.setVisible(False)
 
     def choose_database_file(self):
         path = widgets.QFileDialog.getOpenFileName(
